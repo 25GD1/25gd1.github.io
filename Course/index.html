@@ -12,6 +12,14 @@
       --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
       --shadow: 0 1px 3px rgba(37,99,235,.08), 0 1px 2px rgba(37,99,235,.06);
       --shadow-lg: 0 10px 25px -5px rgba(37,99,235,.15), 0 8px 10px -6px rgba(37,99,235,.1);
+
+      /* ── 动画令牌：全站统一节奏 ── */
+      --ease: cubic-bezier(.22, 1, .36, 1);          /* easeOutQuint，丝滑收尾 */
+      --ease-spring: cubic-bezier(.34, 1.45, .5, 1); /* 轻微回弹 */
+      --dur-fast: .25s;
+      --dur-mid: .45s;
+      --dur-slow: .6s;
+      --stagger: 35ms;                                /* 逐项错峰间隔 */
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; padding: 0; }
@@ -25,15 +33,18 @@
     /* ── 顶栏 ── */
     .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
     .brand { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: .3px; }
-    .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .brand-sub { font-size: 12px; color: var(--muted); margin-top: 2px; transition: color var(--dur-fast); }
     .refresh-btn {
       width: 38px; height: 38px; border-radius: 50%;
       border: 1px solid var(--border); background: var(--card); color: var(--primary);
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; transition: .2s; box-shadow: var(--shadow);
+      cursor: pointer; transition: transform var(--dur-fast) var(--ease-spring),
+        background var(--dur-fast), border-color var(--dur-fast), box-shadow var(--dur-fast);
+      box-shadow: var(--shadow);
     }
-    .refresh-btn:active { transform: scale(.92); }
-    .refresh-btn.spinning svg { animation: spin .8s linear infinite; }
+    .refresh-btn:hover { background: var(--primary-ultra); border-color: var(--primary-light); box-shadow: var(--shadow-lg); }
+    .refresh-btn:active { transform: scale(.9); }
+    .refresh-btn.spinning svg { animation: spin .8s var(--ease) infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* ── 主卡片 ── */
@@ -51,6 +62,8 @@
       background: rgba(255,255,255,.06); bottom: -70px; left: -50px; pointer-events: none;
     }
     .hero-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; position: relative; z-index: 1; }
+
+    /* 时钟 */
     .clock-time {
       font-size: 34px; font-weight: 700; letter-spacing: 1px; line-height: 1;
       font-variant-numeric: tabular-nums; display: flex; align-items: baseline;
@@ -61,67 +74,91 @@
       margin-left: .06em; min-width: 1.9em; text-align: left;
       transform-origin: 50% 100%; will-change: transform, opacity;
     }
-    .clock-sec.tick { animation: secPop .34s cubic-bezier(.34,1.4,.5,1); }
+    .clock-sec.tick { animation: secPop .38s var(--ease-spring); }
     @keyframes secPop {
       0% { transform: translateY(7px) scale(.9); opacity: 0; }
-      55% { transform: translateY(-1px) scale(1.03); opacity: 1; }
+      55% { transform: translateY(-1px) scale(1.04); opacity: 1; }
       100% { transform: translateY(0) scale(1); opacity: .8; }
     }
     .clock-date { font-size: 12.5px; opacity: .85; margin-top: 6px; }
+
+    /* 状态徽章：颜色过渡 + 弹入 */
     .status-badge {
       font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
       background: rgba(255,255,255,.22); backdrop-filter: blur(4px);
-      white-space: nowrap; transition: background .25s, color .25s;
+      white-space: nowrap; transition: background var(--dur-mid) var(--ease), color var(--dur-mid) var(--ease);
+    }
+    .status-badge.swap-in { animation: badgePop .4s var(--ease-spring); }
+    @keyframes badgePop {
+      0% { transform: scale(.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
     }
     .status-badge.badge-current { background: #fbbf24; color: #78350f; }
     .status-badge.badge-break { background: #34d399; color: #064e3b; }
     .status-badge.badge-upcoming { background: rgba(255,255,255,.28); }
     .status-badge.badge-done { background: rgba(255,255,255,.28); }
+
+    /* 标题/元信息：内容变化时上滑渐显 */
+    .swap-in { animation: swapIn var(--dur-mid) var(--ease); }
+    @keyframes swapIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .status-title {
       font-size: 26px; font-weight: 700; line-height: 1.25;
-      position: relative; z-index: 1; word-break: break-all; transition: opacity .25s;
+      position: relative; z-index: 1; word-break: break-all;
     }
     .status-meta { font-size: 13px; opacity: .9; margin-top: 8px; position: relative; z-index: 1; min-height: 20px; }
+
+    /* 进度条：每秒更新也保持平滑 */
     .progress-wrap {
       margin-top: 14px; height: 6px; background: rgba(255,255,255,.25);
       border-radius: 99px; overflow: hidden; position: relative; z-index: 1;
     }
     .progress-bar {
       height: 100%; width: 0; background: #fff; border-radius: 99px;
-      transition: width .6s cubic-bezier(.22,1,.36,1);
+      transition: width 1s linear; /* 线性过渡：与每秒tick完美衔接 */
+      will-change: width;
     }
 
-    /* ── Tabs ── */
+    /* ── Tabs（带滑动指示器） ── */
     .tabs {
       display: flex; gap: 8px; background: var(--card); padding: 5px;
       border-radius: 14px; border: 1px solid var(--border); box-shadow: var(--shadow);
       margin-bottom: 16px; position: relative;
     }
+    .tab-glider {
+      position: absolute; top: 5px; bottom: 5px; left: 0; width: 0;
+      background: var(--primary); border-radius: 10px;
+      box-shadow: 0 4px 10px -2px rgba(37,99,235,.45);
+      transition: transform var(--dur-mid) var(--ease), width var(--dur-mid) var(--ease);
+      will-change: transform, width; z-index: 0;
+    }
     .tab {
       flex: 1; border: none; background: transparent; padding: 10px 6px;
       border-radius: 10px; font-size: 13.5px; font-weight: 500; color: var(--muted);
-      cursor: pointer; transition: background .25s, color .2s, font-weight .2s, box-shadow .25s;
-      font-family: inherit; position: relative;
+      cursor: pointer; font-family: inherit; position: relative; z-index: 1;
+      transition: color var(--dur-mid) var(--ease), transform var(--dur-fast) var(--ease-spring);
     }
-    .tab:active { transform: scale(.97); }
-    .tab.active {
-      background: var(--primary); color: #fff; font-weight: 600;
-      box-shadow: 0 4px 10px -2px rgba(37,99,235,.45);
-    }
+    .tab:active { transform: scale(.95); }
+    .tab.active { color: #fff; font-weight: 600; }
+    .tab:not(.active):hover { color: var(--primary); }
 
-    /* ── 视图切换动画 ── */
+    /* ── 视图切换：逐项错峰入场（CSS 变量驱动） ── */
     .view { will-change: opacity, transform; }
-    .view.view-enter { animation: viewIn .38s cubic-bezier(.22,1,.36,1); }
+    .view.view-enter { animation: viewIn .4s var(--ease); }
     @keyframes viewIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .view.view-enter .timeline-item, .view.view-enter .week-day {
-      animation: itemIn .5s cubic-bezier(.22,1,.36,1) backwards;
+    .view.view-enter .timeline-item,
+    .view.view-enter .week-day {
+      animation: itemIn .55s var(--ease) backwards;
+      animation-delay: calc(var(--i, 0) * var(--stagger));
       will-change: transform, opacity;
     }
     @keyframes itemIn {
-      from { opacity: 0; transform: translateY(14px) scale(.985); }
+      from { opacity: 0; transform: translateY(16px) scale(.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -129,8 +166,12 @@
     .timeline-item {
       display: flex; gap: 12px; background: var(--card); border-radius: 14px;
       padding: 14px 16px; margin-bottom: 10px; border: 1px solid var(--border);
-      box-shadow: var(--shadow); transition: opacity .3s, box-shadow .3s, border-color .3s, background .3s;
-      position: relative; overflow: hidden;
+      box-shadow: var(--shadow); position: relative; overflow: hidden;
+      transition: opacity var(--dur-mid) var(--ease),
+                  box-shadow var(--dur-mid) var(--ease),
+                  border-color var(--dur-mid) var(--ease),
+                  background var(--dur-mid) var(--ease),
+                  transform var(--dur-mid) var(--ease);
     }
     .timeline-item.current {
       border-color: var(--primary-light);
@@ -172,6 +213,8 @@
     .week-day {
       background: var(--card); border-radius: 14px; border: 1px solid var(--border);
       box-shadow: var(--shadow); margin-bottom: 12px; overflow: hidden;
+      transition: transform var(--dur-mid) var(--ease), box-shadow var(--dur-mid) var(--ease),
+                  border-color var(--dur-mid) var(--ease), opacity var(--dur-mid) var(--ease);
     }
     .week-day.today { border-color: var(--primary-light); box-shadow: 0 0 0 3px var(--primary-soft), var(--shadow); }
     .week-day.past { opacity: .6; }
@@ -191,11 +234,28 @@
     .week-course-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .week-empty { padding: 12px 6px; font-size: 12.5px; color: var(--muted); text-align: center; }
 
+    /* ── 骨架屏（加载中） ── */
+    .skeleton {
+      height: 76px; border-radius: 14px; margin-bottom: 10px;
+      background: linear-gradient(100deg, #e8eef6 40%, #f5f9ff 50%, #e8eef6 60%);
+      background-size: 200% 100%; animation: shimmer 1.3s linear infinite;
+    }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    .skeleton-hero {
+      height: 150px; border-radius: 20px; margin-bottom: 16px;
+      background: linear-gradient(100deg, #dbe7f5 40%, #eef5fc 50%, #dbe7f5 60%);
+      background-size: 200% 100%; animation: shimmer 1.3s linear infinite;
+    }
+
     /* ── 空状态 & 错误 ── */
-    .empty-state { background: var(--card); border: 1px dashed var(--border); border-radius: 14px; padding: 40px 20px; text-align: center; }
+    .empty-state {
+      background: var(--card); border: 1px dashed var(--border); border-radius: 14px;
+      padding: 40px 20px; text-align: center;
+      animation: swapIn var(--dur-mid) var(--ease);
+    }
     .empty-icon { font-size: 36px; margin-bottom: 8px; }
     .empty-text { font-size: 13.5px; color: var(--muted); }
-    .error-card { background: #fff; border: 1px solid #fecaca; border-radius: 14px; padding: 18px; color: #b91c1c; font-size: 13.5px; line-height: 1.7; }
+    .error-card { background: #fff; border: 1px solid #fecaca; border-radius: 14px; padding: 18px; color: #b91c1c; font-size: 13.5px; line-height: 1.7; animation: swapIn var(--dur-mid) var(--ease); }
     .error-card code { background: #fef2f2; padding: 2px 6px; border-radius: 4px; font-size: 12px; word-break: break-all; }
 
     /* ── Toast ── */
@@ -203,7 +263,7 @@
       position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
       background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 10px;
       font-size: 13px; opacity: 0; pointer-events: none;
-      transition: opacity .3s, transform .3s cubic-bezier(.22,1,.36,1);
+      transition: opacity var(--dur-mid) var(--ease), transform var(--dur-mid) var(--ease);
       z-index: 999; max-width: 80vw; text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -214,35 +274,39 @@
       .brand { font-size: 24px; }
       .brand-sub { font-size: 13px; }
       .refresh-btn { width: 44px; height: 44px; }
-      .refresh-btn:hover { background: var(--primary-ultra); border-color: var(--primary-light); }
       .hero-card { padding: 30px 36px 32px; border-radius: 24px; }
       .clock-time { font-size: 46px; }
       .clock-date { font-size: 14px; }
       .status-badge { font-size: 13px; padding: 6px 14px; }
       .status-title { font-size: 32px; }
       .status-meta { font-size: 14.5px; }
-      .tab { font-size: 15px; padding: 12px 6px; cursor: pointer; }
-      .tab:hover:not(.active) { background: var(--primary-ultra); color: var(--primary); }
+      .tab { font-size: 15px; padding: 12px 6px; }
 
-      /* 今日 / 明日：双列时间轴 */
       #viewToday, #viewTomorrow {
         display: grid; grid-template-columns: 1fr 1fr;
         gap: 12px; align-items: start;
       }
       #viewToday > .empty-state, #viewTomorrow > .empty-state { grid-column: 1 / -1; }
       .timeline-item { margin-bottom: 0; }
-      .timeline-item:hover { border-color: var(--primary-light); box-shadow: var(--shadow-lg); }
+      .timeline-item:not(.current):hover {
+        transform: translateY(-3px);
+        border-color: var(--primary-light);
+        box-shadow: var(--shadow-lg);
+      }
       .timeline-time { flex: 0 0 68px; }
       .timeline-subject { font-size: 18px; }
 
-      /* 完整课表：自适应网格 */
       #viewWeek {
         display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
         gap: 14px; align-items: start;
       }
       #viewWeek > .empty-state { grid-column: 1 / -1; }
       .week-day { margin-bottom: 0; }
-      .week-day:hover { border-color: var(--primary-light); }
+      .week-day:not(.today):hover {
+        transform: translateY(-3px);
+        border-color: var(--primary-light);
+        box-shadow: var(--shadow-lg);
+      }
     }
 
     @media (max-width: 400px) {
@@ -251,8 +315,7 @@
       .timeline-time { flex: 0 0 54px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .view.view-enter, .view.view-enter .timeline-item, .view.view-enter .week-day,
-      .clock-sec.tick, .badge-live, .timeline-item.current::before { animation: none !important; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
@@ -271,7 +334,10 @@
       </button>
     </header>
 
-    <section class="hero-card">
+    <!-- 骨架屏（数据加载前的占位） -->
+    <div id="skeletonHero" class="skeleton-hero"></div>
+
+    <section class="hero-card" id="heroCard" style="display:none">
       <div class="hero-top">
         <div>
           <div class="clock-time">
@@ -289,6 +355,7 @@
     </section>
 
     <nav class="tabs" id="tabs">
+      <div class="tab-glider" id="tabGlider"></div>
       <button class="tab active" data-view="today">今日课程</button>
       <button class="tab" data-view="tomorrow">明日课程</button>
       <button class="tab" data-view="week">完整课表</button>
@@ -306,14 +373,8 @@
   <script>
     /* ==========================================================
        数据文件（与 HTML 同目录）：
-       - time_slots_rows.csv  时段表（不变）
-       - timetable_rows.csv   课程表
-         ★自动兼容两种格式★
-         A. 按周固定：weekday,period,subject_name,classroom,teacher
-            （weekday 支持 1~7、"周一"、"星期三"、"周日/周天"）
-         B. 按日期实时：date,period,subject_name,classroom,teacher
-            （date 支持 2025-12-03 / 2025/12/3 / 2025.12.03）
-         period 支持单节 "3" 或连堂 "3-4"、"3~4"
+       - time_slots_rows.csv  时段表
+       - timetable_rows.csv   课程表（自动兼容 weekday / date 两种模式）
        ========================================================== */
     const FILES = {
       slots: "time_slots_rows.csv",
@@ -322,7 +383,6 @@
 
     const $ = id => document.getElementById(id);
     const DAY_SHORT = ["", "周一", "周二", "周三", "周四", "周五", "周六", "周日"];
-    const DAY_FULL = ["", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"];
     const DAY_CN0 = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
     const pad = n => String(n).padStart(2, "0");
 
@@ -341,27 +401,21 @@
       return String(s ?? "").replace(/[&<>"']/g, m =>
         ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
     }
-    /* ★周几解析：兼容 1~7 / 周一 / 星期三 / 周日 / 周天 / 星期天 ★ */
     function parseWeekday(v) {
       const s = String(v ?? "").trim();
       if (!s) return NaN;
       const n = Number(s);
       if (Number.isInteger(n) && n >= 1 && n <= 7) return n;
       const m = s.match(/[一二三四五六日天]/);
-      if (m) {
-        const map = { "一":1, "二":2, "三":3, "四":4, "五":5, "六":6, "日":7, "天":7 };
-        return map[m[0]];
-      }
+      if (m) return { "一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"日":7,"天":7 }[m[0]];
       return NaN;
     }
-    /* ★日期解析：统一归一化为 YYYY-MM-DD ★ */
     function normalizeDate(v) {
       const s = String(v ?? "").trim().replace(/[./年月]/g, "-").replace(/日$/, "");
       const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
       if (m) return `${m[1]}-${pad(Number(m[2]))}-${pad(Number(m[3]))}`;
       return null;
     }
-    /* ★节次解析：返回 {min,max}，支持 "3" / "3-4" / "3~4" / "3至4" ★ */
     function parsePeriod(v) {
       const s = String(v ?? "").trim();
       let m = s.match(/^(\d+)\s*[-~—至到]\s*(\d+)$/);
@@ -377,17 +431,14 @@
 
     /* ---------- 日期工具 ---------- */
     function dateStr(d) { return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
-    function weekdayOf(dateString) {
-      const [y, m, d] = dateString.split("-").map(Number);
-      return new Date(y, m - 1, d).getDay(); // 0=周日
+    function weekdayOf(ds) {
+      const [y, m, d] = ds.split("-").map(Number);
+      return new Date(y, m - 1, d).getDay();
     }
     function todayWeekday() { const d = new Date().getDay(); return d === 0 ? 7 : d; }
     function tomorrowWeekday() { const w = todayWeekday(); return w === 7 ? 1 : w + 1; }
     function todayDate() { return dateStr(new Date()); }
-    function tomorrowDate() {
-      const d = new Date(); d.setDate(d.getDate() + 1);
-      return dateStr(d);
-    }
+    function tomorrowDate() { const d = new Date(); d.setDate(d.getDate() + 1); return dateStr(d); }
 
     /* ---------- CSV 解析 ---------- */
     function parseCSV(text) {
@@ -422,7 +473,6 @@
     /* ---------- 状态 ---------- */
     const state = { slots: [], courses: [], classSlots: [], mode: "weekday", loaded: false };
 
-    /* ---------- 加载 ---------- */
     async function fetchText(path) {
       const res = await fetch(path, { cache: "no-store" });
       if (!res.ok) throw new Error(`读取 ${path} 失败：HTTP ${res.status}`);
@@ -437,8 +487,18 @@
       state.classSlots = state.slots
         .filter(s => String(s.slot_type).toLowerCase() === "class")
         .sort((a, b) => Number(a.sort_order) - Number(b.sort_order));
-      state.courses = parseCSV(coursesText);
-      /* ★自动检测数据模式：有有效 date 列 → 按日期；否则按周几★ */
+      state.courses = parseCSV(coursesText).map(c => {
+        /* 兼容原始爬取格式：周次,日期,星期,节次,课程,教师,地点 */
+        if (c.date && c.subject_name) return c;
+        const m = String(c["节次"] || "").match(/(\d+)-(\d+)/);
+        return {
+          date: normalizeDate(c["日期"]),
+          period: m ? `${m[1]}-${m[2]}` : String(c["节次"] || "").replace(/[^0-9]/g, ""),
+          subject_name: c["课程"] || "",
+          teacher: c["教师"] || "",
+          classroom: c["地点"] || ""
+        };
+      }).filter(c => c.date && c.period);
       const hasDate = state.courses.some(c => normalizeDate(c.date));
       state.mode = hasDate ? "date" : "weekday";
       state.loaded = true;
@@ -458,8 +518,7 @@
       return content || "休息";
     }
 
-    /* ---------- ★核心：查课（双模式）★
-       key：date 模式 = "YYYY-MM-DD" 字符串；weekday 模式 = 1~7 数字 */
+    /* ---------- 查课（双模式） ---------- */
     function getCourseForSlot(key, slot) {
       if (String(slot.slot_type || "").toLowerCase() !== "class") return null;
       const classIdx = state.classSlots.findIndex(s => s.id === slot.id);
@@ -492,31 +551,24 @@
       }
       const nextCourse = timeline.find(it => it.course && nowMin < toMin(it.slot.start_time));
 
-      /* ★修复：今日整天空课与"课程已结束"区分开★ */
       if (!hasAnyCourse) {
         return {
           type: "done", badge: state.mode === "date" ? "无排课" : "休息日",
-          title: "今日没有课程安排",
-          meta: "好好休息，明天见～",
-          progress: null
+          title: "今日没有课程安排", meta: "好好休息，明天见～", progress: null
         };
       }
-
       if (current && current.course) {
         const start = toMin(current.slot.start_time);
         const end = toMin(current.slot.end_time);
-        const progress = (nowMin - start) / Math.max(1, end - start);
         return {
-          type: "current",
-          badge: "正在上课",
+          type: "current", badge: "正在上课",
           title: current.course.subject_name || "未知课程",
           meta: [
             slotDisplayName(current.slot),
             `${hm(current.slot.start_time)} - ${hm(current.slot.end_time)}`,
-            current.course.classroom,
-            current.course.teacher
+            current.course.classroom, current.course.teacher
           ].filter(Boolean).join(" · "),
-          progress: Math.max(0, Math.min(1, progress))
+          progress: Math.max(0, Math.min(1, (nowMin - start) / Math.max(1, end - start)))
         };
       }
       if (current) {
@@ -533,8 +585,7 @@
           badge = "早读时间";
           title = nextCourse ? `第一节：${nextCourse.course.subject_name}` : "今天没有课程安排";
         } else if (type === "evening_study") {
-          badge = "晚自习";
-          title = "自习时间";
+          badge = "晚自习"; title = "自习时间";
         } else {
           badge = name;
           title = nextCourse ? `下节课：${nextCourse.course.subject_name}` : "今日课程已结束";
@@ -552,27 +603,41 @@
       }
       if (nextCourse) {
         return {
-          type: "upcoming",
-          badge: "下节课",
+          type: "upcoming", badge: "下节课",
           title: nextCourse.course.subject_name || "未知课程",
           meta: [
             slotDisplayName(nextCourse.slot),
             `${hm(nextCourse.slot.start_time)} - ${hm(nextCourse.slot.end_time)}`,
-            nextCourse.course.classroom,
-            nextCourse.course.teacher
+            nextCourse.course.classroom, nextCourse.course.teacher
           ].filter(Boolean).join(" · "),
           progress: null
         };
       }
-      return {
-        type: "done", badge: "已结束",
-        title: "今日课程已全部结束",
-        meta: "好好休息，明天见～",
-        progress: null
-      };
+      return { type: "done", badge: "已结束", title: "今日课程已全部结束", meta: "好好休息，明天见～", progress: null };
     }
 
-    /* ---------- 渲染：时间轴 ---------- */
+    /* ═══════════ 动画辅助 ═══════════ */
+    /* 内容变化时播放上滑渐显（内容没变则完全静止，不闪烁） */
+    function swapText(el, text) {
+      if (el.textContent === text) return;
+      el.textContent = text;
+      el.classList.remove("swap-in");
+      void el.offsetWidth;
+      el.classList.add("swap-in");
+    }
+    /* 徽章变化时弹入 */
+    function swapBadge(el, text, type) {
+      const cls = `status-badge badge-${type}`;
+      if (el.textContent !== text || el.className !== cls) {
+        el.textContent = text;
+        el.className = cls;
+        el.classList.remove("swap-in");
+        void el.offsetWidth;
+        el.classList.add("swap-in");
+      }
+    }
+
+    /* ---------- 渲染：时间轴（--i 错峰索引） ---------- */
     function renderTimeline(container, key, label) {
       const timeline = buildTimeline(key);
       if (!timeline.length) {
@@ -583,7 +648,7 @@
       const nowMin = now.getHours() * 60 + now.getMinutes();
       const isToday = key === todayKey();
 
-      container.innerHTML = timeline.map(({ slot, course, isClass }) => {
+      container.innerHTML = timeline.map(({ slot, course, isClass }, i) => {
         const start = toMin(slot.start_time);
         const end = toMin(slot.end_time);
         const isCurrent = isToday && nowMin >= start && nowMin < end;
@@ -595,7 +660,7 @@
         const slotName = slotDisplayName(slot);
         const subject = course ? (course.subject_name || "未知课程") : slotName;
         return `
-          <div class="${cls}">
+          <div class="${cls}" style="--i:${Math.min(i, 14)}">
             <div class="timeline-time">
               <div class="time-start">${hm(slot.start_time)}</div>
               <div class="time-end">${hm(slot.end_time)}</div>
@@ -616,13 +681,10 @@
       }).join("");
     }
 
-    /* ---------- 渲染：完整课表 ----------
-       weekday 模式：周一~周日 七张卡片
-       date 模式：列出所有有排课的日期 */
+    /* ---------- 渲染：完整课表 ---------- */
     function renderWeek(container) {
       const today = todayKey();
       let cards = [];
-
       if (state.mode === "weekday") {
         for (let day = 1; day <= 7; day++) cards.push({ key: day, title: DAY_SHORT[day] });
       } else {
@@ -631,19 +693,14 @@
           container.innerHTML = `<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">暂无课表数据</div></div>`;
           return;
         }
-        cards = dates.map(d => ({
-          key: d,
-          title: `${DAY_CN0[weekdayOf(d)]} · ${d}`,
-          past: d < today
-        }));
+        cards = dates.map(d => ({ key: d, title: `${DAY_CN0[weekdayOf(d)]} · ${d}`, past: d < today }));
       }
-
-      container.innerHTML = cards.map(({ key, title, past }) => {
+      container.innerHTML = cards.map(({ key, title, past }, i) => {
         const timeline = buildTimeline(key);
         const courseItems = timeline.filter(it => it.course);
         const isToday = key === today;
         return `
-          <div class="week-day ${isToday ? "today" : ""} ${past ? "past" : ""}">
+          <div class="week-day ${isToday ? "today" : ""} ${past ? "past" : ""}" style="--i:${Math.min(i, 14)}">
             <div class="week-day-header">
               <span class="week-day-name">${esc(title)}</span>
               ${isToday ? '<span class="today-dot">今天</span>' : ""}
@@ -664,32 +721,49 @@
       }).join("");
     }
 
-    /* ---------- 渲染：主状态卡片 ---------- */
+    /* ---------- 渲染：主状态卡片（swapText 保证连贯） ---------- */
     function renderHero(now, status) {
       const wd = DAY_CN0[now.getDay()];
       $("clockDate").textContent = `${now.getMonth() + 1}月${now.getDate()}日 ${wd}`;
       $("headerDate").textContent =
         `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${wd}` +
         (state.loaded ? ` · ${state.mode === "date" ? "按日期课表" : "每周固定课表"}` : "");
-      const badge = $("statusBadge");
-      badge.textContent = status.badge;
-      badge.className = `status-badge badge-${status.type}`;
-      $("statusTitle").textContent = status.title;
-      $("statusMeta").textContent = status.meta || "";
+      swapBadge($("statusBadge"), status.badge, status.type);
+      swapText($("statusTitle"), status.title);
+      swapText($("statusMeta"), status.meta || "");
+      /* 进度条显隐 */
       const wrap = $("progressWrap"), bar = $("progressBar");
       if (status.progress !== null && status.progress !== undefined) {
-        wrap.style.display = "";
-        bar.style.width = (status.progress * 100).toFixed(1) + "%";
+        if (wrap.style.display === "none") {
+          wrap.style.display = "";
+          bar.style.width = "0%";
+          requestAnimationFrame(() => { bar.style.width = (status.progress * 100).toFixed(1) + "%"; });
+        }
       } else {
         wrap.style.display = "none";
         bar.style.width = "0%";
       }
     }
 
-    /* ---------- 渲染入口（保留滚动位置） ---------- */
+    /* 进度条每秒推进（平滑线性，无跳变） */
+    function updateProgressLive() {
+      if (!state.loaded) return;
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      for (const { slot, course } of buildTimeline(todayKey())) {
+        if (!course) continue;
+        const start = toMin(slot.start_time), end = toMin(slot.end_time);
+        if (nowMin >= start && nowMin < end) {
+          $("progressBar").style.width =
+            (Math.max(0, Math.min(1, (nowMin - start) / Math.max(1, end - start))) * 100).toFixed(1) + "%";
+          return;
+        }
+      }
+    }
+
+    /* ---------- 渲染入口 ---------- */
     function render() {
       if (!state.loaded) return;
-      const scrollY = window.scrollY;
       const now = new Date();
       const status = computeStatus(now, buildTimeline(todayKey()));
       renderHero(now, status);
@@ -697,12 +771,21 @@
       renderTimeline($("viewTomorrow"), tomorrowKey(),
         state.mode === "date" ? tomorrowDate() : DAY_SHORT[tomorrowWeekday()]);
       renderWeek($("viewWeek"));
-      if (window.scrollY !== scrollY) {
-        requestAnimationFrame(() => window.scrollTo(0, scrollY));
-      }
     }
 
-    /* ---------- 视图切换 + 错峰动画 ---------- */
+    /* ---------- Tab 滑块指示器 ---------- */
+    function moveGlider(animate = true) {
+      const tab = document.querySelector(".tab.active");
+      const g = $("tabGlider");
+      if (!tab || !g) return;
+      if (!animate) g.style.transition = "none";
+      g.style.width = tab.offsetWidth + "px";
+      g.style.transform = `translateX(${tab.offsetLeft}px)`;
+      if (!animate) { void g.offsetWidth; g.style.transition = ""; }
+    }
+    window.addEventListener("resize", () => moveGlider(false));
+
+    /* ---------- 视图切换 ---------- */
     const VIEW_MAP = { today: "viewToday", tomorrow: "viewTomorrow", week: "viewWeek" };
     function switchView(view, animate = true) {
       const targetId = VIEW_MAP[view];
@@ -712,27 +795,16 @@
           el.style.display = "";
           el.classList.remove("view-enter");
           void el.offsetWidth;
-          if (animate) {
-            const items = el.querySelectorAll(".timeline-item, .week-day");
-            items.forEach((item, i) => {
-              item.style.animationDelay = Math.min(i * 28, 320) + "ms";
-            });
-            el.classList.add("view-enter");
-            clearTimeout(el._enterTimer);
-            el._enterTimer = setTimeout(() => {
-              el.classList.remove("view-enter");
-              items.forEach(item => { item.style.animationDelay = ""; });
-            }, 950);
-          }
+          if (animate) el.classList.add("view-enter");
         } else {
           el.style.display = "none";
           el.classList.remove("view-enter");
         }
       });
+      moveGlider(animate);
     }
 
-    /* ---------- 秒级时钟 ---------- */
-    let clockTimer = null;
+    /* ---------- 秒级时钟 + 每秒轻量更新进度 ---------- */
     function tickClock() {
       const now = new Date();
       const hmText = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
@@ -745,15 +817,16 @@
         void secEl.offsetWidth;
         secEl.classList.add("tick");
       }
+      updateProgressLive();
       const delay = 1000 - (Date.now() % 1000);
-      clockTimer = setTimeout(tickClock, delay);
+      setTimeout(tickClock, delay);
     }
 
     /* ---------- 交互 ---------- */
     function bindEvents() {
       $("tabs").addEventListener("click", e => {
         const tab = e.target.closest(".tab");
-        if (!tab) return;
+        if (!tab || tab.classList.contains("active")) return;
         document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === tab));
         switchView(tab.dataset.view, true);
       });
@@ -772,7 +845,11 @@
         }
       });
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) { tickClock(); render(); }
+        if (!document.hidden) {
+          /* 页面切回时轻量刷新状态，不重播动画 */
+          const now = new Date();
+          renderHero(now, computeStatus(now, buildTimeline(todayKey())));
+        }
       });
     }
 
@@ -785,8 +862,9 @@
       toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
     }
 
-    /* ---------- 错误提示 ---------- */
     function showRuntimeError(err) {
+      $("skeletonHero").style.display = "none";
+      $("heroCard").style.display = "";
       $("statusBadge").textContent = "加载失败";
       $("statusBadge").className = "status-badge";
       $("statusTitle").textContent = "数据加载失败";
@@ -797,10 +875,9 @@
           错误信息：<code>${esc(err.message || err)}</code><br><br>
           请检查：<br>
           1. 同目录下是否有 <code>time_slots_rows.csv</code> 和 <code>timetable_rows.csv</code>；<br>
-          2. 课程表支持两种格式：<code>weekday,period,...</code> 或 <code>date,period,...</code>；<br>
-          3. weekday 可写 1~7 / 周一 / 星期三；period 可写 3 或 3-4；<br>
-          4. 请通过 http/https 访问（不要直接双击打开）；<br>
-          5. 按 F12 打开控制台查看详细报错。
+          2. 课程表支持 <code>weekday,period,...</code> 或 <code>date,period,...</code> 两种格式；<br>
+          3. 请通过 http/https 访问（不要直接双击打开）；<br>
+          4. 按 F12 打开控制台查看详细报错。
         </div>`;
     }
 
@@ -808,10 +885,25 @@
     async function init() {
       bindEvents();
       tickClock();
+      /* 骨架屏占位 */
+      $("viewToday").innerHTML =
+        '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
       try {
         await loadData();
+        /* 骨架屏 → 真实内容：淡出骨架、淡入主卡片 */
+        const sk = $("skeletonHero"), hero = $("heroCard");
+        sk.style.transition = "opacity .35s";
+        sk.style.opacity = "0";
+        setTimeout(() => sk.remove(), 380);
+        hero.style.display = "";
+        hero.style.opacity = "0";
+        hero.style.transform = "translateY(10px)";
+        hero.style.transition = "opacity .5s cubic-bezier(.22,1,.36,1), transform .5s cubic-bezier(.22,1,.36,1)";
+        requestAnimationFrame(() => { hero.style.opacity = "1"; hero.style.transform = "translateY(0)"; });
+
         render();
-        switchView("today", true);
+        moveGlider(false);          /* 首次定位滑块（不动画） */
+        switchView("today", true);  /* 首次入场逐项浮现 */
         setInterval(render, 30 * 1000);
       } catch (err) {
         console.error("[课程表] 加载失败：", err);
