@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>课程表</title>
+  <title>博一课程表</title>
   <style>
     :root {
       --bg: #f0f6ff; --card: #ffffff;
@@ -21,7 +21,16 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       -webkit-font-smoothing: antialiased; line-height: 1.5;
     }
-    .app { max-width: 720px; margin: 0 auto; padding: 16px 16px 56px; min-height: 100vh; }
+    .app { max-width: 720px; margin: 0 auto; padding: 16px 16px 96px; min-height: 100vh; }
+
+    /* ══════ 开场编排：一次性动画，fill-mode both 保证延迟前不可见 ══════ */
+    .header    { animation: bootDown .5s var(--ease) both; }
+    .hero-card { animation: bootHero .6s var(--ease) .07s both; }
+    .tabs      { animation: bootUp .5s var(--ease) .16s both; }
+    .content   { animation: bootUp .5s var(--ease) .22s both; }
+    @keyframes bootDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+    @keyframes bootUp   { from { opacity: 0; transform: translateY(12px);  } to { opacity: 1; transform: none; } }
+    @keyframes bootHero { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
 
     /* ── 顶栏 ── */
     .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
@@ -54,24 +63,15 @@
       background: rgba(255,255,255,.06); bottom: -70px; left: -50px; pointer-events: none;
     }
     .hero-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; position: relative; z-index: 1; }
-
     .clock-time {
       font-size: 34px; font-weight: 700; letter-spacing: 1px; line-height: 1;
       font-variant-numeric: tabular-nums; display: flex; align-items: baseline;
     }
     .clock-hm { display: inline-block; }
-    .clock-sec {
-      display: inline-block; font-size: .58em; font-weight: 600; opacity: .8;
-      margin-left: .06em; min-width: 1.9em; text-align: left;
-    }
-    /* 秒针：只在数字变化时触发，动画用纯 opacity/transform，且一次性 */
+    .clock-sec { display: inline-block; font-size: .58em; font-weight: 600; opacity: .8; margin-left: .06em; min-width: 1.9em; }
     .clock-sec.tick { animation: secPop .3s var(--ease); }
-    @keyframes secPop {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: .8; transform: translateY(0); }
-    }
+    @keyframes secPop { from { opacity: 0; transform: translateY(4px); } to { opacity: .8; transform: none; } }
     .clock-date { font-size: 12.5px; opacity: .85; margin-top: 6px; }
-
     .status-badge {
       font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
       background: rgba(255,255,255,.22); white-space: nowrap;
@@ -80,27 +80,16 @@
     .status-badge.badge-current { background: #fbbf24; color: #78350f; }
     .status-badge.badge-break { background: #34d399; color: #064e3b; }
     .status-badge.badge-upcoming, .status-badge.badge-done { background: rgba(255,255,255,.28); }
-
-    /* 内容切换：一次性动画，播完即卸 */
     .swap-in { animation: swapIn .35s var(--ease); }
-    @keyframes swapIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .status-title {
-      font-size: 26px; font-weight: 700; line-height: 1.25;
-      position: relative; z-index: 1; word-break: break-all;
-    }
+    @keyframes swapIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .status-title { font-size: 26px; font-weight: 700; line-height: 1.25; position: relative; z-index: 1; word-break: break-all; }
     .status-meta { font-size: 13px; opacity: .9; margin-top: 8px; position: relative; z-index: 1; min-height: 20px; }
-
     .progress-wrap {
       margin-top: 14px; height: 6px; background: rgba(255,255,255,.25);
       border-radius: 99px; overflow: hidden; position: relative; z-index: 1;
     }
-    .progress-bar {
-      height: 100%; width: 0; background: #fff; border-radius: 99px;
-      transition: width 1s linear;
-    }
+    /* scaleX 代替 width：纯合成器动画，每秒推进零重绘 */
+    .progress-bar { height: 100%; background: #fff; border-radius: 99px; transform: scaleX(0); transform-origin: 0 50%; transition: transform 1s linear; }
 
     /* ── Tabs ── */
     .tabs {
@@ -112,8 +101,7 @@
       position: absolute; top: 5px; bottom: 5px; left: 0; width: 0;
       background: var(--primary); border-radius: 10px;
       box-shadow: 0 4px 10px -2px rgba(37,99,235,.45);
-      transition: transform .35s var(--ease), width .35s var(--ease);
-      z-index: 0;
+      transition: transform .35s var(--ease), width .35s var(--ease); z-index: 0;
     }
     .tab {
       flex: 1; border: none; background: transparent; padding: 10px 6px;
@@ -124,21 +112,23 @@
     .tab.active { color: #fff; font-weight: 600; }
     .tab:not(.active):hover { color: var(--primary); }
 
-    /* ── 视图切换：只播一次，用 animationend 自动卸载 ── */
-    .view.view-enter { animation: viewIn .35s var(--ease); }
-    @keyframes viewIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* ── 视图切换：容器快速淡入，卡片逐个浮现（播完自动卸载） ── */
+    .view.view-enter { animation: viewIn .3s var(--ease); }
+    @keyframes viewIn { from { opacity: 0; } to { opacity: 1; } }
+    .view.view-enter .timeline-item {
+      animation: itemIn .5s var(--ease) backwards;
+      animation-delay: calc(var(--i, 0) * 40ms);
     }
-    .view.view-enter .timeline-item,
+    .view.view-enter .week-section {
+      animation: fadeIn .4s var(--ease) backwards;
+      animation-delay: calc(var(--si, 0) * 70ms);
+    }
     .view.view-enter .week-day {
-      animation: itemIn .45s var(--ease) backwards;
-      animation-delay: calc(var(--i, 0) * 35ms);
+      animation: itemIn .5s var(--ease) backwards;
+      animation-delay: calc(var(--i, 0) * 35ms + 100ms);
     }
-    @keyframes itemIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes itemIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     /* ── 时间轴 ── */
     .timeline-item {
@@ -152,7 +142,6 @@
       box-shadow: 0 0 0 3px var(--primary-soft), var(--shadow-lg);
       background: linear-gradient(180deg, #fff 0%, #f5f9ff 100%);
     }
-    /* 脉冲改为纯 opacity，无重绘 */
     .timeline-item.current::before {
       content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
       background: var(--primary); animation: currentBar 2.4s ease-in-out infinite;
@@ -169,37 +158,48 @@
     .time-start { font-size: 15px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
     .time-end { font-size: 11px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
     .timeline-body { flex: 1; min-width: 0; }
-    .timeline-header { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+    .timeline-header { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; flex-wrap: wrap; }
     .slot-name { font-size: 11.5px; color: var(--muted); font-weight: 500; }
-    /* "进行中"徽章：纯 transform 缩放，无 box-shadow 扩散 */
     .badge-live {
       font-size: 10.5px; background: var(--primary); color: #fff; padding: 1px 7px;
       border-radius: 99px; font-weight: 600; letter-spacing: .3px;
       animation: livePulse 1.8s ease-in-out infinite;
     }
-    @keyframes livePulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
+    @keyframes livePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
     .timeline-subject { font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 4px; word-break: break-all; }
     .timeline-detail { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted); }
     .timeline-detail span { white-space: nowrap; }
 
-    /* ── 完整课表 ── */
+    /* ── 完整课表：周分区 ── */
+    .week-section { margin-bottom: 20px; min-width: 0; }
+    .week-section-header {
+      position: sticky; top: 10px; z-index: 6;
+      display: inline-flex; align-items: center; gap: 8px;
+      margin: 2px 0 10px; padding: 6px 14px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .week-section-header.accent { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .ws-title { font-size: 13px; font-weight: 700; }
+    .ws-range { font-size: 11.5px; opacity: .75; font-variant-numeric: tabular-nums; }
+    .week-section-body { display: grid; gap: 12px; }
     .week-day {
       background: var(--card); border-radius: 14px; border: 1px solid var(--border);
-      box-shadow: var(--shadow); margin-bottom: 12px; overflow: hidden;
+      box-shadow: var(--shadow); overflow: hidden;
       transition: border-color .25s var(--ease), box-shadow .25s var(--ease), opacity .25s;
     }
     .week-day.today { border-color: var(--primary-light); box-shadow: 0 0 0 3px var(--primary-soft), var(--shadow); }
     .week-day.past { opacity: .6; }
     .week-day-header {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; gap: 8px;
       padding: 12px 16px; background: var(--primary-ultra); border-bottom: 1px solid var(--border);
     }
     .week-day.today .week-day-header { background: var(--primary-soft); }
     .week-day-name { font-size: 14.5px; font-weight: 700; color: var(--primary); }
-    .today-dot { font-size: 11px; background: var(--primary); color: #fff; padding: 2px 9px; border-radius: 99px; font-weight: 600; }
+    .day-chip {
+      font-size: 10.5px; background: var(--primary); color: #fff;
+      padding: 2px 8px; border-radius: 999px; font-weight: 600;
+    }
+    .day-chip.ghost { background: var(--primary-soft); color: var(--primary); }
     .week-day-body { padding: 6px 10px 10px; }
     .week-course { display: flex; gap: 12px; padding: 9px 6px; border-bottom: 1px dashed var(--border); }
     .week-course:last-child { border-bottom: none; }
@@ -209,6 +209,20 @@
     .week-course-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .week-empty { padding: 12px 6px; font-size: 12.5px; color: var(--muted); text-align: center; }
 
+    /* ── 回到今天 FAB ── */
+    .today-fab {
+      position: fixed; bottom: 24px; right: 24px; z-index: 50;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 11px 18px; border: none; border-radius: 999px;
+      background: var(--primary); color: #fff; font-size: 13.5px; font-weight: 600;
+      font-family: inherit; cursor: pointer; box-shadow: 0 8px 20px -4px rgba(37,99,235,.5);
+      opacity: 0; transform: translateY(14px) scale(.92); pointer-events: none;
+      transition: opacity .3s var(--ease), transform .3s var(--ease);
+    }
+    .today-fab.show { opacity: 1; transform: none; pointer-events: auto; }
+    .today-fab:active { transform: scale(.94); }
+
+    /* ── 空状态 & 错误 ── */
     .empty-state { background: var(--card); border: 1px dashed var(--border); border-radius: 14px; padding: 40px 20px; text-align: center; }
     .empty-icon { font-size: 36px; margin-bottom: 8px; }
     .empty-text { font-size: 13.5px; color: var(--muted); }
@@ -226,7 +240,7 @@
 
     /* ══════════ PC 端 ══════════ */
     @media (min-width: 760px) {
-      .app { max-width: 1040px; padding: 28px 32px 64px; }
+      .app { max-width: 1040px; padding: 28px 32px 96px; }
       .brand { font-size: 24px; }
       .refresh-btn { width: 44px; height: 44px; }
       .hero-card { padding: 30px 36px 32px; border-radius: 24px; }
@@ -243,13 +257,9 @@
       .timeline-item:not(.current):hover { border-color: var(--primary-light); box-shadow: var(--shadow-lg); }
       .timeline-time { flex: 0 0 68px; }
 
-      #viewWeek {
-        display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-        gap: 14px; align-items: start;
-      }
-      #viewWeek > .empty-state { grid-column: 1 / -1; }
-      .week-day { margin-bottom: 0; }
+      .week-section-body { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
       .week-day:not(.today):hover { border-color: var(--primary-light); box-shadow: var(--shadow-lg); }
+      .today-fab { bottom: 32px; right: 32px; }
     }
 
     @media (max-width: 400px) {
@@ -308,6 +318,13 @@
     </main>
   </div>
 
+  <button class="today-fab" id="todayFab" aria-label="回到今天">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+    </svg>
+    回到今天
+  </button>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -316,6 +333,7 @@
     const DAY_SHORT = ["", "周一", "周二", "周三", "周四", "周五", "周六", "周日"];
     const DAY_CN0 = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
     const pad = n => String(n).padStart(2, "0");
+    const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     /* ---------- 工具 ---------- */
     function toMin(t) {
@@ -352,9 +370,28 @@
     const periodMatches = (c, p) => { const r = parsePeriod(c.period); return !!r && p >= r.min && p <= r.max; };
 
     function dateStr(d) { return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
-    function weekdayOf(ds) { const [y,m,d] = ds.split("-").map(Number); return new Date(y, m-1, d).getDay(); }
+    function parseDate(ds) { const [y,m,d] = ds.split("-").map(Number); return new Date(y, m-1, d); }
+    function addDays(ds, n) { const d = parseDate(ds); d.setDate(d.getDate()+n); return dateStr(d); }
+    function fmtShort(ds) { const [,m,d] = ds.split("-"); return `${Number(m)}-${Number(d)}`; }
+    function weekdayOf(ds) { return parseDate(ds).getDay(); }
+    /* 该日期所在周的周一 */
+    function mondayOf(ds) {
+      const d = parseDate(ds);
+      d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+      return dateStr(d);
+    }
     function todayWeekday() { const d = new Date().getDay(); return d === 0 ? 7 : d; }
     function tomorrowWeekday() { const w = todayWeekday(); return w === 7 ? 1 : w + 1; }
+    /* 相对日期角标 */
+    function relDayChip(ds) {
+      const t = dateStr(new Date());
+      const diff = Math.round((parseDate(ds) - parseDate(t)) / 864e5);
+      if (diff === 0) return "今天";
+      if (diff === 1) return "明天";
+      if (diff === 2) return "后天";
+      if (diff === -1) return "昨天";
+      return "";
+    }
 
     /* ---------- CSV ---------- */
     function parseCSV(text) {
@@ -384,7 +421,7 @@
     }
 
     /* ---------- 状态 ---------- */
-    const state = { slots: [], courses: [], classSlots: [], mode: "weekday", loaded: false };
+    const state = { slots: [], courses: [], classSlots: [], mode: "weekday", loaded: false, todayTL: [] };
 
     async function loadData() {
       const fetchText = async p => {
@@ -399,7 +436,7 @@
         .sort((a,b) => a.sort_order - b.sort_order);
       state.courses = parseCSV(coursesText).map(c => {
         if (c.date && c.subject_name) return c; /* 标准格式 */
-        const m = String(c["节次"] || "").match(/(\d+)-(\d+)/); /* 原始爬取格式 */
+        const m = String(c["节次"] || "").match(/(\d+)-(\d+)/); /* 原始爬取格式兼容 */
         return {
           date: normalizeDate(c["日期"]),
           period: m ? `${m[1]}-${m[2]}` : String(c["节次"] || "").replace(/\D/g, ""),
@@ -424,6 +461,9 @@
       }
       return content || "休息";
     }
+    function periodOfSlot(slot) {
+      return state.classSlots.findIndex(s => s.id === slot.id) + 1;
+    }
 
     function getCourseForSlot(key, slot) {
       if (String(slot.slot_type || "").toLowerCase() !== "class") return null;
@@ -445,6 +485,37 @@
         course: getCourseForSlot(key, slot),
         isClass: String(slot.slot_type).toLowerCase() === "class"
       }));
+    }
+
+    /* ---------- 连堂合并：同课程相邻节次合并，中间的课间自动吸收 ---------- */
+    const isBreakSlot = s => String(s.slot_type).toLowerCase() === "break";
+    function buildDisplay(timeline) {
+      const out = [];
+      let i = 0;
+      while (i < timeline.length) {
+        const it = timeline[i];
+        if (it.isClass && it.course) {
+          let last = i;
+          for (let k = i + 1; k < timeline.length; k++) {
+            const t2 = timeline[k];
+            if (t2.isClass && t2.course === it.course) { last = k; continue; }
+            if (t2.isClass || !isBreakSlot(t2.slot)) break; /* 换课或午休等大时段 → 停止 */
+          }
+          const slots = timeline.slice(i, last + 1).filter(x => x.isClass && x.course);
+          out.push({ kind: "course", slots, course: it.course });
+          i = last + 1;
+        } else {
+          out.push({ kind: "slot", slot: it.slot, isClass: it.isClass, course: null });
+          i++;
+        }
+      }
+      return out;
+    }
+    function groupSlotName(slots) {
+      const ps = slots.map(s => periodOfSlot(s.slot)).sort((a,b) => a-b);
+      const min = ps[0], max = ps[ps.length-1];
+      if (max - min === ps.length - 1) return min === max ? `第${min}节` : `第${min}-${max}节`;
+      return `第${ps.join("、")}节`;
     }
 
     function computeStatus(now, timeline) {
@@ -487,9 +558,9 @@
       return { type: "done", badge: "已结束", title: "今日课程已全部结束", meta: "好好休息，明天见～", progress: null };
     }
 
-    /* ════════ 性能核心：内容不变就不碰 DOM ════════ */
+    /* ════════ 性能核心：内容不变不碰 DOM；一次性动画播完自动卸载 ════════ */
     function setHTML(el, html) {
-      if (el._lastHTML === html) return false;   /* ★关键：无变化直接跳过 */
+      if (el._lastHTML === html) return false;
       el._lastHTML = html;
       el.innerHTML = html;
       return true;
@@ -500,87 +571,201 @@
       el.classList.remove("swap-in");
       void el.offsetWidth;
       el.classList.add("swap-in");
-      /* ★动画播完自动卸载类，避免 30 秒刷新重播 */
       clearTimeout(el._swapT);
       el._swapT = setTimeout(() => el.classList.remove("swap-in"), 400);
     }
 
-    /* ---------- 渲染 ---------- */
+    /* ---------- 渲染：今日 / 明日时间轴（连堂合并） ---------- */
     function renderTimeline(container, key, label) {
-      const timeline = buildTimeline(key);
-      if (!timeline.length) {
+      const tl = buildTimeline(key);
+      if (!tl.length) {
         setHTML(container, `<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">这一天没有课程安排</div></div>`);
         return;
       }
       const now = new Date();
       const nowMin = now.getHours() * 60 + now.getMinutes();
       const isToday = key === todayKey();
-      setHTML(container, timeline.map(({ slot, course, isClass }, i) => {
-        const s = toMin(slot.start_time), e = toMin(slot.end_time);
+      const disp = buildDisplay(tl);
+
+      setHTML(container, disp.map((item, i) => {
+        const idx = `--i:${Math.min(i, 14)}`;
+        if (item.kind === "slot") {
+          const { slot, isClass, course } = item;
+          const s = toMin(slot.start_time), e = toMin(slot.end_time);
+          const isCurrent = isToday && nowMin >= s && nowMin < e;
+          const isPast = isToday && nowMin >= e;
+          let cls = "timeline-item";
+          if (isCurrent) cls += " current";
+          if (isPast && !isCurrent) cls += " past";
+          if (!course && !isCurrent) cls += " break-item";
+          const subject = course ? (course.subject_name || "未知课程") : slotDisplayName(slot);
+          return `
+            <div class="${cls}" style="${idx}">
+              <div class="timeline-time">
+                <div class="time-start">${hm(slot.start_time)}</div>
+                <div class="time-end">${hm(slot.end_time)}</div>
+              </div>
+              <div class="timeline-body">
+                <div class="timeline-header">
+                  <span class="slot-name">${esc(label ? label + " · " : "")}${esc(slotDisplayName(slot))}</span>
+                  ${isCurrent ? '<span class="badge-live">进行中</span>' : ''}
+                </div>
+                <div class="timeline-subject">${esc(subject)}</div>
+                <div class="timeline-detail">
+                  ${course && course.classroom ? `<span>📍 ${esc(course.classroom)}</span>` : ''}
+                  ${course && course.teacher ? `<span>👤 ${esc(course.teacher)}</span>` : ''}
+                  ${!course && isClass ? `<span style="color:#94a3b8">暂无课程安排</span>` : ''}
+                </div>
+              </div>
+            </div>`;
+        }
+        /* 连堂课程组 */
+        const first = item.slots[0].slot, lastSlot = item.slots[item.slots.length-1].slot;
+        const s = toMin(first.start_time), e = toMin(lastSlot.end_time);
         const isCurrent = isToday && nowMin >= s && nowMin < e;
         const isPast = isToday && nowMin >= e;
         let cls = "timeline-item";
         if (isCurrent) cls += " current";
         if (isPast && !isCurrent) cls += " past";
-        if (!course && !isCurrent) cls += " break-item";
-        const subject = course ? (course.subject_name || "未知课程") : slotDisplayName(slot);
+        const c = item.course;
         return `
-          <div class="${cls}" style="--i:${Math.min(i, 14)}">
+          <div class="${cls}" style="${idx}">
             <div class="timeline-time">
-              <div class="time-start">${hm(slot.start_time)}</div>
-              <div class="time-end">${hm(slot.end_time)}</div>
+              <div class="time-start">${hm(first.start_time)}</div>
+              <div class="time-end">${hm(lastSlot.end_time)}</div>
             </div>
             <div class="timeline-body">
               <div class="timeline-header">
-                <span class="slot-name">${esc(label ? label + " · " : "")}${esc(slotDisplayName(slot))}</span>
+                <span class="slot-name">${esc(label ? label + " · " : "")}${esc(groupSlotName(item.slots))}</span>
                 ${isCurrent ? '<span class="badge-live">进行中</span>' : ''}
               </div>
-              <div class="timeline-subject">${esc(subject)}</div>
+              <div class="timeline-subject">${esc(c.subject_name || "未知课程")}</div>
               <div class="timeline-detail">
-                ${course && course.classroom ? `<span>📍 ${esc(course.classroom)}</span>` : ''}
-                ${course && course.teacher ? `<span>👤 ${esc(course.teacher)}</span>` : ''}
-                ${!course && isClass ? `<span style="color:#94a3b8">暂无课程安排</span>` : ''}
+                ${c.classroom ? `<span>📍 ${esc(c.classroom)}</span>` : ''}
+                ${c.teacher ? `<span>👤 ${esc(c.teacher)}</span>` : ''}
               </div>
             </div>
           </div>`;
       }).join(""));
     }
 
+    /* ---------- 渲染：完整课表（周分区 + 吸顶标题） ---------- */
+    let weekActive = false;
     function renderWeek(container) {
       const today = todayKey();
-      let cards;
+      let sections = [];
+
       if (state.mode === "weekday") {
-        cards = Array.from({length: 7}, (_, k) => ({ key: k + 1, title: DAY_SHORT[k + 1] }));
+        sections.push({
+          label: "每周循环课表", range: "", accent: false,
+          cards: Array.from({ length: 7 }, (_, k) => {
+            const day = k + 1;
+            return { key: String(day), title: DAY_SHORT[day], chip: day === todayWeekday() ? "今天" : "",
+                     isToday: day === todayWeekday(), past: false, date: null };
+          })
+        });
       } else {
         const dates = [...new Set(state.courses.map(c => normalizeDate(c.date)).filter(Boolean))].sort();
-        if (!dates.length) { setHTML(container, `<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">暂无课表数据</div></div>`); return; }
-        cards = dates.map(d => ({ key: d, title: `${DAY_CN0[weekdayOf(d)]} · ${d}`, past: d < today }));
+        if (!dates.length) {
+          setHTML(container, `<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">暂无课表数据</div></div>`);
+          return;
+        }
+        const tMon = mondayOf(dateStr(new Date()));
+        const groups = new Map();
+        for (const d of dates) {
+          const off = Math.round((parseDate(mondayOf(d)) - parseDate(tMon)) / 6048e5);
+          if (!groups.has(off)) groups.set(off, []);
+          groups.get(off).push(d);
+        }
+        sections = [...groups.entries()].sort((a,b) => a[0]-b[0]).map(([off, ds]) => ({
+          off,
+          label: off === 0 ? "本周" : off === 1 ? "下周" : off === -1 ? "上周" : off > 1 ? `${off} 周后` : `${-off} 周前`,
+          range: `${fmtShort(addDays(tMon, off*7))} ~ ${fmtShort(addDays(tMon, off*7+6))}`,
+          accent: off === 0,
+          cards: ds.map(d => ({
+            key: d, date: d,
+            title: `${DAY_CN0[weekdayOf(d)]} ${fmtShort(d)}`,
+            chip: relDayChip(d),
+            isToday: d === today,
+            past: d < today
+          }))
+        }));
       }
-      setHTML(container, cards.map(({ key, title, past }, i) => {
-        const courseItems = buildTimeline(key).filter(it => it.course);
-        const isToday = key === today;
+
+      let gi = 0;
+      const html = sections.map(({ label, range, accent, cards }) => {
+        const secIdx = `--si:${Math.min(sections.indexOf ? gi : 0, 8)}`;
+        const si = gi++;
+        const cardsHtml = cards.map(({ key, date, title, chip, isToday, past }) => {
+          const disp = buildDisplay(buildTimeline(key)).filter(x => x.kind === "course");
+          return `
+            <div class="week-day ${isToday ? "today" : ""} ${past ? "past" : ""}" data-date="${esc(date ?? key)}" style="--i:${Math.min(gi++, 20)}">
+              <div class="week-day-header">
+                <span class="week-day-name">${esc(title)}</span>
+                ${chip ? `<span class="day-chip ${isToday ? "" : "ghost"}">${esc(chip)}</span>` : ""}
+                ${isToday ? '<span class="day-chip">今天</span>' : ""}
+              </div>
+              <div class="week-day-body">
+                ${disp.length ? disp.map(({ slots, course }) => {
+                  const first = slots[0].slot;
+                  const name = groupSlotName(slots);
+                  return `
+                    <div class="week-course">
+                      <div class="week-course-time">${hm(first.start_time)}</div>
+                      <div class="week-course-info">
+                        <div class="week-course-subject">${esc(course.subject_name || "未知")}</div>
+                        <div class="week-course-meta">
+                          ${esc(name)}${course.classroom ? " · " + esc(course.classroom) : ""}${course.teacher ? " · " + esc(course.teacher) : ""}
+                        </div>
+                      </div>
+                    </div>`;
+                }).join("") : '<div class="week-empty">无课程</div>'}
+              </div>
+            </div>`;
+        }).join("");
+
         return `
-          <div class="week-day ${isToday ? "today" : ""} ${past ? "past" : ""}" style="--i:${Math.min(i, 14)}">
-            <div class="week-day-header">
-              <span class="week-day-name">${esc(title)}</span>
-              ${isToday ? '<span class="today-dot">今天</span>' : ""}
+          <div class="week-section" style="--si:${Math.min(si, 8)}">
+            <div class="week-section-header ${accent ? "accent" : ""}">
+              <span class="ws-title">${esc(label)}</span>
+              ${range ? `<span class="ws-range">${esc(range)}</span>` : ""}
             </div>
-            <div class="week-day-body">
-              ${courseItems.length ? courseItems.map(({ slot, course }) => `
-                <div class="week-course">
-                  <div class="week-course-time">${hm(slot.start_time)}</div>
-                  <div class="week-course-info">
-                    <div class="week-course-subject">${esc(course.subject_name || "未知")}</div>
-                    <div class="week-course-meta">
-                      ${esc(slotDisplayName(slot))}${course.classroom ? " · " + esc(course.classroom) : ""}${course.teacher ? " · " + esc(course.teacher) : ""}
-                    </div>
-                  </div>
-                </div>`).join("") : '<div class="week-empty">无课程</div>'}
-            </div>
+            <div class="week-section-body">${cardsHtml}</div>
           </div>`;
-      }).join(""));
+      }).join("");
+
+      const changed = setHTML(container, html);
+      if (changed && weekActive) bindTodayObserver();
     }
 
+    /* ---------- 自动滑到今天 ---------- */
+    function scrollToTodayCard() {
+      const view = $("viewWeek");
+      if (view.style.display === "none") return;
+      let el = view.querySelector(".week-day.today");
+      if (!el && state.mode === "date") {
+        const today = dateStr(new Date());
+        const cards = [...view.querySelectorAll(".week-day")];
+        el = cards.find(c => (c.dataset.date || "") >= today) || cards[cards.length - 1];
+      }
+      if (el) el.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" });
+    }
+
+    /* ---------- 回到今天 FAB（IntersectionObserver，零轮询） ---------- */
+    const fab = $("todayFab");
+    let todayCardEl = null;
+    const io = new IntersectionObserver(es => {
+      fab.classList.toggle("show", weekActive && todayCardEl && !es[0].isIntersecting);
+    }, { rootMargin: "-90px 0px -90px 0px", threshold: 0 });
+    function bindTodayObserver() {
+      io.disconnect();
+      todayCardEl = $("viewWeek").querySelector(".week-day.today");
+      if (todayCardEl) io.observe(todayCardEl);
+      else fab.classList.remove("show");
+    }
+    fab.addEventListener("click", scrollToTodayCard);
+
+    /* ---------- 主状态卡 ---------- */
     function renderHero(now, status) {
       const wd = DAY_CN0[now.getDay()];
       $("clockDate").textContent = `${now.getMonth() + 1}月${now.getDate()}日 ${wd}`;
@@ -596,16 +781,32 @@
       }
       const wrap = $("progressWrap"), bar = $("progressBar");
       if (status.progress !== null && status.progress !== undefined) {
-        if (wrap.style.display === "none") { wrap.style.display = ""; bar.style.width = "0%"; }
+        if (wrap.style.display === "none") { wrap.style.display = ""; bar.style.transform = "scaleX(0)"; }
       } else if (wrap.style.display !== "none") {
-        wrap.style.display = "none"; bar.style.width = "0%";
+        wrap.style.display = "none"; bar.style.transform = "scaleX(0)";
+      }
+    }
+    /* 进度条每秒 scaleX 推进：合成器动画，丝滑零重绘 */
+    function updateProgressLive() {
+      if (!state.loaded) return;
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      for (const it of state.todayTL) {
+        if (!it.course) continue;
+        const s = toMin(it.slot.start_time), e = toMin(it.slot.end_time);
+        if (nowMin >= s && nowMin < e) {
+          const p = Math.max(0, Math.min(1, (nowMin - s) / Math.max(1, e - s)));
+          $("progressBar").style.transform = `scaleX(${p.toFixed(4)})`;
+          return;
+        }
       }
     }
 
     function render() {
       if (!state.loaded) return;
       const now = new Date();
-      renderHero(now, computeStatus(now, buildTimeline(todayKey())));
+      state.todayTL = buildTimeline(todayKey());
+      renderHero(now, computeStatus(now, state.todayTL));
       renderTimeline($("viewToday"), todayKey(), "");
       renderTimeline($("viewTomorrow"), tomorrowKey(),
         state.mode === "date" ? tomorrowKey() : DAY_SHORT[tomorrowWeekday()]);
@@ -624,18 +825,19 @@
     window.addEventListener("resize", () => moveGlider(false));
 
     function switchView(view, animate = true) {
-      const targetId = { today: "viewToday", tomorrow: "viewTomorrow", week: "viewWeek" }[view];
-      Object.values({ today: "viewToday", tomorrow: "viewTomorrow", week: "viewWeek" }).forEach(id => {
+      const map = { today: "viewToday", tomorrow: "viewTomorrow", week: "viewWeek" };
+      weekActive = view === "week";
+      if (!weekActive) fab.classList.remove("show");
+      Object.values(map).forEach(id => {
         const el = $(id);
-        if (id === targetId) {
+        if (id === map[view]) {
           el.style.display = "";
           if (animate) {
-            /* ★入场动画只加一次类，animationend 自动卸载 → 30 秒刷新不会重播 */
             el.classList.remove("view-enter");
             void el.offsetWidth;
             el.classList.add("view-enter");
             clearTimeout(el._enterT);
-            el._enterT = setTimeout(() => el.classList.remove("view-enter"), 900);
+            el._enterT = setTimeout(() => el.classList.remove("view-enter"), 1100);
           }
         } else {
           el.style.display = "none";
@@ -643,9 +845,16 @@
         }
       });
       moveGlider(animate);
+      if (weekActive) {
+        clearTimeout(switchView._scrollT);
+        switchView._scrollT = setTimeout(() => {
+          scrollToTodayCard();       /* ★切到完整课表：自动滑到今天 */
+          bindTodayObserver();
+        }, 100);
+      }
     }
 
-    /* ---------- 时钟：只在数字变化时动 DOM ---------- */
+    /* ---------- 时钟 ---------- */
     function tickClock() {
       const now = new Date();
       const hmText = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
@@ -657,10 +866,10 @@
         secEl.classList.remove("tick");
         void secEl.offsetWidth;
         secEl.classList.add("tick");
-        /* 秒针动画也是一次性，播完卸载 */
         clearTimeout(secEl._t);
         secEl._t = setTimeout(() => secEl.classList.remove("tick"), 320);
       }
+      updateProgressLive();
       setTimeout(tickClock, 1000 - (Date.now() % 1000));
     }
 
@@ -686,6 +895,7 @@
         if (!document.hidden) {
           const now = new Date();
           renderHero(now, computeStatus(now, buildTimeline(todayKey())));
+          updateProgressLive();
         }
       });
     }
