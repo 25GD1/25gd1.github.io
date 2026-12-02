@@ -851,12 +851,10 @@ const easeInOut = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
   let clock = 0, last = 0, raf = 0, resizeTimer = 0;
   const pointer = {x:-1e4, y:-1e4, active:false};
 
-  /* 循环：星云 → 球体 → KH 字形 → 智能核心 → 星云 */
+  /* 循环：球体 ↔ KH 字形 */
   const SEQ = [
-    {key:'sphere', trans:1100, hold:3600},
-    {key:'text',   trans:1100, hold:4200},
-    {key:'brain',  trans:1100, hold:3800},
-    {key:'nebula', trans:1200, hold:2400}
+    {key:'sphere', trans:1200, hold:3600},
+    {key:'text',   trans:1200, hold:4400}
   ];
   const CYCLE = SEQ.reduce((s,p) => s + p.trans + p.hold, 0);
 
@@ -872,7 +870,7 @@ const easeInOut = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
       }
       acc += total;
     }
-    return {from:'nebula', to:'sphere', p:0};
+    return {from:'text', to:'sphere', p:0};
   }
 
   /* Kimi 风冷色板：冷蓝 / 薰衣草紫 / 冰青 / 银白 */
@@ -914,15 +912,15 @@ const easeInOut = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
     draw(c, size);
     const data = c.getImageData(0,0,size,size).data;
     const found = [];
-    const step = Math.max(2, Math.round(Math.sqrt(size*size/count)*.7));
+    /* 4 倍采样余量：候选点远多于粒子数，避免重复坐标堆叠成稀疏斑块 */
+    const step = Math.max(2, Math.round(Math.sqrt(size*size/(count*4))));
     for(let y=0;y<size;y+=step){
       for(let x=0;x<size;x+=step){
-        if(data[(y*size+x)*4+3] > 90){
-          /* 抖动采样点，避免粒子排成规整棋盘格 */
+        if(data[(y*size+x)*4+3] > 100){
           found.push({
-            x:(x+(Math.random()-.5)*step*.9)/size*2-1,
-            y:(y+(Math.random()-.5)*step*.9)/size*2-1,
-            z:(Math.random()-.5)*.7
+            x:(x+(Math.random()-.5)*step*.4)/size*2-1,
+            y:(y+(Math.random()-.5)*step*.4)/size*2-1,
+            z:(Math.random()-.5)*.5
           });
         }
       }
@@ -930,14 +928,24 @@ const easeInOut = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
     if(!found.length) return makeNebula(count);
     shuffle(found);
     const out = [];
-    for(let i=0;i<count;i++) out.push(found[i%found.length]);
+    for(let i=0;i<count;i++){
+      const b = found[i%found.length];
+      /* 候选不足时微偏移重复点，防止完全重叠 */
+      out.push(i < found.length ? b : {
+        x:b.x+(Math.random()-.5)*.012,
+        y:b.y+(Math.random()-.5)*.012,
+        z:b.z
+      });
+    }
     return polarSort(out);
   }
 
   function drawText(c, s){
-    c.fillStyle = '#fff';
+    c.fillStyle = '#fff'; c.strokeStyle = '#fff';
     c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = `900 ${Math.round(s*.64)}px "Arial Black","Microsoft YaHei",sans-serif`;
+    c.font = `900 ${Math.round(s*.6)}px "Arial Black","Microsoft YaHei",sans-serif`;
+    c.lineWidth = s*.026; c.lineJoin = 'round';
+    c.strokeText('KH', s/2, s*.49);
     c.fillText('KH', s/2, s*.49);
   }
 
@@ -998,9 +1006,7 @@ const easeInOut = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
     const size = 320;
     targets = {
       sphere:makeSphere(N),
-      text:samplePath(drawText,size,N),
-      brain:samplePath(drawBrain,size,N),
-      nebula:makeNebula(N)
+      text:samplePath(drawText,size,N)
     };
     particles = Array.from({length:N}, (_,i) => {
       const prev = old[i];
@@ -1028,7 +1034,7 @@ const easeInOut = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
     W = w; H = h; cx = W/2; cy = H/2; R = Math.min(W,H)*.38;
     cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    N = clamp(Math.round(W*H/850), 440, 900);
+    N = clamp(Math.round(W*H/700), 620, 1000);
     build();
   }
 
@@ -1047,7 +1053,7 @@ const easeInOut = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
       y = ny;
     } else if(key === 'text' || key === 'brain'){
       const p = particles[i];
-      const br = (wave*p.cp + wave2*p.sp)*.0035;
+      const br = (wave*p.cp + wave2*p.sp)*(key==='text'?.0012:.0035);
       x += br; y += br*.6;
     }
     out.x = cx + x*R; out.y = cy + y*R; out.z = z;
@@ -1096,8 +1102,10 @@ const easeInOut = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
     }
 
     /* 近邻连线：空间网格 + 3 档批量描边，避免数百次独立 stroke */
-    const linkAlpha = (ph.from==='sphere'||ph.to==='sphere'||ph.from==='nebula'||ph.to==='nebula')
-      ? .55*(morph?ph.p:1) : .16;
+    /* KH 阶段关闭连线，避免字形边缘看起来杂乱 */
+    const linkAlpha = ph.to==='sphere'
+      ? (morph ? .5*ph.p : .5)
+      : (morph ? .5*(1-ph.p) : 0);
     if(linkAlpha > .02){
       const cell = 46, grid = new Map();
       for(let i=0;i<N;i++){
@@ -1145,8 +1153,9 @@ const easeInOut = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
 
     for(let i=0;i<N;i++){
       const p = particles[i];
-      const s = p.size*(2.25 + p.tz*.32);
-      ctx.globalAlpha = p.alpha*(.82 + p.tz*.18);
+      const tight = ph.to==='text' || ph.from==='text';
+      const s = p.size*(2.25 + p.tz*.32)*(tight ? .72 : 1);
+      ctx.globalAlpha = p.alpha*(.82 + p.tz*.18)*(tight ? 1.12 : 1);
       ctx.drawImage(sprites[p.c], p.x-s, p.y-s, s*2, s*2);
     }
     ctx.globalAlpha = 1;
