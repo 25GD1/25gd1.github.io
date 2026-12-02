@@ -179,9 +179,13 @@
     text-wrap:balance;
   }
   .grad{
-    background:linear-gradient(110deg,#7db4ff 5%,#a97bff 40%,#e8c56a 70%,#7db4ff 95%);
+    background:linear-gradient(110deg,#ffffff 5%,#c9c9cf 40%,#ffffff 70%,#c9c9cf 95%);
     background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
     animation:shine 8s linear infinite;
+  }
+  /* 仅 Hero 主标题「自主生长」保留原有蓝紫金渐变 */
+  .grad-keep{
+    background-image:linear-gradient(110deg,#7db4ff 5%,#a97bff 40%,#e8c56a 70%,#7db4ff 95%);
   }
   @keyframes shine{to{background-position:220% center}}
   .hero .sub{
@@ -589,7 +593,7 @@
   <div class="hero-grid">
     <div class="hero-copy">
       <div class="badge"><span class="dot"></span><span class="txt">KH-1 通用人工智能体 · 部分API现已开放</span><span class="txt-xs">KH-1 · API 已开放</span></div>
-      <h1>智能，从此<span class="grad">自主生长</span></h1>
+      <h1>智能，从此<span class="grad grad-keep">自主生长</span></h1>
       <p class="sub">
         可豪AI（KH-AI）—— 首个通过 <b>CUA「感知 · 试错 · 反思」</b> 架构实现持续自主学习的通用人工智能。<br>
         不背诵世界，而是<b>像儿童一样认识世界</b>。
