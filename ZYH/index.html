@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>哈基米</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:#08080a;color:#fff;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+    touch-action:none;cursor:grab;}
+  body.dragging{cursor:grabbing}
+
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 40%, #1c1c1f 0%, #111113 50%, #08080a 100%),
+      radial-gradient(circle at 15% 20%, rgba(160,180,210,.06), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(140,160,190,.05), transparent 40%);}
+  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse 85% 78% at 50% 46%, transparent 42%, rgba(0,0,0,.6) 100%);}
+  #webgl{position:fixed;inset:0;z-index:3;}
+
+  /* 设置按钮 */
+  .settings-btn{
+    position:fixed;
+    top:max(18px,env(safe-area-inset-top));
+    right:max(18px,env(safe-area-inset-right));
+    width:36px;height:36px;border-radius:50%;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.07);
+    color:rgba(255,255,255,.26);
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+    z-index:20;transition:all .3s ease;padding:0;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
+  .settings-btn:hover{
+    background:rgba(255,255,255,.07);
+    border-color:rgba(255,255,255,.14);
+    color:rgba(255,255,255,.55);
+    transform:rotate(45deg);}
+  .settings-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;
+    stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* 设置面板 */
+  .settings-panel{
+    position:fixed;
+    top:calc(max(18px,env(safe-area-inset-top)) + 48px);
+    right:max(18px,env(safe-area-inset-right));
+    width:280px;padding:18px;
+    background:rgba(18,18,22,.94);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    z-index:20;opacity:0;pointer-events:none;
+    transform:translateY(-8px) scale(.97);
+    transition:all .25s cubic-bezier(.16,1,.3,1);
+    transform-origin:top right;
+    max-height:min(64vh,520px);overflow-y:auto;overscroll-behavior:contain;}
+  .settings-panel.open{opacity:1;pointer-events:auto;transform:translateY(0) scale(1);}
+  .settings-panel::-webkit-scrollbar{width:4px}
+  .settings-panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:2px}
+  .settings-panel label{display:block;font-size:11px;letter-spacing:.15em;
+    color:rgba(255,255,255,.4);margin-bottom:10px;text-transform:uppercase;}
+  .settings-panel label .val{color:rgba(255,255,255,.75);letter-spacing:.05em;float:right;}
+  .settings-panel input[type=text]{
+    width:100%;padding:10px 12px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:8px;color:#fff;font-size:14px;font-family:inherit;
+    outline:none;transition:border-color .2s;}
+  .settings-panel input[type=text]:focus{border-color:rgba(255,255,255,.3);}
+  .settings-panel input[type=range]{
+    width:100%;accent-color:#fff;cursor:pointer;height:22px;}
+
+  .chip-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+  .chip{padding:6px 11px;border-radius:999px;font-size:12px;font-family:inherit;
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.05);color:rgba(255,255,255,.75);
+    cursor:pointer;transition:all .18s ease;line-height:1.3;}
+  .chip:hover{background:rgba(255,255,255,.1);color:#fff;}
+  .chip.active{background:rgba(255,255,255,.92);color:#111;border-color:transparent;font-weight:600;}
+  .chip.color-chip{display:flex;align-items:center;gap:7px;}
+  .chip .dot{width:14px;height:14px;border-radius:50%;flex:none;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);}
+
+  .btn-row{display:flex;gap:8px;margin-top:4px;}
+  .settings-panel .btn-row button{
+    flex:1;padding:9px 12px;border-radius:8px;
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.05);
+    color:rgba(255,255,255,.7);font-size:12px;font-family:inherit;
+    cursor:pointer;transition:all .2s;}
+  .settings-panel .btn-row button:hover{background:rgba(255,255,255,.1);color:#fff;}
+  .settings-panel .btn-row button.primary{
+    background:rgba(255,255,255,.9);color:#111;
+    border-color:transparent;font-weight:600;}
+  .settings-panel .btn-row button.primary:hover{background:#fff;}
+
+  @media (max-width:560px){
+    .settings-panel{width:calc(100vw - 36px);max-width:300px;}
+  }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="vignette"></div>
+  <div id="webgl"></div>
+
+  <button class="settings-btn" id="settingsBtn" aria-label="设置">
+    <svg viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+  </button>
+
+  <div class="settings-panel" id="settingsPanel">
+    <label for="textInput">文字内容</label>
+    <input type="text" id="textInput" value="郑煜涵牛逼" maxlength="12" placeholder="输入文字..." />
+
+    <label style="margin-top:16px">循环样式</label>
+    <div class="chip-grid" id="animGrid"></div>
+
+    <label>文字颜色</label>
+    <div class="chip-grid" id="colorGrid"></div>
+
+    <label>动画速度 <span class="val" id="speedVal">1.0×</span></label>
+    <input type="range" id="speedSlider" min="0.1" max="3" step="0.1" value="1" />
+
+    <div class="btn-row" style="margin-top:14px">
+      <button id="cancelBtn">取消</button>
+      <button id="applyBtn" class="primary">应用文字</button>
+    </div>
+  </div>
+
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ================= 数据 ================= */
+
+const THEMES = [
+  {id:'chrome',   name:'镀铬银',   mode:0, side:'#464a52', glow:null,
+    preview:'linear-gradient(180deg,#ffffff,#8f959e 45%,#e9ecef 55%,#6f757e)'},
+  {id:'gold',     name:'黄金',     mode:1, side:'#6b4a10', glow:null,
+    preview:'linear-gradient(180deg,#ffe9a8,#d9a441 45%,#fff3c4 55%,#b8860b)'},
+  {id:'holo',     name:'炫彩全息', mode:2, side:'#4a4060', glow:'#9db8ff',
+    preview:'linear-gradient(120deg,#ff9ae0,#a58aff,#8ad9ff,#a8ffd8,#ffe1a8)'},
+  {id:'rainbow',  name:'彩虹流动', mode:3, side:'#3c3c46', glow:'#ffffff',
+    preview:'linear-gradient(90deg,#ff4d4d,#ffb84d,#fff04d,#4dff88,#4dd2ff,#b84dff)'},
+  {id:'neonPink', name:'霓虹粉',   mode:4, a:[1.0,0.25,0.55], side:'#571432', glow:'#ff3d8f',
+    preview:'radial-gradient(circle,#ff9cc8,#ff3d8f)'},
+  {id:'neonBlue', name:'电光蓝',   mode:4, a:[0.25,0.62,1.0], side:'#12305e', glow:'#3d9bff',
+    preview:'radial-gradient(circle,#a8d4ff,#2f7dff)'},
+  {id:'neonGreen',name:'荧光绿',   mode:4, a:[0.35,1.0,0.5],  side:'#134a24', glow:'#4dff73',
+    preview:'radial-gradient(circle,#b8ffcf,#2fe56a)'},
+  {id:'sunset',   name:'落日熔金', mode:5, a:[1.0,0.65,0.15], b:[0.95,0.22,0.12], side:'#5e1e0a', glow:'#ff8a3d',
+    preview:'linear-gradient(180deg,#ffc46b,#ff6a2a)'},
+  {id:'aurora',   name:'极光紫青', mode:6, side:'#241a4a', glow:'#b06bff',
+    preview:'linear-gradient(120deg,#b06bff,#5ad0ff)'},
+  {id:'ice',      name:'冰川蓝',   mode:7, side:'#28394a', glow:'#bfe8ff',
+    preview:'linear-gradient(180deg,#ffffff,#9cc8e8 50%,#e8f4ff)'},
+];
+
+const ANIMS = [
+  {id:'spin',    name:'自动旋转', fn:(t,o)=>{ o.ry = t*36; }},
+  {id:'float',   name:'悬浮呼吸', fn:(t,o)=>{ o.py=Math.sin(t*1.4)*0.35; o.rx=Math.sin(t*0.8)*6; o.s=1+Math.sin(t*2.2)*0.04; }},
+  {id:'sway',    name:'左右摇摆', fn:(t,o)=>{ o.ry=Math.sin(t*1.2)*38; o.py=Math.sin(t*2.4)*0.12; }},
+  {id:'flip',    name:'前后翻转', fn:(t,o)=>{ o.rx=Math.sin(t*1.1)*52; o.py=Math.sin(t*2.2)*0.08; }},
+  {id:'tumble',  name:'3D翻滚',   fn:(t,o)=>{ o.ry=t*50; o.rx=Math.sin(t*1.7)*30; }},
+  {id:'pendulum',name:'钟摆',     fn:(t,o)=>{ o.rz=Math.sin(t*1.3)*14; o.ry=Math.sin(t*0.65)*20; }},
+  {id:'pulse',   name:'脉冲缩放', fn:(t,o)=>{ o.s=1+Math.sin(t*2.6)*0.09; o.py=Math.sin(t*2.6)*0.15; }},
+  {id:'orbit',   name:'环绕倾斜', fn:(t,o)=>{ o.ry=Math.sin(t*0.9)*180; o.rx=Math.cos(t*0.9)*18; }},
+  {id:'bounce',  name:'弹跳',     fn:(t,o)=>{ o.py=Math.abs(Math.sin(t*2.2))*0.8; o.s=1+Math.sin(t*4.4)*0.03; }},
+  {id:'still',   name:'静止',     fn:(t,o)=>{}},
+];
+
+const state = { text:'牛逼', theme:THEMES[2], anim:ANIMS[0], speed:1 };
+const isSmall = () => window.matchMedia('(pointer:coarse)').matches || window.innerWidth < 640;
+
+/* ================= 渲染器 ================= */
+
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setClearColor(0x000000, 0);
+document.getElementById('webgl').appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth/window.innerHeight, 0.1, 200);
+camera.position.set(0, 0, 10);
+
+/* ================= 着色器 ================= */
+
+const VERT = `
+varying vec2 vUv;
+void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+`;
+
+const FRAG = `
+precision highp float;
+uniform sampler2D uMap;
+uniform float uTime;
+uniform int uMode;
+uniform vec3 uA;
+uniform vec3 uB;
+varying vec2 vUv;
+
+vec3 hsv2rgb(vec3 c){
+  vec4 K = vec4(1.0, 2.0/3.0, 1.0/3.0, 3.0);
+  vec3 p = abs(fract(c.xxx + K.xyz) * 6.0 - K.www);
+  return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);
+}
+
+void main(){
+  vec4 tex = texture2D(uMap, vUv);
+  float a = tex.a;
+  float x = vUv.x, y = vUv.y;
+  vec3 col;
+
+  if(uMode == 0){            // 镀铬银
+    float band = 0.5 + 0.5*sin(y*16.0 + sin(y*4.0)*1.5);
+    vec3 g = mix(vec3(0.40,0.43,0.48), vec3(1.0), pow(y,1.2));
+    g = mix(g, vec3(0.75,0.78,0.83), band*0.4);
+    g += smoothstep(0.7, 1.0, 0.5 + 0.5*sin(x*6.0 - uTime*0.8)) * 0.22;
+    col = g;
+  } else if(uMode == 1){     // 黄金
+    float band = 0.5 + 0.5*sin(y*12.0 - uTime*0.6);
+    vec3 g = mix(vec3(0.52,0.30,0.04), vec3(1.0,0.85,0.45), pow(y,0.9));
+    g = mix(g, vec3(1.0,0.96,0.72), band*0.35);
+    col = g;
+  } else if(uMode == 2){     // 炫彩全息
+    float h = x*1.4 + y*0.7 + uTime*0.1 + 0.08*sin(x*8.0 + uTime*0.5);
+    vec3 g = hsv2rgb(vec3(fract(h), 0.55, 1.0));
+    float band = 0.5 + 0.5*sin(y*14.0 + x*6.0 + uTime*0.8);
+    g = mix(g, vec3(1.0), band*0.18 + pow(y,3.0)*0.22);
+    col = g;
+  } else if(uMode == 3){     // 彩虹流动
+    col = hsv2rgb(vec3(fract(x*1.6 + y*0.5 - uTime*0.25), 0.85, 1.0));
+  } else if(uMode == 4){     // 霓虹
+    float core = smoothstep(0.15, 0.9, a);
+    col = mix(uA*0.7, uA*1.4 + vec3(0.18), core);
+    col *= 0.85 + 0.15*sin(y*10.0 - uTime*2.0);
+  } else if(uMode == 5){     // 落日熔金
+    vec3 g = mix(uB, uA, pow(y,1.1));
+    g = mix(g, vec3(1.0,0.92,0.72), (0.5+0.5*sin(y*10.0 - uTime*0.7))*0.2);
+    col = g;
+  } else if(uMode == 6){     // 极光紫青
+    float h = mix(0.78, 0.52, 0.5 + 0.5*sin(x*5.0 + y*3.0 + uTime*0.5));
+    vec3 g = hsv2rgb(vec3(h, 0.72, 1.0));
+    g = mix(g, vec3(1.0), pow(y,3.0)*0.3);
+    col = g;
+  } else {                   // 冰川蓝
+    float band = 0.5 + 0.5*sin(y*14.0 + uTime*0.4);
+    vec3 g = mix(vec3(0.55,0.70,0.85), vec3(1.0), pow(y,1.1));
+    g = mix(g, vec3(0.86,0.93,1.0), band*0.3);
+    col = g;
+  }
+  gl_FragColor = vec4(col, a);
+}
+`;
+
+/* ================= 文字贴图 ================= */
+
+function makeTextCanvas(text){
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const len = Math.max(text.length, 1);
+  // 以视口为基准计算字号，配合 Three.js 世界坐标精确居中（修复大屏偏移问题）
+  const fontPx = Math.max(16, Math.min(vw * 0.8 / len, vh * 0.24));
+  const font = `900 ${fontPx}px "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif`;
+
+  const c = document.createElement('canvas');
+  const ctx = c.getContext('2d');
+  ctx.font = font;
+  const m = ctx.measureText(text);
+  const pad = fontPx * 0.18;
+  const wCss = Math.ceil(m.width + pad * 2);
+  const hCss = Math.ceil(fontPx * 1.3);
+  c.width = wCss * dpr; c.height = hCss * dpr;
+  ctx.scale(dpr, dpr);
+  ctx.font = font;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fff';
+  ctx.fillText(text, wCss / 2, hCss / 2);
+
+  const worldH = 3.0;
+  const worldW = worldH * (wCss / hCss);
+  return { canvas:c, worldW, worldH };
+}
+
+function makeGlowTexture(){
+  const s = 256;
+  const c = document.createElement('canvas'); c.width = c.height = s;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+  grad.addColorStop(0, 'rgba(255,255,255,0.9)');
+  grad.addColorStop(0.4, 'rgba(255,255,255,0.28)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grad; g.fillRect(0, 0, s, s);
+  return new THREE.CanvasTexture(c);
+}
+const glowTex = makeGlowTexture();
+
+/* ================= 构建 3D 文字 ================= */
+
+let group = null, surfaceMat = null, glowSprite = null;
+
+function disposeGroup(g){
+  g.traverse(n => {
+    if(n.geometry) n.geometry.dispose();
+    if(n.material){
+      (Array.isArray(n.material) ? n.material : [n.material]).forEach(m => {
+        if(m.map && m.map !== glowTex) m.map.dispose();
+        m.dispose();
+      });
+    }
+  });
+}
+
+function build(){
+  if(group){ scene.remove(group); disposeGroup(group); }
+
+  const { canvas, worldW, worldH } = makeTextCanvas(state.text);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+  const depth = Math.max(0.35, worldH * 0.15);
+  const N = isSmall() ? 14 : 26;   // 侧面层数
+  const theme = state.theme;
+
+  group = new THREE.Group();
+
+  // 表面材质（前后两端共用，GPU 着色器渲染）
+  surfaceMat = new THREE.ShaderMaterial({
+    uniforms:{
+      uMap:{ value:tex }, uTime:{ value:0 },
+      uMode:{ value:theme.mode },
+      uA:{ value:new THREE.Color(...(theme.a || [1,1,1])) },
+      uB:{ value:new THREE.Color(...(theme.b || [1,1,1])) },
+    },
+    vertexShader:VERT, fragmentShader:FRAG,
+    transparent:true, depthWrite:false, side:THREE.DoubleSide,
+  });
+
+  const geo = new THREE.PlaneGeometry(worldW, worldH);
+  const front = new THREE.Mesh(geo, surfaceMat); front.position.z =  depth / 2;
+  const back  = new THREE.Mesh(geo, surfaceMat); back.position.z  = -depth / 2;
+  group.add(front, back);
+
+  // 侧面厚度层：靠表面亮、中心暗，模拟立体挤出
+  const sideColor = new THREE.Color(theme.side);
+  for(let i = 0; i < N; i++){
+    const t = (i + 0.5) / N;
+    const z = -depth/2 + t * depth;
+    const edge = Math.abs(t - 0.5) * 2;          // 0=靠表面 1=中心
+    const lum = 0.85 - edge * 0.5;
+    const m = new THREE.MeshBasicMaterial({
+      map:tex, transparent:true, depthWrite:false,
+      color: sideColor.clone().multiplyScalar(lum),
+      side:THREE.DoubleSide,
+    });
+    const mesh = new THREE.Mesh(geo, m);
+    mesh.position.z = z;
+    group.add(mesh);
+  }
+
+  // 背景光晕
+  if(glowSprite){ group.remove(glowSprite); glowSprite.material.dispose(); }
+  glowSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+    map:glowTex, color: theme.glow || '#ffffff',
+    blending:THREE.AdditiveBlending, depthWrite:false, depthTest:false,
+    opacity: theme.glow ? 0.4 : 0.12,
+  }));
+  glowSprite.scale.set(worldW * 1.35, worldH * 1.7, 1);
+  glowSprite.renderOrder = -1;
+  group.add(glowSprite);
+
+  scene.add(group);
+  fitCamera(worldW, worldH, depth);
+}
+
+function fitCamera(worldW, worldH, depth){
+  const fov = camera.fov * Math.PI / 180;
+  const dH = (worldH / 2 / 0.62) / Math.tan(fov / 2);
+  const dW = (worldW / 2 / 0.85) / (Math.tan(fov / 2) * camera.aspect);
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.position.set(0, 0, Math.max(dH, dW) + depth);
+  camera.lookAt(0, 0, 0);
+  camera.updateProjectionMatrix();
+}
+
+/* ================= 动画 & 拖拽 ================= */
+
+const clock = new THREE.Clock();
+let animTime = 0;
+let userRX = 0, userRY = 0, velX = 0, velY = 0;
+let dragging = false, lastX = 0, lastY = 0;
+
+function tick(){
+  requestAnimationFrame(tick);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  animTime += dt * state.speed;
+
+  const o = { rx:0, ry:0, rz:0, px:0, py:0, s:1 };
+  state.anim.fn(animTime, o);
+
+  if(!dragging){
+    userRY += velY; userRX += velX;
+    velX *= 0.94; velY *= 0.94;
+    userRX *= (1 - dt * 0.6);          // 缓慢回正，让动画样式重新主导
+    userRY *= (1 - dt * 0.6);
+  }
+  userRX = THREE.MathUtils.clamp(userRX, -1.2, 1.2);
+
+  if(group){
+    group.rotation.set(
+      THREE.MathUtils.degToRad(-8 + o.rx) + userRX,
+      THREE.MathUtils.degToRad(o.ry) + userRY,
+      THREE.MathUtils.degToRad(o.rz));
+    group.position.set(o.px, o.py, 0);
+    group.scale.setScalar(o.s);
+  }
+  if(surfaceMat) surfaceMat.uniforms.uTime.value = animTime;
+  renderer.render(scene, camera);
+}
+
+/* 拖拽 */
+function pointerDown(e){
+  if(e.target.closest('.settings-btn') || e.target.closest('.settings-panel')) return;
+  dragging = true;
+  document.body.classList.add('dragging');
+  lastX = e.clientX; lastY = e.clientY;
+  velX = 0; velY = 0;
+}
+function pointerMove(e){
+  if(!dragging) return;
+  const dx = e.clientX - lastX, dy = e.clientY - lastY;
+  lastX = e.clientX; lastY = e.clientY;
+  userRY += dx * 0.005;
+  userRX = THREE.MathUtils.clamp(userRX + dy * 0.005, -1.2, 1.2);
+  velY = dx * 0.005; velX = dy * 0.005;
+}
+function pointerUp(){
+  if(!dragging) return;
+  dragging = false;
+  document.body.classList.remove('dragging');
+}
+window.addEventListener('pointerdown', pointerDown, { passive:true });
+window.addEventListener('pointermove', pointerMove, { passive:true });
+window.addEventListener('pointerup', pointerUp, { passive:true });
+window.addEventListener('pointercancel', pointerUp, { passive:true });
+window.addEventListener('blur', pointerUp);
+
+/* ================= 设置面板 UI ================= */
+
+const settingsBtn = document.getElementById('settingsBtn');
+const settingsPanel = document.getElementById('settingsPanel');
+const textInput = document.getElementById('textInput');
+const animGrid = document.getElementById('animGrid');
+const colorGrid = document.getElementById('colorGrid');
+const speedSlider = document.getElementById('speedSlider');
+const speedVal = document.getElementById('speedVal');
+
+function buildChips(){
+  animGrid.innerHTML = '';
+  ANIMS.forEach(a => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (a === state.anim ? ' active' : '');
+    b.textContent = a.name;
+    b.onclick = () => { state.anim = a; buildChips(); };
+    animGrid.appendChild(b);
+  });
+  colorGrid.innerHTML = '';
+  THEMES.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'chip color-chip' + (t === state.theme ? ' active' : '');
+    b.innerHTML = `<span class="dot" style="background:${t.preview}"></span>${t.name}`;
+    b.onclick = () => { state.theme = t; build(); buildChips(); };
+    colorGrid.appendChild(b);
+  });
+}
+
+speedSlider.addEventListener('input', () => {
+  state.speed = parseFloat(speedSlider.value);
+  speedVal.textContent = state.speed.toFixed(1) + '×';
+});
+
+function togglePanel(open){
+  const shouldOpen = open !== undefined ? open : !settingsPanel.classList.contains('open');
+  settingsPanel.classList.toggle('open', shouldOpen);
+  if(shouldOpen){
+    textInput.value = state.text;
+    setTimeout(() => textInput.focus(), 100);
+  }
+}
+settingsBtn.addEventListener('click', e => { e.stopPropagation(); togglePanel(); });
+
+document.getElementById('applyBtn').addEventListener('click', () => {
+  const v = textInput.value.trim();
+  if(!v) return;
+  state.text = v;
+  build();
+  togglePanel(false);
+});
+document.getElementById('cancelBtn').addEventListener('click', () => togglePanel(false));
+
+textInput.addEventListener('keydown', e => {
+  if(e.isComposing) return;
+  if(e.key === 'Enter') document.getElementById('applyBtn').click();
+  else if(e.key === 'Escape') togglePanel(false);
+});
+
+document.addEventListener('pointerdown', e => {
+  if(settingsPanel.classList.contains('open') &&
+     !settingsPanel.contains(e.target) &&
+     !settingsBtn.contains(e.target)){
+    togglePanel(false);
+  }
+}, { passive:true });
+
+/* ================= 尺寸变化 ================= */
+
+let resizeTimer = 0;
+window.addEventListener('resize', () => {
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(build, 200);
+});
+
+/* ================= 启动 ================= */
+
+buildChips();
+build();
+tick();
+
+// 字体加载完成后重建，确保贴图使用最终字体
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(() => build());
+}
+</script>
+</body>
+</html>
