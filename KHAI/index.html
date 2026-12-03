@@ -388,8 +388,9 @@
   .term-bar i:nth-child(2){background:#febc2e}
   .term-bar i:nth-child(3){background:#28c840}
   .term-bar .file{margin-left:12px;color:var(--muted);font-size:12px;letter-spacing:1px}
-  .term-body{padding:20px 22px;height:460px;white-space:pre;overflow-y:hidden;overflow-x:auto;scrollbar-width:thin}
-  .term-body>div{min-height:1.8em}
+  .term-body{padding:0;height:460px;white-space:pre;overflow-y:hidden;overflow-x:auto;scrollbar-width:thin}
+  .term-stream{padding:20px 22px;width:max-content;min-width:100%;will-change:transform}
+  .term-stream>div{min-height:1.8em}
   .tok-meter{margin-left:auto;color:#7ee787;font-size:11.5px;letter-spacing:.5px;white-space:nowrap}
   .tok-meter b{font-weight:700;font-variant-numeric:tabular-nums}
   .term-body .cm{color:#6a737d}
@@ -572,7 +573,7 @@
     .card{padding:28px 24px}
     .card h3{font-size:18px}
     .terminal{font-size:12px}
-    .term-body{padding:16px 14px;height:340px}
+    .term-body{height:340px}
     .timeline{padding-left:24px;margin-top:44px}
     .tl-item::before{left:-22px;width:11px;height:11px}
     .tl-item{padding-left:12px;padding-bottom:36px}
@@ -727,7 +728,7 @@
     </div>
     <div class="terminal reveal" style="--d:.15s">
       <div class="term-bar"><i></i><i></i><i></i><span class="file mono" id="termFile">kh3_coding_demo.py</span><span class="tok-meter mono">⚡ 150 tok/s · <b id="tokCount">0</b> tok</span></div>
-      <div class="term-body mono" id="termBody"><span class="caret" id="caret"></span></div>
+      <div class="term-body mono" id="termBody"><div class="term-stream" id="termStream"><span class="caret" id="caret"></span></div></div>
     </div>
   </div>
 </section>
@@ -1214,10 +1215,17 @@ const easeInOut = t => t*t*t*(t*(t*6-15)+10);
 /* ========== 编程终端流式输出动画 ========== */
 (function(){
   const body = document.getElementById('termBody');
+  const stream = document.getElementById('termStream');
   const caret = document.getElementById('caret');
   const fileTag = document.getElementById('termFile');
   const tokEl = document.getElementById('tokCount');
-  if(!body || !caret) return;
+  if(!body || !stream || !caret) return;
+
+  /* 底部对齐：用 transform 把最新代码拉进固定视窗（合成器渲染，不触发重排） */
+  function syncScroll(){
+    const overflow = Math.max(0, stream.offsetHeight - body.clientHeight);
+    stream.style.transform = overflow > 0 ? 'translateY(' + (-overflow) + 'px)' : 'none';
+  }
 
   const SCRIPTS = {
     think: {
@@ -1410,31 +1418,33 @@ const easeInOut = t => t*t*t*(t*(t*6-15)+10);
     return segs;
   }
 
-  /* 固定视窗 + 自动滚动：内容流式刷过，页面高度不变 */
+  /* 固定视窗 + 自动滚动：行按需创建（写到哪建到哪），视窗永远对准最新内容 */
   function play(){
     clearTimers();
     const script = SCRIPTS[mode];
     fileTag.textContent = script.file;
-    body.innerHTML = '';
-    body.appendChild(caret);
+    stream.innerHTML = '';
+    stream.appendChild(caret);
 
-    const rowMeta = script.lines.map(raw => {
-      const segs = parseLine(raw);
-      const div = document.createElement('div');
-      const nodes = segs.map(([t, cls]) => {
-        const el = cls ? document.createElement('span') : document.createTextNode('');
-        if(cls) el.className = cls;
-        div.appendChild(el);
-        return {el, text:t};
-      });
-      body.insertBefore(div, caret);
-      return {nodes, len: segs.reduce((s, seg) => s + seg[0].length, 0)};
-    });
-    body.appendChild(caret);
-
-    const totalTokens = Math.round(rowMeta.reduce((s, r) => s + r.len, 0) / 3.5);
+    const rows = script.lines.map(parseLine);
+    const totalTokens = Math.round(rows.reduce((s, row) => s + row.reduce((a, seg) => a + seg[0].length, 0), 0) / 3.5);
     let rowIdx = 0, segIdx = 0, charIdx = 0, carry = 0, done = 0;
     let lastT = 0, holdUntil = 0;
+    let curDiv = null, curNodes = null;
+
+    function ensureRow(){
+      if(curDiv) return true;
+      if(rowIdx >= rows.length) return false;
+      curDiv = document.createElement('div');
+      curNodes = rows[rowIdx].map(([t, cls]) => {
+        const el = cls ? document.createElement('span') : document.createTextNode('');
+        if(cls) el.className = cls;
+        curDiv.appendChild(el);
+        return {el, text:t};
+      });
+      stream.insertBefore(curDiv, caret);
+      return true;
+    }
 
     function frame(now){
       if(!lastT) lastT = now;
@@ -1446,9 +1456,9 @@ const easeInOut = t => t*t*t*(t*(t*6-15)+10);
         holdUntil = 0;
       }
 
-      if(rowIdx >= rowMeta.length){
+      if(!ensureRow()){
         if(tokEl) tokEl.textContent = totalTokens.toLocaleString('en-US');
-        body.scrollTop = body.scrollHeight;
+        syncScroll();
         timers.push(setTimeout(play, 3400));
         return;
       }
@@ -1458,10 +1468,10 @@ const easeInOut = t => t*t*t*(t*(t*6-15)+10);
       carry -= budget;
 
       while(budget > 0){
-        const meta = rowMeta[rowIdx];
-        const node = meta.nodes[segIdx];
+        const node = curNodes[segIdx];
         if(!node){
           rowIdx++; segIdx = 0; charIdx = 0;
+          curDiv = null; curNodes = null;
           holdUntil = now + 12;
           break;
         }
@@ -1473,7 +1483,7 @@ const easeInOut = t => t*t*t*(t*(t*6-15)+10);
       }
 
       if(tokEl) tokEl.textContent = Math.round(done/3.5).toLocaleString('en-US');
-      body.scrollTop = body.scrollHeight;
+      syncScroll();
       raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);
