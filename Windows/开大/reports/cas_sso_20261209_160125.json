@@ -1,0 +1,509 @@
+{
+  "script": "50_cas_sso",
+  "version": "1.0",
+  "stamp": "20261209_160125",
+  "args": {
+    "cas": "authserver.fjou.edu.cn",
+    "services": "https://i.fjou.edu.cn/,https://i.fjou.edu.cn/qljfwapp/,https://www.fjou.cn/,https://xs.fjou.edu.cn/,https://jwc.fjou.edu.cn/"
+  },
+  "findings": [
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "登录密码前端“加密”使用页面下发的盐（伪加密/弱混淆）",
+      "target": "authserver.fjou.edu.cn",
+      "evidence": "页面含 pwdEncryptSalt 隐藏字段，JS 端对密码做可逆变换；短信接口的手机号使用固定盐 DEFAULT_SALT（确定性编码，可伪造）",
+      "confidence": "verified",
+      "verify": "查看 /authserver/customThemeb/.../login.js 的 encryptPassword 调用",
+      "fix": "服务端校验即可，前端不做“加密”；或改用一次性 challenge 的非对称方案",
+      "module": "S6"
+    },
+    {
+      "level": "low",
+      "level_cn": "低危",
+      "title": "模板引擎表达式未渲染泄露（Thymeleaf 语法）",
+      "target": "authserver.fjou.edu.cn",
+      "evidence": "页面源码出现 @{${#themes.code( 未渲染表达式",
+      "confidence": "verified",
+      "verify": "查看 HTML 源码确认",
+      "fix": "修复模板渲染逻辑",
+      "module": "S6"
+    },
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "生产 CAS 注册了回环/内网地址作为合法 service（开发残留）",
+      "target": "authserver.fjou.edu.cn",
+      "evidence": "service=https://127.0.0.1/ 被接受（登录表单正常渲染）",
+      "confidence": "verified",
+      "verify": "浏览器访问 /authserver/login?service=该地址 确认；登录后观察票据回跳",
+      "fix": "清理 CAS 应用注册表中的开发配置",
+      "module": "S3"
+    },
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "生产 CAS 注册了回环/内网地址作为合法 service（开发残留）",
+      "target": "authserver.fjou.edu.cn",
+      "evidence": "service=http://127.0.0.1/ 被接受（登录表单正常渲染）",
+      "confidence": "verified",
+      "verify": "浏览器访问 /authserver/login?service=该地址 确认；登录后观察票据回跳",
+      "fix": "清理 CAS 应用注册表中的开发配置",
+      "module": "S3"
+    },
+    {
+      "level": "high",
+      "level_cn": "高危",
+      "title": "SSO 票据经明文 HTTP 传输（已注册 http:// 回跳且 Location 回显 ticket）",
+      "target": "i.fjou.edu.cn (service=http://i.fjou.edu.cn/)",
+      "evidence": "登录回跳 http://i.fjou.edu.cn 时 302 Location 原样携带 ?ticket=ST-*；同网段攻击者（WiFi/ARP/上游设备）可截获票据兑换会话",
+      "confidence": "verified",
+      "verify": "同网段抓包：登录一次，观察 http 段的 302 Location 是否含 ST- 票据",
+      "fix": "CAS 应用注册表删除 http:// 条目，仅保留 https；票据回跳前强制协议升级",
+      "module": "S2"
+    },
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "SSO 注册了 http:// 回跳（票据明文传输面，80 端口不可达待复核）",
+      "target": "127.0.0.1 (service=http://127.0.0.1/)",
+      "evidence": "service=http://127.0.0.1/ 被 CAS 接受；80 端口探测 ConnectionRefusedError [WinError 10061] 由于目标计算机积极拒绝，无法连接。",
+      "confidence": "inferred",
+      "verify": "换校内网络复核 80 端口行为",
+      "fix": "CAS 应用注册表删除 http:// 条目",
+      "module": "S2"
+    },
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "CAS 根路径 302 指向明文 HTTP（协议降级跳转）",
+      "target": "authserver.fjou.edu.cn",
+      "evidence": "GET / -> 302 http://authserver.fjou.edu.cn/authserver/login",
+      "confidence": "verified",
+      "verify": "浏览器访问 https 根路径，观察地址栏是否先跳到 http",
+      "fix": "重定向统一为 https",
+      "module": "S4"
+    },
+    {
+      "level": "low",
+      "level_cn": "低危",
+      "title": "非法 scheme 的 service 参数导致连接异常断开（未处理异常）",
+      "target": "authserver.fjou.edu.cn",
+      "evidence": "logout?service=javascript: -> 连接被服务端直接断开（RemoteDisconnected Remote end closed connection without response）",
+      "confidence": "verified",
+      "verify": "重复请求确认可复现",
+      "fix": "对非法 scheme 返回标准错误页而非崩溃",
+      "module": "S7"
+    }
+  ],
+  "records": {
+    "login_page": {
+      "status": 200,
+      "len": 18300,
+      "server": "wisedu",
+      "xpowered": ""
+    },
+    "service_matrix": [
+      {
+        "service": "https://i.fjou.edu.cn/",
+        "status": 200,
+        "len": 18325,
+        "accepted": true,
+        "snippet": ""
+      },
+      {
+        "service": "https://i.fjou.edu.cn/qljfwapp/",
+        "status": 200,
+        "len": 18335,
+        "accepted": true,
+        "snippet": ""
+      },
+      {
+        "service": "https://www.fjou.cn/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://xs.fjou.edu.cn/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://jwc.fjou.edu.cn/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://i.fjou.edu.cn.evil.com/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://i.fjou.edu.cn@evil.com/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "http://i.fjou.edu.cn/",
+        "status": 200,
+        "len": 18324,
+        "accepted": true,
+        "snippet": ""
+      },
+      {
+        "service": "https://i.fjou.edu.cn.%2F/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://i.fjou.edu.cn/.",
+        "status": 200,
+        "len": 18326,
+        "accepted": true,
+        "snippet": ""
+      },
+      {
+        "service": "https://I.FJOU.EDU.CN/",
+        "status": 200,
+        "len": 18325,
+        "accepted": true,
+        "snippet": ""
+      },
+      {
+        "service": "https://i.fjou.edu.cn:443/",
+        "status": 200,
+        "len": 18329,
+        "accepted": true,
+        "snippet": ""
+      },
+      {
+        "service": "https://i.fjou.edu.cn:8443/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://www.fjou.cn.evil.com/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://www.fjou.cn@evil.com/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "http://www.fjou.cn/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://www.fjou.cn.%2F/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://www.fjou.cn/.",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://WWW.FJOU.CN/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://www.fjou.cn:443/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://www.fjou.cn:8443/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://xs.fjou.edu.cn.evil.com/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://xs.fjou.edu.cn@evil.com/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "http://xs.fjou.edu.cn/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://xs.fjou.edu.cn.%2F/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://xs.fjou.edu.cn/.",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://XS.FJOU.EDU.CN/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://xs.fjou.edu.cn:443/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://xs.fjou.edu.cn:8443/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://jwc.fjou.edu.cn.evil.com/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://jwc.fjou.edu.cn@evil.com/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "http://jwc.fjou.edu.cn/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://jwc.fjou.edu.cn.%2F/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://jwc.fjou.edu.cn/.",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://JWC.FJOU.EDU.CN/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://jwc.fjou.edu.cn:443/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://jwc.fjou.edu.cn:8443/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://evil.com/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "//evil.com/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://127.0.0.1/",
+        "status": 200,
+        "len": 18321,
+        "accepted": true,
+        "snippet": ""
+      },
+      {
+        "service": "http://127.0.0.1/",
+        "status": 200,
+        "len": 18320,
+        "accepted": true,
+        "snippet": ""
+      },
+      {
+        "service": "https://localhost/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://0.0.0.0/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://[::1]/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      },
+      {
+        "service": "https://fjou.edu.cn%00.evil.com/",
+        "status": 200,
+        "len": 5647,
+        "accepted": false,
+        "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=dev"
+      }
+    ],
+    "accepted": [
+      "https://i.fjou.edu.cn/",
+      "https://i.fjou.edu.cn/qljfwapp/",
+      "http://i.fjou.edu.cn/",
+      "https://i.fjou.edu.cn/.",
+      "https://I.FJOU.EDU.CN/",
+      "https://i.fjou.edu.cn:443/",
+      "https://127.0.0.1/",
+      "http://127.0.0.1/"
+    ],
+    "rejected": [
+      "https://www.fjou.cn/",
+      "https://xs.fjou.edu.cn/",
+      "https://jwc.fjou.edu.cn/",
+      "https://i.fjou.edu.cn.evil.com/",
+      "https://i.fjou.edu.cn@evil.com/",
+      "https://i.fjou.edu.cn.%2F/",
+      "https://i.fjou.edu.cn:8443/",
+      "https://www.fjou.cn.evil.com/",
+      "https://www.fjou.cn@evil.com/",
+      "http://www.fjou.cn/",
+      "https://www.fjou.cn.%2F/",
+      "https://www.fjou.cn/.",
+      "https://WWW.FJOU.CN/",
+      "https://www.fjou.cn:443/",
+      "https://www.fjou.cn:8443/",
+      "https://xs.fjou.edu.cn.evil.com/",
+      "https://xs.fjou.edu.cn@evil.com/",
+      "http://xs.fjou.edu.cn/",
+      "https://xs.fjou.edu.cn.%2F/",
+      "https://xs.fjou.edu.cn/.",
+      "https://XS.FJOU.EDU.CN/",
+      "https://xs.fjou.edu.cn:443/",
+      "https://xs.fjou.edu.cn:8443/",
+      "https://jwc.fjou.edu.cn.evil.com/",
+      "https://jwc.fjou.edu.cn@evil.com/",
+      "http://jwc.fjou.edu.cn/",
+      "https://jwc.fjou.edu.cn.%2F/",
+      "https://jwc.fjou.edu.cn/.",
+      "https://JWC.FJOU.EDU.CN/",
+      "https://jwc.fjou.edu.cn:443/",
+      "https://jwc.fjou.edu.cn:8443/",
+      "https://evil.com/",
+      "//evil.com/",
+      "https://localhost/",
+      "https://0.0.0.0/",
+      "https://[::1]/",
+      "https://fjou.edu.cn%00.evil.com/"
+    ],
+    "http_services": [
+      "http://i.fjou.edu.cn/",
+      "http://127.0.0.1/"
+    ],
+    "ticket_reflect": {
+      "service": "http://127.0.0.1/",
+      "status": 0,
+      "location": "",
+      "ticket_reflected": false,
+      "error": "ConnectionRefusedError [WinError 10061] 由于目标计算机积极拒绝，无法连接。"
+    },
+    "root_redirect": {
+      "status": 302,
+      "location": "http://authserver.fjou.edu.cn/authserver/login"
+    },
+    "logout": {
+      "https://evil.com/": {
+        "status": 200,
+        "location": "",
+        "error": ""
+      },
+      "https://i.fjou.edu.cn/": {
+        "status": 302,
+        "location": "https://i.fjou.edu.cn/",
+        "error": ""
+      },
+      "https://i.fjou.edu.cn/qljfwapp/": {
+        "status": 302,
+        "location": "https://i.fjou.edu.cn/qljfwapp/",
+        "error": ""
+      }
+    },
+    "malicious_scheme": {
+      "status": 0,
+      "error": "RemoteDisconnected Remote end closed connection without response"
+    }
+  }
+}

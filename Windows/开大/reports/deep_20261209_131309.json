@@ -1,0 +1,973 @@
+{
+  "script": "30_deep_verify",
+  "version": "1.0",
+  "stamp": "20261209_131309",
+  "generated_at": "2026-12-09 13:15:41",
+  "args": {
+    "targets": [
+      "www.fjou.cn",
+      "www.fjrtvu.cn"
+    ],
+    "ports": [
+      443
+    ],
+    "mode": "deep",
+    "qps": 1.0,
+    "samples": 3
+  },
+  "stats": {
+    "requests": 68,
+    "errors": 92,
+    "retried": 0
+  },
+  "findings": [
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "首页泄露 42 个未登记子域（新增资产面）",
+      "target": "www.fjou.cn",
+      "evidence": "样例: ai.fjou.edu.cn, bwc.fjou.cn, cgj.fjou.edu.cn, cwc.fjou.edu.cn, d19.fjou.edu.cn, d20z.fjou.edu.cn, df.fjou.cn, df.fjou.edu.cn, dgb.fjou.edu.cn, djzb.fjou.edu.cn",
+      "confidence": "verified",
+      "verify": "逐个确认归属与开放状态；闲置的建议下线",
+      "fix": "清理模板内部链接；建立子域台账并纳入巡检",
+      "module": "D6"
+    },
+    {
+      "level": "low",
+      "level_cn": "低危",
+      "title": "首页外链子域可直接枚举（44 个）",
+      "target": "www.fjou.cn",
+      "evidence": "样例: ai.fjou.edu.cn, bwc.fjou.cn, cgj.fjou.edu.cn, cwc.fjou.edu.cn, d19.fjou.edu.cn, d20z.fjou.edu.cn, df.fjou.cn, df.fjou.edu.cn",
+      "confidence": "verified",
+      "verify": "作为下一轮被动与主动的输入清单",
+      "fix": "外链统一走门户域名，减少资产暴露",
+      "module": "D6"
+    },
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "首页泄露 42 个未登记子域（新增资产面）",
+      "target": "www.fjrtvu.cn",
+      "evidence": "样例: ai.fjou.edu.cn, bwc.fjou.cn, cgj.fjou.edu.cn, cwc.fjou.edu.cn, d19.fjou.edu.cn, d20z.fjou.edu.cn, df.fjou.cn, df.fjou.edu.cn, dgb.fjou.edu.cn, djzb.fjou.edu.cn",
+      "confidence": "verified",
+      "verify": "逐个确认归属与开放状态；闲置的建议下线",
+      "fix": "清理模板内部链接；建立子域台账并纳入巡检",
+      "module": "D6"
+    },
+    {
+      "level": "low",
+      "level_cn": "低危",
+      "title": "首页外链子域可直接枚举（44 个）",
+      "target": "www.fjrtvu.cn",
+      "evidence": "样例: ai.fjou.edu.cn, bwc.fjou.cn, cgj.fjou.edu.cn, cwc.fjou.edu.cn, d19.fjou.edu.cn, d20z.fjou.edu.cn, df.fjou.cn, df.fjou.edu.cn",
+      "confidence": "verified",
+      "verify": "作为下一轮被动与主动的输入清单",
+      "fix": "外链统一走门户域名，减少资产暴露",
+      "module": "D6"
+    }
+  ],
+  "records": {
+    "injection": [
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "param": "wbtreeid",
+        "note": "首页链接参数",
+        "true_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "false_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "verdict": "none",
+        "detail": "存在超时或连接失败"
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "param": "wbtreeid",
+        "note": "首页链接参数",
+        "true_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "false_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "verdict": "none",
+        "detail": "存在超时或连接失败"
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "param": "wbtreeid",
+        "note": "首页链接参数",
+        "true_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "false_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "verdict": "none",
+        "detail": "存在超时或连接失败"
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "param": "wbnewsid",
+        "note": "首页链接参数",
+        "true_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "false_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "verdict": "none",
+        "detail": "存在超时或连接失败"
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "param": "wbtreeid",
+        "note": "首页链接参数",
+        "true_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "false_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "verdict": "none",
+        "detail": "存在超时或连接失败"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "param": "wbtreeid",
+        "note": "首页链接参数",
+        "true_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "false_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "verdict": "none",
+        "detail": "存在超时或连接失败"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "param": "wbtreeid",
+        "note": "首页链接参数",
+        "true_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "false_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "verdict": "none",
+        "detail": "存在超时或连接失败"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "param": "wbtreeid",
+        "note": "首页链接参数",
+        "true_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "false_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "verdict": "none",
+        "detail": "存在超时或连接失败"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "param": "wbnewsid",
+        "note": "首页链接参数",
+        "true_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "false_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "verdict": "none",
+        "detail": "存在超时或连接失败"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "param": "wbtreeid",
+        "note": "首页链接参数",
+        "true_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "false_samples": [
+          -1,
+          -1,
+          -1
+        ],
+        "verdict": "none",
+        "detail": "存在超时或连接失败"
+      }
+    ],
+    "upload": [
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/upload.jsp",
+        "get_status": 404,
+        "get_length": 1693
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/upload.jsp",
+        "post_status": 400,
+        "post_length": 226
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/fileupload.jsp",
+        "get_status": 404,
+        "get_length": 1693
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/fileupload.jsp",
+        "post_status": 400,
+        "post_length": 226
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/uploadfile.jsp",
+        "get_status": 404,
+        "get_length": 1693
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/uploadfile.jsp",
+        "post_status": 400,
+        "post_length": 226
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/savefile.jsp",
+        "get_status": 404,
+        "get_length": 1693
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/savefile.jsp",
+        "post_status": 400,
+        "post_length": 226
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/uploadimage.jsp",
+        "get_status": 404,
+        "get_length": 1693
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/uploadimage.jsp",
+        "post_status": 400,
+        "post_length": 226
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/upload.jsp",
+        "get_status": 404,
+        "get_length": 1693
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/upload.jsp",
+        "post_status": 400,
+        "post_length": 226
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/fileupload.jsp",
+        "get_status": 404,
+        "get_length": 1693
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/fileupload.jsp",
+        "post_status": 400,
+        "post_length": 226
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/upload.jsp",
+        "get_status": 404,
+        "get_length": 1693
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/upload.jsp",
+        "post_status": 400,
+        "post_length": 226
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/fileupload.jsp",
+        "get_status": 404,
+        "get_length": 1693
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/fileupload.jsp",
+        "post_status": 400,
+        "post_length": 226
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/uploadfile.jsp",
+        "get_status": 404,
+        "get_length": 1693
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/uploadfile.jsp",
+        "post_status": 400,
+        "post_length": 226
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/savefile.jsp",
+        "get_status": 404,
+        "get_length": 1693
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/savefile.jsp",
+        "post_status": 400,
+        "post_length": 226
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/uploadimage.jsp",
+        "get_status": 404,
+        "get_length": 1693
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/uploadimage.jsp",
+        "post_status": 400,
+        "post_length": 226
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/upload.jsp",
+        "get_status": 404,
+        "get_length": 1693
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/upload.jsp",
+        "post_status": 400,
+        "post_length": 226
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/fileupload.jsp",
+        "get_status": 404,
+        "get_length": 1693
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/fileupload.jsp",
+        "post_status": 400,
+        "post_length": 226
+      }
+    ],
+    "editor": [
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/config.jsp",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/config.js",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/uploadconfig.jsp",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/lang/zh-cn.js",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/dialog.jsp",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/config.jsp",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/config.js",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/uploadconfig.jsp",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/lang/zh-cn.js",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/dialog.jsp",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      }
+    ],
+    "derive": [
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/hytg_login.jsp.bak",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/hytg_login.jsp.BAK",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/hytg_login.jsp~",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/hytg_login.jsp.jsp.bak",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/hytg_login.jsp.txt",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/hytg_login.jsp.zip",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/con_g.jsp.bak",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/con_g.jsp.BAK",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/con_g.jsp~",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/con_g.jsp.jsp.bak",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/con_g.jsp.txt",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/con_g.jsp.zip",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/smalledit.htm.bak",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/smalledit.htm.BAK",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/smalledit.htm~",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/smalledit.htm.jsp.bak",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/smalledit.htm.txt",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/smalledit.htm.zip",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynclicks.jsp.bak",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynclicks.jsp.BAK",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynclicks.jsp~",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynclicks.jsp.jsp.bak",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynclicks.jsp.txt",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynclicks.jsp.zip",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/hytg_login.jsp.bak",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/hytg_login.jsp.BAK",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/hytg_login.jsp~",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/hytg_login.jsp.jsp.bak",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/hytg_login.jsp.txt",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/hytg_login.jsp.zip",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/con_g.jsp.bak",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/con_g.jsp.BAK",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/con_g.jsp~",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/con_g.jsp.jsp.bak",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/con_g.jsp.txt",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/con_g.jsp.zip",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/smalledit.htm.bak",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/smalledit.htm.BAK",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/smalledit.htm~",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/smalledit.htm.jsp.bak",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/smalledit.htm.txt",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/smalledit.htm.zip",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynclicks.jsp.bak",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynclicks.jsp.BAK",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynclicks.jsp~",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynclicks.jsp.jsp.bak",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynclicks.jsp.txt",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynclicks.jsp.zip",
+        "status": 0,
+        "length": 0,
+        "hit": false
+      }
+    ],
+    "subdomains": [
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "hosts": [
+          "ai.fjou.edu.cn",
+          "bwc.fjou.cn",
+          "cgj.fjou.edu.cn",
+          "cwc.fjou.edu.cn",
+          "d19.fjou.edu.cn",
+          "d20z.fjou.edu.cn",
+          "df.fjou.cn",
+          "df.fjou.edu.cn",
+          "dgb.fjou.edu.cn",
+          "djzb.fjou.edu.cn",
+          "dsj.fjou.edu.cn",
+          "dzb.fjou.edu.cn",
+          "fy.fjou.edu.cn",
+          "gggl.fjou.edu.cn",
+          "gh.fjou.edu.cn",
+          "gqtw.fjou.edu.cn",
+          "hqxy.fjou.edu.cn",
+          "i.fjou.edu.cn",
+          "jjb.fjou.edu.cn",
+          "jsc.fjou.edu.cn",
+          "jwc.fjou.edu.cn",
+          "jxjy.fjou.edu.cn",
+          "kcsz.fjou.edu.cn",
+          "kyc.fjou.edu.cn",
+          "lgxy.fjou.edu.cn",
+          "lib.fjou.edu.cn",
+          "mail.fjou.edu.cn",
+          "oa.fjou.edu.cn",
+          "oa.fjrtvu.cn",
+          "pxxy.fjou.edu.cn",
+          "rsc.fjou.edu.cn",
+          "tljd.fjou.edu.cn",
+          "wjxy.fjou.edu.cn",
+          "xcb.fjou.edu.cn",
+          "xs.fjou.edu.cn",
+          "xyzpb.fjou.edu.cn",
+          "yjxy.fjou.edu.cn",
+          "zc.fjou.edu.cn",
+          "zpxt.fjou.edu.cn",
+          "zs.fjou.edu.cn",
+          "zsb.fjou.edu.cn",
+          "zsjy.fjou.edu.cn",
+          "zyk.fjou.edu.cn",
+          "zyzx.fjou.edu.cn"
+        ],
+        "total": 44
+      }
+    ],
+    "errors": []
+  }
+}

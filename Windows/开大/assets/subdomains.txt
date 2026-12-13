@@ -1,0 +1,151 @@
+# 开大（福建开放大学）子域清单 —— 用于 --host-enum 与资产核对
+# 来源：证书透明度日志(crt.sh/CertSpotter) + RapidDNS 反向 IP + Wayback 首页外链
+# 说明：行首 # 为注释；脚本只读取非注释行
+
+# ===== 现役业务（解析到 218.66.49.68 集群）=====
+www.fjou.cn
+www.fjou.edu.cn
+i.fjou.edu.cn
+qzym.fjou.cn
+zypx.fjou.cn
+www.fjrtvu.cn
+sso.fjrtvu.cn
+canvas.fjrtvu.cn
+study.fjrtvu.cn
+online.fjrtvu.cn
+vschool.fjrtvu.cn
+lk.fjrtvu.cn
+lk-circle.fjrtvu.cn
+jw.fjrtvu.cn
+xk.fjrtvu.cn
+xsz.fjrtvu.cn
+bwcx.fjrtvu.cn
+sjjxgl.fjrtvu.cn
+lib.fjrtvu.cn
+mail.fjrtvu.cn
+oa.fjrtvu.cn
+fire.fjrtvu.cn
+vmeeting.fjrtvu.cn
+zb.fjrtvu.cn
+zgm.fjrtvu.cn
+zjpx.fjrtvu.cn
+xxzyq.fjrtvu.cn
+95zpz.fjrtvu.cn
+cgj.fjrtvu.cn
+cs.fjrtvu.cn
+df.fjrtvu.cn
+jsc.fjrtvu.cn
+jczx.fjrtvu.cn
+kvgw.fjrtvu.cn
+syzx.fjrtvu.cn
+xy.fjrtvu.cn
+xq40.fjrtvu.cn
+
+# ===== 管理后台（重点关注）=====
+admin.sm.fjrtvu.cn
+
+# ===== 全省分校入口 =====
+fzlk.fjrtvu.cn
+qzlk.fjrtvu.cn
+zzlk.fjrtvu.cn
+xmlk.fjrtvu.cn
+ptlk.fjrtvu.cn
+smlk.fjrtvu.cn
+nplk.fjrtvu.cn
+ndlk.fjrtvu.cn
+lylk.fjrtvu.cn
+nalk.fjrtvu.cn
+sxlk.fjrtvu.cn
+shlk.fjrtvu.cn
+yalk.fjrtvu.cn
+njlk.fjrtvu.cn
+ctlk.fjrtvu.cn
+dtlk.fjrtvu.cn
+swlk.fjrtvu.cn
+wplk.fjrtvu.cn
+
+# ===== 基础设施 =====
+dnsserver.fjou.cn
+dns2.fjrtvu.cn
+dns3.fjrtvu.cn
+dns5.fjrtvu.cn
+outdns.fjrtvu.cn
+
+# ===== 缴费/校园卡（资金类，最高优先）=====
+bank.fjou.cn
+
+# ===== 历史老站（*.fjrtvu.edu.cn，仍有解析）=====
+fjrtvu.edu.cn
+wap.fjrtvu.edu.cn
+new.fjrtvu.edu.cn
+d19.fjrtvu.edu.cn
+d20z.fjrtvu.edu.cn
+dsj.fjrtvu.edu.cn
+dgb.fjrtvu.edu.cn
+dzb.fjrtvu.edu.cn
+djzb.fjrtvu.edu.cn
+fy.fjrtvu.edu.cn
+gggl.fjrtvu.edu.cn
+gh.fjrtvu.edu.cn
+jjb.fjrtvu.edu.cn
+jsc.fjrtvu.edu.cn
+jxjy.fjrtvu.edu.cn
+kyc.fjrtvu.edu.cn
+lgxy.fjrtvu.edu.cn
+pxxy.fjrtvu.edu.cn
+rsc.fjrtvu.edu.cn
+tljd.fjrtvu.edu.cn
+wjxy.fjrtvu.edu.cn
+xcb.fjrtvu.edu.cn
+xs.fjrtvu.edu.cn
+xyzpb.fjrtvu.edu.cn
+yjxy.fjrtvu.edu.cn
+zc.fjrtvu.edu.cn
+zpxt.fjrtvu.edu.cn
+zs.fjrtvu.edu.cn
+zsb.fjrtvu.edu.cn
+zsjy.fjrtvu.edu.cn
+zyk.fjrtvu.edu.cn
+zyzx.fjrtvu.edu.cn
+gqtw.fjrtvu.edu.cn
+hqxy.fjrtvu.edu.cn
+kcsz.fjrtvu.edu.cn
+jczd.fjrtvu.edu.cn
+jpkc.fjrtvu.edu.cn
+cwc.fjrtvu.edu.cn
+bookmarks.fjrtvu.edu.cn
+grc2go.fjrtvu.edu.cn
+kk.fjrtvu.edu.cn
+cse.fjrtvu.edu.cn
+www2.fjrtvu.edu.cn
+www5a.fjrtvu.edu.cn
+local.fjrtvu.edu.cn
+inst.fjrtvu.edu.cn
+myhome.fjrtvu.edu.cn
+univ.fjrtvu.edu.cn
+bip.fjrtvu.edu.cn
+syzx.fjrtvu.edu.cn
+jczx.fjrtvu.edu.cn
+vmeeting.fjrtvu.edu.cn
+library.fjrtvu.edu.cn
+jwc.fjrtvu.edu.cn
+fzgh.fjrtvu.edu.cn
+
+# ===== 历史异常记录（DNS 卫生问题，核查用）=====
+218.66.49.84.fjrtvu.edu.cn
+
+# ===== 关联但属独立主体（仅核对，纳入前需另行确认归属）=====
+# www.fjyjs.cn
+# www.fjedu.net.cn
+# fzdd.fvti.cn
+# www.ndrtvu.com
+# www.nprtvu.com
+# www.ptrtvu.com
+# www.qzrtvu.com
+# www.zzrtvu.com.cn
+# www.lyrtv.com.cn
+# www.fj51e.cn
+# www.fjlecb.cn
+# www.fjsgxy.com
+# D5 首页发现 2026-12-09
+bwc.fjou.cn

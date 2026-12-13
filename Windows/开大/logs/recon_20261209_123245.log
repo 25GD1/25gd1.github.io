@@ -1,0 +1,26 @@
+﻿[12:32:45] 开大侦察脚本 v1.5 启动
+[12:32:45] 模式: 主动 | 目标: www.fjou.cn,www.fjrtvu.cn,bank.fjou.cn,sso.fjrtvu.cn | 端口: [443, 80] | 固定IP: - | 代理: -
+[12:32:45] === M1 资产解析 ===
+[12:32:45]   www.fjou.cn                -> 112.51.26.27 
+[12:32:45]   www.fjrtvu.cn              -> 112.51.26.27 
+[12:32:45]   bank.fjou.cn               -> 112.51.26.27 
+[12:32:45]   sso.fjrtvu.cn              -> 112.51.26.27 
+[12:32:45] === M1b TLS 证书 ===
+[12:32:45]   www.fjou.cn:443 TLS=TLSv1.3 证书时间=2026-07-10,2027-01-24 SAN=6
+[12:32:45]   www.fjrtvu.cn:443 TLS=TLSv1.3 证书时间=2026-07-10,2027-01-24 SAN=6
+[12:32:45]   bank.fjou.cn:443 TLS=TLSv1.3 证书时间=2026-07-10,2027-01-24 SAN=6
+[12:32:45]   sso.fjrtvu.cn:443 TLS=TLSv1.3 证书时间=2026-07-10,2027-01-24 SAN=6
+[12:32:45] === M2 指纹识别 ===
+[12:32:45]   www.fjou.cn:443 status=200 len=55173 63ms server=- title=福建开放大学 vsb=con_g.jsp 新闻详情页,system/resource 静态目录,vsb 附件机制,_sitegray 变灰脚本,vsb 样式表
+[12:32:45] [信息] 确认 VSB（维赛）网站群产品特征 | www.fjou.cn:443
+[12:32:46]   www.fjou.cn:80 status=301 len=0 56ms server=- title=- vsb=-
+[12:32:46]   www.fjrtvu.cn:443 status=200 len=55173 62ms server=- title=福建开放大学 vsb=con_g.jsp 新闻详情页,system/resource 静态目录,vsb 附件机制,_sitegray 变灰脚本,vsb 样式表
+[12:32:46] [信息] 确认 VSB（维赛）网站群产品特征 | www.fjrtvu.cn:443
+[12:32:46]   www.fjrtvu.cn:80 status=301 len=0 56ms server=- title=- vsb=-
+[12:32:46]   bank.fjou.cn:443 status=403 len=199 50ms server=- title=403 Forbidden vsb=-
+[12:32:47]   bank.fjou.cn:80 status=301 len=0 60ms server=- title=- vsb=-
+[12:32:47]   sso.fjrtvu.cn:443 status=403 len=199 50ms server=- title=403 Forbidden vsb=-
+[12:32:47]   sso.fjrtvu.cn:80 status=301 len=0 56ms server=- title=- vsb=-
+[12:32:47] === M4 敏感路径探测（预算 55 条） ===
+[12:32:47]   错误页基线 www.fjou.cn:443 status=404 len=1693 title=404错误提示
+[12:33:15]   错误页基线 www.fjou.cn:80 status=301 len=0 title=-

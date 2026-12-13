@@ -1,0 +1,484 @@
+{
+  "script": "40_auth_test",
+  "version": "2.0",
+  "stamp": "20261209_160321",
+  "generated_at": "2026-12-09 16:04:02",
+  "args": {
+    "target": "i.fjou.edu.cn",
+    "port": 443,
+    "mode": "auth",
+    "qps": 1.0
+  },
+  "stats": {
+    "requests": 40,
+    "errors": 2
+  },
+  "findings": [
+    {
+      "level": "high",
+      "level_cn": "高危",
+      "title": "CAS 注册了 http:// 回跳：i.fjou.edu.cn 的 SSO 票据将经明文传输",
+      "target": "authserver.fjou.edu.cn (service=http://i.fjou.edu.cn/)",
+      "evidence": "service=http://i.fjou.edu.cn/ 被 CAS 接受（登录表单正常渲染）；票据在 http 段 302 Location 中回显可被同网段截获",
+      "confidence": "verified",
+      "verify": "登录一次，在同网段抓 http 段 302 的 Location 头",
+      "fix": "CAS 应用注册表删除 http:// 条目，仅保留 https",
+      "module": "P5"
+    }
+  ],
+  "records": {
+    "login": {
+      "ok": true,
+      "by": "cookie"
+    },
+    "cookie": [
+      {
+        "set_cookie": "gwroute-casp-portal=db064f20d042f95fff97d287f9c1f0f8; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "WISCPSID=86a0d916-31c5-4174-ab77-de80d924c5d4; Path=/; secure; SameSite=None; HttpOnly; SameSite=Lax",
+        "httponly": true,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=db064f20d042f95fff97d287f9c1f0f8; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=db064f20d042f95fff97d287f9c1f0f8; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=db064f20d042f95fff97d287f9c1f0f8; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=db064f20d042f95fff97d287f9c1f0f8; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "route=65ef8c09f1028bf6042571696e35fe5d; Path=/authserver",
+        "httponly": false,
+        "secure": false,
+        "samesite": false
+      },
+      {
+        "set_cookie": "JSESSIONID=F904F4CD37C8E39C1A569228A1AE3DD0; Path=/authserver; Secure; HttpOnly",
+        "httponly": true,
+        "secure": true,
+        "samesite": false
+      },
+      {
+        "set_cookie": "route=dae1109901b9d2c2d4f86d3467c12277; Path=/",
+        "httponly": false,
+        "secure": false,
+        "samesite": false
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "COM.WISEDU.CASP.IS_RANDOM=0; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "COM.WISEDU.CASP.SITEWID=-100; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=db064f20d042f95fff97d287f9c1f0f8; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "COM.WISEDU.CASP.IS_RANDOM=0; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "COM.WISEDU.CASP.SITEWID=-100; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=db064f20d042f95fff97d287f9c1f0f8; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=db064f20d042f95fff97d287f9c1f0f8; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "COM.WISEDU.CASP.IS_RANDOM=0; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "COM.WISEDU.CASP.SITEWID=-100; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=db064f20d042f95fff97d287f9c1f0f8; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=db064f20d042f95fff97d287f9c1f0f8; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=db064f20d042f95fff97d287f9c1f0f8; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=db064f20d042f95fff97d287f9c1f0f8; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=db064f20d042f95fff97d287f9c1f0f8; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "COM.WISEDU.CASP.IS_RANDOM=0; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "COM.WISEDU.CASP.SITEWID=-100; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=db064f20d042f95fff97d287f9c1f0f8; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "COM.WISEDU.CASP.IS_RANDOM=0; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "COM.WISEDU.CASP.SITEWID=-100; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "COM.WISEDU.CASP.IS_RANDOM=0; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      },
+      {
+        "set_cookie": "COM.WISEDU.CASP.SITEWID=-100; Path=/; secure; SameSite=None",
+        "httponly": false,
+        "secure": true,
+        "samesite": true
+      }
+    ],
+    "session": {},
+    "idor": [],
+    "vertical": [
+      {
+        "path": "/jw/teacher/",
+        "status": 404,
+        "len": 547,
+        "exposed": false
+      },
+      {
+        "path": "/jw/teacher/index.jsp",
+        "status": 404,
+        "len": 547,
+        "exposed": false
+      },
+      {
+        "path": "/jw/admin/",
+        "status": 404,
+        "len": 547,
+        "exposed": false
+      },
+      {
+        "path": "/jw/admin/index.jsp",
+        "status": 404,
+        "len": 547,
+        "exposed": false
+      },
+      {
+        "path": "/jw/manage/",
+        "status": 404,
+        "len": 547,
+        "exposed": false
+      },
+      {
+        "path": "/jw/score/input",
+        "status": 404,
+        "len": 547,
+        "exposed": false
+      }
+    ],
+    "xss": [
+      {
+        "path": "/?q=%3Ckaida1796803430xss%3E",
+        "status": 200,
+        "reflected": false
+      }
+    ],
+    "upload": [],
+    "csrf": [],
+    "unauth": [
+      {
+        "path": "/",
+        "status": 200,
+        "len": 2353,
+        "exposed": true
+      }
+    ],
+    "logout": {},
+    "enum": {},
+    "cache": [
+      {
+        "path": "/",
+        "cache_control": "private, no-store, no-cache, must-revalidate, proxy-revalidate"
+      }
+    ],
+    "portal_api": {
+      "host": "i.fjou.edu.cn",
+      "profile": {
+        "status": 200,
+        "has_idcard": false,
+        "idcard": null,
+        "has_phone": false,
+        "account": ""
+      },
+      "profile_idor": [
+        {
+          "param": "wid",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "param": "personWid",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "param": "userAccount",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "param": "uid",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "param": "userId",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "param": "xh",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "param": "userWid",
+          "status": 200,
+          "changed": false
+        },
+        {
+          "param": "account",
+          "status": 200,
+          "changed": false
+        }
+      ],
+      "grid_idor": [
+        {
+          "param": "xh",
+          "changed": false
+        },
+        {
+          "param": "userId",
+          "changed": false
+        },
+        {
+          "param": "studentId",
+          "changed": false
+        },
+        {
+          "param": "applier",
+          "changed": false
+        },
+        {
+          "param": "ownerId",
+          "changed": false
+        },
+        {
+          "param": "flowUserId",
+          "changed": false
+        }
+      ],
+      "oss": {
+        "traversal_status": 0,
+        "traversal_error": "Remote end closed connection without response",
+        "dir_status": 0,
+        "dir_error": "Remote end closed connection without response"
+      },
+      "cas_http_service": {
+        "accepted": true
+      }
+    },
+    "pii": {
+      "path": "/",
+      "id_cards": [],
+      "phones": [],
+      "addr": [],
+      "len": 2353
+    }
+  }
+}

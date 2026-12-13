@@ -1,0 +1,6 @@
+{"kind":"frame","seq":1,"cards":[4,4,4,4,4,4,4],"text":"4 4 4 4 4 4 4","confidence":0.041,"margin":0.09,"empty":false,"uncertain":true,"slots":7,"img_bytes_saved":0,"note":"低置信度","play":[15,15,15,8,4,8],"play_empty":false,"play_conf":0.116,"ts":1796659004.631}
+{"kind":"frame","seq":2,"cards":[4,4,4,4,4,4,4],"text":"4 4 4 4 4 4 4","confidence":0.041,"margin":0.09,"empty":false,"uncertain":true,"slots":7,"img_bytes_saved":0,"note":"低置信度","play":[15,15,15,8,4,8],"play_empty":false,"play_conf":0.116,"ts":1796659004.923}
+{"kind":"frame","seq":3,"cards":[4,4,4,4,4,4,4],"text":"4 4 4 4 4 4 4","confidence":0.041,"margin":0.09,"empty":false,"uncertain":true,"slots":7,"img_bytes_saved":0,"note":"低置信度","play":[4,12,12,9],"play_empty":false,"play_conf":0.09,"ts":1796659005.203}
+{"kind":"frame","seq":4,"cards":[4,4,4,4,4,4,4],"text":"4 4 4 4 4 4 4","confidence":0.041,"margin":0.09,"empty":false,"uncertain":true,"slots":7,"img_bytes_saved":0,"note":"低置信度","play":[4,12,12,9],"play_empty":false,"play_conf":0.09,"ts":1796659005.495}
+{"kind":"frame","seq":5,"cards":[4,4,4,4,4,4,4],"text":"4 4 4 4 4 4 4","confidence":0.041,"margin":0.09,"empty":false,"uncertain":true,"slots":7,"img_bytes_saved":0,"note":"低置信度","play":[15,15,15,8,4,8],"play_empty":false,"play_conf":0.115,"ts":1796659005.77}
+{"kind":"session_end","frames":5,"img_bytes_written":0,"ts":1796659005.772}

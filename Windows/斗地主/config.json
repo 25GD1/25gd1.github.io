@@ -1,0 +1,173 @@
+{
+  "adb": {
+    "path": "E:\\软件\\leidian\\LDPlayer9\\adb.exe",
+    "serial": null,
+    "stream": true
+  },
+  "boxes": {
+    "hand": [
+      101,
+      656,
+      1808,
+      336
+    ],
+    "play": [
+      536,
+      258,
+      960,
+      405
+    ],
+    "play_left": [
+      508,
+      259,
+      760,
+      186
+    ],
+    "play_right": [
+      661,
+      263,
+      734,
+      182
+    ],
+    "bottom": [
+      1336,
+      14,
+      142,
+      81
+    ],
+    "btn_play": [
+      1233,
+      547,
+      179,
+      86
+    ],
+    "btn_pass": [
+      961,
+      552,
+      172,
+      73
+    ],
+    "btn_ready": [
+      1038,
+      933,
+      251,
+      83
+    ],
+    "seat_left": [
+      536,
+      450,
+      51,
+      70
+    ],
+    "seat_right": [
+      1334,
+      452,
+      52,
+      67
+    ],
+    "btn_bid": [
+      629,
+      557,
+      191,
+      79
+    ],
+    "btn_bid_no": [
+      1127,
+      556,
+      146,
+      72
+    ],
+    "btn_double": [
+      436,
+      562,
+      175,
+      78
+    ],
+    "btn_super_double": [
+      693,
+      541,
+      376,
+      119
+    ],
+    "btn_no_double": [
+      1303,
+      558,
+      185,
+      80
+    ],
+    "btn_pass2": [
+      967,
+      547,
+      162,
+      81
+    ],
+    "jipaiqi": [
+      423,
+      9,
+      884,
+      97
+    ],
+    "btn_hint": [
+      956,
+      555,
+      174,
+      77
+    ]
+  },
+  "recognizer": {
+    "hand_overlap": 0.0,
+    "hand_step": null,
+    "play_step": null,
+    "min_card_w": 10,
+    "empty_std": 9.0,
+    "corner": null,
+    "hand_count": null
+  },
+  "executor": {
+    "dry_run": false,
+    "tap_jitter": 2,
+    "select_gap_ms": [
+      90,
+      190
+    ],
+    "before_play_ms": [
+      160,
+      320
+    ],
+    "after_play_ms": [
+      220,
+      420
+    ],
+    "confirm_deadline_s": 12.0
+  },
+  "stealth": {
+    "enabled": true,
+    "poll_interval_s": [
+      0.45,
+      0.95
+    ],
+    "reaction_s": [
+      0.55,
+      1.7
+    ]
+  },
+  "seat_order": [
+    0,
+    1,
+    2
+  ],
+  "templates": "templates/cards.npz",
+  "logs": "logs",
+  "log_max_mb": 24,
+  "ask_timeout_s": 3.0,
+  "ready_points": [
+    [
+      1189,
+      594
+    ],
+    [
+      1163,
+      974
+    ]
+  ]
+}

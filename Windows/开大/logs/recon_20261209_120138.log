@@ -1,0 +1,79 @@
+﻿[12:01:38] 开大侦察脚本 v1.4 启动
+[12:01:38] 模式: 被动 | 目标: www.fjou.cn,www.fjrtvu.cn,bank.fjou.cn,sso.fjrtvu.cn | 端口: [443, 80] | 固定IP: - | 代理: -
+[12:01:38] === M1 资产解析 ===
+[12:01:38]   www.fjou.cn                -> 112.51.26.27 
+[12:01:38]   www.fjrtvu.cn              -> 112.51.26.27 
+[12:01:38]   bank.fjou.cn               -> 112.51.26.27 
+[12:01:38]   sso.fjrtvu.cn              -> 112.51.26.27 
+[12:01:38] === M19 被动模式（公开数据源，不接触目标服务器） ===
+[12:01:38]   处理 fjou.cn
+[12:01:40]     crt.sh 状态 502 
+[12:01:40]     certspotter 状态 0
+[12:01:43]     rapiddns 新增 4 条
+[12:02:26]     [+] dnsserver.fjou.cn
+[12:02:26]     [+] fjou.cn
+[12:02:26]     [+] qxym.fjou.cn
+[12:02:26]     [+] www.fjou.cn
+[12:02:26] [信息] 被动收集到 4 个 fjou.cn 子域 | fjou.cn
+[12:02:26]   处理 fjrtvu.cn
+[12:03:51]     crt.sh 状态 0 TimeoutError: The read operation timed out
+[12:03:52]     certspotter 状态 0
+[12:03:53]     rapiddns 新增 54 条
+[12:04:36]     [+] 95zpz.fjrtvu.cn
+[12:04:36]     [+] admin.sm.fjrtvu.cn
+[12:04:36]     [+] bwcx.fjrtvu.cn
+[12:04:36]     [+] canvas.fjrtvu.cn
+[12:04:36]     [+] cgj.fjrtvu.cn
+[12:04:36]     [+] cs.fjrtvu.cn
+[12:04:36]     [+] ctlk.fjrtvu.cn
+[12:04:36]     [+] df.fjrtvu.cn
+[12:04:36]     [+] dns2.fjrtvu.cn
+[12:04:36]     [+] dns3.fjrtvu.cn
+[12:04:36]     [+] dns5.fjrtvu.cn
+[12:04:36]     [+] dtlk.fjrtvu.cn
+[12:04:36]     [+] fire.fjrtvu.cn
+[12:04:36]     [+] fzlk.fjrtvu.cn
+[12:04:36]     [+] jczx.fjrtvu.cn
+[12:04:36]     [+] jsc.fjrtvu.cn
+[12:04:36]     [+] jw.fjrtvu.cn
+[12:04:36]     [+] kvgw.fjrtvu.cn
+[12:04:36]     [+] lib.fjrtvu.cn
+[12:04:36]     [+] lk-circle.fjrtvu.cn
+[12:04:36]     [+] lk.fjrtvu.cn
+[12:04:36]     [+] lylk.fjrtvu.cn
+[12:04:36]     [+] mail.fjrtvu.cn
+[12:04:36]     [+] nalk.fjrtvu.cn
+[12:04:36]     [+] ndlk.fjrtvu.cn
+[12:04:36]     [+] njlk.fjrtvu.cn
+[12:04:36]     [+] nplk.fjrtvu.cn
+[12:04:36]     [+] oa.fjrtvu.cn
+[12:04:36]     [+] online.fjrtvu.cn
+[12:04:36]     [+] outdns.fjrtvu.cn
+[12:04:36]     [+] ptlk.fjrtvu.cn
+[12:04:36]     [+] qzlk.fjrtvu.cn
+[12:04:36]     [+] shlk.fjrtvu.cn
+[12:04:36]     [+] smlk.fjrtvu.cn
+[12:04:36]     [+] sso.fjrtvu.cn
+[12:04:36]     [+] study.fjrtvu.cn
+[12:04:36]     [+] swlk.fjrtvu.cn
+[12:04:36]     [+] sxlk.fjrtvu.cn
+[12:04:36]     [+] syzx.fjrtvu.cn
+[12:04:36]     [+] vmeeting.fjrtvu.cn
+[12:04:36]     [+] vschool.fjrtvu.cn
+[12:04:36]     [+] wplk.fjrtvu.cn
+[12:04:36]     [+] www.fjrtvu.cn
+[12:04:36]     [+] xk.fjrtvu.cn
+[12:04:36]     [+] xmlk.fjrtvu.cn
+[12:04:36]     [+] xq40.fjrtvu.cn
+[12:04:36]     [+] xsz.fjrtvu.cn
+[12:04:36]     [+] xxzyq.fjrtvu.cn
+[12:04:36]     [+] xy.fjrtvu.cn
+[12:04:36]     [+] yalk.fjrtvu.cn
+[12:04:36]     [+] zb.fjrtvu.cn
+[12:04:36]     [+] zgm.fjrtvu.cn
+[12:04:36]     [+] zjpx.fjrtvu.cn
+[12:04:36]     [+] zzlk.fjrtvu.cn
+[12:04:36] [信息] 被动收集到 54 个 fjrtvu.cn 子域 | fjrtvu.cn
+[12:04:36] 完成：请求 3，失败 8，重试 3
+[12:04:36] JSON: C:\Users\21305\Desktop\开大\reports\recon_20261209_120436.json
+[12:04:36] MD  : C:\Users\21305\Desktop\开大\reports\recon_20261209_120436.md

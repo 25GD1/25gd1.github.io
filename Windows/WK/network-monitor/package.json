@@ -1,0 +1,19 @@
+{
+  "name": "network-monitor",
+  "version": "2.0.0",
+  "private": true,
+  "description": "宿舍网络监控组件簇（合一版）：监控大屏 / 流量分布 / 后台管理 / 联通线路 / QoS 限速 / 用网时段 / 屏幕定时",
+  "main": "hub.js",
+  "scripts": {
+    "start": "node hub.js",
+    "stop": "node hub.js --stop"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^5.3.0",
+    "node-cron": "^4.6.0",
+    "ping": "^1.0.0",
+    "ws": "^8.22.2",
+    "xlsx": "^0.18.5"
+  }
+}

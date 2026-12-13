@@ -1,0 +1,6 @@
+﻿[13:56:18]   [中危] 会话固定：登录前后 Session 未更换 <- authserver.fjou.edu.cn
+[13:56:18]   登录成功（状态 200）
+[13:56:18]   [中危] 会话 Cookie 缺安全属性（HttpOnly/Secure/SameSite） <- authserver.fjou.edu.cn
+[13:56:19]   [中危] 登录表单缺 CSRF token <- /authserver/login?type=userNameLogin
+[13:56:24]   页面没找到带数字 id 的链接，跳过 IDOR
+[15:48:11]   未提供 --student-id 与 --idor-path，跳过枚举检查

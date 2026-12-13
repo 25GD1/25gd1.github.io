@@ -1,0 +1,10 @@
+{
+  "status": "done",
+  "date": "2026-12-13",
+  "startedAt": "2026-12-13T02:35:39.674Z",
+  "balance": 247,
+  "minBalance": 250,
+  "ok": false,
+  "message": "魔粒不足：247 < 250",
+  "updatedAt": "2026-12-13T02:35:40.194Z"
+}

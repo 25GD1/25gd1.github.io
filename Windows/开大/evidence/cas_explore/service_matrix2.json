@@ -1,0 +1,128 @@
+[
+  {
+    "service": "http://i.fjou.edu.cn/index.html",
+    "status": 200,
+    "len": 18334,
+    "accepted": true
+  },
+  {
+    "service": "https://i.fjou.edu.cn/index.html",
+    "status": 200,
+    "len": 18335,
+    "accepted": true
+  },
+  {
+    "service": "https://xs.fjou.edu.cn/",
+    "status": 200,
+    "len": 5647,
+    "accepted": false
+  },
+  {
+    "service": "http://xs.fjou.edu.cn/",
+    "status": 200,
+    "len": 5647,
+    "accepted": false
+  },
+  {
+    "service": "https://jwc.fjou.edu.cn/",
+    "status": 200,
+    "len": 5647,
+    "accepted": false
+  },
+  {
+    "service": "https://jw.fjrtvu.cn/",
+    "status": 200,
+    "len": 5647,
+    "accepted": false
+  },
+  {
+    "service": "https://study.fjrtvu.cn/",
+    "status": 200,
+    "len": 5647,
+    "accepted": false
+  },
+  {
+    "service": "https://canvas.fjrtvu.cn/",
+    "status": 200,
+    "len": 5647,
+    "accepted": false
+  },
+  {
+    "service": "https://xk.fjrtvu.cn/",
+    "status": 200,
+    "len": 5647,
+    "accepted": false
+  },
+  {
+    "service": "https://xsz.fjrtvu.cn/",
+    "status": 200,
+    "len": 5647,
+    "accepted": false
+  },
+  {
+    "service": "https://112.51.26.48/",
+    "status": 200,
+    "len": 5647,
+    "accepted": false
+  },
+  {
+    "service": "https://112.51.26.27/",
+    "status": 200,
+    "len": 5647,
+    "accepted": false
+  },
+  {
+    "service": "http://112.51.26.48/",
+    "status": 200,
+    "len": 5647,
+    "accepted": false
+  },
+  {
+    "service": "http://112.51.26.27/",
+    "status": 200,
+    "len": 5647,
+    "accepted": false
+  },
+  {
+    "service": "http://127.0.0.1/",
+    "status": 200,
+    "len": 18320,
+    "accepted": true
+  },
+  {
+    "service": "https://localhost/",
+    "status": 200,
+    "len": 5647,
+    "accepted": false
+  },
+  {
+    "service": "http://localhost/",
+    "status": 200,
+    "len": 5647,
+    "accepted": false
+  },
+  {
+    "service": "https://127.0.0.1/authserver/login",
+    "status": 200,
+    "len": 18338,
+    "accepted": true
+  },
+  {
+    "service": "https://i.fjou.edu.cn:443/",
+    "status": 200,
+    "len": 18329,
+    "accepted": true
+  },
+  {
+    "service": "https://i.fjou.edu.cn./",
+    "status": 200,
+    "len": 5647,
+    "accepted": false
+  },
+  {
+    "service": "https://I.FJOU.EDU.CN/",
+    "status": 200,
+    "len": 18325,
+    "accepted": true
+  }
+]

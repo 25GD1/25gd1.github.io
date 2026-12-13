@@ -1,0 +1,135 @@
+[
+  {
+    "id": "mw8x90oznfv9",
+    "name": "中午限速",
+    "global": true,
+    "devices": [],
+    "down": 10240,
+    "up": 2048,
+    "startTime": "12:00",
+    "endTime": "14:05",
+    "weekdays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": true,
+    "createdAt": "2026-11-09T07:10:22.403Z"
+  },
+  {
+    "id": "mw8xa09t1yvt",
+    "name": "中午高限速",
+    "global": false,
+    "devices": [
+      {
+        "mac": "98:e7:43:30:e6:f8",
+        "hostname": "me的电脑"
+      },
+      {
+        "mac": "24:75:b3:74:02:07",
+        "hostname": "巴巴博一"
+      }
+    ],
+    "down": 10240,
+    "up": 2048,
+    "startTime": "12:00",
+    "endTime": "14:05",
+    "weekdays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": false,
+    "createdAt": "2026-11-09T07:11:08.513Z"
+  },
+  {
+    "id": "mw8xbw3dj071",
+    "name": "夜间限速",
+    "global": true,
+    "devices": [],
+    "down": 11264,
+    "up": 2048,
+    "startTime": "21:02",
+    "endTime": "23:00",
+    "weekdays": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "enabled": false,
+    "createdAt": "2026-11-09T07:12:36.409Z"
+  },
+  {
+    "id": "mw8xcgblsdhn",
+    "name": "夜间高限速",
+    "global": false,
+    "devices": [
+      {
+        "mac": "98:e7:43:30:e6:f8",
+        "hostname": "me的电脑"
+      },
+      {
+        "mac": "24:75:b3:74:02:07",
+        "hostname": "巴巴博一"
+      }
+    ],
+    "down": 10240,
+    "up": 2048,
+    "startTime": "21:00",
+    "endTime": "23:00",
+    "weekdays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "enabled": false,
+    "createdAt": "2026-11-09T07:13:02.625Z"
+  },
+  {
+    "id": "mw8xezbc0oad",
+    "name": "周末全局",
+    "global": true,
+    "devices": [],
+    "down": 10240,
+    "up": 2048,
+    "startTime": "12:00",
+    "endTime": "23:00",
+    "weekdays": [
+      6,
+      7
+    ],
+    "enabled": false,
+    "createdAt": "2026-11-09T07:15:00.552Z"
+  },
+  {
+    "id": "mw8xg54avfay",
+    "name": "t",
+    "global": true,
+    "devices": [],
+    "down": 11264,
+    "up": 2048,
+    "startTime": "12:00",
+    "endTime": "19:20",
+    "weekdays": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "enabled": false,
+    "createdAt": "2026-11-09T07:15:54.730Z"
+  }
+]

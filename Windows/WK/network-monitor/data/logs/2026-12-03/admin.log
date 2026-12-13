@@ -1,0 +1,1261 @@
+[15:54:11] ── hub 启动服务 ──
+[15:54:11] ════════════ [套餐文件] ════════════
+[15:54:11]   文件: C:\Users\21305\Desktop\WK\network-monitor\data\套餐数据.xlsx
+[15:54:11]   加载套餐: 6 条
+[15:54:11]     me: 2099-12-31 23:59 → ✅ 有效
+[15:54:11]     周文博: 2027-01-01 23:00 → ✅ 有效
+[15:54:11]     尹可豪: 2026-12-18 23:00 → ✅ 有效
+[15:54:11]     郑煜涵: 2027-01-01 23:00 → ✅ 有效
+[15:54:11]     李远晖: 2026-12-02 23:00 → ❌ 已过期
+[15:54:11]     赖光霖: 2026-12-31 23:00 → ✅ 有效
+[15:54:11] ════════════════════════════════════
+[15:54:11] [Plan] 已监听文件变化
+[15:54:11] [History] 已加载 13 台历史设备
+[15:54:11] ════════════════════════════════════════════
+[15:54:11]   后台管理: http://localhost:3002
+[15:54:11]   设备历史: C:\Users\21305\Desktop\WK\network-monitor\data\device-history.json
+[15:54:11]   套餐监听: 实时
+[15:54:11]   自动检查: 每 1 秒
+[15:54:11]   自动恢复: 已开启（默认）
+[15:54:11]   敏感操作密码: 已启用（删除 / 断开连接 / 切换自动恢复）
+[15:54:11] ════════════════════════════════════════════
+[15:54:17] [hub] 桥接已接入 后台管理
+[15:54:17] [Bridge] 已连接
+[15:54:17] [hub] 桥接已接入 后台管理
+[15:54:17] [Bridge] 已连接
+[15:54:18] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:54:18] [Enforce] 执行 1 个任务
+[15:54:18] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[15:54:19] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:54:19] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:54:19] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:54:32] [Plan] 重新加载 (定时轮询): 6 条
+[15:54:49] [Enforce] 执行 1 个任务
+[15:54:49] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[15:54:50] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:54:50] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:54:51] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:54:52] [Plan] 重新加载 (定时轮询): 6 条
+[15:54:53] [Enforce] 执行 1 个任务
+[15:54:53] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[15:54:54] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:54:54] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:54:56] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:55:12] [Plan] 重新加载 (定时轮询): 6 条
+[15:55:25] [Enforce] 执行 1 个任务
+[15:55:25] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[15:55:25] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:55:25] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:55:27] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:55:29] [Enforce] 执行 1 个任务
+[15:55:29] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[15:55:29] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:55:29] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:55:32] [Plan] 重新加载 (定时轮询): 6 条
+[15:55:32] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:55:52] [Plan] 重新加载 (定时轮询): 6 条
+[15:55:59] [Enforce] 执行 1 个任务
+[15:55:59] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[15:55:59] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:56:00] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:56:01] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:56:03] [Enforce] 执行 1 个任务
+[15:56:03] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[15:56:03] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:56:04] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:56:06] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:56:12] [Plan] 重新加载 (定时轮询): 6 条
+[15:56:32] [Plan] 重新加载 (定时轮询): 6 条
+[15:56:33] [Enforce] 执行 1 个任务
+[15:56:33] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[15:56:34] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:56:34] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:56:35] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:56:37] [Enforce] 执行 1 个任务
+[15:56:37] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[15:56:38] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:56:38] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:56:40] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:56:52] [Plan] 重新加载 (定时轮询): 6 条
+[15:57:08] [Enforce] 执行 1 个任务
+[15:57:08] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[15:57:08] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:57:08] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:57:12] [Plan] 重新加载 (定时轮询): 6 条
+[15:57:12] [Enforce] 执行 1 个任务
+[15:57:12] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[15:57:12] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:57:12] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:57:12] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:57:15] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:57:32] [Plan] 重新加载 (定时轮询): 6 条
+[15:57:43] [Enforce] 执行 1 个任务
+[15:57:43] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[15:57:43] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:57:43] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:57:45] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:57:47] [Enforce] 执行 1 个任务
+[15:57:47] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[15:57:47] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:57:48] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:57:50] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:57:52] [Plan] 重新加载 (定时轮询): 6 条
+[15:58:12] [Plan] 重新加载 (定时轮询): 6 条
+[15:58:17] [Enforce] 执行 1 个任务
+[15:58:17] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[15:58:17] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:58:18] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:58:21] [Enforce] 执行 1 个任务
+[15:58:21] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[15:58:21] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:58:21] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:58:22] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:58:24] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:58:32] [Plan] 重新加载 (定时轮询): 6 条
+[15:58:52] [Plan] 重新加载 (定时轮询): 6 条
+[15:58:52] [Enforce] 执行 1 个任务
+[15:58:52] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[15:58:52] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:58:52] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:58:55] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:58:55] [Enforce] 执行 1 个任务
+[15:58:55] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[15:58:56] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:58:56] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:58:58] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:59:12] [Plan] 重新加载 (定时轮询): 6 条
+[15:59:26] [Enforce] 执行 1 个任务
+[15:59:26] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[15:59:26] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:59:26] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[15:59:29] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:59:30] [Enforce] 执行 1 个任务
+[15:59:30] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[15:59:30] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:59:30] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[15:59:32] [Plan] 重新加载 (定时轮询): 6 条
+[15:59:33] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[15:59:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:00:01] [Enforce] 执行 1 个任务
+[16:00:01] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:00:01] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:00:01] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:00:03] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:00:05] [Enforce] 执行 1 个任务
+[16:00:05] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:00:05] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:00:05] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:00:08] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:00:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:00:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:00:36] [Enforce] 执行 1 个任务
+[16:00:36] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:00:37] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:00:37] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:00:37] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:00:40] [Enforce] 执行 1 个任务
+[16:00:40] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:00:41] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:00:41] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:00:43] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:00:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:01:12] [Enforce] 执行 1 个任务
+[16:01:12] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:01:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:01:12] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:01:12] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:01:14] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:01:16] [Enforce] 执行 1 个任务
+[16:01:16] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:01:16] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:01:16] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:01:19] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:01:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:01:47] [Enforce] 执行 1 个任务
+[16:01:47] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:01:47] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:01:47] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:01:49] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:01:51] [Enforce] 执行 1 个任务
+[16:01:51] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:01:51] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:01:51] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:01:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:01:54] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:02:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:02:22] [Enforce] 执行 1 个任务
+[16:02:22] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:02:23] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:02:23] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:02:23] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:02:26] [Enforce] 执行 1 个任务
+[16:02:26] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:02:27] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:02:27] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:02:29] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:02:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:02:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:02:58] [Enforce] 执行 1 个任务
+[16:02:58] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:02:58] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:02:58] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:02:59] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:03:02] [Enforce] 执行 1 个任务
+[16:03:02] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:03:02] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:03:02] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:03:05] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:03:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:03:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:03:33] [Enforce] 执行 1 个任务
+[16:03:33] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:03:33] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:03:33] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:03:35] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:03:37] [Enforce] 执行 1 个任务
+[16:03:37] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:03:37] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:03:37] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:03:40] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:03:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:04:08] [Enforce] 执行 1 个任务
+[16:04:08] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:04:09] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:04:09] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:04:10] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:04:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:04:12] [Enforce] 执行 1 个任务
+[16:04:12] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:04:13] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:04:13] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:04:15] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:04:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:04:44] [Enforce] 执行 1 个任务
+[16:04:44] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:04:44] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:04:44] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:04:45] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:04:48] [Enforce] 执行 1 个任务
+[16:04:48] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:04:48] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:04:48] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:04:51] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:04:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:05:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:05:19] [Enforce] 执行 1 个任务
+[16:05:19] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:05:19] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:05:20] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:05:20] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:05:23] [Enforce] 执行 1 个任务
+[16:05:23] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:05:23] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:05:24] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:05:26] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:05:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:05:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:05:54] [Enforce] 执行 1 个任务
+[16:05:54] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:05:55] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:05:55] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:05:55] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:05:58] [Enforce] 执行 1 个任务
+[16:05:58] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:05:59] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:05:59] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:06:01] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:06:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:06:30] [Enforce] 执行 1 个任务
+[16:06:30] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:06:30] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:06:30] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:06:31] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:06:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:06:34] [Enforce] 执行 1 个任务
+[16:06:34] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:06:34] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:06:34] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:06:37] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:06:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:07:05] [Enforce] 执行 1 个任务
+[16:07:05] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:07:05] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:07:06] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:07:06] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:07:09] [Enforce] 执行 1 个任务
+[16:07:09] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:07:10] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:07:10] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:07:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:07:12] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:07:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:07:40] [Enforce] 执行 1 个任务
+[16:07:40] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:07:41] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:07:41] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:07:42] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:07:44] [Enforce] 执行 1 个任务
+[16:07:44] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:07:45] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:07:45] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:07:46] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:07:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:08:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:08:16] [Enforce] 执行 1 个任务
+[16:08:16] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:08:16] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:08:16] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:08:17] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:08:20] [Enforce] 执行 1 个任务
+[16:08:20] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:08:20] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:08:20] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:08:23] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:08:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:08:51] [Enforce] 执行 1 个任务
+[16:08:51] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:08:51] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:08:52] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:08:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:08:52] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:08:55] [Enforce] 执行 1 个任务
+[16:08:55] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:08:55] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:08:56] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:08:56] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:09:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:09:26] [Enforce] 执行 1 个任务
+[16:09:26] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:09:27] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:09:27] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:09:28] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:09:30] [Enforce] 执行 1 个任务
+[16:09:30] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:09:31] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:09:31] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:09:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:09:34] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:09:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:10:02] [Enforce] 执行 1 个任务
+[16:10:02] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:10:02] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:10:02] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:10:04] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:10:06] [Enforce] 执行 1 个任务
+[16:10:06] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:10:06] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:10:06] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:10:09] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:10:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:10:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:10:37] [Enforce] 执行 1 个任务
+[16:10:37] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:10:38] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:10:38] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:10:38] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:10:41] [Enforce] 执行 1 个任务
+[16:10:41] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:10:42] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:10:42] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:10:44] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:10:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:11:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:11:12] [Enforce] 执行 1 个任务
+[16:11:12] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:11:12] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:11:12] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:11:14] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:11:15] [Enforce] 执行 1 个任务
+[16:11:15] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:11:16] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:11:16] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:11:18] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:11:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:11:47] [Enforce] 执行 1 个任务
+[16:11:47] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:11:47] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:11:47] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:11:48] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:11:51] [Enforce] 执行 1 个任务
+[16:11:51] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:11:51] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:11:51] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:11:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:11:54] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:12:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:12:22] [Enforce] 执行 1 个任务
+[16:12:22] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:12:22] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:12:22] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:12:23] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:12:26] [Enforce] 执行 1 个任务
+[16:12:26] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:12:26] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:12:27] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:12:29] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:12:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:12:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:12:57] [Enforce] 执行 1 个任务
+[16:12:57] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:12:58] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:12:58] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:12:59] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:13:01] [Enforce] 执行 1 个任务
+[16:13:01] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:13:02] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:13:02] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:13:02] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:13:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:13:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:13:32] [Enforce] 执行 1 个任务
+[16:13:32] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:13:32] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:13:32] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:13:34] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:13:36] [Enforce] 执行 1 个任务
+[16:13:36] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:13:37] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:13:37] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:13:39] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:13:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:14:08] [Enforce] 执行 1 个任务
+[16:14:08] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:14:08] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:14:08] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:14:09] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:14:12] [Enforce] 执行 1 个任务
+[16:14:12] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:14:12] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:14:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:14:12] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:14:15] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:14:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:14:44] [Enforce] 执行 1 个任务
+[16:14:44] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:14:44] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:14:44] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:14:45] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:14:48] [Enforce] 执行 1 个任务
+[16:14:48] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:14:48] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:14:48] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:14:51] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:14:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:15:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:15:18] [Enforce] 执行 1 个任务
+[16:15:18] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:15:18] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:15:19] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:15:20] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:15:22] [Enforce] 执行 1 个任务
+[16:15:22] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:15:22] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:15:23] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:15:23] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:15:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:15:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:15:52] [Enforce] 执行 1 个任务
+[16:15:52] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:15:52] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:15:52] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:15:54] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:15:56] [Enforce] 执行 1 个任务
+[16:15:56] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:15:56] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:15:56] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:15:56] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:16:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:16:26] [Enforce] 执行 1 个任务
+[16:16:26] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:16:26] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:16:26] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:16:27] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:16:30] [Enforce] 执行 1 个任务
+[16:16:30] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:16:30] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:16:30] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:16:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:16:33] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:16:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:17:02] [Enforce] 执行 1 个任务
+[16:17:02] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:17:02] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:17:02] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:17:03] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:17:06] [Enforce] 执行 1 个任务
+[16:17:06] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:17:06] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:17:07] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:17:07] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:17:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:17:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:17:36] [Enforce] 执行 1 个任务
+[16:17:36] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:17:37] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:17:37] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:17:38] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:17:40] [Enforce] 执行 1 个任务
+[16:17:40] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:17:41] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:17:41] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:17:43] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:17:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:18:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:18:12] [Enforce] 执行 1 个任务
+[16:18:12] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:18:12] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:18:12] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:18:13] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:18:16] [Enforce] 执行 1 个任务
+[16:18:16] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:18:16] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:18:16] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:18:17] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:18:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:18:46] [Enforce] 执行 1 个任务
+[16:18:46] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:18:46] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:18:47] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:18:47] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:18:50] [Enforce] 执行 1 个任务
+[16:18:50] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:18:50] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:18:51] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:18:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:18:53] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:19:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:19:22] [Enforce] 执行 1 个任务
+[16:19:22] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:19:23] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:19:23] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:19:24] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:19:26] [Enforce] 执行 1 个任务
+[16:19:26] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:19:27] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:19:27] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:19:29] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:19:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:19:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:19:57] [Enforce] 执行 1 个任务
+[16:19:57] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:19:57] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:19:57] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:19:58] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:20:01] [Enforce] 执行 1 个任务
+[16:20:01] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:20:01] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:20:01] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:20:02] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:20:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:20:31] [Enforce] 执行 1 个任务
+[16:20:31] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:20:31] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:20:31] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:20:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:20:32] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:20:35] [Enforce] 执行 1 个任务
+[16:20:35] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:20:35] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:20:36] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:20:38] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:20:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:21:07] [Enforce] 执行 1 个任务
+[16:21:07] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:21:08] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:21:08] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:21:09] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:21:11] [Enforce] 执行 1 个任务
+[16:21:11] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:21:12] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:21:12] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:21:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:21:14] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:21:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:21:46] [Enforce] 执行 1 个任务
+[16:21:46] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:21:46] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:21:46] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:21:48] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:21:50] [Enforce] 执行 1 个任务
+[16:21:50] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:21:50] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:21:50] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:21:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:21:53] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:22:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:22:24] [Enforce] 执行 1 个任务
+[16:22:24] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:22:24] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:22:25] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:22:26] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:22:28] [Enforce] 执行 1 个任务
+[16:22:28] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:22:28] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:22:29] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:22:31] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:22:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:22:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:23:02] [Enforce] 执行 1 个任务
+[16:23:02] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:23:03] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:23:03] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:23:04] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:23:06] [Enforce] 执行 1 个任务
+[16:23:06] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:23:07] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:23:07] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:23:09] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:23:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:23:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:23:39] [Enforce] 执行 1 个任务
+[16:23:39] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:23:39] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:23:39] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:23:43] [Enforce] 执行 1 个任务
+[16:23:43] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:23:43] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:23:43] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:23:47] [Enforce] 执行 1 个任务
+[16:23:47] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:23:47] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:23:47] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:23:51] [Enforce] 执行 1 个任务
+[16:23:51] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:23:51] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:23:51] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:23:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:23:53] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:23:54] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:24:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:24:25] [Enforce] 执行 1 个任务
+[16:24:25] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:24:25] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:24:25] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:24:27] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:24:29] [Enforce] 执行 1 个任务
+[16:24:29] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:24:29] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:24:30] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:24:30] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:24:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:24:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:24:54] [Restore] 密码通过，已转发 bridge（1 个 MAC）:  (10b1df709ff5)
+[16:24:54] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:24:54] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:24:55] [Enforce] 执行 1 个任务
+[16:24:55] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:24:55] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:24:56] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:24:59] [Enforce] 执行 1 个任务
+[16:24:59] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:25:00] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:25:00] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:25:01] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:25:03] [Enforce] 执行 1 个任务
+[16:25:03] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:25:04] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:25:04] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:25:04] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:25:12] [Plan] 重新加载 (定时轮询): 6 条
+[16:25:32] [Plan] 重新加载 (定时轮询): 6 条
+[16:25:34] [Enforce] 执行 1 个任务
+[16:25:34] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:25:34] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:25:34] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:25:35] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:25:38] [Enforce] 执行 1 个任务
+[16:25:38] [Enforce] 断开连接 李远晖电脑 (李远晖) 套餐已过期
+[16:25:38] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:25:38] [Bridge] add_to_blacklist 成功 10:b1:df:70:9f:f5
+[16:25:41] [Report] 7 台: 021b3d3107a0=赖光霖平板|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:25:52] [Plan] 重新加载 (定时轮询): 6 条
+[16:26:07] [Plan] 重新加载 (文件变化): 5 条
+[16:26:07] [Enforce] 执行 1 个任务
+[16:26:07] [Enforce] 恢复连接 赖光霖手机 (赖光霖) 套餐有效
+[16:26:08] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:26:08] [Bridge] remove_from_blacklist 成功 10:b1:df:70:9f:f5
+[16:26:09] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[16:26:09] [Plan] 重新加载 (文件变化(mtime)): 5 条
+[16:26:10] [Plan] 重新加载 (文件变化): 5 条
+[16:26:11] [Plan] 重新加载 (文件变化(mtime)): 5 条
+[16:26:12] [Plan] 重新加载 (定时轮询): 5 条
+[16:26:16] [Plan] 重新加载 (手动): 5 条
+[16:26:32] [Plan] 重新加载 (定时轮询): 5 条
+[16:26:32] ── hub 停止服务 ──
+[16:26:45] ── hub 启动服务 ──
+[16:26:45] ════════════ [套餐文件] ════════════
+[16:26:45]   文件: C:\Users\21305\Desktop\WK\network-monitor\data\套餐数据.xlsx
+[16:26:45]   加载套餐: 5 条
+[16:26:45]     me: 2099-12-31 23:59 → ✅ 有效
+[16:26:45]     周文博: 2027-01-01 23:00 → ✅ 有效
+[16:26:45]     尹可豪: 2026-12-18 23:00 → ✅ 有效
+[16:26:45]     郑煜涵: 2027-01-01 23:00 → ✅ 有效
+[16:26:45]     赖光霖: 2026-12-31 23:00 → ✅ 有效
+[16:26:45] ════════════════════════════════════
+[16:26:45] [Plan] 已监听文件变化
+[16:26:45] [History] 已加载 13 台历史设备
+[16:26:45] ════════════════════════════════════════════
+[16:26:45]   后台管理: http://localhost:3002
+[16:26:45]   设备历史: C:\Users\21305\Desktop\WK\network-monitor\data\device-history.json
+[16:26:45]   套餐监听: 实时
+[16:26:45]   自动检查: 每 1 秒
+[16:26:45]   自动恢复: 已开启（默认）
+[16:26:45]   敏感操作密码: 已启用（删除 / 断开连接 / 切换自动恢复）
+[16:26:45] ════════════════════════════════════════════
+[16:26:51] [hub] 桥接已接入 后台管理
+[16:26:51] [Bridge] 已连接
+[16:26:51] [Report] 7 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|e49adc87ada3=郑煜涵
+[16:27:06] [Plan] 重新加载 (定时轮询): 5 条
+[16:27:26] [Plan] 重新加载 (定时轮询): 5 条
+[16:27:46] [Plan] 重新加载 (定时轮询): 5 条
+[16:28:04] [Report] 6 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机
+[16:28:06] [Plan] 重新加载 (定时轮询): 5 条
+[16:28:19] [Plan] 重新加载 (文件变化): 6 条
+[16:28:20] [Plan] 重新加载 (文件变化(mtime)): 6 条
+[16:28:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:28:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:29:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:29:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:29:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:30:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:30:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:30:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:31:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:31:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:31:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:32:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:32:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:32:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:33:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:33:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:33:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:34:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:34:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:34:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:35:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:35:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:35:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:36:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:36:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:36:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:37:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:37:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:37:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:38:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:38:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:38:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:39:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:39:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:39:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:40:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:40:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:40:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:41:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:41:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:41:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:42:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:42:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:42:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:43:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:43:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:43:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:44:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:44:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:44:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:45:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:45:21] [Report] 7 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|94e70b09a74f=周文博电脑
+[16:45:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:45:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:46:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:46:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:46:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:47:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:47:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:47:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:48:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:48:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:48:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:49:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:49:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:49:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:50:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:50:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:50:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:51:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:51:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:51:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:52:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:52:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:52:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:53:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:53:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:53:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:54:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:54:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:54:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:55:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:55:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:55:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:56:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:56:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:56:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:57:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:57:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:57:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:58:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:58:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:58:46] [Plan] 重新加载 (定时轮询): 6 条
+[16:59:06] [Plan] 重新加载 (定时轮询): 6 条
+[16:59:26] [Plan] 重新加载 (定时轮询): 6 条
+[16:59:46] [Plan] 重新加载 (定时轮询): 6 条
+[17:00:06] [Plan] 重新加载 (定时轮询): 6 条
+[17:00:26] [Plan] 重新加载 (定时轮询): 6 条
+[17:00:46] [Plan] 重新加载 (定时轮询): 6 条
+[17:01:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:01:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:01:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:02:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:02:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:02:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:03:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:03:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:03:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:03:50] [Report] 8 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|94e70b09a74f=周文博电脑|ac45ca47d015=尹可豪
+[17:04:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:04:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:04:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:05:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:05:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:05:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:06:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:06:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:06:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:07:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:07:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:07:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:08:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:08:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:08:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:09:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:09:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:09:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:10:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:10:20] [Report] 7 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|94e70b09a74f=周文博电脑|ac45ca47d015=尹可豪
+[17:10:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:10:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:11:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:11:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:11:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:12:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:12:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:12:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:13:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:13:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:13:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:14:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:14:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:14:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:15:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:15:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:15:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:16:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:16:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:16:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:17:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:17:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:17:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:18:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:18:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:18:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:19:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:19:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:19:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:20:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:20:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:20:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:21:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:21:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:21:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:22:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:22:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:22:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:23:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:23:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:23:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:24:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:24:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:24:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:25:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:25:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:25:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:26:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:26:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:26:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:27:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:27:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:27:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:28:05] [Report] 6 台: 021b3d3107a0=赖光霖平板|10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|ac45ca47d015=尹可豪
+[17:28:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:28:23] [Plan] 重新加载 (文件变化): 6 条
+[17:28:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:28:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:29:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:29:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:29:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:30:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:30:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:30:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:30:47] [Report] 5 台: 10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|ac45ca47d015=尹可豪
+[17:31:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:31:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:31:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:32:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:32:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:32:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:33:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:33:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:33:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:34:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:34:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:34:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:35:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:35:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:35:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:36:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:36:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:36:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:37:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:37:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:37:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:38:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:38:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:38:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:39:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:39:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:39:28] [Report] 6 台: 10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[17:39:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:40:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:40:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:40:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:41:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:41:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:41:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:42:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:42:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:42:47] [Plan] 重新加载 (定时轮询): 6 条
+[17:43:07] [Plan] 重新加载 (定时轮询): 6 条
+[17:43:27] [Plan] 重新加载 (定时轮询): 6 条
+[17:43:48] [Plan] 重新加载 (定时轮询): 6 条
+[17:44:08] [Plan] 重新加载 (定时轮询): 6 条
+[17:44:28] [Plan] 重新加载 (定时轮询): 6 条
+[17:44:48] [Plan] 重新加载 (定时轮询): 6 条
+[17:45:08] [Plan] 重新加载 (定时轮询): 6 条
+[17:45:13] [Report] 7 台: 10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[17:45:28] [Plan] 重新加载 (定时轮询): 6 条
+[17:45:48] [Plan] 重新加载 (定时轮询): 6 条
+[17:46:08] [Plan] 重新加载 (定时轮询): 6 条
+[17:46:28] [Plan] 重新加载 (定时轮询): 6 条
+[17:46:48] [Plan] 重新加载 (定时轮询): 6 条
+[17:47:08] [Plan] 重新加载 (定时轮询): 6 条
+[17:47:28] [Plan] 重新加载 (定时轮询): 6 条
+[17:47:48] [Plan] 重新加载 (定时轮询): 6 条
+[17:48:08] [Plan] 重新加载 (定时轮询): 6 条
+[17:48:28] [Plan] 重新加载 (定时轮询): 6 条
+[17:48:48] [Plan] 重新加载 (定时轮询): 6 条
+[17:49:08] [Plan] 重新加载 (定时轮询): 6 条
+[17:49:28] [Plan] 重新加载 (定时轮询): 6 条
+[17:49:48] [Plan] 重新加载 (定时轮询): 6 条
+[17:50:08] [Plan] 重新加载 (定时轮询): 6 条
+[17:50:28] [Plan] 重新加载 (定时轮询): 6 条
+[17:50:48] [Plan] 重新加载 (定时轮询): 6 条
+[17:51:08] [Plan] 重新加载 (定时轮询): 6 条
+[17:51:28] [Plan] 重新加载 (定时轮询): 6 条
+[17:51:48] [Plan] 重新加载 (定时轮询): 6 条
+[17:52:08] [Plan] 重新加载 (定时轮询): 6 条
+[17:52:28] [Plan] 重新加载 (定时轮询): 6 条
+[17:52:48] [Plan] 重新加载 (定时轮询): 6 条
+[17:53:08] [Plan] 重新加载 (定时轮询): 6 条
+[17:53:28] [Plan] 重新加载 (定时轮询): 6 条
+[17:53:48] [Plan] 重新加载 (定时轮询): 6 条
+[17:54:08] [Plan] 重新加载 (定时轮询): 6 条
+[17:54:28] [Plan] 重新加载 (定时轮询): 6 条
+[17:54:48] [Plan] 重新加载 (定时轮询): 6 条
+[17:55:08] [Plan] 重新加载 (定时轮询): 6 条
+[17:55:28] [Plan] 重新加载 (定时轮询): 6 条
+[17:55:48] [Plan] 重新加载 (定时轮询): 6 条
+[17:56:08] [Plan] 重新加载 (定时轮询): 6 条
+[17:56:28] [Plan] 重新加载 (定时轮询): 6 条
+[17:56:48] [Plan] 重新加载 (定时轮询): 6 条
+[17:57:08] [Plan] 重新加载 (定时轮询): 6 条
+[17:57:28] [Plan] 重新加载 (定时轮询): 6 条
+[17:57:48] [Plan] 重新加载 (定时轮询): 6 条
+[17:58:08] [Plan] 重新加载 (定时轮询): 6 条
+[17:58:28] [Plan] 重新加载 (定时轮询): 6 条
+[17:58:48] [Plan] 重新加载 (定时轮询): 6 条
+[17:59:08] [Plan] 重新加载 (定时轮询): 6 条
+[17:59:28] [Plan] 重新加载 (定时轮询): 6 条
+[17:59:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:00:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:00:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:00:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:01:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:01:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:01:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:02:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:02:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:02:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:03:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:03:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:03:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:04:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:04:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:04:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:05:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:05:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:05:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:06:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:06:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:06:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:07:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:07:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:07:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:08:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:08:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:08:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:09:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:09:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:09:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:10:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:10:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:10:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:11:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:11:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:11:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:12:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:12:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:12:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:13:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:13:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:13:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:14:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:14:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:14:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:15:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:15:13] [Report] 6 台: 10b1df709ff5=李远晖电脑|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[18:15:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:15:32] [Report] 7 台: 10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[18:15:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:16:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:16:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:16:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:17:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:17:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:17:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:18:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:18:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:18:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:19:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:19:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:19:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:20:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:20:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:20:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:21:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:21:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:21:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:22:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:22:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:22:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:23:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:23:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:23:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:24:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:24:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:24:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:25:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:25:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:25:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:26:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:26:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:26:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:27:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:27:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:27:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:28:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:28:23] [Plan] 重新加载 (文件变化): 6 条
+[18:28:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:28:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:29:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:29:28] [Plan] 重新加载 (定时轮询): 6 条
+[18:29:48] [Plan] 重新加载 (定时轮询): 6 条
+[18:30:08] [Plan] 重新加载 (定时轮询): 6 条
+[18:30:29] [Plan] 重新加载 (定时轮询): 6 条
+[18:30:49] [Plan] 重新加载 (定时轮询): 6 条
+[18:31:09] [Plan] 重新加载 (定时轮询): 6 条
+[18:31:29] [Plan] 重新加载 (定时轮询): 6 条
+[18:31:49] [Plan] 重新加载 (定时轮询): 6 条
+[18:32:09] [Plan] 重新加载 (定时轮询): 6 条
+[18:32:29] [Plan] 重新加载 (定时轮询): 6 条
+[18:32:49] [Plan] 重新加载 (定时轮询): 6 条
+[18:33:09] [Plan] 重新加载 (定时轮询): 6 条
+[18:33:29] [Plan] 重新加载 (定时轮询): 6 条
+[18:33:49] [Plan] 重新加载 (定时轮询): 6 条
+[18:34:09] [Plan] 重新加载 (定时轮询): 6 条
+[18:34:29] [Plan] 重新加载 (定时轮询): 6 条
+[18:34:49] [Plan] 重新加载 (定时轮询): 6 条
+[18:35:09] [Plan] 重新加载 (定时轮询): 6 条
+[18:35:29] [Plan] 重新加载 (定时轮询): 6 条
+[18:35:49] [Plan] 重新加载 (定时轮询): 6 条
+[18:36:09] [Plan] 重新加载 (定时轮询): 6 条
+[18:36:29] [Plan] 重新加载 (定时轮询): 6 条
+[18:36:49] [Plan] 重新加载 (定时轮询): 6 条
+[18:37:09] [Plan] 重新加载 (定时轮询): 6 条
+[18:37:29] [Plan] 重新加载 (定时轮询): 6 条
+[18:37:49] [Plan] 重新加载 (定时轮询): 6 条
+[18:38:09] [Plan] 重新加载 (定时轮询): 6 条
+[18:38:29] [Plan] 重新加载 (定时轮询): 6 条
+[18:38:49] [Plan] 重新加载 (定时轮询): 6 条
+[18:39:09] [Plan] 重新加载 (定时轮询): 6 条
+[18:39:29] [Plan] 重新加载 (定时轮询): 6 条
+[18:39:49] [Plan] 重新加载 (定时轮询): 6 条
+[18:40:09] [Plan] 重新加载 (定时轮询): 6 条
+[18:40:29] [Plan] 重新加载 (定时轮询): 6 条
+[18:40:49] [Plan] 重新加载 (定时轮询): 6 条
+[18:41:09] [Plan] 重新加载 (定时轮询): 6 条
+[18:41:29] [Plan] 重新加载 (定时轮询): 6 条
+[18:41:49] [Plan] 重新加载 (定时轮询): 6 条
+[18:42:09] [Plan] 重新加载 (定时轮询): 6 条
+[18:42:29] [Plan] 重新加载 (定时轮询): 6 条
+[21:22:21] [Plan] 重新加载 (定时轮询): 6 条
+[21:22:22] [hub] 桥接已接入 后台管理
+[21:22:22] [Bridge] 已连接
+[21:22:33] [hub] 桥接已接入 后台管理
+[21:22:33] [Bridge] 已连接
+[21:22:35] [hub] 桥接已接入 后台管理
+[21:22:35] [Bridge] 已连接
+[21:22:36] [Report] 8 台: 10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|94e70b09a74f=周文博电脑|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[21:22:41] [Plan] 重新加载 (定时轮询): 6 条
+[21:23:01] [Plan] 重新加载 (定时轮询): 6 条
+[21:23:06] [Plan] 重新加载 (文件变化): 6 条
+[21:23:21] [Plan] 重新加载 (定时轮询): 6 条
+[21:23:41] [Plan] 重新加载 (定时轮询): 6 条
+[21:24:01] [Plan] 重新加载 (定时轮询): 6 条
+[21:24:21] [Plan] 重新加载 (定时轮询): 6 条
+[21:24:41] [Plan] 重新加载 (定时轮询): 6 条
+[21:25:01] [Plan] 重新加载 (定时轮询): 6 条
+[21:25:21] [Plan] 重新加载 (定时轮询): 6 条
+[21:25:41] [Plan] 重新加载 (定时轮询): 6 条
+[21:26:01] [Plan] 重新加载 (定时轮询): 6 条
+[21:26:21] [Plan] 重新加载 (定时轮询): 6 条
+[21:26:41] [Plan] 重新加载 (定时轮询): 6 条
+[21:27:01] [Plan] 重新加载 (定时轮询): 6 条
+[21:27:21] [Plan] 重新加载 (定时轮询): 6 条
+[21:27:41] [Plan] 重新加载 (定时轮询): 6 条
+[21:28:01] [Plan] 重新加载 (定时轮询): 6 条
+[21:28:11] [Plan] 重新加载 (文件变化): 6 条
+[21:28:21] [Plan] 重新加载 (定时轮询): 6 条
+[21:28:35] [Plan] 重新加载 (文件变化): 6 条
+[21:28:41] [Plan] 重新加载 (定时轮询): 6 条
+[21:29:01] [Plan] 重新加载 (定时轮询): 6 条
+[21:29:21] [Plan] 重新加载 (定时轮询): 6 条
+[21:29:41] [Plan] 重新加载 (定时轮询): 6 条
+[21:30:01] [Plan] 重新加载 (定时轮询): 6 条
+[21:30:21] [Plan] 重新加载 (定时轮询): 6 条
+[21:30:41] [Plan] 重新加载 (定时轮询): 6 条
+[21:31:01] [Plan] 重新加载 (定时轮询): 6 条
+[21:31:21] [Plan] 重新加载 (定时轮询): 6 条
+[21:31:41] [Plan] 重新加载 (定时轮询): 6 条
+[21:32:01] [Plan] 重新加载 (定时轮询): 6 条
+[21:32:21] [Plan] 重新加载 (定时轮询): 6 条
+[21:32:41] [Plan] 重新加载 (定时轮询): 6 条
+[21:33:01] [Plan] 重新加载 (定时轮询): 6 条
+[21:33:21] [Plan] 重新加载 (定时轮询): 6 条
+[21:33:41] [Plan] 重新加载 (定时轮询): 6 条
+[21:34:01] [Plan] 重新加载 (定时轮询): 6 条
+[21:34:21] [Plan] 重新加载 (定时轮询): 6 条
+[21:34:41] [Plan] 重新加载 (定时轮询): 6 条
+[21:35:01] [Plan] 重新加载 (定时轮询): 6 条
+[21:35:21] [Plan] 重新加载 (定时轮询): 6 条
+[21:35:41] [Plan] 重新加载 (定时轮询): 6 条
+[21:36:01] [Plan] 重新加载 (定时轮询): 6 条
+[21:36:21] [Plan] 重新加载 (定时轮询): 6 条
+[21:36:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:37:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:37:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:37:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:38:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:38:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:38:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:39:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:39:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:39:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:40:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:40:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:40:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:41:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:41:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:41:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:42:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:42:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:42:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:43:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:43:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:43:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:44:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:44:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:44:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:45:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:45:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:45:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:46:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:46:18] [Report] 7 台: 10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|94e70b09a74f=周文博电脑|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[21:46:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:46:25] [Report] 8 台: 10b1df709ff5=李远晖电脑|2475b3740207=巴巴博一|2a19a2c1c864=周文博手机|345a60f958e9=me的电脑|7c90e91b3c1b=赖光霖手机|94e70b09a74f=周文博电脑|ac45ca47d015=尹可豪|e49adc87ada3=郑煜涵
+[21:46:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:47:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:47:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:47:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:48:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:48:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:48:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:49:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:49:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:49:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:50:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:50:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:50:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:51:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:51:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:51:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:52:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:52:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:52:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:53:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:53:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:53:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:54:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:54:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:54:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:55:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:55:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:55:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:56:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:56:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:56:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:57:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:57:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:57:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:58:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:58:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:58:42] [Plan] 重新加载 (定时轮询): 6 条
+[21:59:02] [Plan] 重新加载 (定时轮询): 6 条
+[21:59:22] [Plan] 重新加载 (定时轮询): 6 条
+[21:59:42] [Plan] 重新加载 (定时轮询): 6 条
+[22:00:02] [Plan] 重新加载 (定时轮询): 6 条
+[22:00:22] [Plan] 重新加载 (定时轮询): 6 条
+[22:00:42] [Plan] 重新加载 (定时轮询): 6 条
+[22:01:02] [Plan] 重新加载 (定时轮询): 6 条
+[22:01:22] [Plan] 重新加载 (定时轮询): 6 条
+[22:01:42] [Plan] 重新加载 (定时轮询): 6 条
+[22:02:02] [Plan] 重新加载 (定时轮询): 6 条
+[22:02:22] [Plan] 重新加载 (定时轮询): 6 条

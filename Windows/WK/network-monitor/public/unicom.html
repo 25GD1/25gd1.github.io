@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub 连通性监视</title>
+<style>
+:root{
+  --bg:#0b0e13; --panel:#12171f; --panel2:#1a212b; --line:#232c38;
+  --text:#dce3ec; --muted:#7b8795;
+  --ok:#3ddc97; --warn:#ffb84c; --bad:#ff5c5c; --accent:#4c8dff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 50% -10%, #14203a 0%, var(--bg) 55%);
+  color:var(--text); min-height:100vh;
+  font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+h1{font-size:18px;margin:0;font-weight:650;letter-spacing:.4px}
+.badge{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge.ok{color:#07281c;background:var(--ok);border-color:transparent;font-weight:650}
+.badge.bad{color:#2b0b0b;background:var(--bad);border-color:transparent;font-weight:650}
+.badge.live{color:#06192e;background:var(--accent);border-color:transparent;font-weight:650}
+.spacer{flex:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:18px}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0));
+  background-color:var(--panel);
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+  transition:border-color .2s;
+}
+.card:hover{border-color:#334153}
+.card .name{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:9px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none;transition:all .25s}
+.card .val{font-size:28px;font-weight:680;margin:8px 0 3px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.card .sub{font-size:12px;color:var(--muted);word-break:break-all}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:15px 17px;margin-bottom:18px;
+}
+.panel h2{font-size:14px;margin:0 0 14px;font-weight:650;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.panel h2 small{font-size:11px;color:var(--muted);font-weight:400}
+.charts{display:grid;gap:16px}
+.chart-row{display:grid;grid-template-columns:100px 1fr;gap:14px;align-items:center}
+.chart-label{font-size:11px;color:var(--muted);line-height:1.35}
+.chart-label b{display:block;color:var(--text);font-size:13px;font-weight:650;margin-bottom:2px}
+canvas{width:100%;height:140px;display:block;border-radius:10px;background:rgba(255,255,255,.018)}
+.hourly{display:grid;gap:10px}
+.hour-row{display:grid;grid-template-columns:100px 1fr;gap:14px;align-items:center}
+.hour-cells{display:grid;grid-template-columns:repeat(15,1fr);gap:4px}
+.hour-head{display:grid;grid-template-columns:repeat(15,1fr);gap:4px}
+.hour-head div{font-size:10px;color:var(--muted);text-align:center}
+.hour-cell{
+  position:relative;border-radius:7px;height:36px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-size:10px;color:rgba(255,255,255,.88);
+  background:rgba(255,255,255,.045);border:1px solid transparent;
+  transition:transform .12s, border-color .12s;
+}
+.hour-cell:hover{transform:scale(1.08);border-color:rgba(255,255,255,.4);z-index:2}
+.hour-cell b{font-size:10px;font-weight:650;line-height:1}
+.hour-cell span{font-size:9px;opacity:.82;line-height:1;margin-top:2px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tab{
+  font-size:12px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--muted);cursor:pointer;font-family:inherit;transition:all .15s;
+}
+.tab:hover{color:var(--text);border-color:#334153}
+.tab.on{background:var(--accent);color:#06192e;border-color:transparent;font-weight:650}
+select{
+  background:var(--panel2);color:var(--text);border:1px solid var(--line);
+  border-radius:8px;padding:4px 9px;font-size:12px;font-family:inherit;outline:none;
+}
+.day-row{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;margin-bottom:6px}
+.day-row .d{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.empty{color:var(--muted);font-size:12px;padding:10px 0}
+footer{color:var(--muted);font-size:11px;text-align:center;margin-top:24px;line-height:1.9}
+code{background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px;font-size:11px}
+@media(max-width:640px){
+  .chart-row,.hour-row,.day-row{grid-template-columns:1fr}
+  .chart-label b{display:inline}
+}
+</style>
+<style id="nm-hd-unicom">
+/* ============ 1080P 高清显示优化（全站统一） ============ */
+body{
+  font-family:'Segoe UI','Microsoft YaHei UI','Microsoft YaHei',-apple-system,'PingFang SC','Hiragino Sans GB',sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility}
+
+body{font-size:15px}
+h1,h2,h3{font-weight:800}
+th{font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>GitHub 连通性监视</h1>
+    <span class="badge" id="windowBadge">—</span>
+    <span class="badge" id="liveBadge">连接中…</span>
+    <span class="spacer"></span>
+    <span class="badge" id="clock">--:--:--</span>
+  </header>
+
+  <section class="cards" id="cards"></section>
+
+  <section class="panel">
+    <h2>近 60 秒实时波形 <small id="waveHint"></small></h2>
+    <div class="charts" id="charts"></div>
+  </section>
+
+  <section class="panel">
+    <h2>当日时段分布
+      <small>每格 1 小时 · 颜色 = 可用率 / 平均延迟</small>
+      <span class="spacer"></span>
+      <select id="dateSel"></select>
+    </h2>
+    <div class="hourly" id="hourly"></div>
+  </section>
+
+  <section class="panel">
+    <h2>多天记录 <small id="daysHint">每天 08:00–23:00</small>
+      <span class="spacer"></span>
+      <div class="tabs" id="dayTabs"></div>
+      <select id="rangeSel">
+        <option value="30">最近 30 天</option>
+        <option value="90" selected>最近 90 天</option>
+        <option value="180">最近 180 天</option>
+        <option value="365">最近 365 天</option>
+        <option value="all">全部</option>
+      </select>
+    </h2>
+    <div id="days"></div>
+  </section>
+
+  <footer>
+    延迟 = TCP 443 端口握手 RTT（真实网络往返）· 失败 = TCP 超时或 HTTP 被重置<br>
+    数据保存在本目录 <code>data/</code> · 所有历史永久保留，不会自动删除
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const $ = s => document.querySelector(s);
+
+  const COLORS = {
+    github:  { line: '#4c8dff', top: 'rgba(76,141,255,.38)',  bottom: 'rgba(76,141,255,.02)'  },
+    repo:    { line: '#3ddc97', top: 'rgba(61,220,151,.38)',  bottom: 'rgba(61,220,151,.02)'  },
+    repo504: { line: '#ffb84c', top: 'rgba(255,184,76,.38)',  bottom: 'rgba(255,184,76,.02)'  },
+  };
+
+  const state = {
+    targets: [],
+    points: [],
+    summary: [],
+    sumTarget: 'github',
+    date: null,
+    live: false,
+    recentWindow: 60,
+    intervalSec: 1,
+    daysRange: '90',
+  };
+
+  const canvasMap = new Map();
+  const cardEls = new Map();
+  const yMaxMap = new Map();
+
+  /* ---------- 工具 ---------- */
+  function fmtTime(ts) {
+    const d = new Date(ts);
+    const p = n => String(n).padStart(2, '0');
+    return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+
+  function heatColor(s) {
+    if (!s || !s.n) return 'rgba(255,255,255,.045)';
+    const up = s.uptime == null ? 0 : s.uptime;
+    if (up < 0.6) return 'rgba(255,92,92,.8)';
+    if (up < 0.95) return 'rgba(255,184,76,.8)';
+    const ms = s.avgMs == null ? 9999 : s.avgMs;
+    if (ms < 120) return 'rgba(61,220,151,.82)';
+    if (ms < 250) return 'rgba(76,205,140,.78)';
+    if (ms < 500) return 'rgba(150,200,80,.76)';
+    if (ms < 1000) return 'rgba(255,184,76,.76)';
+    return 'rgba(255,120,80,.78)';
+  }
+
+  function smoothPath(ctx, pts) {
+    if (!pts.length) return;
+    ctx.moveTo(pts[0].x, pts[0].y);
+    if (pts.length === 1) return;
+    if (pts.length === 2) { ctx.lineTo(pts[1].x, pts[1].y); return; }
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[i + 2] || p2;
+      const cp1x = p1.x + (p2.x - p0.x) / 6;
+      const cp1y = p1.y + (p2.y - p0.y) / 6;
+      const cp2x = p2.x - (p3.x - p1.x) / 6;
+      const cp2y = p2.y - (p3.y - p1.y) / 6;
+      ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, p2.x, p2.y);
+    }
+  }
+
+  /* ---------- 卡片 ---------- */
+  function buildCards() {
+    const el = $('#cards');
+    el.innerHTML = '';
+    cardEls.clear();
+    for (const t of state.targets) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML =
+        '<div class="name"><span class="dot"></span>' + t.name + '</div>' +
+        '<div class="val">—</div>' +
+        '<div class="sub url"></div>' +
+        '<div class="sub stat"></div>';
+      el.appendChild(card);
+      cardEls.set(t.id, {
+        dot: card.querySelector('.dot'),
+        val: card.querySelector('.val'),
+        url: card.querySelector('.url'),
+        stat: card.querySelector('.stat'),
+      });
+    }
+  }
+
+  function updateCards() {
+    for (const t of state.targets) {
+      const el = cardEls.get(t.id);
+      if (!el) continue;
+      let last = null;
+      for (let i = state.points.length - 1; i >= 0; i--) {
+        const r = state.points[i].r && state.points[i].r[t.id];
+        if (r) { last = r; break; }
+      }
+      const all = state.points.map(p => p.r && p.r[t.id]).filter(Boolean);
+      const okCount = all.filter(x => x.ok).length;
+      const msVals = all.filter(x => x.ok && typeof x.ms === 'number').map(x => x.ms);
+      const avg = msVals.length ? Math.round(msVals.reduce((a, b) => a + b, 0) / msVals.length) : null;
+      const uptime = all.length ? okCount / all.length * 100 : 0;
+      const okNow = last && last.ok;
+
+      el.dot.style.background = okNow ? 'var(--ok)' : 'var(--bad)';
+      el.dot.style.boxShadow = okNow ? '0 0 10px rgba(61,220,151,.7)' : '0 0 10px rgba(255,92,92,.7)';
+      el.val.textContent = last
+        ? (last.ok ? (typeof last.ms === 'number' ? last.ms + ' ms' : 'OK') : '失败')
+        : '—';
+      el.val.style.color = okNow ? 'var(--text)' : 'var(--bad)';
+      el.url.textContent = t.url;
+      el.stat.textContent =
+        '近 ' + all.length + ' 次 · 可用率 ' + uptime.toFixed(1) + '% · 均值 ' +
+        (avg == null ? '—' : avg) + ' ms';
+    }
+  }
+
+  /* ---------- 波形图 ---------- */
+  function buildCharts() {
+    const el = $('#charts');
+    el.innerHTML = '';
+    canvasMap.clear();
+    for (const t of state.targets) {
+      const row = document.createElement('div');
+      row.className = 'chart-row';
+      const label = document.createElement('div');
+      label.className = 'chart-label';
+      label.innerHTML = '<b>' + t.name + '</b>' + (t.id === 'github' ? 'github.com' : t.host);
+      const c = document.createElement('canvas');
+      row.appendChild(label);
+      row.appendChild(c);
+      el.appendChild(row);
+      canvasMap.set(t.id, c);
+    }
+  }
+
+  function drawChart(canvas, points, target, winSize) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const W = Math.max(260, Math.round(rect.width));
+    const H = Math.max(90, Math.round(rect.height));
+    if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const color = COLORS[target.id] || COLORS.github;
+    const padL = 50, padR = 14, padT = 12, padB = 18;
+    const plotW = Math.max(20, W - padL - padR);
+    const plotH = Math.max(20, H - padT - padB);
+
+    const series = points.map(p => (p.r && p.r[target.id]) || null);
+
+    let maxMs = 100;
+    for (const r of series) {
+      if (r && typeof r.ms === 'number' && r.ms > maxMs) maxMs = r.ms;
+    }
+    const targetMax = Math.max(200, Math.ceil(maxMs * 1.25 / 100) * 100);
+    let curMax = yMaxMap.get(target.id);
+    if (curMax == null) curMax = targetMax;
+    else curMax += (targetMax - curMax) * 0.18;
+    yMaxMap.set(target.id, curMax);
+    const yMax = Math.max(200, Math.ceil(curMax / 100) * 100);
+
+    ctx.font = '10px ui-monospace, Consolas, monospace';
+    ctx.textBaseline = 'middle';
+
+    const rows = 4;
+    for (let i = 0; i <= rows; i++) {
+      const y = padT + plotH * (i / rows);
+      ctx.strokeStyle = i === rows ? 'rgba(255,255,255,.11)' : 'rgba(255,255,255,.055)';
+      ctx.beginPath();
+      ctx.moveTo(padL, y + 0.5);
+      ctx.lineTo(padL + plotW, y + 0.5);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,.28)';
+      ctx.textAlign = 'right';
+      ctx.fillText(String(Math.round(yMax * (1 - i / rows))), padL - 7, y);
+    }
+    ctx.fillStyle = 'rgba(255,255,255,.28)';
+    ctx.textAlign = 'left';
+    ctx.fillText('ms', 5, padT);
+
+    const N = Math.max(winSize, 2);
+    const step = plotW / (N - 1);
+    const offset = Math.max(0, N - series.length);
+    const xOf = i => padL + (offset + i) * step;
+    const yOf = ms => padT + plotH * (1 - Math.min(1, ms / yMax));
+
+    for (let i = 0; i < series.length; i++) {
+      const r = series[i];
+      if (!r || r.ok) continue;
+      const x = xOf(i);
+      const g = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+      g.addColorStop(0, 'rgba(255,92,92,0)');
+      g.addColorStop(1, 'rgba(255,92,92,.32)');
+      ctx.fillStyle = g;
+      ctx.fillRect(x - 1, padT, 2, plotH);
+    }
+
+    const groups = [];
+    let cur = [];
+    for (let i = 0; i < series.length; i++) {
+      const r = series[i];
+      if (r && r.ok && typeof r.ms === 'number') {
+        cur.push({ x: xOf(i), y: yOf(r.ms) });
+      } else {
+        if (cur.length) { groups.push(cur); cur = []; }
+      }
+    }
+    if (cur.length) groups.push(cur);
+
+    for (const g of groups) {
+      if (g.length < 2) continue;
+      const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+      grad.addColorStop(0, color.top);
+      grad.addColorStop(1, color.bottom);
+      ctx.beginPath();
+      smoothPath(ctx, g);
+      ctx.lineTo(g[g.length - 1].x, padT + plotH);
+      ctx.lineTo(g[0].x, padT + plotH);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    for (const g of groups) {
+      if (g.length === 1) {
+        ctx.fillStyle = color.line;
+        ctx.beginPath();
+        ctx.arc(g[0].x, g[0].y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        continue;
+      }
+      ctx.beginPath();
+      smoothPath(ctx, g);
+      ctx.strokeStyle = color.line;
+      ctx.lineWidth = 2.2;
+      ctx.shadowColor = color.line;
+      ctx.shadowBlur = 10;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+
+    for (let i = 0; i < series.length; i++) {
+      const r = series[i];
+      if (!r || r.ok) continue;
+      const x = xOf(i);
+      if (typeof r.ms === 'number') {
+        ctx.strokeStyle = '#ff5c5c';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(x, yOf(r.ms), 3, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#ff5c5c';
+      ctx.beginPath();
+      ctx.arc(x, padT + plotH - 3, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (series.length) {
+      const last = series[series.length - 1];
+      if (last && last.ok && typeof last.ms === 'number') {
+        const x = xOf(series.length - 1);
+        const y = yOf(last.ms);
+        ctx.fillStyle = color.line;
+        ctx.shadowColor = color.line;
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    if (points.length) {
+      ctx.fillStyle = 'rgba(255,255,255,.26)';
+      ctx.textAlign = 'left';
+      ctx.fillText(fmtTime(points[0].t), padL, H - 5);
+      ctx.textAlign = 'right';
+      ctx.fillText(fmtTime(points[points.length - 1].t), padL + plotW, H - 5);
+    }
+  }
+
+  function renderCharts() {
+    for (const t of state.targets) {
+      const c = canvasMap.get(t.id);
+      if (c) drawChart(c, state.points, t, state.recentWindow);
+    }
+  }
+
+  /* ---------- 当日时段 ---------- */
+  function renderHourly() {
+    const el = $('#hourly');
+    el.innerHTML = '';
+    const day = state.summary.find(d => d.date === state.date);
+    if (!day) {
+      el.innerHTML = '<div class="empty">该日期暂无数据</div>';
+      return;
+    }
+
+    const head = document.createElement('div');
+    head.className = 'hour-row';
+    let hc = '';
+    for (let h = 8; h < 23; h++) hc += '<div>' + h + '</div>';
+    head.innerHTML = '<div class="chart-label"></div><div class="hour-head">' + hc + '</div>';
+    el.appendChild(head);
+
+    for (const t of state.targets) {
+      const row = document.createElement('div');
+      row.className = 'hour-row';
+      const label = document.createElement('div');
+      label.className = 'chart-label';
+      label.innerHTML = '<b>' + t.name + '</b>';
+      const cells = document.createElement('div');
+      cells.className = 'hour-cells';
+
+      for (let h = 8; h < 23; h++) {
+        const s = day.hours && day.hours[h] ? day.hours[h][t.id] : null;
+        const cell = document.createElement('div');
+        cell.className = 'hour-cell';
+        if (s && s.n) {
+          cell.style.background = heatColor(s);
+          cell.title = state.date + ' ' + h + ':00–' + (h + 1) + ':00\n' +
+            '样本 ' + s.n + ' · 成功 ' + s.ok + ' · 失败 ' + s.fail + '\n' +
+            '平均 ' + (s.avgMs == null ? '—' : s.avgMs) + ' ms · 可用率 ' + (s.uptime * 100).toFixed(1) + '%';
+          cell.innerHTML = '<b>' + (s.avgMs == null ? '—' : s.avgMs) + '</b><span>' + (s.uptime * 100).toFixed(0) + '%</span>';
+        } else {
+          cell.title = state.date + ' ' + h + ':00–' + (h + 1) + ':00 无数据';
+        }
+        cells.appendChild(cell);
+      }
+      row.appendChild(label);
+      row.appendChild(cells);
+      el.appendChild(row);
+    }
+  }
+
+  /* ---------- 日期选择 ---------- */
+  function renderDateSelect() {
+    const sel = $('#dateSel');
+    const dates = state.summary.map(d => d.date).sort().reverse();
+    if (!dates.length) {
+      sel.innerHTML = '<option>暂无数据</option>';
+      return;
+    }
+    if (!state.date || dates.indexOf(state.date) === -1) state.date = dates[0];
+    sel.innerHTML = dates.map(d =>
+      '<option value="' + d + '"' + (d === state.date ? ' selected' : '') + '>' +
+      d + (d === dates[0] ? '（最新）' : '') + '</option>'
+    ).join('');
+    sel.onchange = function () {
+      state.date = sel.value;
+      renderHourly();
+    };
+  }
+
+  /* ---------- 多天 ---------- */
+  function renderDays() {
+    const tabs = $('#dayTabs');
+    tabs.innerHTML = '';
+    for (const t of state.targets) {
+      const b = document.createElement('button');
+      b.className = 'tab' + (state.sumTarget === t.id ? ' on' : '');
+      b.textContent = t.name;
+      b.onclick = function () {
+        state.sumTarget = t.id;
+        renderDays();
+      };
+      tabs.appendChild(b);
+    }
+
+    const el = $('#days');
+    el.innerHTML = '';
+    if (!state.summary.length) {
+      el.innerHTML = '<div class="empty">暂无数据</div>';
+      return;
+    }
+
+    const total = state.summary.length;
+    $('#daysHint').textContent = '共 ' + total + ' 天有数据 · 每天 08:00–23:00';
+
+    let days = state.summary.slice().sort((a, b) => (a.date < b.date ? 1 : -1));
+    if (state.daysRange !== 'all') {
+      const n = parseInt(state.daysRange, 10);
+      if (Number.isFinite(n)) days = days.slice(0, n);
+    }
+
+    const head = document.createElement('div');
+    head.className = 'day-row';
+    let hc = '';
+    for (let h = 8; h < 23; h++) hc += '<div>' + h + '</div>';
+    head.innerHTML = '<div class="d">日期</div><div class="hour-head">' + hc + '</div>';
+    el.appendChild(head);
+
+    for (const day of days) {
+      const row = document.createElement('div');
+      row.className = 'day-row';
+      const d = document.createElement('div');
+      d.className = 'd';
+      d.textContent = day.date.slice(5);
+      const cells = document.createElement('div');
+      cells.className = 'hour-cells';
+
+      for (let h = 8; h < 23; h++) {
+        const s = day.hours && day.hours[h] ? day.hours[h][state.sumTarget] : null;
+        const c = document.createElement('div');
+        c.className = 'hour-cell';
+        c.style.height = '20px';
+        if (s && s.n) {
+          c.style.background = heatColor(s);
+          c.title = day.date + ' ' + h + ':00–' + (h + 1) + ':00\n可用率 ' +
+            (s.uptime * 100).toFixed(1) + '% · 平均 ' +
+            (s.avgMs == null ? '—' : s.avgMs) + ' ms · 样本 ' + s.n;
+        }
+        cells.appendChild(c);
+      }
+      row.appendChild(d);
+      row.appendChild(cells);
+      el.appendChild(row);
+    }
+  }
+
+  function renderAll() {
+    updateCards();
+    renderCharts();
+    renderDateSelect();
+    renderHourly();
+    renderDays();
+  }
+
+  /* ---------- 数据加载 ---------- */
+  let lastSummaryLoad = 0;
+  function loadSummary(force) {
+    if (!force && Date.now() - lastSummaryLoad < 10000) return;
+    fetch('/api/summary?days=all')
+      .then(r => r.json())
+      .then(j => {
+        /* 成功后才占用节流窗口：请求失败时 10 秒内不重试会把页面晾在那里 */
+        lastSummaryLoad = Date.now();
+        state.summary = j.days || [];
+        renderDateSelect();
+        renderHourly();
+        renderDays();
+      })
+      .catch(() => {});
+  }
+
+  /* ---------- SSE ---------- */
+  function connect() {
+    const es = new EventSource('/api/stream');
+
+    es.onopen = function () { state.live = true; updateLive(); };
+    es.onerror = function () { state.live = false; updateLive(); };
+
+    es.onmessage = function (ev) {
+      let msg;
+      try { msg = JSON.parse(ev.data); } catch (e) { return; }
+
+      if (msg.type === 'init') {
+        state.targets = msg.targets || [];
+        state.recentWindow = (msg.config && msg.config.recentWindow) || 60;
+        state.intervalSec = Math.round(((msg.config && msg.config.intervalMs) || 1000) / 1000);
+        state.points = (msg.points || []).slice(-state.recentWindow);
+        if (state.targets.length) state.sumTarget = state.targets[0].id;
+
+        buildCards();
+        buildCharts();
+        requestAnimationFrame(function () {
+          renderAll();
+          $('#waveHint').textContent =
+            '每 ' + state.intervalSec + ' 秒一个点 · 窗口约 ' +
+            Math.max(1, Math.round(state.recentWindow * state.intervalSec / 60)) + ' 分钟';
+        });
+        loadSummary(true);
+        return;
+      }
+
+      if (msg.type === 'point') {
+        state.points.push(msg.point);
+        while (state.points.length > state.recentWindow) state.points.shift();
+        updateCards();
+        renderCharts();
+        if (msg.date === state.date) loadSummary(false);
+      }
+    };
+  }
+
+  function updateLive() {
+    const b = $('#liveBadge');
+    b.textContent = state.live ? '实时连接' : '重连中…';
+    b.className = 'badge ' + (state.live ? 'live' : 'bad');
+  }
+
+  /* ---------- 时钟 / 时段 ---------- */
+  function tickClock() {
+    const d = new Date();
+    const p = n => String(n).padStart(2, '0');
+    $('#clock').textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+    const inWin = d.getHours() >= 8 && d.getHours() < 23;
+    const b = $('#windowBadge');
+    b.textContent = inWin ? '采集时段内' : '采集时段外 08:00–23:00';
+    b.className = 'badge' + (inWin ? ' ok' : '');
+  }
+
+  /* ---------- 启动 ---------- */
+  let rt = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(renderCharts, 150);
+  });
+
+  document.getElementById('rangeSel').addEventListener('change', function () {
+    state.daysRange = this.value;
+    renderDays();
+  });
+
+  tickClock();
+  setInterval(tickClock, 1000);
+  setInterval(function () { if (state.live) loadSummary(false); }, 30000);
+
+  connect();
+})();
+</script>
+</body>
+</html>

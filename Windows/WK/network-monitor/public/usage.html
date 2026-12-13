@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>用网记录 · 3005</title>
+<style>
+:root {
+  --bg-base: #080b14;
+  --bg-card: #111722;
+  --bg-card-hover: #182030;
+  --bg-inset: #0c1220;
+  --border: rgba(255,255,255,.06);
+  --border-strong: rgba(255,255,255,.12);
+
+  --text-primary: #eef2f7;
+  --text-secondary: #a0aec0;
+  --text-muted: #64748b;
+  --text-dim: #3f4a5c;
+
+  --blue: #3b82f6;
+  --blue-light: #60a5fa;
+  --blue-glow: rgba(59,130,246,.3);
+  --green: #22c55e;
+  --green-light: #4ade80;
+  --green-glow: rgba(34,197,94,.3);
+  --purple: #8b5cf6;
+  --purple-light: #a78bfa;
+  --purple-glow: rgba(139,92,246,.3);
+  --orange: #f59e0b;
+}
+
+/* ============ 时间轴缩放工具条 ============ */
+.tl-zoombar{display:flex;align-items:center;gap:6px;margin:0 14px;flex-wrap:wrap}
+.tl-zbtn{padding:5px 11px;background:var(--bg-card);border:1px solid var(--border-strong);
+  border-radius:7px;color:var(--text-secondary);font-size:12.5px;font-weight:600;cursor:pointer;
+  transition:all .15s;font-family:inherit}
+.tl-zbtn:hover{background:var(--bg-card-hover);color:var(--text-primary);border-color:var(--purple)}
+.tl-sep{width:1px;height:16px;background:var(--border);margin:0 3px}
+.tl-range{font:700 12.5px 'Consolas',monospace;color:var(--purple-light);
+  background:var(--bg-inset);border:1px solid var(--border);border-radius:7px;padding:5px 10px;
+  font-variant-numeric:tabular-nums}
+.tl-hint{font-size:11px;color:var(--text-dim)}
+#timelineCanvas{cursor:grab}
+#timelineCanvas.dragging{cursor:grabbing}
+
+/* ============ 亮色主题（全站统一） ============ */
+body.light {
+  --bg-base: #eef1f6;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f6f8fc;
+  --bg-inset: #f2f4f9;
+  --border: rgba(16,24,48,.08);
+  --border-strong: rgba(16,24,48,.16);
+  --text-primary: #101828;
+  --text-secondary: #47546c;
+  --text-muted: #667085;
+  --text-dim: #98a2b3;
+}
+body.light::before {
+  background:
+    radial-gradient(ellipse 1000px 700px at 20% 0%, rgba(59,130,246,.10), transparent 55%),
+    radial-gradient(ellipse 900px 700px at 80% 100%, rgba(139,92,246,.08), transparent 55%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 1000px 700px at 20% 0%, rgba(59,130,246,.08), transparent 55%),
+    radial-gradient(ellipse 900px 700px at 80% 100%, rgba(139,92,246,.06), transparent 55%);
+  pointer-events: none;
+}
+
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+}
+
+/* ============ Header ============ */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, #f1f5f9 0%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.brand p {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: rgba(34,197,94,.08);
+  border: 1px solid rgba(34,197,94,.25);
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--green-light);
+  white-space: nowrap;
+  transition: all .3s ease;
+}
+.live-pill.off {
+  background: rgba(100,116,139,.08);
+  border-color: var(--border-strong);
+  color: var(--text-muted);
+}
+.live-pill .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green-light);
+  box-shadow: 0 0 0 3px rgba(34,197,94,.15), 0 0 10px var(--green);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.live-pill.off .dot {
+  background: var(--text-muted);
+  box-shadow: none;
+  animation: none;
+}
+.live-pill .speed {
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-family: 'SF Mono', 'JetBrains Mono', Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0;
+  padding-left: 4px;
+  border-left: 1px solid rgba(255,255,255,.1);
+  margin-left: 4px;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(.9); }
+}
+
+/* ============ 控制栏 ============ */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.control-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.select-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 180px;
+  max-width: 320px;
+}
+
+.select-wrap select {
+  width: 100%;
+  padding: 10px 36px 10px 14px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: all .15s ease;
+}
+.select-wrap select:hover { border-color: rgba(139,92,246,.4); }
+.select-wrap select:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(139,92,246,.15); }
+.select-wrap::after {
+  content: '';
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--text-muted);
+  border-bottom: 2px solid var(--text-muted);
+  pointer-events: none;
+}
+
+.date-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  padding: 3px;
+}
+
+.date-nav button {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s ease;
+}
+.date-nav button:hover:not(:disabled) {
+  background: rgba(255,255,255,.06);
+  color: var(--text-primary);
+}
+.date-nav button:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+
+.date-nav input[type="date"] {
+  padding: 8px 12px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  min-width: 130px;
+}
+.date-nav input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(.6);
+  cursor: pointer;
+}
+
+.quick-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.quick-btns button {
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .15s ease;
+}
+.quick-btns button:hover {
+  background: rgba(139,92,246,.12);
+  border-color: rgba(139,92,246,.5);
+  color: var(--text-primary);
+}
+.quick-btns button.active {
+  background: rgba(139,92,246,.2);
+  border-color: var(--purple);
+  color: var(--purple-light);
+}
+
+/* ============ 统计卡片 ============ */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  position: relative;
+  padding: 18px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: all .25s ease;
+}
+.stat:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+  transform: translateY(-1px);
+}
+.stat::after {
+  content: '';
+  position: absolute;
+  right: -30px;
+  top: -30px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  filter: blur(30px);
+  opacity: .25;
+  pointer-events: none;
+}
+.stat.down::after { background: var(--blue); }
+.stat.up::after { background: var(--green); }
+.stat.online::after { background: var(--purple); }
+.stat.peak::after { background: var(--orange); }
+
+.stat .head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.stat .icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.stat.down .icon { background: rgba(59,130,246,.15); color: var(--blue-light); }
+.stat.up .icon { background: rgba(34,197,94,.15); color: var(--green-light); }
+.stat.online .icon { background: rgba(139,92,246,.15); color: var(--purple-light); }
+.stat.peak .icon { background: rgba(245,158,11,.15); color: var(--orange); }
+
+.stat .label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.stat .value {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.stat.down .value { color: var(--blue-light); }
+.stat.up .value { color: var(--green-light); }
+.stat.online .value { color: var(--purple-light); }
+.stat.peak .value { color: var(--orange); }
+
+.stat .unit {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: 3px;
+  letter-spacing: 0;
+}
+
+/* ============ 图表卡片 ============ */
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 22px 22px;
+  margin-bottom: 18px;
+}
+
+.chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.chart-title {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.chart-title h2 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--text-primary);
+}
+.chart-title p {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.2px;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.2px;
+}
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.chart-wrap {
+  position: relative;
+  width: 100%;
+}
+.chart-wrap canvas {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  cursor: crosshair;
+}
+
+#timelineCanvas { height: 300px; }
+#heatmapCanvas { height: 480px; cursor: default; }
+
+/* 悬浮提示 */
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+  background: rgba(10,14,26,.96);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: 0 8px 30px rgba(0,0,0,.6);
+  display: none;
+  min-width: 140px;
+  white-space: nowrap;
+}
+.tooltip.show { display: block; }
+.tooltip .tt-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.tooltip .tt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.tooltip .tt-row + .tt-row { margin-top: 4px; }
+.tooltip .tt-row span:first-child {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.tooltip .tt-row span:last-child {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-family: 'SF Mono', 'JetBrains Mono', Consolas, monospace;
+  letter-spacing: -0.2px;
+}
+.tooltip .tt-row.down span:last-child { color: var(--blue-light); }
+.tooltip .tt-row.up span:last-child { color: var(--green-light); }
+
+/* ============ 空状态 / 加载状态 ============ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  text-align: center;
+  gap: 12px;
+}
+.empty-state .icon {
+  font-size: 42px;
+  opacity: .3;
+}
+.empty-state .title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.3px;
+}
+.empty-state .desc {
+  font-size: 12px;
+  letter-spacing: 0.2px;
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17,23,34,.6);
+  backdrop-filter: blur(2px);
+  border-radius: 10px;
+  z-index: 5;
+  transition: opacity .2s ease;
+}
+.loading-overlay.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(139,92,246,.15);
+  border-top-color: var(--purple);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============ 底部 ============ */
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.3px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+}
+.footer code {
+  background: var(--bg-inset);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-family: 'SF Mono', 'JetBrains Mono', Consolas, monospace;
+  font-size: 10.5px;
+}
+
+/* ============ 响应式 ============ */
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  #heatmapCanvas { height: 380px; }
+}
+
+@media (max-width: 640px) {
+  .app { padding: 16px 12px 30px; }
+  .brand h1 { font-size: 20px; }
+  .controls { padding: 12px; gap: 10px; }
+  .select-wrap { min-width: 100%; max-width: none; }
+  .date-nav { flex: 1; }
+  .date-nav input[type="date"] { flex: 1; min-width: 0; }
+  .stats { gap: 10px; }
+  .stat { padding: 14px 16px; }
+  .stat .value { font-size: 20px; }
+  .chart-card { padding: 16px 14px; }
+  #timelineCanvas { height: 220px; }
+  #heatmapCanvas { height: 320px; }
+  .chart-head { margin-bottom: 14px; }
+  .chart-title h2 { font-size: 14px; }
+}
+</style>
+<style id="nm-hd-usage">
+/* ============ 1080P 高清显示优化（全站统一） ============ */
+body{
+  font-family:'Segoe UI','Microsoft YaHei UI','Microsoft YaHei',-apple-system,'PingFang SC','Hiragino Sans GB',sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility}
+
+body{font-size:14.5px}
+:root{--border:rgba(255,255,255,.10);--border-strong:rgba(255,255,255,.19)}
+body.light{--border:rgba(16,24,48,.13);--border-strong:rgba(16,24,48,.22)}
+h1{font-weight:800;letter-spacing:.5px}
+.header .brand p,.control-label,.legend-item,.tt-row{font-size:13px}
+.stats .stat .value{font-weight:800;font-variant-numeric:tabular-nums}
+button,.select-wrap select,.date-nav button,.date-nav input,.quick-btns button{font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <div class="brand">
+      <h1>用网记录</h1>
+      <p>3005 · 每分钟聚合 · 永久保存本地</p>
+    </div>
+    <div class="live-pill off" id="livePill">
+      <span class="dot"></span>
+      <span id="liveText">离线</span>
+      <span class="speed" id="liveSpeed" style="display:none"></span>
+    </div>
+    <button id="themeBtn" title="切换亮色/暗色（全站同步）" style="margin-left:10px;width:38px;height:38px;border-radius:10px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-secondary);cursor:pointer;font-size:16px;transition:all .2s">☀️</button>
+  </header>
+
+  <div class="controls">
+    <span class="control-label">设备</span>
+    <div class="select-wrap">
+      <select id="deviceSelect">
+        <option value="">加载中…</option>
+      </select>
+    </div>
+
+    <span class="control-label" style="margin-left:auto">日期</span>
+    <div class="date-nav">
+      <button id="prevBtn" title="前一天">←</button>
+      <input type="date" id="datePicker" />
+      <button id="nextBtn" title="后一天">→</button>
+    </div>
+
+    <div class="quick-btns">
+      <button id="todayBtn" class="active">今天</button>
+      <button id="yesterdayBtn">昨天</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat down">
+      <div class="head">
+        <div class="icon">↓</div>
+        <div class="label">下载总量</div>
+      </div>
+      <div class="value" id="statDown">—</div>
+    </div>
+    <div class="stat up">
+      <div class="head">
+        <div class="icon">↑</div>
+        <div class="label">上传总量</div>
+      </div>
+      <div class="value" id="statUp">—</div>
+    </div>
+    <div class="stat online">
+      <div class="head">
+        <div class="icon">⏱</div>
+        <div class="label">在线时长</div>
+      </div>
+      <div class="value" id="statOnline">—</div>
+    </div>
+    <div class="stat peak">
+      <div class="head">
+        <div class="icon">⚡</div>
+        <div class="label">最活跃时段</div>
+      </div>
+      <div class="value" id="statPeak">—</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-head">
+      <div class="chart-title">
+        <h2>24 小时时间轴</h2>
+        <p id="timelineSubtitle">选择设备查看每分钟流量</p>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-swatch" style="background:#3b82f6"></span>下载</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#22c55e"></span>上传</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:rgba(100,116,139,.45)"></span>离线</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:linear-gradient(90deg,#1e293b,#3b82f6)"></span>折线（离线段灰底）</div>
+      </div>
+      <div class="tl-zoombar" id="tlZoombar">
+        <button class="tl-zbtn" data-act="in" title="放大">＋</button>
+        <button class="tl-zbtn" data-act="out" title="缩小">－</button>
+        <span class="tl-sep"></span>
+        <button class="tl-zbtn" data-act="span" data-min="60">1时</button>
+        <button class="tl-zbtn" data-act="span" data-min="180">3时</button>
+        <button class="tl-zbtn" data-act="span" data-min="360">6时</button>
+        <button class="tl-zbtn" data-act="span" data-min="1440">全天</button>
+        <span class="tl-sep"></span>
+        <span class="tl-range" id="tlRange">00:00 - 24:00</span>
+        <span class="tl-hint">滚轮缩放 · 拖拽平移 · 双击复位</span>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="timelineCanvas"></canvas>
+      <div class="loading-overlay hide" id="timelineLoading"><div class="spinner"></div></div>
+      <div class="tooltip" id="timelineTooltip"></div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-head">
+      <div class="chart-title">
+        <h2>最近 30 天热力图</h2>
+        <p>每小时总流量 · 颜色越深表示使用越多</p>
+      </div>
+      <div class="legend">
+        <div class="legend-item">
+          <span style="font-size:10.5px;color:var(--text-muted)">少</span>
+          <span class="legend-swatch" style="background:rgba(139,92,246,.15);margin:0 2px"></span>
+          <span class="legend-swatch" style="background:rgba(139,92,246,.4);margin:0 2px"></span>
+          <span class="legend-swatch" style="background:rgba(139,92,246,.7);margin:0 2px"></span>
+          <span class="legend-swatch" style="background:rgba(139,92,246,1);margin:0 2px"></span>
+          <span style="font-size:10.5px;color:var(--text-muted)">多</span>
+        </div>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="heatmapCanvas"></canvas>
+      <div class="loading-overlay hide" id="heatmapLoading"><div class="spinner"></div></div>
+      <div class="tooltip" id="heatmapTooltip"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    数据存储于 <code>usage-data/YYYY-MM-DD/设备MAC.json</code> · 每分钟聚合一次 · 永久保留
+  </div>
+
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  const $ = id => document.getElementById(id);
+
+  const deviceSelect = $('deviceSelect');
+  const datePicker = $('datePicker');
+  const prevBtn = $('prevBtn');
+  const nextBtn = $('nextBtn');
+  const todayBtn = $('todayBtn');
+  const yesterdayBtn = $('yesterdayBtn');
+  const livePill = $('livePill');
+  const liveText = $('liveText');
+  const liveSpeed = $('liveSpeed');
+
+  const timelineCanvas = $('timelineCanvas');
+  const heatmapCanvas = $('heatmapCanvas');
+  const timelineLoading = $('timelineLoading');
+  const heatmapLoading = $('heatmapLoading');
+  const timelineTooltip = $('timelineTooltip');
+  const heatmapTooltip = $('heatmapTooltip');
+  const timelineSubtitle = $('timelineSubtitle');
+
+  /* ============ 状态 ============ */
+  let state = {
+    currentMac: '',
+    currentDate: formatDate(new Date()),
+    timelineData: null,
+    heatmapData: null,
+    liveData: {},
+    timelineChart: null,   // { pad, pw, ph }
+    heatmapChart: null,
+    hoverTimelineMinute: -1,
+    hoverHeatmapCell: null,
+  };
+
+  /* ============ 工具 ============ */
+  function formatDate(d) {
+    return d.getFullYear() + '-' +
+      String(d.getMonth() + 1).padStart(2, '0') + '-' +
+      String(d.getDate()).padStart(2, '0');
+  }
+  function parseDate(s) {
+    const p = s.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+  function fmtBytes(b) {
+    if (!b || b <= 0) return '0';
+    if (b >= 1073741824) return (b / 1073741824).toFixed(2);
+    if (b >= 1048576) return (b / 1048576).toFixed(2);
+    if (b >= 1024) return (b / 1024).toFixed(1);
+    return b.toFixed(0);
+  }
+  function fmtBytesUnit(b) {
+    if (!b || b <= 0) return 'B';
+    if (b >= 1073741824) return 'GB';
+    if (b >= 1048576) return 'MB';
+    if (b >= 1024) return 'KB';
+    return 'B';
+  }
+  function fmtSpeed(bps) {
+    if (!bps || bps <= 0) return '0 B/s';
+    if (bps >= 1048576) return (bps / 1048576).toFixed(1) + ' MB/s';
+    if (bps >= 1024) return (bps / 1024).toFixed(1) + ' KB/s';
+    return Math.round(bps) + ' B/s';
+  }
+  function fmtSpeedValue(bps) {
+    if (!bps || bps <= 0) return '0';
+    if (bps >= 1048576) return (bps / 1048576).toFixed(2);
+    if (bps >= 1024) return (bps / 1024).toFixed(1);
+    return Math.round(bps).toString();
+  }
+  function fmtSpeedUnit(bps) {
+    if (!bps || bps <= 0) return 'B/s';
+    if (bps >= 1048576) return 'MB/s';
+    if (bps >= 1024) return 'KB/s';
+    return 'B/s';
+  }
+  function fmtDuration(min) {
+    if (!min) return '0 分钟';
+    const h = Math.floor(min / 60);
+    const m = min % 60;
+    if (h > 0) return m > 0 ? h + ' 小时 ' + m + ' 分' : h + ' 小时';
+    return m + ' 分钟';
+  }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function fmtHour(h) { return pad2(h) + ':00'; }
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, function(c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ============ 设备列表 ============ */
+  async function loadDevices() {
+    try {
+      const r = await fetch('/api/devices');
+      const j = await r.json();
+      if (!j.ok) throw new Error('加载失败');
+      if (!j.devices.length) {
+        deviceSelect.innerHTML = '<option value="">暂无设备数据</option>';
+        showTimelineEmpty('暂无设备数据', '请先让路由器桥接脚本正常上报数据');
+        return;
+      }
+      const prevMac = state.currentMac;
+      deviceSelect.innerHTML = j.devices.map(function(d) {
+        return '<option value="' + escapeHtml(d.mac) + '">' + escapeHtml(d.name) + ' · ' + escapeHtml(d.mac) + '</option>';
+      }).join('');
+      if (!state.currentMac || !j.devices.find(function(d) { return d.mac === state.currentMac; })) {
+        state.currentMac = j.devices[0].mac;
+      }
+      deviceSelect.value = state.currentMac;
+      if (prevMac !== state.currentMac) {
+        loadTimeline();
+        loadHeatmap();
+      }
+    } catch (e) {
+      deviceSelect.innerHTML = '<option value="">加载失败</option>';
+    }
+  }
+
+  /* ============ 时间轴数据 ============ */
+  async function loadTimeline() {
+    if (!state.currentMac) {
+      showTimelineEmpty('请先选择设备', '');
+      return;
+    }
+    datePicker.value = state.currentDate;
+    const todayStr = formatDate(new Date());
+    nextBtn.disabled = state.currentDate >= todayStr;
+
+    timelineLoading.classList.remove('hide');
+
+    try {
+      const r = await fetch('/api/timeline?mac=' + encodeURIComponent(state.currentMac) + '&date=' + state.currentDate);
+      const j = await r.json();
+      state.timelineData = j.ok ? j : null;
+      drawTimeline();
+      loadSummary();
+    } catch (e) {
+      state.timelineData = null;
+      drawTimeline();
+    } finally {
+      timelineLoading.classList.add('hide');
+    }
+  }
+
+  async function loadHeatmap() {
+    if (!state.currentMac) return;
+    heatmapLoading.classList.remove('hide');
+    try {
+      const r = await fetch('/api/heatmap?mac=' + encodeURIComponent(state.currentMac) + '&days=30');
+      const j = await r.json();
+      state.heatmapData = j.ok ? j : null;
+      drawHeatmap();
+    } catch (e) {
+      state.heatmapData = null;
+      drawHeatmap();
+    } finally {
+      heatmapLoading.classList.add('hide');
+    }
+  }
+
+  async function loadSummary() {
+    if (!state.currentMac) return;
+    try {
+      const r = await fetch('/api/summary?mac=' + encodeURIComponent(state.currentMac) + '&date=' + state.currentDate);
+      const j = await r.json();
+
+      if (!j.ok || j.empty) {
+        $('statDown').innerHTML = '—';
+        $('statUp').innerHTML = '—';
+        $('statOnline').innerHTML = '—';
+        $('statPeak').innerHTML = '—';
+        return;
+      }
+
+      $('statDown').innerHTML = fmtBytes(j.totalDown) + '<span class="unit">' + fmtBytesUnit(j.totalDown) + '</span>';
+      $('statUp').innerHTML = fmtBytes(j.totalUp) + '<span class="unit">' + fmtBytesUnit(j.totalUp) + '</span>';
+      $('statOnline').innerHTML = fmtDuration(j.activeMinutes);
+      $('statPeak').innerHTML = j.peakHour >= 0 ? fmtHour(j.peakHour) : '—';
+    } catch (e) {}
+  }
+
+  /* ============ Canvas 初始化 ============ */
+  function setupCanvas(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    /* 只在尺寸变化时重设画布：每帧重设会导致清屏重建（闪烁 + 卡顿） */
+    const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+    if (canvas.width !== pw || canvas.height !== ph) {
+      canvas.width = pw;
+      canvas.height = ph;
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    return { ctx: ctx, w: w, h: h };
+  }
+
+  function showTimelineEmpty(title, desc) {
+    const c = setupCanvas(timelineCanvas);
+    const ctx = c.ctx;
+    const cx = c.w / 2;
+    const cy = c.h / 2;
+
+    ctx.fillStyle = '#3f4a5c';
+    ctx.font = '36px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('📊', cx, cy - 30);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = '700 14px -apple-system, sans-serif';
+    ctx.fillText(title, cx, cy + 20);
+
+    if (desc) {
+      ctx.fillStyle = '#475569';
+      ctx.font = '12px -apple-system, sans-serif';
+      ctx.fillText(desc, cx, cy + 44);
+    }
+  }
+
+  /* ============ 时间轴绘制 ============ */
+  function drawTimeline() {
+    const c = setupCanvas(timelineCanvas);
+    const ctx = c.ctx;
+    const w = c.w, h = c.h;
+
+    if (w === 0 || h === 0) return;
+
+    const pad = { left: 64, right: 24, top: 34, bottom: 36 };
+    const pw = w - pad.left - pad.right;
+    const ph = h - pad.top - pad.bottom;
+    if (pw <= 0 || ph <= 0) return;
+
+    state.timelineChart = { pad: pad, pw: pw, ph: ph, w: w, h: h };
+
+    const data = state.timelineData;
+
+    /* 空状态 */
+    if (!data || data.empty) {
+      showTimelineEmpty(
+        '该日无数据',
+        data && data.date === formatDate(new Date()) ? '等待采样…每分钟聚合一次' : '选择其他日期查看'
+      );
+      return;
+    }
+
+    const up = data.up || [];
+    const down = data.down || [];
+    const onl = data.online || [];
+
+    /* ============ 时间窗（缩放/平移） ============ */
+    if (!state.tlZoom) state.tlZoom = { start: 0, end: 1440 };
+    const zS = Math.max(0, Math.floor(state.tlZoom.start));
+    const zE = Math.min(1440, Math.ceil(state.tlZoom.end));
+    const W = Math.max(1, zE - zS);
+
+    /* 可见窗口内的最大值（原始 B/s） */
+    let maxVal = 0;
+    for (let i = zS; i < zE; i++) {
+      const v = (up[i] || 0) + (down[i] || 0);
+      if (v > maxVal) maxVal = v;
+    }
+    if (maxVal <= 0) maxVal = 1;
+
+    /* 统一度量单位：整个 Y 轴只用一个单位，杜绝 853KB/s 和 0.83MB/s 混排 */
+    let unitName = 'B/s', unitDiv = 1, unitDec = 0;
+    if (maxVal >= 512 * 1024) { unitName = 'MB/s'; unitDiv = 1048576; unitDec = 2; }
+    else if (maxVal >= 512)   { unitName = 'KB/s'; unitDiv = 1024;    unitDec = 1; }
+    const fmtAxis = v => (v / unitDiv).toFixed(unitDec) + ' ' + unitName;
+
+    const baseY = pad.top + ph;
+    const xOfMin = m => pad.left + ((m - zS) / W) * pw;
+
+    /* 背景网格 —— 竖线按窗口跨度取合适步长（+0.5px 防虚） */
+    const tickStep = W >= 720 ? 120 : W >= 300 ? 60 : W >= 120 ? 30 : W >= 60 ? 15 : W >= 20 ? 5 : 1;
+    ctx.strokeStyle = 'rgba(148,163,184,.10)';
+    ctx.lineWidth = 1;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillStyle = '#64748b';
+    ctx.font = '10px "SF Mono", "JetBrains Mono", Consolas, monospace';
+    for (let m = Math.ceil(zS / tickStep) * tickStep; m <= zE; m += tickStep) {
+      const x = Math.round(xOfMin(m)) + 0.5;
+      ctx.beginPath(); ctx.moveTo(x, pad.top); ctx.lineTo(x, pad.top + ph); ctx.stroke();
+      const h = Math.floor(m / 60) % 24, mm = m % 60;
+      ctx.fillText(pad2(h) + ':' + pad2(mm), x, pad.top + ph + 10);
+    }
+
+    /* 水平网格 + Y 轴标签：只画数字（统一单位后单位只标一次，避免标签过长被裁切） */
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for (let i = 0; i <= 4; i++) {
+      const t = i / 4;
+      const y = Math.round(baseY - t * ph) + 0.5;
+      ctx.strokeStyle = i === 0 ? 'rgba(148,163,184,.28)' : 'rgba(148,163,184,.10)';
+      ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(pad.left + pw, y); ctx.stroke();
+      ctx.fillStyle = '#64748b';
+      ctx.fillText((t * maxVal / unitDiv).toFixed(unitDec), pad.left - 8, y);
+    }
+    /* 单位标注在轴顶部（统一单位，只标一次） */
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '600 10px "SF Mono", Consolas, monospace';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    ctx.fillText('单位：' + unitName, pad.left - 52, pad.top - 10);
+
+    /* 像素桶聚合（峰值保留）→ 折线点列 */
+    const nBins = Math.max(2, Math.min(W, Math.floor(pw / 3)));
+    const binW = W / nBins;
+    const binDown = new Float32Array(nBins);
+    const binUp = new Float32Array(nBins);
+    const binOnline = new Uint8Array(nBins);
+    for (let m = zS; m < zE; m++) {
+      const b = Math.min(nBins - 1, Math.floor(((m - zS) / W) * nBins));
+      if (onl[m]) {
+        binOnline[b] = 1;
+        if ((down[m] || 0) > binDown[b]) binDown[b] = down[m] || 0;
+        if ((up[m] || 0) > binUp[b]) binUp[b] = up[m] || 0;
+      }
+    }
+    const pts = [];
+    for (let b = 0; b < nBins; b++) {
+      pts.push({
+        x: pad.left + ((b + 0.5) / nBins) * pw,
+        d: binDown[b], u: binUp[b], online: !!binOnline[b]
+      });
+    }
+
+    /* 离线时段：整段灰带（在折线下层，一眼区分没开机与开着没流量） */
+    let run = -1;
+    const drawOfflineBands = () => {
+      for (let m = zS; m <= zE; m++) {
+        const off = m < zE && !onl[m];
+        if (off && run < 0) run = m;
+        if (!off && run >= 0) {
+          const x0 = xOfMin(run), x1 = xOfMin(m);
+          ctx.fillStyle = 'rgba(100,116,139,.16)';
+          ctx.fillRect(Math.round(x0), pad.top, Math.max(2, Math.round(x1 - x0)), ph);
+          ctx.fillStyle = 'rgba(100,116,139,.5)';
+          ctx.fillRect(Math.round(x0), baseY - 2, Math.max(2, Math.round(x1 - x0)), 2);
+          run = -1;
+        }
+      }
+    };
+
+    /* 平滑折线 + 渐变面积 */
+    function drawSeries(getVal, stroke, fillTop, fillBottom) {
+      const n = pts.length;
+      if (n < 2) return;
+      const px = pts.map((p, i) => ({ x: p.x, y: baseY - (getVal(i) / maxVal) * ph }));
+      ctx.beginPath();
+      ctx.moveTo(px[0].x, baseY);
+      ctx.lineTo(px[0].x, px[0].y);
+      for (let i = 1; i < n - 1; i++) {
+        const mx = (px[i].x + px[i + 1].x) / 2, my = (px[i].y + px[i + 1].y) / 2;
+        ctx.quadraticCurveTo(px[i].x, px[i].y, mx, my);
+      }
+      ctx.lineTo(px[n - 1].x, px[n - 1].y);
+      ctx.lineTo(px[n - 1].x, baseY);
+      ctx.closePath();
+      const g = ctx.createLinearGradient(0, pad.top, 0, baseY);
+      g.addColorStop(0, fillTop); g.addColorStop(1, fillBottom);
+      ctx.fillStyle = g; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(px[0].x, px[0].y);
+      for (let i = 1; i < n - 1; i++) {
+        const mx = (px[i].x + px[i + 1].x) / 2, my = (px[i].y + px[i + 1].y) / 2;
+        ctx.quadraticCurveTo(px[i].x, px[i].y, mx, my);
+      }
+      ctx.lineTo(px[n - 1].x, px[n - 1].y);
+      ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+    drawOfflineBands();
+    drawSeries(i => pts[i].d, '#3b82f6', 'rgba(59,130,246,.30)', 'rgba(59,130,246,.04)');
+    drawSeries(i => pts[i].u, '#22c55e', 'rgba(34,197,94,.26)', 'rgba(34,197,94,.03)');
+
+    /* 窗口范围标签 */
+    const rH1 = Math.floor(zS / 60) % 24, rM1 = zS % 60;
+    const rEnd = zE >= 1440 ? 1440 : zE;
+    const rH2 = Math.floor(rEnd / 60) % 24, rM2 = rEnd % 60;
+    const rangeText = (W >= 1440 ? '全天' : pad2(rH1) + ':' + pad2(rM1) + ' - ' + (rEnd >= 1440 ? '24:00' : pad2(rH2) + ':' + pad2(rM2)));
+    const rangeEl = document.getElementById('tlRange');
+    if (rangeEl) rangeEl.textContent = rangeText;
+
+    /* 当前分钟标记（今天且在窗口内） */
+    if (state.currentDate === formatDate(new Date())) {
+      const now = new Date();
+      const curMin = now.getHours() * 60 + now.getMinutes();
+      if (curMin >= zS && curMin <= zE) {
+        const x = xOfMin(curMin);
+        ctx.strokeStyle = 'rgba(167,139,250,.7)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x, pad.top);
+        ctx.lineTo(x, pad.top + ph);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    /* hover 竖线 */
+    if (state.hoverTimelineMinute >= 0 && state.hoverTimelineMinute >= zS && state.hoverTimelineMinute < zE) {
+      const x = xOfMin(state.hoverTimelineMinute);
+      ctx.strokeStyle = 'rgba(255,255,255,.4)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, pad.top);
+      ctx.lineTo(x, pad.top + ph);
+      ctx.stroke();
+    }
+
+    timelineSubtitle.textContent = (data.name ? data.name + ' · ' : '') + state.currentDate;
+  }
+
+  /* ============ 时间轴缩放 / 平移交互 ============ */
+  /* rAF 合帧：一帧只画一次，mousemove 密集触发也不卡 */
+  let tlDrawQueued = false;
+  function scheduleTlDraw() {
+    if (tlDrawQueued) return;
+    tlDrawQueued = true;
+    requestAnimationFrame(() => { tlDrawQueued = false; drawTimeline(); });
+  }
+  function tlClampWindow(start, end) {
+    let W = end - start;
+    W = Math.max(5, Math.min(1440, W));
+    start = Math.max(0, Math.min(1440 - W, start));
+    return { start: start, end: start + W };  // 保持小数：拖拽/缩放连续不跳格
+  }
+  function tlZoomAt(centerMin, factor) {
+    const z = state.tlZoom;
+    const W = z.end - z.start;
+    const newW = Math.max(5, Math.min(1440, W * factor));
+    const frac = (centerMin - z.start) / W;
+    state.tlZoom = tlClampWindow(centerMin - newW * frac, centerMin - newW * frac + newW);
+    drawTimeline();
+  }
+  function tlSetSpan(span) {
+    const anchor = state.currentDate === formatDate(new Date())
+      ? Math.min(1440, new Date().getHours() * 60 + new Date().getMinutes() + 1)
+      : 1440;
+    state.tlZoom = tlClampWindow(anchor - span, anchor);
+    drawTimeline();
+  }
+  (function bindTlZoom() {
+    const bar = document.getElementById('tlZoombar');
+    if (!bar) return;
+    bar.querySelectorAll('.tl-zbtn').forEach(btn => btn.addEventListener('click', () => {
+      const act = btn.dataset.act;
+      if (act === 'in') tlZoomAt((state.tlZoom.start + state.tlZoom.end) / 2, 0.6);
+      else if (act === 'out') tlZoomAt((state.tlZoom.start + state.tlZoom.end) / 2, 1.7);
+      else if (act === 'span') tlSetSpan(Number(btn.dataset.min) || 1440);
+    }));
+    timelineCanvas.addEventListener('wheel', e => {
+      e.preventDefault();
+      const rect = timelineCanvas.getBoundingClientRect();
+      const chart = state.timelineChart;
+      if (!chart) return;
+      const x = e.clientX - rect.left;
+      const centerMin = state.tlZoom.start + ((x - chart.pad.left) / chart.pw) * (state.tlZoom.end - state.tlZoom.start);
+      tlZoomAt(centerMin, e.deltaY > 0 ? 1.25 : 0.8);
+    }, { passive: false });
+    /* 拖拽平移 */
+    let drag = null;
+    timelineCanvas.addEventListener('mousedown', e => {
+      drag = { x: e.clientX, s: state.tlZoom.start, e: state.tlZoom.end, moved: false };
+      timelineCanvas.classList.add('dragging');
+    });
+    timelineCanvas.addEventListener('mousemove', e => {
+      if (!drag) return;
+      const chart = state.timelineChart;
+      if (!chart) return;
+      const dxMin = ((e.clientX - drag.x) / chart.pw) * (drag.e - drag.s);
+      if (Math.abs(e.clientX - drag.x) > 3) drag.moved = true;
+      state.tlZoom = tlClampWindow(drag.s - dxMin, drag.e - dxMin);
+      scheduleTlDraw();
+    });
+    document.addEventListener('mouseup', () => {
+      if (drag && !drag.moved) { /* 视为点击，交给 hover 逻辑 */ }
+      drag = null;
+      timelineCanvas.classList.remove('dragging');
+    });
+    timelineCanvas.addEventListener('dblclick', () => {
+      state.tlZoom = { start: 0, end: 1440 };
+      drawTimeline();
+    });
+  })();
+
+  /* ============ 热力图绘制 ============ */
+  function drawHeatmap() {
+    const c = setupCanvas(heatmapCanvas);
+    const ctx = c.ctx;
+    const w = c.w, h = c.h;
+
+    if (w === 0 || h === 0) return;
+
+    const pad = { left: 68, right: 20, top: 28, bottom: 20 };
+    const pw = w - pad.left - pad.right;
+    const ph = h - pad.top - pad.bottom;
+    if (pw <= 0 || ph <= 0) return;
+
+    const data = state.heatmapData;
+
+    if (!data || !data.data || !data.data.length) {
+      ctx.fillStyle = '#3f4a5c';
+      ctx.font = '36px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🔥', w / 2, h / 2 - 30);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '700 14px -apple-system, sans-serif';
+      ctx.fillText('暂无数据', w / 2, h / 2 + 20);
+      ctx.fillStyle = '#475569';
+      ctx.font = '12px -apple-system, sans-serif';
+      ctx.fillText('随着数据积累会显示在这里', w / 2, h / 2 + 44);
+      return;
+    }
+
+    const days = data.data;
+    const cw = pw / 24;
+    const ch = ph / days.length;
+
+    state.heatmapChart = { pad: pad, pw: pw, ph: ph, cw: cw, ch: ch, days: days };
+
+    /* 计算最大流量 */
+    let maxV = 0;
+    days.forEach(function(d) {
+      d.hours.forEach(function(v) { if (v > maxV) maxV = v; });
+    });
+    if (maxV === 0) maxV = 1;
+    const logMax = Math.log1p(maxV);
+
+    /* 小时标签 */
+    ctx.fillStyle = '#64748b';
+    ctx.font = '10px "SF Mono", "JetBrains Mono", Consolas, monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    for (let hh = 0; hh < 24; hh += 3) {
+      const x = pad.left + (hh + 0.5) * cw;
+      ctx.fillText(hh + '时', x, pad.top - 6);
+    }
+
+    /* 日期标签 + 格子 */
+    const today = formatDate(new Date());
+    days.forEach(function(d, i) {
+      const y = pad.top + i * ch;
+
+      /* 日期文字 */
+      ctx.fillStyle = d.date === today ? '#a78bfa' : '#64748b';
+      ctx.font = '10px "SF Mono", "JetBrains Mono", Consolas, monospace';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      const parts = d.date.split('-');
+      const label = d.date === today ? '今天' : (parts[1] + '-' + parts[2]);
+      ctx.fillText(label, pad.left - 8, y + ch / 2);
+
+      /* 每天的格子 */
+      for (let hh = 0; hh < 24; hh++) {
+        const v = d.hours[hh] || 0;
+        const x = pad.left + hh * cw;
+
+        if (v === 0) {
+          ctx.fillStyle = 'rgba(255,255,255,.02)';
+        } else {
+          const t = Math.log1p(v) / logMax;
+          const alpha = 0.15 + t * 0.85;
+          ctx.fillStyle = 'rgba(139,92,246,' + alpha.toFixed(2) + ')';
+        }
+        ctx.fillRect(x + 1, y + 1, cw - 2, ch - 2);
+      }
+    });
+
+    /* hover 高亮 */
+    if (state.hoverHeatmapCell) {
+      const cell = state.hoverHeatmapCell;
+      ctx.strokeStyle = 'rgba(255,255,255,.8)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(
+        pad.left + cell.hour * cw + 1,
+        pad.top + cell.day * ch + 1,
+        cw - 2, ch - 2
+      );
+    }
+  }
+
+  /* ============ 时间轴 hover ============ */
+  timelineCanvas.addEventListener('mousemove', function(e) {
+    const chart = state.timelineChart;
+    if (!chart || !state.timelineData || state.timelineData.empty) return;
+
+    const rect = timelineCanvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const ratio = (x - chart.pad.left) / chart.pw;
+    if (ratio < 0 || ratio > 1 || y < chart.pad.top || y > chart.pad.top + chart.ph) {
+      if (state.hoverTimelineMinute !== -1) {
+        state.hoverTimelineMinute = -1;
+        timelineTooltip.classList.remove('show');
+        drawTimeline();
+      }
+      return;
+    }
+
+    /* 分钟必须取整：缩放窗口边界是小数，不取整会得到分数分钟
+       （数组索引 undefined → 误判离线；时间显示冒出一长串小数秒） */
+    const minute = (() => {
+      const z = state.tlZoom || { start: 0, end: 1440 };
+      const m0 = Math.floor(z.start);
+      const W = Math.ceil(z.end) - m0;
+      return Math.max(m0, Math.min(Math.min(1439, Math.ceil(z.end) - 1), m0 + Math.floor(ratio * W)));
+    })();
+    if (minute === state.hoverTimelineMinute) return;
+    state.hoverTimelineMinute = minute;
+
+    const data = state.timelineData;
+    const up = data.up[minute] || 0;
+    const down = data.down[minute] || 0;
+    const online = data.online[minute];
+
+    const hh = Math.floor(minute / 60);
+    const mm = minute % 60;
+
+    let html = '<div class="tt-title">' + pad2(hh) + ':' + pad2(mm) + (online ? ' · 在线' : ' · 离线') + '</div>';
+    if (online) {
+      html += '<div class="tt-row down"><span>下载峰值</span><span>' + fmtSpeed(down) + '</span></div>';
+      html += '<div class="tt-row up"><span>上传峰值</span><span>' + fmtSpeed(up) + '</span></div>';
+      html += '<div class="tt-row"><span style="color:var(--text-muted)">该分钟峰值速率</span></div>';
+    }
+
+    timelineTooltip.innerHTML = html;
+    timelineTooltip.classList.add('show');
+
+    /* 定位 tooltip */
+    const tw = timelineTooltip.offsetWidth;
+    const th = timelineTooltip.offsetHeight;
+    let tx = x + 12;
+    let ty = y - th - 12;
+    if (tx + tw > rect.width - 10) tx = x - tw - 12;
+    if (ty < 10) ty = y + 16;
+    timelineTooltip.style.left = tx + 'px';
+    timelineTooltip.style.top = ty + 'px';
+
+    scheduleTlDraw();
+  });
+
+  timelineCanvas.addEventListener('mouseleave', function() {
+    state.hoverTimelineMinute = -1;
+    timelineTooltip.classList.remove('show');
+    scheduleTlDraw();
+  });
+
+  /* ============ 热力图 hover ============ */
+  heatmapCanvas.addEventListener('mousemove', function(e) {
+    const chart = state.heatmapChart;
+    if (!chart) return;
+
+    const rect = heatmapCanvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const col = Math.floor((x - chart.pad.left) / chart.cw);
+    const row = Math.floor((y - chart.pad.top) / chart.ch);
+
+    if (col < 0 || col >= 24 || row < 0 || row >= chart.days.length) {
+      if (state.hoverHeatmapCell) {
+        state.hoverHeatmapCell = null;
+        heatmapTooltip.classList.remove('show');
+        drawHeatmap();
+      }
+      return;
+    }
+
+    const cell = { hour: col, day: row };
+    const prev = state.hoverHeatmapCell;
+    if (prev && prev.hour === col && prev.day === row) return;
+    state.hoverHeatmapCell = cell;
+
+    const dayData = chart.days[row];
+    const v = dayData.hours[col] || 0;
+
+    const html =
+      '<div class="tt-title">' + dayData.date + ' · ' + pad2(col) + ':00-' + pad2(col + 1) + ':00</div>' +
+      '<div class="tt-row"><span>总流量</span><span>' + (v > 0 ? fmtBytes(v * 60) + ' ' + fmtBytesUnit(v * 60) : '0') + '</span></div>';
+
+    heatmapTooltip.innerHTML = html;
+    heatmapTooltip.classList.add('show');
+
+    const tw = heatmapTooltip.offsetWidth;
+    const th = heatmapTooltip.offsetHeight;
+    let tx = x + 12;
+    let ty = y - th - 12;
+    if (tx + tw > rect.width - 10) tx = x - tw - 12;
+    if (ty < 10) ty = y + 16;
+    heatmapTooltip.style.left = tx + 'px';
+    heatmapTooltip.style.top = ty + 'px';
+
+    drawHeatmap();
+  });
+
+  heatmapCanvas.addEventListener('mouseleave', function() {
+    state.hoverHeatmapCell = null;
+    heatmapTooltip.classList.remove('show');
+    drawHeatmap();
+  });
+
+  /* ============ 事件绑定 ============ */
+  deviceSelect.addEventListener('change', function() {
+    state.currentMac = deviceSelect.value;
+    loadTimeline();
+    loadHeatmap();
+  });
+
+  datePicker.addEventListener('change', function() {
+    state.currentDate = datePicker.value;
+    updateQuickBtnState();
+    loadTimeline();
+  });
+
+  prevBtn.addEventListener('click', function() {
+    const d = parseDate(state.currentDate);
+    d.setDate(d.getDate() - 1);
+    state.currentDate = formatDate(d);
+    updateQuickBtnState();
+    loadTimeline();
+  });
+
+  nextBtn.addEventListener('click', function() {
+    const d = parseDate(state.currentDate);
+    d.setDate(d.getDate() + 1);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (d > today) return;
+    state.currentDate = formatDate(d);
+    updateQuickBtnState();
+    loadTimeline();
+  });
+
+  todayBtn.addEventListener('click', function() {
+    state.currentDate = formatDate(new Date());
+    updateQuickBtnState();
+    loadTimeline();
+  });
+
+  yesterdayBtn.addEventListener('click', function() {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    state.currentDate = formatDate(d);
+    updateQuickBtnState();
+    loadTimeline();
+  });
+
+  function updateQuickBtnState() {
+    const todayStr = formatDate(new Date());
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    const yesterdayStr = formatDate(d);
+    todayBtn.classList.toggle('active', state.currentDate === todayStr);
+    yesterdayBtn.classList.toggle('active', state.currentDate === yesterdayStr);
+    datePicker.value = state.currentDate;
+    nextBtn.disabled = state.currentDate >= todayStr;
+  }
+
+  /* ============ 实时状态 ============ */
+  async function pollLive() {
+    try {
+      const r = await fetch('/api/live');
+      const j = await r.json();
+      if (j.ok && j.data) {
+        state.liveData = j.data;
+        updateLive();
+      }
+    } catch (e) {}
+  }
+
+  function updateLive() {
+    if (!state.currentMac) {
+      livePill.className = 'live-pill off';
+      liveText.textContent = '离线';
+      liveSpeed.style.display = 'none';
+      return;
+    }
+    const info = state.liveData[state.currentMac];
+    if (info && info.online) {
+      livePill.className = 'live-pill';
+      liveText.textContent = '在线';
+      const speed = (info.down || 0) + (info.up || 0);
+      liveSpeed.textContent = fmtSpeed(speed);
+      liveSpeed.style.display = 'inline';
+    } else {
+      livePill.className = 'live-pill off';
+      liveText.textContent = '离线';
+      liveSpeed.style.display = 'none';
+    }
+  }
+
+  /* ============ 定时刷新 ============ */
+  setInterval(function() {
+    if (state.currentDate === formatDate(new Date())) {
+      loadTimeline();
+      loadHeatmap();
+    }
+  }, 60000);
+
+  setInterval(loadDevices, 30000);
+
+  /* ============ 窗口尺寸变化 ============ */
+  let resizeTimer = null;
+  window.addEventListener('resize', function() {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() {
+      if (state.timelineData) drawTimeline();
+      if (state.heatmapData) drawHeatmap();
+    }, 150);
+  });
+
+  /* ============ 启动 ============ */
+  datePicker.value = state.currentDate;
+  datePicker.max = formatDate(new Date());
+  updateQuickBtnState();
+  loadDevices();
+  pollLive();
+  setInterval(pollLive, 3000);
+
+  /* ============ 全站统一主题（服务端 data/theme.json 中转） ============ */
+  const themeBtn = document.getElementById('themeBtn');
+  function nmApplyTheme(light) {
+    document.body.classList.toggle('light', light);
+    if (state.timelineData) drawTimeline();
+    if (state.heatmapData) drawHeatmap();
+  }
+  function nmSetTheme(light, push) {
+    nmApplyTheme(light);
+    try { localStorage.setItem('nm-theme', light ? 'light' : 'dark'); } catch (e) {}
+    themeBtn.textContent = light ? '🌙' : '☀️';
+    if (push !== false) {
+      fetch('/api/theme', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ theme: light ? 'light' : 'dark' }) }).catch(function(){});
+    }
+  }
+  try { if (localStorage.getItem('nm-theme') === 'light') { nmApplyTheme(true); themeBtn.textContent = '🌙'; } } catch (e) {}
+  fetch('/api/theme').then(function(r){ return r.json(); }).then(function(d){
+    if (d && d.theme) nmSetTheme(d.theme === 'light', false);
+  }).catch(function(){});
+  (function nmPoll(){
+    setTimeout(function(){
+      fetch('/api/theme').then(function(r){ return r.json(); }).then(function(d){
+        if (d && d.theme) {
+          const light = d.theme === 'light';
+          if (light !== document.body.classList.contains('light')) nmSetTheme(light, false);
+        }
+      }).catch(function(){});
+      nmPoll();
+    }, 2000);
+  })();
+  themeBtn.addEventListener('click', function(){ nmSetTheme(!document.body.classList.contains('light')); });
+
+})();
+</script>
+
+</body>
+</html>

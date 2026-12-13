@@ -1,0 +1,77 @@
+!! 全自动模式：会真的点击屏幕
+已覆盖 15/15 种点数，共 71 个样本
+3×1  4×3  5×3  6×9  7×1  8×9  9×8  10×3  J×5  Q×9  K×4  A×1  2×10  小王×2  大王×3
+
+读取初始手牌…
+初始手牌(3): 4 大王 大王
+状态文件: C:\Users\21305\Desktop\斗地主\runtime\state.md
+把决策编号写进: C:\Users\21305\Desktop\斗地主\runtime\action.txt
+开始循环。Ctrl+C 结束。
+
+=== 斗地主当前局面 ===
+我的手牌(3张): 4 大王 大王
+我的身份: 未知
+对手: 右家(?) 剩17张  左家(?) 剩17张
+待压牌面: 无（可自由出牌）
+下一家出牌: 我
+底牌: 未获取
+外部未现的牌: 3 3 3 3 4 4 4 5 5 5 5 6 6 6 6 7 7 7 7 8 8 8 8 9 9 9 9 10 10 10 10 J J J J Q Q Q Q K K K K A A A A 2 2 2 2 小王
+外部可能炸弹: 3 5 6 7 8 9 10 J Q K A 2
+
+=== 可选动作（合法性已校验，按推荐度排序）===
+  #0  单张 4  <剩一手>
+  #1  对子 大王 大王  <剩一手>
+  #2  单张 大王
+
+=== 回复格式 ===
+只回复一个编号，例如 `#3`；若选择不出，回复 `不出` 或对应的编号。
+
+    选牌 4 -> 1 张
+  [1] play
+  [2] opponent_pass
+    没有能压过的牌，只能过
+  [4] auto_pass
+  [5] opponent_play
+  [7] opponent_play
+  [8] opponent_play
+  [12] opponent_play
+  [13] opponent_play
+  [15] opponent_play
+  [16] opponent_play
+  [17] opponent_play
+  [20] opponent_play
+  [21] opponent_play
+  [23] opponent_play
+  [26] opponent_play
+  [27] opponent_play
+  [28] opponent_play
+  [29] opponent_play
+  [30] opponent_play
+  [32] opponent_play
+  [34] opponent_play
+  [35] opponent_play
+    没有能压过的牌，只能过
+  [36] auto_pass
+  [37] opponent_play
+  [39] opponent_play
+  [42] opponent_play
+  [43] opponent_play
+  [44] opponent_play
+  [45] opponent_play
+  [46] opponent_play
+  [47] opponent_play
+  [54] opponent_play
+  [56] opponent_play
+  [63] opponent_play
+  [64] opponent_play
+  [65] opponent_play
+  [66] opponent_play
+  [69] opponent_play
+  [70] opponent_play
+  [71] opponent_play
+  [74] opponent_play
+  [75] opponent_play
+  [76] opponent_play
+  [77] opponent_play
+  [82] opponent_play
+  [84] opponent_play

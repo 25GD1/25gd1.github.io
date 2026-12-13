@@ -1,0 +1,13 @@
+[13:51:42] ── hub 启动服务 ──
+[13:51:42] [13:51:42] ✅ 用网记录服务已启动：http://localhost:3005
+[13:51:42] [13:51:42]    数据源: ws://localhost:3000
+[13:51:42] [13:51:42]    数据目录: C:\Users\21305\Desktop\WK\network-monitor\data\usage-data
+[13:51:42] [13:51:42]    存储格式: usage-data/YYYY-MM-DD/设备MAC.json
+[13:51:42] [13:51:42] ⚠ 3000 断开，2 秒后重连
+[13:51:44] [13:51:44] ✅ 已连接数据源 ws://localhost:3000
+[22:32:50] ── hub 启动服务 ──
+[22:32:50] [22:32:50] ✅ 用网记录服务已启动：http://localhost:3005
+[22:32:50] [22:32:50]    数据源: ws://localhost:3000
+[22:32:50] [22:32:50]    数据目录: C:\Users\21305\Desktop\WK\network-monitor\data\usage-data
+[22:32:50] [22:32:50]    存储格式: usage-data/YYYY-MM-DD/设备MAC.json
+[22:32:50] [22:32:50] ✅ 已连接数据源 ws://localhost:3000

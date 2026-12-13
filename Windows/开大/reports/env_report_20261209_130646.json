@@ -1,0 +1,105 @@
+{
+  "version": "1.9",
+  "stamp": "20261209_130646",
+  "host": "DESKTOP-JLEC6BP",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "outdir": "C:\\Users\\21305\\Desktop\\开大",
+  "checks": [
+    {
+      "check": "python_version",
+      "ok": true,
+      "detail": "Python 3.12.10 (AMD64)"
+    },
+    {
+      "check": "platform",
+      "ok": true,
+      "detail": "Windows 10"
+    },
+    {
+      "check": "utf8_encode",
+      "ok": true,
+      "detail": "UTF-8 编码可用"
+    },
+    {
+      "check": "outdir_writable",
+      "ok": true,
+      "detail": "已准备子目录: logs, reports, evidence, tmp"
+    },
+    {
+      "check": "console_codepage",
+      "ok": true,
+      "detail": "代码页 65001，标准输出编码 utf-8"
+    },
+    {
+      "check": "stdout_encoding",
+      "ok": true,
+      "detail": "输出编码 utf-8 可正常显示中文"
+    },
+    {
+      "check": "utf8_roundtrip",
+      "ok": true,
+      "detail": "中文往返一致"
+    },
+    {
+      "check": "console_cjk_print",
+      "ok": true,
+      "detail": "已在控制台打印中文样例，若上方显示为方块或乱码见 console_codepage 项"
+    },
+    {
+      "check": "local_time",
+      "ok": true,
+      "detail": "2026-12-09 13:06:46 时区偏移 480 分钟"
+    },
+    {
+      "check": "clock_drift",
+      "ok": true,
+      "detail": "与本机外部时间差约 0 秒"
+    },
+    {
+      "check": "dns_resolve",
+      "ok": true,
+      "detail": "解析成功 4 个: www.fjou.cn->112.51.26.27; www.fjrtvu.cn->112.51.26.27; bank.fjou.cn->112.51.26.27; sso.fjrtvu.cn->112.51.26.27"
+    },
+    {
+      "check": "tcp_www.fjou.cn",
+      "ok": true,
+      "detail": "443=True(6.2ms) 80=True(4.0ms)"
+    },
+    {
+      "check": "tcp_www.fjrtvu.cn",
+      "ok": true,
+      "detail": "443=True(6.1ms) 80=True(4.7ms)"
+    },
+    {
+      "check": "tcp_bank.fjou.cn",
+      "ok": true,
+      "detail": "443=True(6.5ms) 80=True(4.7ms)"
+    },
+    {
+      "check": "tcp_sso.fjrtvu.cn",
+      "ok": true,
+      "detail": "443=True(8.6ms) 80=True(5.5ms)"
+    },
+    {
+      "check": "net_reachable",
+      "ok": true,
+      "detail": "可连通目标 4/4"
+    },
+    {
+      "check": "tls_www.fjou.cn",
+      "ok": true,
+      "detail": "TLS=TLSv1.3 证书解析=自签名/未验证"
+    },
+    {
+      "check": "tls_handshake",
+      "ok": true,
+      "detail": "至少一个目标 TLS 握手成功"
+    },
+    {
+      "check": "external_tools",
+      "ok": true,
+      "detail": "可用: curl"
+    }
+  ],
+  "failed": []
+}

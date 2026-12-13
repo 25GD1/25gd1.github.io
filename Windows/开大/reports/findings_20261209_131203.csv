@@ -1,0 +1,15 @@
+﻿等级,标题,目标,判定,证据,复核建议,修复建议,模块
+信息,确认 VSB（维赛）网站群产品特征,www.fjou.cn:443,已验证,命中标记: con_g.jsp 新闻详情页; system/resource 静态目录; vsb 附件机制; _sitegray 变灰脚本; vsb 样式表,访问 /_sitegray/_sitegray.js 与 /system/resource/ 进一步确认,记录版本并核对厂商补丁级别,M2
+信息,确认 VSB（维赛）网站群产品特征,www.fjrtvu.cn:443,已验证,命中标记: con_g.jsp 新闻详情页; system/resource 静态目录; vsb 附件机制; _sitegray 变灰脚本; vsb 样式表,访问 /_sitegray/_sitegray.js 与 /system/resource/ 进一步确认,记录版本并核对厂商补丁级别,M2
+低危,探测被提前中断：连续超时 8 次,www.fjou.cn:443,推断待复核,连续 8 次请求无响应，后续字典探测已跳过；成因可能是 WAF 限速、临时封禁、链路抖动或本地网络,换时段、降 --qps 复测：若间歇出现即本地/链路问题，若稳定在特定请求量后出现即防护策略,无需修复漏洞；如确属 WAF 限速策略，记录为环境约束,M4
+低危,探测被提前中断：连续超时 8 次,www.fjrtvu.cn:443,推断待复核,连续 8 次请求无响应，后续字典探测已跳过；成因可能是 WAF 限速、临时封禁、链路抖动或本地网络,换时段、降 --qps 复测：若间歇出现即本地/链路问题，若稳定在特定请求量后出现即防护策略,无需修复漏洞；如确属 WAF 限速策略，记录为环境约束,M4
+信息,VSB 变灰脚本（产品确认） 可访问,www.fjou.cn:443/_sitegray/_sitegray.js,已验证,HTTP 200，长度 95,存在性确认；注入判定交给 M6 布尔对照,按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行,M5
+低危,IP 认证组件页面 可访问,www.fjou.cn:443/system/resource/code/auth/ipauth.htm,推断待复核,HTTP 200，长度 920,存在性确认；注入判定交给 M6 布尔对照,按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行,M5
+中危,内置富文本编辑器入口 可访问,www.fjou.cn:443/system/resource/smalledit/smalledit.htm,推断待复核,HTTP 200，长度 9666,存在性确认；注入判定交给 M6 布尔对照,按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行,M5
+中危,会员投稿/通行证登录入口 可访问,www.fjou.cn:443/hytg_login.jsp,推断待复核,HTTP 200，长度 63,存在性确认；注入判定交给 M6 布尔对照,按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行,M5
+信息,VSB 变灰脚本（产品确认） 可访问,www.fjrtvu.cn:443/_sitegray/_sitegray.js,已验证,HTTP 200，长度 95,存在性确认；注入判定交给 M6 布尔对照,按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行,M5
+低危,IP 认证组件页面 可访问,www.fjrtvu.cn:443/system/resource/code/auth/ipauth.htm,推断待复核,HTTP 200，长度 920,存在性确认；注入判定交给 M6 布尔对照,按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行,M5
+中危,内置富文本编辑器入口 可访问,www.fjrtvu.cn:443/system/resource/smalledit/smalledit.htm,推断待复核,HTTP 200，长度 9666,存在性确认；注入判定交给 M6 布尔对照,按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行,M5
+中危,会员投稿/通行证登录入口 可访问,www.fjrtvu.cn:443/hytg_login.jsp,推断待复核,HTTP 200，长度 63,存在性确认；注入判定交给 M6 布尔对照,按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行,M5
+低危,页面泄露邮箱地址,www.fjou.cn:443,已验证,样例: webmaster@fjou.edu.cn,核对是否属页面必要展示；内网 IP 与连接串属异常泄露,清理模板与注释；密钥立即轮换；错误页关闭堆栈,M15
+低危,页面泄露邮箱地址,www.fjrtvu.cn:443,已验证,样例: webmaster@fjou.edu.cn,核对是否属页面必要展示；内网 IP 与连接串属异常泄露,清理模板与注释；密钥立即轮换；错误页关闭堆栈,M15

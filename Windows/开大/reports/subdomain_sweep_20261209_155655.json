@@ -1,0 +1,2971 @@
+{
+  "script": "60_subdomain_sweep",
+  "version": "1.0",
+  "stamp": "20261209_155655",
+  "stats": {
+    "total": 119,
+    "up": 61,
+    "unreachable": 2,
+    "dns_fail": 56
+  },
+  "hosts": [
+    {
+      "host": "218.66.49.84.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "95zpz.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 17
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://95zpz.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "admin.sm.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 18
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://admin.sm.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "bank.fjou.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 16
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://bank.fjou.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "bip.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "bookmarks.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "bwc.fjou.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 22
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 200,
+        "len": 48396,
+        "title": "福建开放大学保卫处",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "﻿<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"><html><head><title>福建开放大学保卫处</title><meta name=\"pageType\" content=\"1\">\r\n<meta name=\"pageTitle\" content=\"福建开放大学保卫处\">\r\n<META Name=\"keywords\" Content=\"保卫处\" />\r\n\r\n\r\n\r\n\r\n\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><link href=\"style/style.css\" rel=\"stylesheet\" type=\"text/css\">\r\n\r\n<!--Announced by Visual SiteBuilder 9-->\r\n<script language=\"javascript\" src=\"_sitegray/_sitegray.js\"></script>\r\n<!-- CustomerNO:77656262657232307778475152555742000600094753 -->\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"index.vsb.css\" />\r\n<script type=\"text/javascript\" src=\"/system/resource/js/counter.js\"></script>\r\n<script type=\"text/javascript\">_jsq_(1001,'/index.jsp',-1,1397619746)</script>\r\n</head>\r\n<body>\r\n<table width=\"1000\" align=\"center\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\">\r\n<tbody>\r\n<tr>\r\n<td height=\"194\" align=\"center\">\r\n<table border=\"0\" cellspacing=\"0\" cellpadding=\"0\"><tr><td><img src=\"images/banner.jpg\" width=\"1000\" height=\"194\" border=\"0\" alt=\"保卫处\" title=\"保卫处\"></td></tr></table></td></tr></tbody></table>\r\n<table width=\"1000\" align=\"center\" background=\"images/nav_bg.jpg\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" style=\"border: 1px solid rgb(82, 130, 181); border-image: none;\">\r\n<tbody>\r\n<tr>\r\n<td height=\"36\" align=\"center\"><style type=\"text/css\">\r\ntd.b1_1_{FONT-SIZE:9pt;}\r\ntd.b2_1_{FONT-SIZE:9pt;}\r\ntd.b3_1_{FONT-SIZE:9pt;BORDER-BOTTOM: #cccccc 1px solid;BACKGROUND-COLOR: #eeeeee;BORDER-RIGHT: #cccccc 1px solid;}\r\ntd.b4_1_{FONT-SIZE:9pt;BORDER-BOTTOM: #cccccc 1px solid;BACKGROUND-COLOR: #eeeeee;BORDER-RIGHT: #cccccc 1px solid;}\r\na.menu0_1_:link {TEXT-DECORATION: none;};\r\na.menu0_1_:visited { TEXT-DECORATION: none;};\r\na.menu0_1_:hover {TEXT-DECORATION: none;};\r\na.menu0_1_:active {TEXT-DECORATION: none;};\r\ntable.tb1_1_{FONT-SIZE:9pt;border:0;}\r\nspan.s1_1_{LINE-HEIGHT: 160%;FONT-FAMILY: 宋体;COLOR: #ffffff;FONT-SIZE: 10pt;FONT-WEIGHT: bold;}\r\nspan.s2_1_{LINE-HEIGHT: 160%;FONT-FAMILY: 宋体;COLOR: #cc0000;FONT-SIZE: 11pt;TEXT-DECORATION: none;}\r\nspan.s10_1_{LINE-HEIGHT: 160%;FONT-FAMILY: 宋体;COLOR: #ffffff;FONT-SIZE: 10pt;FONT-WEIGHT: bold;}\r\nspan.s20_1_{LINE-HEIGHT: 160%;FONT-FAMILY: 宋体;COLOR: #000000;FONT-SIZE: 11pt;TEXT-DECORATION: none;}\r\n</style>\r\n<SCRIPT language=\"javascript\"> \r\n var showfix_1_ = 1;\r\n var isvertical_1_ = false;\r\n</SCRIPT>\r\n<script language=\"javascript\" src=\"/system/resource/js/menu/text.js\"></script>\r\n<TABLE id=\"t1_1_\" cellSpacing=\"0\" cellPadding=\"0\" border=\"0\" height=\"0\" width=\"960\"><TR><TD valign=\"center\"></TD><TD valign=\"middle\" height=\"0\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1001\" onmouseover=\"tshowLayers('1001','b2_1_', '_1_')\" onmouseout=\"thideLayers('1001','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"index.htm\"><span class=\"fontstyle122862\">&nbsp;首页&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><img src=\"images/nav_jgx.jpg\" border=\"0\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1039\" onmouseover=\"tshowLayers('1039','b2_1_', '_1_')\" onmouseout=\"thideLayers('1039','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"xwdt1.htm\"><span class=\"fontstyle122862\">&nbsp;新闻动态&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><img src=\"images/nav_jgx.jpg\" border=\"0\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1054\" onmouseover=\"tshowLayers('1054','b2_1_', '_1_')\" onmouseout=\"thideLayers('1054','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"sjwj.htm\"><span class=\"fontstyle122862\">&nbsp;上级文件&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><img src=\"images/nav_jgx.jpg\" border=\"0\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1040\" onmouseover=\"tshowLayers('1040','b2_1_', '_1_')\" onmouseout=\"thideLayers('1040','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"xyaqxz.htm\"><span class=\"fontstyle122862\">&nbsp;校园安全须知&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><img src=\"images/nav_jgx.jpg\" border=\"0\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1042\" onmouseover=\"tshowLayers('1042','b2_1_', '_1_')\" onmouseout=\"thideLayers('1042','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"zdjs.htm\"><span class=\"fontstyle122862\">&nbsp;制度建设&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><img src=\"images/nav_jgx.jpg\" border=\"0\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1043\" onmouseover=\"tshowLayers('1043','b2_1_', '_1_')\" onmouseout=\"thideLayers('1043','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"shce.htm\"><span class=\"fontstyle122862\">&nbsp;扫黑除恶&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><img src=\"images/nav_jgx.jpg\" border=\"0\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1041\" onmouseover=\"tshowLayers('1041','b2_1_', '_1_')\" onmouseout=\"thideLayers('1041','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"zhff.htm\"><span class=\"fontstyle122862\">&nbsp;灾害防范&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><img src=\"images/nav_jgx.jpg\" border=\"0\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1055\" onmouseover=\"tshowLayers('1055','b2_1_', '_1_')\" onmouseout=\"thideLayers('1055','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"aqxc.htm\"><span class=\"fontstyle122862\">&nbsp;安全宣传&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><img src=\"images/nav_jgx.jpg\" border=\"0\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1056\" onmouseover=\"tshowLayers('1056','b2_1_', '_1_')\" onmouseout=\"thideLayers('1056','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"wjxz.htm\"><span class=\"fontstyle122862\">&nbsp;文件下载&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><im",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://bwc.fjou.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 200,
+        "len": 48396,
+        "title": "福建开放大学保卫处",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "﻿<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"><html><head><title>福建开放大学保卫处</title><meta name=\"pageType\" content=\"1\">\r\n<meta name=\"pageTitle\" content=\"福建开放大学保卫处\">\r\n<META Name=\"keywords\" Content=\"保卫处\" />\r\n\r\n\r\n\r\n\r\n\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><link href=\"style/style.css\" rel=\"stylesheet\" type=\"text/css\">\r\n\r\n<!--Announced by Visual SiteBuilder 9-->\r\n<script language=\"javascript\" src=\"_sitegray/_sitegray.js\"></script>\r\n<!-- CustomerNO:77656262657232307778475152555742000600094753 -->\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"index.vsb.css\" />\r\n<script type=\"text/javascript\" src=\"/system/resource/js/counter.js\"></script>\r\n<script type=\"text/javascript\">_jsq_(1001,'/index.jsp',-1,1397619746)</script>\r\n</head>\r\n<body>\r\n<table width=\"1000\" align=\"center\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\">\r\n<tbody>\r\n<tr>\r\n<td height=\"194\" align=\"center\">\r\n<table border=\"0\" cellspacing=\"0\" cellpadding=\"0\"><tr><td><img src=\"images/banner.jpg\" width=\"1000\" height=\"194\" border=\"0\" alt=\"保卫处\" title=\"保卫处\"></td></tr></table></td></tr></tbody></table>\r\n<table width=\"1000\" align=\"center\" background=\"images/nav_bg.jpg\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" style=\"border: 1px solid rgb(82, 130, 181); border-image: none;\">\r\n<tbody>\r\n<tr>\r\n<td height=\"36\" align=\"center\"><style type=\"text/css\">\r\ntd.b1_1_{FONT-SIZE:9pt;}\r\ntd.b2_1_{FONT-SIZE:9pt;}\r\ntd.b3_1_{FONT-SIZE:9pt;BORDER-BOTTOM: #cccccc 1px solid;BACKGROUND-COLOR: #eeeeee;BORDER-RIGHT: #cccccc 1px solid;}\r\ntd.b4_1_{FONT-SIZE:9pt;BORDER-BOTTOM: #cccccc 1px solid;BACKGROUND-COLOR: #eeeeee;BORDER-RIGHT: #cccccc 1px solid;}\r\na.menu0_1_:link {TEXT-DECORATION: none;};\r\na.menu0_1_:visited { TEXT-DECORATION: none;};\r\na.menu0_1_:hover {TEXT-DECORATION: none;};\r\na.menu0_1_:active {TEXT-DECORATION: none;};\r\ntable.tb1_1_{FONT-SIZE:9pt;border:0;}\r\nspan.s1_1_{LINE-HEIGHT: 160%;FONT-FAMILY: 宋体;COLOR: #ffffff;FONT-SIZE: 10pt;FONT-WEIGHT: bold;}\r\nspan.s2_1_{LINE-HEIGHT: 160%;FONT-FAMILY: 宋体;COLOR: #cc0000;FONT-SIZE: 11pt;TEXT-DECORATION: none;}\r\nspan.s10_1_{LINE-HEIGHT: 160%;FONT-FAMILY: 宋体;COLOR: #ffffff;FONT-SIZE: 10pt;FONT-WEIGHT: bold;}\r\nspan.s20_1_{LINE-HEIGHT: 160%;FONT-FAMILY: 宋体;COLOR: #000000;FONT-SIZE: 11pt;TEXT-DECORATION: none;}\r\n</style>\r\n<SCRIPT language=\"javascript\"> \r\n var showfix_1_ = 1;\r\n var isvertical_1_ = false;\r\n</SCRIPT>\r\n<script language=\"javascript\" src=\"/system/resource/js/menu/text.js\"></script>\r\n<TABLE id=\"t1_1_\" cellSpacing=\"0\" cellPadding=\"0\" border=\"0\" height=\"0\" width=\"960\"><TR><TD valign=\"center\"></TD><TD valign=\"middle\" height=\"0\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1001\" onmouseover=\"tshowLayers('1001','b2_1_', '_1_')\" onmouseout=\"thideLayers('1001','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"index.htm\"><span class=\"fontstyle122862\">&nbsp;首页&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><img src=\"images/nav_jgx.jpg\" border=\"0\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1039\" onmouseover=\"tshowLayers('1039','b2_1_', '_1_')\" onmouseout=\"thideLayers('1039','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"xwdt1.htm\"><span class=\"fontstyle122862\">&nbsp;新闻动态&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><img src=\"images/nav_jgx.jpg\" border=\"0\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1054\" onmouseover=\"tshowLayers('1054','b2_1_', '_1_')\" onmouseout=\"thideLayers('1054','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"sjwj.htm\"><span class=\"fontstyle122862\">&nbsp;上级文件&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><img src=\"images/nav_jgx.jpg\" border=\"0\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1040\" onmouseover=\"tshowLayers('1040','b2_1_', '_1_')\" onmouseout=\"thideLayers('1040','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"xyaqxz.htm\"><span class=\"fontstyle122862\">&nbsp;校园安全须知&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><img src=\"images/nav_jgx.jpg\" border=\"0\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1042\" onmouseover=\"tshowLayers('1042','b2_1_', '_1_')\" onmouseout=\"thideLayers('1042','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"zdjs.htm\"><span class=\"fontstyle122862\">&nbsp;制度建设&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><img src=\"images/nav_jgx.jpg\" border=\"0\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1043\" onmouseover=\"tshowLayers('1043','b2_1_', '_1_')\" onmouseout=\"thideLayers('1043','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"shce.htm\"><span class=\"fontstyle122862\">&nbsp;扫黑除恶&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><img src=\"images/nav_jgx.jpg\" border=\"0\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1041\" onmouseover=\"tshowLayers('1041','b2_1_', '_1_')\" onmouseout=\"thideLayers('1041','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"zhff.htm\"><span class=\"fontstyle122862\">&nbsp;灾害防范&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><img src=\"images/nav_jgx.jpg\" border=\"0\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1055\" onmouseover=\"tshowLayers('1055','b2_1_', '_1_')\" onmouseout=\"thideLayers('1055','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"aqxc.htm\"><span class=\"fontstyle122862\">&nbsp;安全宣传&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><img src=\"images/nav_jgx.jpg\" border=\"0\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1056\" onmouseover=\"tshowLayers('1056','b2_1_', '_1_')\" onmouseout=\"thideLayers('1056','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"wjxz.htm\"><span class=\"fontstyle122862\">&nbsp;文件下载&nbsp;</span></a></TD><TD valign=\"center\" class=\"leaderfont122862\"><im",
+        "set_cookies": []
+      },
+      "sigs": [
+        "VSB 网站群@port_443",
+        "VSB 网站群@port_80_followed"
+      ],
+      "state": "up"
+    },
+    {
+      "host": "bwcx.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 23
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://bwcx.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "canvas.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 47
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://canvas.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "cgj.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 22
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://cgj.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "cs.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 18
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://cs.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "cse.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "ctlk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 19
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://ctlk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "cwc.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "d19.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "d20z.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "df.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 16
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 200,
+        "len": 71515,
+        "title": "福建开放大学党风廉政建设网",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "﻿<html><head><title>福建开放大学党风廉政建设网</title><meta name=\"pageType\" content=\"1\">\r\n<meta name=\"pageTitle\" content=\"福建开放大学党风廉政建设网\">\r\n<META Name=\"keywords\" Content=\"党风,廉政\" />\r\n\r\n\r\n\r\n<meta name=\"baidu-site-verification\" content=\"53lSR7XsST\">\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\r\n<style type=\"text/css\">\r\nbody{\r\n    margin: 0 auto;\r\n    background: #fff url(images/bg2.jpg) center top repeat-x;\r\n    font-family: 微软雅黑;\r\n    margin-left: 0px;\r\n    margin-right: 0px;}\r\n.t14 {\r\n    color: #BB2027;\r\n    font-size: 16px;\r\n    font-weight: bold;}\r\n    .t15 {\r\n    color: #fff;\r\n    font-size: 16px;\r\n    font-weight: bold;}\r\n    .t5 {\r\n    color: #fff;\r\n    font-size: 14px;}\r\n</style>\r\n<!-- 头图 -->\r\n\r\n<!--Announced by Visual SiteBuilder 9-->\r\n<script language=\"javascript\" src=\"_sitegray/_sitegray.js\"></script>\r\n<!-- CustomerNO:77656262657232307778475152555742000600094753 -->\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"index.vsb.css\" />\r\n<script type=\"text/javascript\" src=\"/system/resource/js/vsbscreen.min.js\" id=\"_vsbscreen\" devices=\"pc|pad\"></script>\r\n<script type=\"text/javascript\" src=\"/system/resource/js/counter.js\"></script>\r\n<script type=\"text/javascript\">_jsq_(1001,'/index.jsp',-1,1418074033)</script>\r\n</head>\r\n<body topmargin=\"0\" leftmargin=\"0\" marginheight=\"0\" marginwidth=\"0\">\r\n <div></div>\r\n<table width=\"1050\" align=\"center\" border=\"0\" cellspacing=\"3\" cellpadding=\"0\">\r\n<tbody>\r\n<tr>\r\n<td height=\"156\">\r\n<p><img src=\"images/jclogo.png\">&nbsp;</p></td><td valign=\"bottom\">\r\n<p><!-- 3.1.3版本 -->\r\n\r\n\r\n\r\n<script language=\"javascript\" src=\"/system/resource/js/base64.js\"></script><script language=\"javascript\" src=\"/system/resource/js/jquery/jquery-latest.min.js\"></script><script language=\"javascript\" src=\"/system/resource/vue/vue.js\"></script><script language=\"javascript\" src=\"/system/resource/vue/bluebird.min.js\"></script><script language=\"javascript\" src=\"/system/resource/vue/axios.js\"></script><script language=\"javascript\" src=\"/system/resource/vue/polyfill.js\"></script><script language=\"javascript\" src=\"/system/resource/vue/token.js\"></script><LINK href=\"/system/resource/vue/static/element/index.css\" type=\"text/css\" rel=\"stylesheet\"><script language=\"javascript\" src=\"/system/resource/vue/static/element/index.js\"></script><script language=\"javascript\" src=\"/system/resource/vue/static/public.js\"></script><script language=\"javascript\" src=\"/system/resource/openapp/search/js/containsHtmlTags.js\"></script><script language=\"javascript\" src=\"/system/resource/openapp/search/layui/layui.js\"></script><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no\">\r\n\r\n\r\n<div id=\"divu0\"></div>\r\n<script type=\"text/html\" id=\"htmlu0\">\r\n    <div id=\"appu0\" class=\"jdjs_app\">\r\n<table border=\"0\" cellspacing=\"1\" cellpadding=\"0\">\r\n      <tbody><tr>\r\n           <td valign=\"middle\" nowrap=\"nowrap\" height=\"22\">\r\n                 <span style=\"font-size:9pt;\">站内搜索：</span>\r\n                  <input type=\"hidden\" name=\"condition\" value=\"0\">   </td><td>\r\n                <span id=\"intextspana270416a\"></span>\r\n                <iframe id=\"intextframea270416a\" src=\"about:blank\" scrolling=\"no\" frameborder=\"0\" style=\"position:absolute;top:0px;left:0px;display:none;\"></iframe>\r\n                <input size=\"12\" name=\"INTEXT\" class=\"qwss\" style=\"height:22px\" autocomplete=off onkeyup=\"keyUpFunu0(event)\"/>\r\n           </td>\r\n           <td align=\"absmiddle\" nowrap=\"nowrap\" height=\"1\">\r\n                    <input type=\"submit\" class=\"tj\" name=\"FindButton\" value=\"搜索\" onclick=\"onSubmitu0()\"/>\r\n\r\n           </td>\r\n      </tr>\r\n </tbody></table>       \r\n    </div>\r\n</script>\r\n\r\n<script>\r\n   var appElementu0 = document.querySelector(\"#appu0\");\r\n   if (appElementu0 && appElementu0.__vue__) {\r\n\r\n   } else {\r\n      $(\"#divu0\").html($(\"#htmlu0\").text());\r\n      var appOwner = \"1418074033\";   \r\n      var urlPrefix = \"/aop_component/\";\r\n      var ifLogin=\"false\";\r\n      var token = ifLogin=='true'?gettoken(10, true).trim():'tourist';\r\n      if (containsHtmlTags(token) || !token) { \r\n         token = 'tourist';\r\n      }\r\n      jQuery.support.cors = true;\r\n      $.ajaxSetup({\r\n        beforeSend: function (request, settings) {\r\n            request.setRequestHeader(\"Authorization\", token);\r\n            request.setRequestHeader(\"owner\", appOwner);\r\n        }\r\n      });\r\n      var queryInfou0 = {\r\n        query: {\r\n            keyWord: \"\",//搜索关键词\r\n            owner: appOwner,\r\n            token: token,\r\n            urlPrefix: urlPrefix,\r\n            lang:\"i18n_zh_CN\"\r\n        },\r\n        isError: false\r\n      };\r\n      function keyUpFunu0(e){\r\n        var theEvent = e || window.event;\r\n        var keyCode = theEvent.keyCode || theEvent.which || theEvent.charCode;\r\n        if(keyCode == 13){\r\n          onSubmitu0();\r\n        }\r\n      };\r\n\r\n      function onSubmitu0(e) {\r\n        queryInfou0.query.keyWord= $(\"#appu0  .qwss\").val();\r\n        \r\n        var url = \"/aop_views/search/modules/resultpc/soso.html\";      \r\n        if (\"10\" == \"1\" || \"10\" == \"2\") {\r\n           url = \"\" + url;\r\n        }\r\n        var query = queryInfou0.query;\r\n        if (url.indexOf(\"?\") > -1) {\r\n            url = url.split(\"?\")[0];\r\n        }\r\n        if (query.keyWord) {\r\n            var query = new Base64().encode(JSON.stringify(query));\r\n            window.open(url + \"?query=\" + query);\r\n        } else {\r\n            alert(\"请填写搜索内容\")\r\n        }\r\n      };\r\n   }\r\n</script></p></td></tr></tbody></table>\r\n<table width=\"1050\" align=\"center\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\">\r\n<tbody>\r\n<tr>\r\n<td height=\"50\" align=\"center\"><style type=\"text/css\">\r\ntd.b1_1_{FONT-SIZE:9pt;}\r\ntd.b2_1_{FONT-SIZE:9pt;}\r\ntd.b3_1_{FONT-SIZE:9pt;BORDER-BOTTOM: #cccccc 1px solid;BACKGROUND-COLOR: #eeeeee;BORDER-RIGHT: #cccccc 1px solid;}\r\ntd.b4_1_{FONT-SIZE:9pt;BORDER-BOTTOM: #cccccc 1px solid;BACKGROUND-COLOR: #eeeeee;BORDER-RIGHT: #cccccc 1px solid;}\r\na.menu0_1_:link {TEXT-DECORATION: none;};\r\na.menu0_1_:visited ",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://df.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 200,
+        "len": 71515,
+        "title": "福建开放大学党风廉政建设网",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "﻿<html><head><title>福建开放大学党风廉政建设网</title><meta name=\"pageType\" content=\"1\">\r\n<meta name=\"pageTitle\" content=\"福建开放大学党风廉政建设网\">\r\n<META Name=\"keywords\" Content=\"党风,廉政\" />\r\n\r\n\r\n\r\n<meta name=\"baidu-site-verification\" content=\"53lSR7XsST\">\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\r\n<style type=\"text/css\">\r\nbody{\r\n    margin: 0 auto;\r\n    background: #fff url(images/bg2.jpg) center top repeat-x;\r\n    font-family: 微软雅黑;\r\n    margin-left: 0px;\r\n    margin-right: 0px;}\r\n.t14 {\r\n    color: #BB2027;\r\n    font-size: 16px;\r\n    font-weight: bold;}\r\n    .t15 {\r\n    color: #fff;\r\n    font-size: 16px;\r\n    font-weight: bold;}\r\n    .t5 {\r\n    color: #fff;\r\n    font-size: 14px;}\r\n</style>\r\n<!-- 头图 -->\r\n\r\n<!--Announced by Visual SiteBuilder 9-->\r\n<script language=\"javascript\" src=\"_sitegray/_sitegray.js\"></script>\r\n<!-- CustomerNO:77656262657232307778475152555742000600094753 -->\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"index.vsb.css\" />\r\n<script type=\"text/javascript\" src=\"/system/resource/js/vsbscreen.min.js\" id=\"_vsbscreen\" devices=\"pc|pad\"></script>\r\n<script type=\"text/javascript\" src=\"/system/resource/js/counter.js\"></script>\r\n<script type=\"text/javascript\">_jsq_(1001,'/index.jsp',-1,1418074033)</script>\r\n</head>\r\n<body topmargin=\"0\" leftmargin=\"0\" marginheight=\"0\" marginwidth=\"0\">\r\n <div></div>\r\n<table width=\"1050\" align=\"center\" border=\"0\" cellspacing=\"3\" cellpadding=\"0\">\r\n<tbody>\r\n<tr>\r\n<td height=\"156\">\r\n<p><img src=\"images/jclogo.png\">&nbsp;</p></td><td valign=\"bottom\">\r\n<p><!-- 3.1.3版本 -->\r\n\r\n\r\n\r\n<script language=\"javascript\" src=\"/system/resource/js/base64.js\"></script><script language=\"javascript\" src=\"/system/resource/js/jquery/jquery-latest.min.js\"></script><script language=\"javascript\" src=\"/system/resource/vue/vue.js\"></script><script language=\"javascript\" src=\"/system/resource/vue/bluebird.min.js\"></script><script language=\"javascript\" src=\"/system/resource/vue/axios.js\"></script><script language=\"javascript\" src=\"/system/resource/vue/polyfill.js\"></script><script language=\"javascript\" src=\"/system/resource/vue/token.js\"></script><LINK href=\"/system/resource/vue/static/element/index.css\" type=\"text/css\" rel=\"stylesheet\"><script language=\"javascript\" src=\"/system/resource/vue/static/element/index.js\"></script><script language=\"javascript\" src=\"/system/resource/vue/static/public.js\"></script><script language=\"javascript\" src=\"/system/resource/openapp/search/js/containsHtmlTags.js\"></script><script language=\"javascript\" src=\"/system/resource/openapp/search/layui/layui.js\"></script><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no\">\r\n\r\n\r\n<div id=\"divu0\"></div>\r\n<script type=\"text/html\" id=\"htmlu0\">\r\n    <div id=\"appu0\" class=\"jdjs_app\">\r\n<table border=\"0\" cellspacing=\"1\" cellpadding=\"0\">\r\n      <tbody><tr>\r\n           <td valign=\"middle\" nowrap=\"nowrap\" height=\"22\">\r\n                 <span style=\"font-size:9pt;\">站内搜索：</span>\r\n                  <input type=\"hidden\" name=\"condition\" value=\"0\">   </td><td>\r\n                <span id=\"intextspana270416a\"></span>\r\n                <iframe id=\"intextframea270416a\" src=\"about:blank\" scrolling=\"no\" frameborder=\"0\" style=\"position:absolute;top:0px;left:0px;display:none;\"></iframe>\r\n                <input size=\"12\" name=\"INTEXT\" class=\"qwss\" style=\"height:22px\" autocomplete=off onkeyup=\"keyUpFunu0(event)\"/>\r\n           </td>\r\n           <td align=\"absmiddle\" nowrap=\"nowrap\" height=\"1\">\r\n                    <input type=\"submit\" class=\"tj\" name=\"FindButton\" value=\"搜索\" onclick=\"onSubmitu0()\"/>\r\n\r\n           </td>\r\n      </tr>\r\n </tbody></table>       \r\n    </div>\r\n</script>\r\n\r\n<script>\r\n   var appElementu0 = document.querySelector(\"#appu0\");\r\n   if (appElementu0 && appElementu0.__vue__) {\r\n\r\n   } else {\r\n      $(\"#divu0\").html($(\"#htmlu0\").text());\r\n      var appOwner = \"1418074033\";   \r\n      var urlPrefix = \"/aop_component/\";\r\n      var ifLogin=\"false\";\r\n      var token = ifLogin=='true'?gettoken(10, true).trim():'tourist';\r\n      if (containsHtmlTags(token) || !token) { \r\n         token = 'tourist';\r\n      }\r\n      jQuery.support.cors = true;\r\n      $.ajaxSetup({\r\n        beforeSend: function (request, settings) {\r\n            request.setRequestHeader(\"Authorization\", token);\r\n            request.setRequestHeader(\"owner\", appOwner);\r\n        }\r\n      });\r\n      var queryInfou0 = {\r\n        query: {\r\n            keyWord: \"\",//搜索关键词\r\n            owner: appOwner,\r\n            token: token,\r\n            urlPrefix: urlPrefix,\r\n            lang:\"i18n_zh_CN\"\r\n        },\r\n        isError: false\r\n      };\r\n      function keyUpFunu0(e){\r\n        var theEvent = e || window.event;\r\n        var keyCode = theEvent.keyCode || theEvent.which || theEvent.charCode;\r\n        if(keyCode == 13){\r\n          onSubmitu0();\r\n        }\r\n      };\r\n\r\n      function onSubmitu0(e) {\r\n        queryInfou0.query.keyWord= $(\"#appu0  .qwss\").val();\r\n        \r\n        var url = \"/aop_views/search/modules/resultpc/soso.html\";      \r\n        if (\"10\" == \"1\" || \"10\" == \"2\") {\r\n           url = \"\" + url;\r\n        }\r\n        var query = queryInfou0.query;\r\n        if (url.indexOf(\"?\") > -1) {\r\n            url = url.split(\"?\")[0];\r\n        }\r\n        if (query.keyWord) {\r\n            var query = new Base64().encode(JSON.stringify(query));\r\n            window.open(url + \"?query=\" + query);\r\n        } else {\r\n            alert(\"请填写搜索内容\")\r\n        }\r\n      };\r\n   }\r\n</script></p></td></tr></tbody></table>\r\n<table width=\"1050\" align=\"center\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\">\r\n<tbody>\r\n<tr>\r\n<td height=\"50\" align=\"center\"><style type=\"text/css\">\r\ntd.b1_1_{FONT-SIZE:9pt;}\r\ntd.b2_1_{FONT-SIZE:9pt;}\r\ntd.b3_1_{FONT-SIZE:9pt;BORDER-BOTTOM: #cccccc 1px solid;BACKGROUND-COLOR: #eeeeee;BORDER-RIGHT: #cccccc 1px solid;}\r\ntd.b4_1_{FONT-SIZE:9pt;BORDER-BOTTOM: #cccccc 1px solid;BACKGROUND-COLOR: #eeeeee;BORDER-RIGHT: #cccccc 1px solid;}\r\na.menu0_1_:link {TEXT-DECORATION: none;};\r\na.menu0_1_:visited ",
+        "set_cookies": []
+      },
+      "sigs": [
+        "VSB 网站群@port_443",
+        "VSB 网站群@port_80_followed"
+      ],
+      "state": "up"
+    },
+    {
+      "host": "dgb.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "djzb.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "dns2.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "211.80.224.2",
+        "ms": 27
+      },
+      "ip": "211.80.224.2",
+      "port_443": {
+        "status": 0,
+        "err": "ConnectionRefusedError [WinError 10061] 由于目标计算机积极拒绝，无法连接。"
+      },
+      "port_80": {
+        "status": 404,
+        "len": 0,
+        "title": "",
+        "server": "wrddi",
+        "xpowered": "",
+        "location": "",
+        "text": "",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "dns3.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "218.66.49.65",
+        "ms": 10
+      },
+      "ip": "218.66.49.65",
+      "port_443": {
+        "status": 0,
+        "err": "TimeoutError timed out"
+      },
+      "port_80": {
+        "status": 404,
+        "len": 0,
+        "title": "",
+        "server": "wrddi",
+        "xpowered": "",
+        "location": "",
+        "text": "",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "dns5.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "218.104.228.29",
+        "ms": 10
+      },
+      "ip": "218.104.228.29",
+      "port_443": {
+        "status": 0,
+        "err": "TimeoutError timed out"
+      },
+      "port_80": {
+        "status": 404,
+        "len": 0,
+        "title": "",
+        "server": "wrddi",
+        "xpowered": "",
+        "location": "",
+        "text": "",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "dnsserver.fjou.cn",
+      "dns": {
+        "ok": true,
+        "ip": "10.10.108.30",
+        "ms": 18
+      },
+      "ip": "10.10.108.30",
+      "port_443": {
+        "status": 0,
+        "err": "TimeoutError timed out"
+      },
+      "port_80": {
+        "status": 0,
+        "err": "TimeoutError timed out"
+      },
+      "sigs": [],
+      "state": "unreachable"
+    },
+    {
+      "host": "dsj.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "dtlk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 14
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://dtlk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "dzb.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "fire.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 13
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://fire.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "fy.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "fzgh.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "fzlk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 15
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://fzlk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "gggl.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "gh.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "gqtw.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "grc2go.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "hqxy.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "i.fjou.edu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.48",
+        "ms": 0
+      },
+      "ip": "112.51.26.48",
+      "port_443": {
+        "status": 302,
+        "len": 0,
+        "title": "",
+        "server": "wisedu",
+        "xpowered": "",
+        "location": "/index.html",
+        "text": "",
+        "set_cookies": [
+          "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None"
+        ]
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://i.fjou.edu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 302,
+        "len": 0,
+        "title": "",
+        "server": "wisedu",
+        "xpowered": "",
+        "location": "/index.html",
+        "text": "",
+        "set_cookies": [
+          "gwroute-casp-portal=d784ce9d2cbe5326b64ec999548ebc42; Path=/; secure; SameSite=None"
+        ]
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "inst.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "jczd.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "jczx.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 11
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://jczx.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "jczx.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "jjb.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "jpkc.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "jsc.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 17
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 200,
+        "len": 33670,
+        "title": "福建开放大学信息化中心",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "﻿<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"><html><head><title>福建开放大学信息化中心</title><meta name=\"pageType\" content=\"1\">\r\n<meta name=\"pageTitle\" content=\"福建开放大学信息化中心\">\r\n<META Name=\"keywords\" Content=\"福建开放大学信息化中心\" />\r\n<meta name=\"pageType\" content=\"1\">\r\n<meta name=\"pageTitle\" content=\"福建开放大学信息化中心\">\r\n\r\n\r\n\r\n\r\n\r\n<meta name=\"baidu-site-verification\" content=\"X4o4DCMhJ5\">\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\r\n<meta http-equiv=\"x-ua-compatible\" content=\"ie=7\"><link href=\"images/style.css\" rel=\"stylesheet\" type=\"text/css\">\r\n<style type=\"text/css\">\r\nbody {\r\n    background-color: #FFF;}\r\n</style>\r\n\r\n\r\n<!--Announced by Visual SiteBuilder 9-->\r\n<script language=\"javascript\" src=\"_sitegray/_sitegray.js\"></script>\r\n<!-- CustomerNO:77656262657232307778475152555742000600094753 -->\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"index.vsb.css\" />\r\n<script type=\"text/javascript\" src=\"/system/resource/js/counter.js\"></script>\r\n<script type=\"text/javascript\">_jsq_(1001,'/index.jsp',-1,1123098670)</script>\r\n<!--[if lt IE 7]><script type=\"text/javascript\" src=\"/system/resource/js/unitpngfix/unitpngfix.js\"></script><![endif]-->\r\n</head>\r\n<body>\r\n<table width=\"1000\" height=\"123\" align=\"center\" cellspacing=\"0\" cellpadding=\"0\">\r\n<tbody>\r\n<tr>\r\n<td align=\"left\" class=\"logo\" valign=\"top\">\r\n<table border=\"0\" cellspacing=\"0\" cellpadding=\"0\"><tr><td><img src=\"images/logo.png\" border=\"0\" alt=\"信息化中心\" title=\"信息化中心\"></td></tr></table></td>\r\n<td align=\"right\" valign=\"bottom\"></td></tr></tbody></table>\r\n<table width=\"1000\" align=\"center\" background=\"images/dhbg.gif\" cellspacing=\"0\" cellpadding=\"0\">\r\n<tbody>\r\n<tr>\r\n<td height=\"40\" align=\"center\"><style type=\"text/css\">\r\ntd.b1_1_{FONT-SIZE:9pt;}\r\ntd.b2_1_{FONT-SIZE:9pt;}\r\ntd.b3_1_{FONT-SIZE:9pt;POSITION: relative;TEXT-ALIGN: center;BACKGROUND-COLOR: #0471c3;WIDTH: 90px;HEIGHT: 30px;TOP: 7px;LEFT: -5px;}\r\ntd.b4_1_{FONT-SIZE:9pt;POSITION: relative;TEXT-ALIGN: center;BACKGROUND-COLOR: #074f98;WIDTH: 90px;HEIGHT: 30px;TOP: 7px;LEFT: -5px;}\r\na.menu0_1_:link {TEXT-DECORATION: none;};\r\na.menu0_1_:visited { TEXT-DECORATION: none;};\r\na.menu0_1_:hover {TEXT-DECORATION: none;};\r\na.menu0_1_:active {TEXT-DECORATION: none;};\r\ntable.tb1_1_{FONT-SIZE:9pt;border:0;}\r\nspan.s1_1_{LINE-HEIGHT: 160%;FONT-FAMILY: 宋体;COLOR: #ffffff;FONT-SIZE: 11pt;FONT-WEIGHT: bold;TEXT-DECORATION: none;}\r\nspan.s2_1_{FONT-SIZE: 9pt;COLOR: #cc0000;LINE-HEIGHT: 160%;}\r\nspan.s10_1_{LINE-HEIGHT: 160%;FONT-FAMILY: 宋体;COLOR: #ffffff;FONT-SIZE: 11pt;FONT-WEIGHT: bold;TEXT-DECORATION: none;}\r\nspan.s20_1_{LINE-HEIGHT: 160%;COLOR: #cef4fd;FONT-SIZE: 10pt;}\r\n</style>\r\n<SCRIPT language=\"javascript\"> \r\n var showfix_1_ = 1;\r\n var isvertical_1_ = false;\r\n</SCRIPT>\r\n<script language=\"javascript\" src=\"/system/resource/js/menu/text.js\"></script>\r\n<TABLE id=\"t1_1_\" cellSpacing=\"0\" cellPadding=\"0\" border=\"0\" height=\"0\" width=\"980\"><TR><TD valign=\"center\"></TD><TD valign=\"middle\" height=\"0\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1001\" onmouseover=\"tshowLayers('1001','b2_1_', '_1_')\" onmouseout=\"thideLayers('1001','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"index.htm\"><span class=\"fontstyle38064\">&nbsp;首页&nbsp;</span></a></TD><TD valign=\"center\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1002\" onmouseover=\"tshowLayers('1002','b2_1_', '_1_')\" onmouseout=\"thideLayers('1002','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"bmjj.htm\"><span class=\"fontstyle38064\">&nbsp;部门简介&nbsp;</span></a></TD><TD valign=\"center\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1003\" onmouseover=\"tshowLayers('1003','b2_1_', '_1_')\" onmouseout=\"thideLayers('1003','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"gzdt.htm\"><span class=\"fontstyle38064\">&nbsp;工作动态&nbsp;</span></a></TD><TD valign=\"center\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1067\" onmouseover=\"tshowLayers('1067','b2_1_', '_1_')\" onmouseout=\"thideLayers('1067','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"E_dj.htm\"><span class=\"fontstyle38064\">&nbsp;E-党建&nbsp;</span></a></TD><TD valign=\"center\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1006\" onmouseover=\"tshowLayers('1006','b2_1_', '_1_')\" onmouseout=\"thideLayers('1006','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"gzzd.htm\"><span class=\"fontstyle38064\">&nbsp;规章制度&nbsp;</span></a></TD><TD valign=\"center\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1033\" onmouseover=\"tshowLayers('1033','b2_1_', '_1_')\" onmouseout=\"thideLayers('1033','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"fwzn.htm\"><span class=\"fontstyle38064\">&nbsp;服务指南&nbsp;</span></a></TD><TD valign=\"center\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1004\" onmouseover=\"tshowLayers('1004','b2_1_', '_1_')\" onmouseout=\"thideLayers('1004','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"jsjl.htm\"><span class=\"fontstyle38064\">&nbsp;技术交流&nbsp;</span></a></TD><TD valign=\"center\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1008\" onmouseover=\"tshowLayers('1008','b2_1_', '_1_')\" onmouseout=\"thideLayers('1008','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"zcfg.htm\"><span class=\"fontstyle38064\">&nbsp;政策法规&nbsp;</span></a></TD><TD valign=\"center\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1025\" onmouseover=\"tshowLayers('1025','b2_1_', '_1_')\" onmouseout=\"thideLayers('1025','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"wlaq.htm\"><span class=\"fontstyle38064\">&nbsp;网络安全&nbsp;</span></a></TD></TR></TR><TR><td align=\"left\" nowrap></td><td></td><td align=\"left\" nowrap><DIV class=\"main_1_\" id=\"layer_1_1002\" onmouseover=\"tshownull('1002','b2_1_', '_1_')\" onmouseout=\"thideLayers('1002','b1_1_', '_1_','true')\" style=\"z-inde",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://jsc.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 200,
+        "len": 33670,
+        "title": "福建开放大学信息化中心",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "﻿<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"><html><head><title>福建开放大学信息化中心</title><meta name=\"pageType\" content=\"1\">\r\n<meta name=\"pageTitle\" content=\"福建开放大学信息化中心\">\r\n<META Name=\"keywords\" Content=\"福建开放大学信息化中心\" />\r\n<meta name=\"pageType\" content=\"1\">\r\n<meta name=\"pageTitle\" content=\"福建开放大学信息化中心\">\r\n\r\n\r\n\r\n\r\n\r\n<meta name=\"baidu-site-verification\" content=\"X4o4DCMhJ5\">\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\r\n<meta http-equiv=\"x-ua-compatible\" content=\"ie=7\"><link href=\"images/style.css\" rel=\"stylesheet\" type=\"text/css\">\r\n<style type=\"text/css\">\r\nbody {\r\n    background-color: #FFF;}\r\n</style>\r\n\r\n\r\n<!--Announced by Visual SiteBuilder 9-->\r\n<script language=\"javascript\" src=\"_sitegray/_sitegray.js\"></script>\r\n<!-- CustomerNO:77656262657232307778475152555742000600094753 -->\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"index.vsb.css\" />\r\n<script type=\"text/javascript\" src=\"/system/resource/js/counter.js\"></script>\r\n<script type=\"text/javascript\">_jsq_(1001,'/index.jsp',-1,1123098670)</script>\r\n<!--[if lt IE 7]><script type=\"text/javascript\" src=\"/system/resource/js/unitpngfix/unitpngfix.js\"></script><![endif]-->\r\n</head>\r\n<body>\r\n<table width=\"1000\" height=\"123\" align=\"center\" cellspacing=\"0\" cellpadding=\"0\">\r\n<tbody>\r\n<tr>\r\n<td align=\"left\" class=\"logo\" valign=\"top\">\r\n<table border=\"0\" cellspacing=\"0\" cellpadding=\"0\"><tr><td><img src=\"images/logo.png\" border=\"0\" alt=\"信息化中心\" title=\"信息化中心\"></td></tr></table></td>\r\n<td align=\"right\" valign=\"bottom\"></td></tr></tbody></table>\r\n<table width=\"1000\" align=\"center\" background=\"images/dhbg.gif\" cellspacing=\"0\" cellpadding=\"0\">\r\n<tbody>\r\n<tr>\r\n<td height=\"40\" align=\"center\"><style type=\"text/css\">\r\ntd.b1_1_{FONT-SIZE:9pt;}\r\ntd.b2_1_{FONT-SIZE:9pt;}\r\ntd.b3_1_{FONT-SIZE:9pt;POSITION: relative;TEXT-ALIGN: center;BACKGROUND-COLOR: #0471c3;WIDTH: 90px;HEIGHT: 30px;TOP: 7px;LEFT: -5px;}\r\ntd.b4_1_{FONT-SIZE:9pt;POSITION: relative;TEXT-ALIGN: center;BACKGROUND-COLOR: #074f98;WIDTH: 90px;HEIGHT: 30px;TOP: 7px;LEFT: -5px;}\r\na.menu0_1_:link {TEXT-DECORATION: none;};\r\na.menu0_1_:visited { TEXT-DECORATION: none;};\r\na.menu0_1_:hover {TEXT-DECORATION: none;};\r\na.menu0_1_:active {TEXT-DECORATION: none;};\r\ntable.tb1_1_{FONT-SIZE:9pt;border:0;}\r\nspan.s1_1_{LINE-HEIGHT: 160%;FONT-FAMILY: 宋体;COLOR: #ffffff;FONT-SIZE: 11pt;FONT-WEIGHT: bold;TEXT-DECORATION: none;}\r\nspan.s2_1_{FONT-SIZE: 9pt;COLOR: #cc0000;LINE-HEIGHT: 160%;}\r\nspan.s10_1_{LINE-HEIGHT: 160%;FONT-FAMILY: 宋体;COLOR: #ffffff;FONT-SIZE: 11pt;FONT-WEIGHT: bold;TEXT-DECORATION: none;}\r\nspan.s20_1_{LINE-HEIGHT: 160%;COLOR: #cef4fd;FONT-SIZE: 10pt;}\r\n</style>\r\n<SCRIPT language=\"javascript\"> \r\n var showfix_1_ = 1;\r\n var isvertical_1_ = false;\r\n</SCRIPT>\r\n<script language=\"javascript\" src=\"/system/resource/js/menu/text.js\"></script>\r\n<TABLE id=\"t1_1_\" cellSpacing=\"0\" cellPadding=\"0\" border=\"0\" height=\"0\" width=\"980\"><TR><TD valign=\"center\"></TD><TD valign=\"middle\" height=\"0\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1001\" onmouseover=\"tshowLayers('1001','b2_1_', '_1_')\" onmouseout=\"thideLayers('1001','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"index.htm\"><span class=\"fontstyle38064\">&nbsp;首页&nbsp;</span></a></TD><TD valign=\"center\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1002\" onmouseover=\"tshowLayers('1002','b2_1_', '_1_')\" onmouseout=\"thideLayers('1002','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"bmjj.htm\"><span class=\"fontstyle38064\">&nbsp;部门简介&nbsp;</span></a></TD><TD valign=\"center\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1003\" onmouseover=\"tshowLayers('1003','b2_1_', '_1_')\" onmouseout=\"thideLayers('1003','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"gzdt.htm\"><span class=\"fontstyle38064\">&nbsp;工作动态&nbsp;</span></a></TD><TD valign=\"center\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1067\" onmouseover=\"tshowLayers('1067','b2_1_', '_1_')\" onmouseout=\"thideLayers('1067','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"E_dj.htm\"><span class=\"fontstyle38064\">&nbsp;E-党建&nbsp;</span></a></TD><TD valign=\"center\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1006\" onmouseover=\"tshowLayers('1006','b2_1_', '_1_')\" onmouseout=\"thideLayers('1006','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"gzzd.htm\"><span class=\"fontstyle38064\">&nbsp;规章制度&nbsp;</span></a></TD><TD valign=\"center\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1033\" onmouseover=\"tshowLayers('1033','b2_1_', '_1_')\" onmouseout=\"thideLayers('1033','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"fwzn.htm\"><span class=\"fontstyle38064\">&nbsp;服务指南&nbsp;</span></a></TD><TD valign=\"center\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1004\" onmouseover=\"tshowLayers('1004','b2_1_', '_1_')\" onmouseout=\"thideLayers('1004','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"jsjl.htm\"><span class=\"fontstyle38064\">&nbsp;技术交流&nbsp;</span></a></TD><TD valign=\"center\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1008\" onmouseover=\"tshowLayers('1008','b2_1_', '_1_')\" onmouseout=\"thideLayers('1008','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"zcfg.htm\"><span class=\"fontstyle38064\">&nbsp;政策法规&nbsp;</span></a></TD><TD valign=\"center\"></TD><TD valign=\"middle\" width=\"0\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1025\" onmouseover=\"tshowLayers('1025','b2_1_', '_1_')\" onmouseout=\"thideLayers('1025','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"wlaq.htm\"><span class=\"fontstyle38064\">&nbsp;网络安全&nbsp;</span></a></TD></TR></TR><TR><td align=\"left\" nowrap></td><td></td><td align=\"left\" nowrap><DIV class=\"main_1_\" id=\"layer_1_1002\" onmouseover=\"tshownull('1002','b2_1_', '_1_')\" onmouseout=\"thideLayers('1002','b1_1_', '_1_','true')\" style=\"z-inde",
+        "set_cookies": []
+      },
+      "sigs": [
+        "VSB 网站群@port_443",
+        "VSB 网站群@port_80_followed"
+      ],
+      "state": "up"
+    },
+    {
+      "host": "jsc.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "jw.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 56
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://jw.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "jwc.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "jxjy.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "kcsz.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "kk.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "kvgw.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 19
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://kvgw.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "kyc.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "lgxy.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "lib.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 21
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 200,
+        "len": 82593,
+        "title": "福建开放大学图书馆",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "﻿<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"><html><head><title>福建开放大学图书馆</title><meta name=\"pageType\" content=\"1\">\r\n<meta name=\"pageTitle\" content=\"福建开放大学图书馆\">\r\n<META Name=\"keywords\" Content=\"福建开放大学图书馆\" />\r\n\r\n\r\n\r\n\r\n\r\n<meta name=\"baidu-site-verification\" content=\"VIFU7lk42h\">\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\r\n<style type=\"text/css\">\r\n<!--\r\nbody {\r\n    margin:0px;\r\n    background-image: url(images/321_04.gif);\r\n    background-repeat: repeat-x;\r\n    background-color: #FBFBFC;}\r\n    \r\n    a:link{ text-decoration:none;}\r\n    a:visited{ text-decoration:none;}\r\n    a:hover{\r\n    text-decoration: none;\r\n    color: #FFF;}\r\n.STYLE4 {\r\n    font-size: 14px;\r\n    font-weight: bold;\r\n    color: #FFCC00;}\r\n.STYLE5 {font-size: 14px; font-weight: bold; color: #FFFFFF;}\r\n.STYLE7 {font-size: 14px; font-weight: bold; color: #7095BF;}\r\n.STYLE8 {\r\n    color: #FF0000;\r\n    font-weight: bold;\r\n    font-size: 14px;}\r\n.tb {\r\n    background-image: url(images/123_09.gif);\r\n    background-repeat: no-repeat;\r\n    background-position: center center;}\r\n.zx-bk {\r\n    background-image: url(images/tsg_08.jpg);\r\n    background-repeat: no-repeat;\r\n    background-position: center center;}\r\n.bg-1 { background-color: #FFF;}\r\n-->\r\n</style>\r\n\r\n\r\n<!--Announced by Visual SiteBuilder 9-->\r\n<script language=\"javascript\" src=\"_sitegray/_sitegray.js\"></script>\r\n<!-- CustomerNO:77656262657232307778475152555742000600094753 -->\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"index.vsb.css\" />\r\n<script type=\"text/javascript\" src=\"/system/resource/js/counter.js\"></script>\r\n<script type=\"text/javascript\">_jsq_(1001,'/index.jsp',-1,1123100507)</script>\r\n</head>\r\n<body>\r\n<table width=\"984\" align=\"center\" background=\"images/topbg.jpg\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\">\r\n<tbody>\r\n<tr>\r\n<td width=\"89\" height=\"177\" align=\"left\" valign=\"middle\"></td>\r\n<td width=\"895\" align=\"left\" valign=\"middle\">\r\n<table border=\"0\" cellspacing=\"0\" cellpadding=\"0\"><tr><td><img src=\"images/tsglogo.png\" border=\"0\" alt=\"图书馆\" title=\"图书馆\"></td></tr></table></td></tr></tbody></table>\r\n<table width=\"984\" align=\"center\" bgcolor=\"#7095bf\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\">\r\n<tbody>\r\n<tr>\r\n<td height=\"34\" align=\"center\"><style type=\"text/css\">\r\ntd.b1_1_{FONT-SIZE:9pt;}\r\ntd.b2_1_{FONT-SIZE:9pt;}\r\ntd.b3_1_{FONT-SIZE:9pt;BACKGROUND-COLOR: #eff8fe;}\r\ntd.b4_1_{FONT-SIZE:9pt;BACKGROUND-COLOR: #e8f0fb;}\r\na.menu0_1_:link {TEXT-DECORATION: none;};\r\na.menu0_1_:visited { TEXT-DECORATION: none;};\r\na.menu0_1_:hover {TEXT-DECORATION: none;};\r\na.menu0_1_:active {TEXT-DECORATION: none;};\r\ntable.tb1_1_{FONT-SIZE:9pt;border:0;}\r\nspan.s1_1_{FONT-SIZE: 10pt;FONT-WEIGHT: bold;COLOR: #ffff00;}\r\nspan.s2_1_{FONT-SIZE: 9pt;COLOR: #cc0000;LINE-HEIGHT: 160%;}\r\nspan.s10_1_{COLOR: #ffffff;FONT-SIZE: 10pt;FONT-WEIGHT: bold;}\r\nspan.s20_1_{COLOR: #222222;FONT-SIZE: 9pt;}\r\n</style>\r\n<SCRIPT language=\"javascript\"> \r\n var showfix_1_ = 1;\r\n var isvertical_1_ = false;\r\n</SCRIPT>\r\n<script language=\"javascript\" src=\"/system/resource/js/menu/text.js\"></script>\r\n<TABLE id=\"t1_1_\" cellSpacing=\"0\" cellPadding=\"0\" border=\"0\" height=\"0\" width=\"0\"><TR><TD valign=\"center\"></TD><TD valign=\"middle\" height=\"0\" width=\"91\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1001\" onmouseover=\"tshowLayers('1001','b2_1_', '_1_')\" onmouseout=\"thideLayers('1001','b1_1_', '_1_','false','true')\"><a class=\"menu0_1_\" href=\"index.htm\"><span class=\"currentfontStyle38011\">首页</span></a></TD><TD valign=\"center\" class=\"leaderfont38011\">&nbsp;|&nbsp;</TD><TD valign=\"middle\" width=\"91\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1002\" onmouseover=\"tshowLayers('1002','b2_1_', '_1_')\" onmouseout=\"thideLayers('1002','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"xwgg.htm\"><span class=\"fontstyle38011\">新闻公告</span></a></TD><TD valign=\"center\" class=\"leaderfont38011\">&nbsp;|&nbsp;</TD><TD valign=\"middle\" width=\"91\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1028\" onmouseover=\"tshowLayers('1028','b2_1_', '_1_')\" onmouseout=\"thideLayers('1028','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"http://10.10.103.112:8013\" target=\"_blank\"><span class=\"fontstyle38011\">馆藏检索</span></a></TD><TD valign=\"center\" class=\"leaderfont38011\">&nbsp;|&nbsp;</TD><TD valign=\"middle\" width=\"91\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1004\" onmouseover=\"tshowLayers('1004','b2_1_', '_1_')\" onmouseout=\"thideLayers('1004','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"szzy.htm\"><span class=\"fontstyle38011\">数字资源</span></a></TD><TD valign=\"center\" class=\"leaderfont38011\">&nbsp;|&nbsp;</TD><TD valign=\"middle\" width=\"91\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1005\" onmouseover=\"tshowLayers('1005','b2_1_', '_1_')\" onmouseout=\"thideLayers('1005','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"dzfw.htm\"><span class=\"fontstyle38011\">读者服务</span></a></TD><TD valign=\"center\" class=\"leaderfont38011\">&nbsp;|&nbsp;</TD><TD valign=\"middle\" width=\"91\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1048\" onmouseover=\"tshowLayers('1048','b2_1_', '_1_')\" onmouseout=\"thideLayers('1048','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"http://library.ouchn.edu.cn/\"><span class=\"fontstyle38011\">国开数图</span></a></TD><TD valign=\"center\" class=\"leaderfont38011\">&nbsp;|&nbsp;</TD><TD valign=\"middle\" width=\"91\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1049\" onmouseover=\"tshowLayers('1049','b2_1_', '_1_')\" onmouseout=\"thideLayers('1049','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"https://lib.fjrtvu.edu.cn/info/1013/2239.htm\"><span class=\"fontstyle38011\">远程访问</span></a></TD><TD valign=\"center\" class=\"leaderfont38011\">&nbsp;|&nbsp;</TD><TD valign=\"middle\" width=\"91\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1010\" onmouseover=\"tshowLayers('1010','b2_1_', '_1_')\" onmouseout=\"thideLayers('1010','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"jlyd.htm\"><span class=\"fontstyle38011\">下载专区</span></a></TD></TR></TR></t",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://lib.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 200,
+        "len": 82593,
+        "title": "福建开放大学图书馆",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "﻿<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"><html><head><title>福建开放大学图书馆</title><meta name=\"pageType\" content=\"1\">\r\n<meta name=\"pageTitle\" content=\"福建开放大学图书馆\">\r\n<META Name=\"keywords\" Content=\"福建开放大学图书馆\" />\r\n\r\n\r\n\r\n\r\n\r\n<meta name=\"baidu-site-verification\" content=\"VIFU7lk42h\">\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\r\n<style type=\"text/css\">\r\n<!--\r\nbody {\r\n    margin:0px;\r\n    background-image: url(images/321_04.gif);\r\n    background-repeat: repeat-x;\r\n    background-color: #FBFBFC;}\r\n    \r\n    a:link{ text-decoration:none;}\r\n    a:visited{ text-decoration:none;}\r\n    a:hover{\r\n    text-decoration: none;\r\n    color: #FFF;}\r\n.STYLE4 {\r\n    font-size: 14px;\r\n    font-weight: bold;\r\n    color: #FFCC00;}\r\n.STYLE5 {font-size: 14px; font-weight: bold; color: #FFFFFF;}\r\n.STYLE7 {font-size: 14px; font-weight: bold; color: #7095BF;}\r\n.STYLE8 {\r\n    color: #FF0000;\r\n    font-weight: bold;\r\n    font-size: 14px;}\r\n.tb {\r\n    background-image: url(images/123_09.gif);\r\n    background-repeat: no-repeat;\r\n    background-position: center center;}\r\n.zx-bk {\r\n    background-image: url(images/tsg_08.jpg);\r\n    background-repeat: no-repeat;\r\n    background-position: center center;}\r\n.bg-1 { background-color: #FFF;}\r\n-->\r\n</style>\r\n\r\n\r\n<!--Announced by Visual SiteBuilder 9-->\r\n<script language=\"javascript\" src=\"_sitegray/_sitegray.js\"></script>\r\n<!-- CustomerNO:77656262657232307778475152555742000600094753 -->\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"index.vsb.css\" />\r\n<script type=\"text/javascript\" src=\"/system/resource/js/counter.js\"></script>\r\n<script type=\"text/javascript\">_jsq_(1001,'/index.jsp',-1,1123100507)</script>\r\n</head>\r\n<body>\r\n<table width=\"984\" align=\"center\" background=\"images/topbg.jpg\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\">\r\n<tbody>\r\n<tr>\r\n<td width=\"89\" height=\"177\" align=\"left\" valign=\"middle\"></td>\r\n<td width=\"895\" align=\"left\" valign=\"middle\">\r\n<table border=\"0\" cellspacing=\"0\" cellpadding=\"0\"><tr><td><img src=\"images/tsglogo.png\" border=\"0\" alt=\"图书馆\" title=\"图书馆\"></td></tr></table></td></tr></tbody></table>\r\n<table width=\"984\" align=\"center\" bgcolor=\"#7095bf\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\">\r\n<tbody>\r\n<tr>\r\n<td height=\"34\" align=\"center\"><style type=\"text/css\">\r\ntd.b1_1_{FONT-SIZE:9pt;}\r\ntd.b2_1_{FONT-SIZE:9pt;}\r\ntd.b3_1_{FONT-SIZE:9pt;BACKGROUND-COLOR: #eff8fe;}\r\ntd.b4_1_{FONT-SIZE:9pt;BACKGROUND-COLOR: #e8f0fb;}\r\na.menu0_1_:link {TEXT-DECORATION: none;};\r\na.menu0_1_:visited { TEXT-DECORATION: none;};\r\na.menu0_1_:hover {TEXT-DECORATION: none;};\r\na.menu0_1_:active {TEXT-DECORATION: none;};\r\ntable.tb1_1_{FONT-SIZE:9pt;border:0;}\r\nspan.s1_1_{FONT-SIZE: 10pt;FONT-WEIGHT: bold;COLOR: #ffff00;}\r\nspan.s2_1_{FONT-SIZE: 9pt;COLOR: #cc0000;LINE-HEIGHT: 160%;}\r\nspan.s10_1_{COLOR: #ffffff;FONT-SIZE: 10pt;FONT-WEIGHT: bold;}\r\nspan.s20_1_{COLOR: #222222;FONT-SIZE: 9pt;}\r\n</style>\r\n<SCRIPT language=\"javascript\"> \r\n var showfix_1_ = 1;\r\n var isvertical_1_ = false;\r\n</SCRIPT>\r\n<script language=\"javascript\" src=\"/system/resource/js/menu/text.js\"></script>\r\n<TABLE id=\"t1_1_\" cellSpacing=\"0\" cellPadding=\"0\" border=\"0\" height=\"0\" width=\"0\"><TR><TD valign=\"center\"></TD><TD valign=\"middle\" height=\"0\" width=\"91\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1001\" onmouseover=\"tshowLayers('1001','b2_1_', '_1_')\" onmouseout=\"thideLayers('1001','b1_1_', '_1_','false','true')\"><a class=\"menu0_1_\" href=\"index.htm\"><span class=\"currentfontStyle38011\">首页</span></a></TD><TD valign=\"center\" class=\"leaderfont38011\">&nbsp;|&nbsp;</TD><TD valign=\"middle\" width=\"91\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1002\" onmouseover=\"tshowLayers('1002','b2_1_', '_1_')\" onmouseout=\"thideLayers('1002','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"xwgg.htm\"><span class=\"fontstyle38011\">新闻公告</span></a></TD><TD valign=\"center\" class=\"leaderfont38011\">&nbsp;|&nbsp;</TD><TD valign=\"middle\" width=\"91\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1028\" onmouseover=\"tshowLayers('1028','b2_1_', '_1_')\" onmouseout=\"thideLayers('1028','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"http://10.10.103.112:8013\" target=\"_blank\"><span class=\"fontstyle38011\">馆藏检索</span></a></TD><TD valign=\"center\" class=\"leaderfont38011\">&nbsp;|&nbsp;</TD><TD valign=\"middle\" width=\"91\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1004\" onmouseover=\"tshowLayers('1004','b2_1_', '_1_')\" onmouseout=\"thideLayers('1004','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"szzy.htm\"><span class=\"fontstyle38011\">数字资源</span></a></TD><TD valign=\"center\" class=\"leaderfont38011\">&nbsp;|&nbsp;</TD><TD valign=\"middle\" width=\"91\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1005\" onmouseover=\"tshowLayers('1005','b2_1_', '_1_')\" onmouseout=\"thideLayers('1005','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"dzfw.htm\"><span class=\"fontstyle38011\">读者服务</span></a></TD><TD valign=\"center\" class=\"leaderfont38011\">&nbsp;|&nbsp;</TD><TD valign=\"middle\" width=\"91\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1048\" onmouseover=\"tshowLayers('1048','b2_1_', '_1_')\" onmouseout=\"thideLayers('1048','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"http://library.ouchn.edu.cn/\"><span class=\"fontstyle38011\">国开数图</span></a></TD><TD valign=\"center\" class=\"leaderfont38011\">&nbsp;|&nbsp;</TD><TD valign=\"middle\" width=\"91\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1049\" onmouseover=\"tshowLayers('1049','b2_1_', '_1_')\" onmouseout=\"thideLayers('1049','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"https://lib.fjrtvu.edu.cn/info/1013/2239.htm\"><span class=\"fontstyle38011\">远程访问</span></a></TD><TD valign=\"center\" class=\"leaderfont38011\">&nbsp;|&nbsp;</TD><TD valign=\"middle\" width=\"91\" nowrap class=\"b1_1_\" align=\"center\" id=\"a_1_1010\" onmouseover=\"tshowLayers('1010','b2_1_', '_1_')\" onmouseout=\"thideLayers('1010','b1_1_', '_1_','true','true')\"><a class=\"menu0_1_\" href=\"jlyd.htm\"><span class=\"fontstyle38011\">下载专区</span></a></TD></TR></TR></t",
+        "set_cookies": []
+      },
+      "sigs": [
+        "VSB 网站群@port_443",
+        "VSB 网站群@port_80_followed"
+      ],
+      "state": "up"
+    },
+    {
+      "host": "library.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "lk-circle.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 17
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://lk-circle.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "lk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 25
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://lk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "local.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "lylk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 25
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://lylk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "mail.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 12
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://mail.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "myhome.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "nalk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 10
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://nalk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "ndlk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 23
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://ndlk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "new.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "njlk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 17
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://njlk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "nplk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 15
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://nplk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "oa.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.28",
+        "ms": 4
+      },
+      "ip": "112.51.26.28",
+      "port_443": {
+        "status": 0,
+        "err": "TimeoutError timed out"
+      },
+      "port_80": {
+        "status": 0,
+        "err": "TimeoutError timed out"
+      },
+      "sigs": [],
+      "state": "unreachable"
+    },
+    {
+      "host": "online.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 16
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://online.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "outdns.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 26
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://outdns.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "ptlk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 20
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://ptlk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "pxxy.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "qzlk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 18
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://qzlk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "qzym.fjou.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 16
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://qzym.fjou.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "rsc.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "shlk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 21
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://shlk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "sjjxgl.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 22
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://sjjxgl.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "smlk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 38
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://smlk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "sso.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 45
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://sso.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "study.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 24
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://study.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "swlk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 24
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://swlk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "sxlk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 13
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://sxlk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "syzx.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 27
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://syzx.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "syzx.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "tljd.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "univ.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "vmeeting.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 14
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://vmeeting.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "vmeeting.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "vschool.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 38
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://vschool.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "wap.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "wjxy.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "wplk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 16
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://wplk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "www.fjou.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 15
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 200,
+        "len": 55249,
+        "title": "福建开放大学",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "﻿<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"><html><head>\r\n <meta name=\"renderer\" content=\"webkit\">\r\n\r\n<title>福建开放大学</title><meta name=\"pageType\" content=\"1\">\r\n<meta name=\"pageTitle\" content=\"福建开放大学\">\r\n<META Name=\"keywords\" Content=\"福建广播电视大学,福建开放大学,开放大学,终身学习,信息技术,教育资源,福建开大,继续教育,非学历,学历,\" />\r\n\r\n<meta name=\"description\" content=\"福建开放大学（原福建广播电视大学）建于1979年1月,是一所汇聚优质教育资源、以现代信息技术为支撑、以“互联网+”为特征、面向社会成员提供学历继续教育和非学历教育、服务全民终身学习的新型高等学校，是国家开放大学办学体系的重要组成部分。\">\r\n<link href=\"sty/css.css\" rel=\"stylesheet\" type=\"text/css\">\r\n<script type=\"text/javascript\" src=\"/system/resource/js/vsbscreen.min.js\" id=\"_vsbscreen\" devices=\"pc|pad\"></script>\r\n\r\n<!--Announced by Visual SiteBuilder 9-->\r\n<script language=\"javascript\" src=\"_sitegray/_sitegray.js\"></script>\r\n<!-- CustomerNO:77656262657232307778475152555742000600094753 -->\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"index.vsb.css\" />\r\n<script type=\"text/javascript\" src=\"/system/resource/js/vsbscreen.min.js\" id=\"_vsbscreen\" devices=\"pc|pad\"></script>\r\n<script type=\"text/javascript\" src=\"/system/resource/js/counter.js\"></script>\r\n<script type=\"text/javascript\">_jsq_(1001,'/index.jsp',-1,1126422928)</script>\r\n</head>\r\n<BODY>\r\n<a name=\"dd95da5f62b1e46d2b60055872524a77\" href=\"index/sp.htm\" target=\"\" style=\"display: none;\">360网站安全检测平台</a> \r\n<div class=\"header\">\r\n\r\n<div class=\"logo\"><img alt=\"福建开放大学\" src=\"img/logo.jpg\"> </div>\r\n<div class=\"swsy\"></div></div>\r\n<div class=\"clear\"></div>\r\n<div style=\"position: relative; z-index: 99999999;\"> <div id=\"menu\">\r\n            <ul class=\"menu\">\r\n                <LI><A title=\"首页\" href=\"index.htm\">首页</A>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"学校概况\" href=\"xxgk.htm\">学校概况</A>\r\n                <ul id=\"sub_02\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xxgk/xxjj.htm\" target=\"_blank\" title=\"学校简介\">学校简介</a></li>\r\n                    <li><a href=\"xxgk/xxzc.htm\" target=\"_blank\" title=\"学校章程\">学校章程</a></li>\r\n                    <li><a href=\"xxgk/xrld.htm\" title=\"现任领导\">现任领导</a></li>\r\n                    <li><a href=\"xxgk/lrld.htm\" target=\"_blank\" title=\"历任领导\">历任领导</a></li>\r\n                    <li><a href=\"xxgk/jgsz.htm\" target=\"_blank\" title=\"机构设置\">机构设置</a></li>\r\n                    <li><a href=\"xxgk/bxwl.htm\" target=\"_blank\" title=\"办学网络\">办学网络</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"新闻资讯\" href=\"xwzx.htm\">新闻资讯</A>\r\n                <ul id=\"sub_03\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xwzx/kdyw.htm\" title=\"开大要闻\">开大要闻</a></li>\r\n                    <li><a href=\"xwzx/djgz.htm\" title=\"党建工作\">党建工作</a></li>\r\n                    <li><a href=\"xwzx/ggtz.htm\" title=\"公告通知\">公告通知</a></li>\r\n                    <li><a href=\"xwzx/bxdt.htm\" title=\"办学动态\">办学动态</a></li>\r\n                    <li><a href=\"xwzx/txzs.htm\" title=\"体系之声\">体系之声</a></li>\r\n                    <li><a href=\"xwzx/mtjj.htm\" title=\"媒体聚焦\">媒体聚焦</a></li>\r\n                    <li><a href=\"xwzx/xywh.htm\" title=\"校园文化\">校园文化</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"教学教务\" href=\"jxjw.htm\">教学教务</A>\r\n                <ul id=\"sub_04\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"jxjw/jwgl.htm\" title=\"教务管理\">教务管理</a></li>\r\n                    <li><a href=\"jxjw/jxdt.htm\" title=\"教学动态\">教学动态</a></li>\r\n                    <li><a href=\"jxjw/ksxx.htm\" title=\"考试信息\">考试信息</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"信息公开\" href=\"xxgk1.htm\">信息公开</A>\r\n                <ul id=\"sub_05\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xxgk1/zywj.htm\" title=\"重要文件\">重要文件</a></li>\r\n                    <li><a href=\"xxgk1/zbcg.htm\" title=\"招标采购\">招标采购</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"科学研究\" href=\"kxyj.htm\">科学研究</A>\r\n                <ul id=\"sub_06\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"kxyj/kydt.htm\" title=\"科研动态\">科研动态</a></li>\r\n                    <li><a href=\"kxyj/glgz.htm\" title=\"管理规章\">管理规章</a></li>\r\n                    <li><a href=\"kxyj/kyys.htm\" title=\"科研院所\">科研院所</a></li>\r\n                    <li><a href=\"https://fjkfdxxb.publish.founderss.cn/\" target=\"_blank\" title=\"开大学报\">开大学报</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"人才招聘\" href=\"rczp.htm\">人才招聘</A>\r\n                <ul id=\"sub_07\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"rczp/rczp.htm\" title=\"人才招聘\">人才招聘</a></li>\r\n                    <li><a href=\"http://zpxt.fjou.edu.cn\" target=\"_blank\" title=\"招聘报名\">招聘报名</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"图书馆\" href=\"http://lib.fjou.edu.cn\">图书馆</A>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"智慧校园平台\" href=\"https://i.fjou.edu.cn/\">智慧校园平台</A>\r\n                <ul id=\"sub_09\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"http://oa.fjou.edu.cn\" title=\"新OA系统\">新OA系统</a></li>\r\n                    <li><a href=\"http://mail.fjou.edu.cn/\" target=\"_blank\" title=\"邮件系统\">邮件系统</a></li>\r\n                    <li><a href=\"http://oa.fjrtvu.cn\" title=\"原OA系统\">原OA系统</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n  </ul>\r\n        </div></div>\r\n<div class=\"clear\"></div>\r\n<div class=\"banner\">    <script language=\"javascript\" src=\"/system/resource/js/dynclicks.js\"></script><div class=\"DB_tab25\">\r\n<ul class=\"DB_bgSet\">\r\n\r\n<li style=\"background:url(images/wuzhong.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"https://d20z.fjou.edu.cn/\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/63.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"slhjxzqzjgxxjy.htm\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/weixintupian_20260226152904_8_539.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"#\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/xw241105.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"zyjhjs.htm\" target",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://www.fjou.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 200,
+        "len": 55249,
+        "title": "福建开放大学",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "﻿<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"><html><head>\r\n <meta name=\"renderer\" content=\"webkit\">\r\n\r\n<title>福建开放大学</title><meta name=\"pageType\" content=\"1\">\r\n<meta name=\"pageTitle\" content=\"福建开放大学\">\r\n<META Name=\"keywords\" Content=\"福建广播电视大学,福建开放大学,开放大学,终身学习,信息技术,教育资源,福建开大,继续教育,非学历,学历,\" />\r\n\r\n<meta name=\"description\" content=\"福建开放大学（原福建广播电视大学）建于1979年1月,是一所汇聚优质教育资源、以现代信息技术为支撑、以“互联网+”为特征、面向社会成员提供学历继续教育和非学历教育、服务全民终身学习的新型高等学校，是国家开放大学办学体系的重要组成部分。\">\r\n<link href=\"sty/css.css\" rel=\"stylesheet\" type=\"text/css\">\r\n<script type=\"text/javascript\" src=\"/system/resource/js/vsbscreen.min.js\" id=\"_vsbscreen\" devices=\"pc|pad\"></script>\r\n\r\n<!--Announced by Visual SiteBuilder 9-->\r\n<script language=\"javascript\" src=\"_sitegray/_sitegray.js\"></script>\r\n<!-- CustomerNO:77656262657232307778475152555742000600094753 -->\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"index.vsb.css\" />\r\n<script type=\"text/javascript\" src=\"/system/resource/js/vsbscreen.min.js\" id=\"_vsbscreen\" devices=\"pc|pad\"></script>\r\n<script type=\"text/javascript\" src=\"/system/resource/js/counter.js\"></script>\r\n<script type=\"text/javascript\">_jsq_(1001,'/index.jsp',-1,1126422928)</script>\r\n</head>\r\n<BODY>\r\n<a name=\"dd95da5f62b1e46d2b60055872524a77\" href=\"index/sp.htm\" target=\"\" style=\"display: none;\">360网站安全检测平台</a> \r\n<div class=\"header\">\r\n\r\n<div class=\"logo\"><img alt=\"福建开放大学\" src=\"img/logo.jpg\"> </div>\r\n<div class=\"swsy\"></div></div>\r\n<div class=\"clear\"></div>\r\n<div style=\"position: relative; z-index: 99999999;\"> <div id=\"menu\">\r\n            <ul class=\"menu\">\r\n                <LI><A title=\"首页\" href=\"index.htm\">首页</A>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"学校概况\" href=\"xxgk.htm\">学校概况</A>\r\n                <ul id=\"sub_02\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xxgk/xxjj.htm\" target=\"_blank\" title=\"学校简介\">学校简介</a></li>\r\n                    <li><a href=\"xxgk/xxzc.htm\" target=\"_blank\" title=\"学校章程\">学校章程</a></li>\r\n                    <li><a href=\"xxgk/xrld.htm\" title=\"现任领导\">现任领导</a></li>\r\n                    <li><a href=\"xxgk/lrld.htm\" target=\"_blank\" title=\"历任领导\">历任领导</a></li>\r\n                    <li><a href=\"xxgk/jgsz.htm\" target=\"_blank\" title=\"机构设置\">机构设置</a></li>\r\n                    <li><a href=\"xxgk/bxwl.htm\" target=\"_blank\" title=\"办学网络\">办学网络</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"新闻资讯\" href=\"xwzx.htm\">新闻资讯</A>\r\n                <ul id=\"sub_03\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xwzx/kdyw.htm\" title=\"开大要闻\">开大要闻</a></li>\r\n                    <li><a href=\"xwzx/djgz.htm\" title=\"党建工作\">党建工作</a></li>\r\n                    <li><a href=\"xwzx/ggtz.htm\" title=\"公告通知\">公告通知</a></li>\r\n                    <li><a href=\"xwzx/bxdt.htm\" title=\"办学动态\">办学动态</a></li>\r\n                    <li><a href=\"xwzx/txzs.htm\" title=\"体系之声\">体系之声</a></li>\r\n                    <li><a href=\"xwzx/mtjj.htm\" title=\"媒体聚焦\">媒体聚焦</a></li>\r\n                    <li><a href=\"xwzx/xywh.htm\" title=\"校园文化\">校园文化</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"教学教务\" href=\"jxjw.htm\">教学教务</A>\r\n                <ul id=\"sub_04\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"jxjw/jwgl.htm\" title=\"教务管理\">教务管理</a></li>\r\n                    <li><a href=\"jxjw/jxdt.htm\" title=\"教学动态\">教学动态</a></li>\r\n                    <li><a href=\"jxjw/ksxx.htm\" title=\"考试信息\">考试信息</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"信息公开\" href=\"xxgk1.htm\">信息公开</A>\r\n                <ul id=\"sub_05\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xxgk1/zywj.htm\" title=\"重要文件\">重要文件</a></li>\r\n                    <li><a href=\"xxgk1/zbcg.htm\" title=\"招标采购\">招标采购</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"科学研究\" href=\"kxyj.htm\">科学研究</A>\r\n                <ul id=\"sub_06\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"kxyj/kydt.htm\" title=\"科研动态\">科研动态</a></li>\r\n                    <li><a href=\"kxyj/glgz.htm\" title=\"管理规章\">管理规章</a></li>\r\n                    <li><a href=\"kxyj/kyys.htm\" title=\"科研院所\">科研院所</a></li>\r\n                    <li><a href=\"https://fjkfdxxb.publish.founderss.cn/\" target=\"_blank\" title=\"开大学报\">开大学报</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"人才招聘\" href=\"rczp.htm\">人才招聘</A>\r\n                <ul id=\"sub_07\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"rczp/rczp.htm\" title=\"人才招聘\">人才招聘</a></li>\r\n                    <li><a href=\"http://zpxt.fjou.edu.cn\" target=\"_blank\" title=\"招聘报名\">招聘报名</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"图书馆\" href=\"http://lib.fjou.edu.cn\">图书馆</A>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"智慧校园平台\" href=\"https://i.fjou.edu.cn/\">智慧校园平台</A>\r\n                <ul id=\"sub_09\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"http://oa.fjou.edu.cn\" title=\"新OA系统\">新OA系统</a></li>\r\n                    <li><a href=\"http://mail.fjou.edu.cn/\" target=\"_blank\" title=\"邮件系统\">邮件系统</a></li>\r\n                    <li><a href=\"http://oa.fjrtvu.cn\" title=\"原OA系统\">原OA系统</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n  </ul>\r\n        </div></div>\r\n<div class=\"clear\"></div>\r\n<div class=\"banner\">    <script language=\"javascript\" src=\"/system/resource/js/dynclicks.js\"></script><div class=\"DB_tab25\">\r\n<ul class=\"DB_bgSet\">\r\n\r\n<li style=\"background:url(images/wuzhong.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"https://d20z.fjou.edu.cn/\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/63.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"slhjxzqzjgxxjy.htm\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/weixintupian_20260226152904_8_539.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"#\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/xw241105.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"zyjhjs.htm\" target",
+        "set_cookies": []
+      },
+      "sigs": [
+        "VSB 网站群@port_443",
+        "VSB 网站群@port_80_followed"
+      ],
+      "state": "up"
+    },
+    {
+      "host": "www.fjou.edu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 5
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 200,
+        "len": 55249,
+        "title": "福建开放大学",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "﻿<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"><html><head>\r\n <meta name=\"renderer\" content=\"webkit\">\r\n\r\n<title>福建开放大学</title><meta name=\"pageType\" content=\"1\">\r\n<meta name=\"pageTitle\" content=\"福建开放大学\">\r\n<META Name=\"keywords\" Content=\"福建广播电视大学,福建开放大学,开放大学,终身学习,信息技术,教育资源,福建开大,继续教育,非学历,学历,\" />\r\n\r\n<meta name=\"description\" content=\"福建开放大学（原福建广播电视大学）建于1979年1月,是一所汇聚优质教育资源、以现代信息技术为支撑、以“互联网+”为特征、面向社会成员提供学历继续教育和非学历教育、服务全民终身学习的新型高等学校，是国家开放大学办学体系的重要组成部分。\">\r\n<link href=\"sty/css.css\" rel=\"stylesheet\" type=\"text/css\">\r\n<script type=\"text/javascript\" src=\"/system/resource/js/vsbscreen.min.js\" id=\"_vsbscreen\" devices=\"pc|pad\"></script>\r\n\r\n<!--Announced by Visual SiteBuilder 9-->\r\n<script language=\"javascript\" src=\"_sitegray/_sitegray.js\"></script>\r\n<!-- CustomerNO:77656262657232307778475152555742000600094753 -->\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"index.vsb.css\" />\r\n<script type=\"text/javascript\" src=\"/system/resource/js/vsbscreen.min.js\" id=\"_vsbscreen\" devices=\"pc|pad\"></script>\r\n<script type=\"text/javascript\" src=\"/system/resource/js/counter.js\"></script>\r\n<script type=\"text/javascript\">_jsq_(1001,'/index.jsp',-1,1126422928)</script>\r\n</head>\r\n<BODY>\r\n<a name=\"dd95da5f62b1e46d2b60055872524a77\" href=\"index/sp.htm\" target=\"\" style=\"display: none;\">360网站安全检测平台</a> \r\n<div class=\"header\">\r\n\r\n<div class=\"logo\"><img alt=\"福建开放大学\" src=\"img/logo.jpg\"> </div>\r\n<div class=\"swsy\"></div></div>\r\n<div class=\"clear\"></div>\r\n<div style=\"position: relative; z-index: 99999999;\"> <div id=\"menu\">\r\n            <ul class=\"menu\">\r\n                <LI><A title=\"首页\" href=\"index.htm\">首页</A>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"学校概况\" href=\"xxgk.htm\">学校概况</A>\r\n                <ul id=\"sub_02\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xxgk/xxjj.htm\" target=\"_blank\" title=\"学校简介\">学校简介</a></li>\r\n                    <li><a href=\"xxgk/xxzc.htm\" target=\"_blank\" title=\"学校章程\">学校章程</a></li>\r\n                    <li><a href=\"xxgk/xrld.htm\" title=\"现任领导\">现任领导</a></li>\r\n                    <li><a href=\"xxgk/lrld.htm\" target=\"_blank\" title=\"历任领导\">历任领导</a></li>\r\n                    <li><a href=\"xxgk/jgsz.htm\" target=\"_blank\" title=\"机构设置\">机构设置</a></li>\r\n                    <li><a href=\"xxgk/bxwl.htm\" target=\"_blank\" title=\"办学网络\">办学网络</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"新闻资讯\" href=\"xwzx.htm\">新闻资讯</A>\r\n                <ul id=\"sub_03\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xwzx/kdyw.htm\" title=\"开大要闻\">开大要闻</a></li>\r\n                    <li><a href=\"xwzx/djgz.htm\" title=\"党建工作\">党建工作</a></li>\r\n                    <li><a href=\"xwzx/ggtz.htm\" title=\"公告通知\">公告通知</a></li>\r\n                    <li><a href=\"xwzx/bxdt.htm\" title=\"办学动态\">办学动态</a></li>\r\n                    <li><a href=\"xwzx/txzs.htm\" title=\"体系之声\">体系之声</a></li>\r\n                    <li><a href=\"xwzx/mtjj.htm\" title=\"媒体聚焦\">媒体聚焦</a></li>\r\n                    <li><a href=\"xwzx/xywh.htm\" title=\"校园文化\">校园文化</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"教学教务\" href=\"jxjw.htm\">教学教务</A>\r\n                <ul id=\"sub_04\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"jxjw/jwgl.htm\" title=\"教务管理\">教务管理</a></li>\r\n                    <li><a href=\"jxjw/jxdt.htm\" title=\"教学动态\">教学动态</a></li>\r\n                    <li><a href=\"jxjw/ksxx.htm\" title=\"考试信息\">考试信息</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"信息公开\" href=\"xxgk1.htm\">信息公开</A>\r\n                <ul id=\"sub_05\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xxgk1/zywj.htm\" title=\"重要文件\">重要文件</a></li>\r\n                    <li><a href=\"xxgk1/zbcg.htm\" title=\"招标采购\">招标采购</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"科学研究\" href=\"kxyj.htm\">科学研究</A>\r\n                <ul id=\"sub_06\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"kxyj/kydt.htm\" title=\"科研动态\">科研动态</a></li>\r\n                    <li><a href=\"kxyj/glgz.htm\" title=\"管理规章\">管理规章</a></li>\r\n                    <li><a href=\"kxyj/kyys.htm\" title=\"科研院所\">科研院所</a></li>\r\n                    <li><a href=\"https://fjkfdxxb.publish.founderss.cn/\" target=\"_blank\" title=\"开大学报\">开大学报</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"人才招聘\" href=\"rczp.htm\">人才招聘</A>\r\n                <ul id=\"sub_07\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"rczp/rczp.htm\" title=\"人才招聘\">人才招聘</a></li>\r\n                    <li><a href=\"http://zpxt.fjou.edu.cn\" target=\"_blank\" title=\"招聘报名\">招聘报名</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"图书馆\" href=\"http://lib.fjou.edu.cn\">图书馆</A>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"智慧校园平台\" href=\"https://i.fjou.edu.cn/\">智慧校园平台</A>\r\n                <ul id=\"sub_09\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"http://oa.fjou.edu.cn\" title=\"新OA系统\">新OA系统</a></li>\r\n                    <li><a href=\"http://mail.fjou.edu.cn/\" target=\"_blank\" title=\"邮件系统\">邮件系统</a></li>\r\n                    <li><a href=\"http://oa.fjrtvu.cn\" title=\"原OA系统\">原OA系统</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n  </ul>\r\n        </div></div>\r\n<div class=\"clear\"></div>\r\n<div class=\"banner\">    <script language=\"javascript\" src=\"/system/resource/js/dynclicks.js\"></script><div class=\"DB_tab25\">\r\n<ul class=\"DB_bgSet\">\r\n\r\n<li style=\"background:url(images/wuzhong.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"https://d20z.fjou.edu.cn/\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/63.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"slhjxzqzjgxxjy.htm\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/weixintupian_20260226152904_8_539.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"#\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/xw241105.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"zyjhjs.htm\" target",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://www.fjou.edu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 200,
+        "len": 55249,
+        "title": "福建开放大学",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "﻿<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"><html><head>\r\n <meta name=\"renderer\" content=\"webkit\">\r\n\r\n<title>福建开放大学</title><meta name=\"pageType\" content=\"1\">\r\n<meta name=\"pageTitle\" content=\"福建开放大学\">\r\n<META Name=\"keywords\" Content=\"福建广播电视大学,福建开放大学,开放大学,终身学习,信息技术,教育资源,福建开大,继续教育,非学历,学历,\" />\r\n\r\n<meta name=\"description\" content=\"福建开放大学（原福建广播电视大学）建于1979年1月,是一所汇聚优质教育资源、以现代信息技术为支撑、以“互联网+”为特征、面向社会成员提供学历继续教育和非学历教育、服务全民终身学习的新型高等学校，是国家开放大学办学体系的重要组成部分。\">\r\n<link href=\"sty/css.css\" rel=\"stylesheet\" type=\"text/css\">\r\n<script type=\"text/javascript\" src=\"/system/resource/js/vsbscreen.min.js\" id=\"_vsbscreen\" devices=\"pc|pad\"></script>\r\n\r\n<!--Announced by Visual SiteBuilder 9-->\r\n<script language=\"javascript\" src=\"_sitegray/_sitegray.js\"></script>\r\n<!-- CustomerNO:77656262657232307778475152555742000600094753 -->\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"index.vsb.css\" />\r\n<script type=\"text/javascript\" src=\"/system/resource/js/vsbscreen.min.js\" id=\"_vsbscreen\" devices=\"pc|pad\"></script>\r\n<script type=\"text/javascript\" src=\"/system/resource/js/counter.js\"></script>\r\n<script type=\"text/javascript\">_jsq_(1001,'/index.jsp',-1,1126422928)</script>\r\n</head>\r\n<BODY>\r\n<a name=\"dd95da5f62b1e46d2b60055872524a77\" href=\"index/sp.htm\" target=\"\" style=\"display: none;\">360网站安全检测平台</a> \r\n<div class=\"header\">\r\n\r\n<div class=\"logo\"><img alt=\"福建开放大学\" src=\"img/logo.jpg\"> </div>\r\n<div class=\"swsy\"></div></div>\r\n<div class=\"clear\"></div>\r\n<div style=\"position: relative; z-index: 99999999;\"> <div id=\"menu\">\r\n            <ul class=\"menu\">\r\n                <LI><A title=\"首页\" href=\"index.htm\">首页</A>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"学校概况\" href=\"xxgk.htm\">学校概况</A>\r\n                <ul id=\"sub_02\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xxgk/xxjj.htm\" target=\"_blank\" title=\"学校简介\">学校简介</a></li>\r\n                    <li><a href=\"xxgk/xxzc.htm\" target=\"_blank\" title=\"学校章程\">学校章程</a></li>\r\n                    <li><a href=\"xxgk/xrld.htm\" title=\"现任领导\">现任领导</a></li>\r\n                    <li><a href=\"xxgk/lrld.htm\" target=\"_blank\" title=\"历任领导\">历任领导</a></li>\r\n                    <li><a href=\"xxgk/jgsz.htm\" target=\"_blank\" title=\"机构设置\">机构设置</a></li>\r\n                    <li><a href=\"xxgk/bxwl.htm\" target=\"_blank\" title=\"办学网络\">办学网络</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"新闻资讯\" href=\"xwzx.htm\">新闻资讯</A>\r\n                <ul id=\"sub_03\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xwzx/kdyw.htm\" title=\"开大要闻\">开大要闻</a></li>\r\n                    <li><a href=\"xwzx/djgz.htm\" title=\"党建工作\">党建工作</a></li>\r\n                    <li><a href=\"xwzx/ggtz.htm\" title=\"公告通知\">公告通知</a></li>\r\n                    <li><a href=\"xwzx/bxdt.htm\" title=\"办学动态\">办学动态</a></li>\r\n                    <li><a href=\"xwzx/txzs.htm\" title=\"体系之声\">体系之声</a></li>\r\n                    <li><a href=\"xwzx/mtjj.htm\" title=\"媒体聚焦\">媒体聚焦</a></li>\r\n                    <li><a href=\"xwzx/xywh.htm\" title=\"校园文化\">校园文化</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"教学教务\" href=\"jxjw.htm\">教学教务</A>\r\n                <ul id=\"sub_04\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"jxjw/jwgl.htm\" title=\"教务管理\">教务管理</a></li>\r\n                    <li><a href=\"jxjw/jxdt.htm\" title=\"教学动态\">教学动态</a></li>\r\n                    <li><a href=\"jxjw/ksxx.htm\" title=\"考试信息\">考试信息</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"信息公开\" href=\"xxgk1.htm\">信息公开</A>\r\n                <ul id=\"sub_05\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xxgk1/zywj.htm\" title=\"重要文件\">重要文件</a></li>\r\n                    <li><a href=\"xxgk1/zbcg.htm\" title=\"招标采购\">招标采购</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"科学研究\" href=\"kxyj.htm\">科学研究</A>\r\n                <ul id=\"sub_06\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"kxyj/kydt.htm\" title=\"科研动态\">科研动态</a></li>\r\n                    <li><a href=\"kxyj/glgz.htm\" title=\"管理规章\">管理规章</a></li>\r\n                    <li><a href=\"kxyj/kyys.htm\" title=\"科研院所\">科研院所</a></li>\r\n                    <li><a href=\"https://fjkfdxxb.publish.founderss.cn/\" target=\"_blank\" title=\"开大学报\">开大学报</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"人才招聘\" href=\"rczp.htm\">人才招聘</A>\r\n                <ul id=\"sub_07\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"rczp/rczp.htm\" title=\"人才招聘\">人才招聘</a></li>\r\n                    <li><a href=\"http://zpxt.fjou.edu.cn\" target=\"_blank\" title=\"招聘报名\">招聘报名</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"图书馆\" href=\"http://lib.fjou.edu.cn\">图书馆</A>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"智慧校园平台\" href=\"https://i.fjou.edu.cn/\">智慧校园平台</A>\r\n                <ul id=\"sub_09\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"http://oa.fjou.edu.cn\" title=\"新OA系统\">新OA系统</a></li>\r\n                    <li><a href=\"http://mail.fjou.edu.cn/\" target=\"_blank\" title=\"邮件系统\">邮件系统</a></li>\r\n                    <li><a href=\"http://oa.fjrtvu.cn\" title=\"原OA系统\">原OA系统</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n  </ul>\r\n        </div></div>\r\n<div class=\"clear\"></div>\r\n<div class=\"banner\">    <script language=\"javascript\" src=\"/system/resource/js/dynclicks.js\"></script><div class=\"DB_tab25\">\r\n<ul class=\"DB_bgSet\">\r\n\r\n<li style=\"background:url(images/wuzhong.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"https://d20z.fjou.edu.cn/\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/63.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"slhjxzqzjgxxjy.htm\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/weixintupian_20260226152904_8_539.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"#\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/xw241105.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"zyjhjs.htm\" target",
+        "set_cookies": []
+      },
+      "sigs": [
+        "VSB 网站群@port_443",
+        "VSB 网站群@port_80_followed"
+      ],
+      "state": "up"
+    },
+    {
+      "host": "www.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 16
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 200,
+        "len": 55249,
+        "title": "福建开放大学",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "﻿<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"><html><head>\r\n <meta name=\"renderer\" content=\"webkit\">\r\n\r\n<title>福建开放大学</title><meta name=\"pageType\" content=\"1\">\r\n<meta name=\"pageTitle\" content=\"福建开放大学\">\r\n<META Name=\"keywords\" Content=\"福建广播电视大学,福建开放大学,开放大学,终身学习,信息技术,教育资源,福建开大,继续教育,非学历,学历,\" />\r\n\r\n<meta name=\"description\" content=\"福建开放大学（原福建广播电视大学）建于1979年1月,是一所汇聚优质教育资源、以现代信息技术为支撑、以“互联网+”为特征、面向社会成员提供学历继续教育和非学历教育、服务全民终身学习的新型高等学校，是国家开放大学办学体系的重要组成部分。\">\r\n<link href=\"sty/css.css\" rel=\"stylesheet\" type=\"text/css\">\r\n<script type=\"text/javascript\" src=\"/system/resource/js/vsbscreen.min.js\" id=\"_vsbscreen\" devices=\"pc|pad\"></script>\r\n\r\n<!--Announced by Visual SiteBuilder 9-->\r\n<script language=\"javascript\" src=\"_sitegray/_sitegray.js\"></script>\r\n<!-- CustomerNO:77656262657232307778475152555742000600094753 -->\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"index.vsb.css\" />\r\n<script type=\"text/javascript\" src=\"/system/resource/js/vsbscreen.min.js\" id=\"_vsbscreen\" devices=\"pc|pad\"></script>\r\n<script type=\"text/javascript\" src=\"/system/resource/js/counter.js\"></script>\r\n<script type=\"text/javascript\">_jsq_(1001,'/index.jsp',-1,1126422928)</script>\r\n</head>\r\n<BODY>\r\n<a name=\"dd95da5f62b1e46d2b60055872524a77\" href=\"index/sp.htm\" target=\"\" style=\"display: none;\">360网站安全检测平台</a> \r\n<div class=\"header\">\r\n\r\n<div class=\"logo\"><img alt=\"福建开放大学\" src=\"img/logo.jpg\"> </div>\r\n<div class=\"swsy\"></div></div>\r\n<div class=\"clear\"></div>\r\n<div style=\"position: relative; z-index: 99999999;\"> <div id=\"menu\">\r\n            <ul class=\"menu\">\r\n                <LI><A title=\"首页\" href=\"index.htm\">首页</A>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"学校概况\" href=\"xxgk.htm\">学校概况</A>\r\n                <ul id=\"sub_02\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xxgk/xxjj.htm\" target=\"_blank\" title=\"学校简介\">学校简介</a></li>\r\n                    <li><a href=\"xxgk/xxzc.htm\" target=\"_blank\" title=\"学校章程\">学校章程</a></li>\r\n                    <li><a href=\"xxgk/xrld.htm\" title=\"现任领导\">现任领导</a></li>\r\n                    <li><a href=\"xxgk/lrld.htm\" target=\"_blank\" title=\"历任领导\">历任领导</a></li>\r\n                    <li><a href=\"xxgk/jgsz.htm\" target=\"_blank\" title=\"机构设置\">机构设置</a></li>\r\n                    <li><a href=\"xxgk/bxwl.htm\" target=\"_blank\" title=\"办学网络\">办学网络</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"新闻资讯\" href=\"xwzx.htm\">新闻资讯</A>\r\n                <ul id=\"sub_03\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xwzx/kdyw.htm\" title=\"开大要闻\">开大要闻</a></li>\r\n                    <li><a href=\"xwzx/djgz.htm\" title=\"党建工作\">党建工作</a></li>\r\n                    <li><a href=\"xwzx/ggtz.htm\" title=\"公告通知\">公告通知</a></li>\r\n                    <li><a href=\"xwzx/bxdt.htm\" title=\"办学动态\">办学动态</a></li>\r\n                    <li><a href=\"xwzx/txzs.htm\" title=\"体系之声\">体系之声</a></li>\r\n                    <li><a href=\"xwzx/mtjj.htm\" title=\"媒体聚焦\">媒体聚焦</a></li>\r\n                    <li><a href=\"xwzx/xywh.htm\" title=\"校园文化\">校园文化</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"教学教务\" href=\"jxjw.htm\">教学教务</A>\r\n                <ul id=\"sub_04\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"jxjw/jwgl.htm\" title=\"教务管理\">教务管理</a></li>\r\n                    <li><a href=\"jxjw/jxdt.htm\" title=\"教学动态\">教学动态</a></li>\r\n                    <li><a href=\"jxjw/ksxx.htm\" title=\"考试信息\">考试信息</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"信息公开\" href=\"xxgk1.htm\">信息公开</A>\r\n                <ul id=\"sub_05\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xxgk1/zywj.htm\" title=\"重要文件\">重要文件</a></li>\r\n                    <li><a href=\"xxgk1/zbcg.htm\" title=\"招标采购\">招标采购</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"科学研究\" href=\"kxyj.htm\">科学研究</A>\r\n                <ul id=\"sub_06\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"kxyj/kydt.htm\" title=\"科研动态\">科研动态</a></li>\r\n                    <li><a href=\"kxyj/glgz.htm\" title=\"管理规章\">管理规章</a></li>\r\n                    <li><a href=\"kxyj/kyys.htm\" title=\"科研院所\">科研院所</a></li>\r\n                    <li><a href=\"https://fjkfdxxb.publish.founderss.cn/\" target=\"_blank\" title=\"开大学报\">开大学报</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"人才招聘\" href=\"rczp.htm\">人才招聘</A>\r\n                <ul id=\"sub_07\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"rczp/rczp.htm\" title=\"人才招聘\">人才招聘</a></li>\r\n                    <li><a href=\"http://zpxt.fjou.edu.cn\" target=\"_blank\" title=\"招聘报名\">招聘报名</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"图书馆\" href=\"http://lib.fjou.edu.cn\">图书馆</A>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"智慧校园平台\" href=\"https://i.fjou.edu.cn/\">智慧校园平台</A>\r\n                <ul id=\"sub_09\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"http://oa.fjou.edu.cn\" title=\"新OA系统\">新OA系统</a></li>\r\n                    <li><a href=\"http://mail.fjou.edu.cn/\" target=\"_blank\" title=\"邮件系统\">邮件系统</a></li>\r\n                    <li><a href=\"http://oa.fjrtvu.cn\" title=\"原OA系统\">原OA系统</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n  </ul>\r\n        </div></div>\r\n<div class=\"clear\"></div>\r\n<div class=\"banner\">    <script language=\"javascript\" src=\"/system/resource/js/dynclicks.js\"></script><div class=\"DB_tab25\">\r\n<ul class=\"DB_bgSet\">\r\n\r\n<li style=\"background:url(images/wuzhong.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"https://d20z.fjou.edu.cn/\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/63.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"slhjxzqzjgxxjy.htm\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/weixintupian_20260226152904_8_539.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"#\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/xw241105.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"zyjhjs.htm\" target",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://www.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 200,
+        "len": 55249,
+        "title": "福建开放大学",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "﻿<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"><html><head>\r\n <meta name=\"renderer\" content=\"webkit\">\r\n\r\n<title>福建开放大学</title><meta name=\"pageType\" content=\"1\">\r\n<meta name=\"pageTitle\" content=\"福建开放大学\">\r\n<META Name=\"keywords\" Content=\"福建广播电视大学,福建开放大学,开放大学,终身学习,信息技术,教育资源,福建开大,继续教育,非学历,学历,\" />\r\n\r\n<meta name=\"description\" content=\"福建开放大学（原福建广播电视大学）建于1979年1月,是一所汇聚优质教育资源、以现代信息技术为支撑、以“互联网+”为特征、面向社会成员提供学历继续教育和非学历教育、服务全民终身学习的新型高等学校，是国家开放大学办学体系的重要组成部分。\">\r\n<link href=\"sty/css.css\" rel=\"stylesheet\" type=\"text/css\">\r\n<script type=\"text/javascript\" src=\"/system/resource/js/vsbscreen.min.js\" id=\"_vsbscreen\" devices=\"pc|pad\"></script>\r\n\r\n<!--Announced by Visual SiteBuilder 9-->\r\n<script language=\"javascript\" src=\"_sitegray/_sitegray.js\"></script>\r\n<!-- CustomerNO:77656262657232307778475152555742000600094753 -->\r\n<link rel=\"stylesheet\" type=\"text/css\" href=\"index.vsb.css\" />\r\n<script type=\"text/javascript\" src=\"/system/resource/js/vsbscreen.min.js\" id=\"_vsbscreen\" devices=\"pc|pad\"></script>\r\n<script type=\"text/javascript\" src=\"/system/resource/js/counter.js\"></script>\r\n<script type=\"text/javascript\">_jsq_(1001,'/index.jsp',-1,1126422928)</script>\r\n</head>\r\n<BODY>\r\n<a name=\"dd95da5f62b1e46d2b60055872524a77\" href=\"index/sp.htm\" target=\"\" style=\"display: none;\">360网站安全检测平台</a> \r\n<div class=\"header\">\r\n\r\n<div class=\"logo\"><img alt=\"福建开放大学\" src=\"img/logo.jpg\"> </div>\r\n<div class=\"swsy\"></div></div>\r\n<div class=\"clear\"></div>\r\n<div style=\"position: relative; z-index: 99999999;\"> <div id=\"menu\">\r\n            <ul class=\"menu\">\r\n                <LI><A title=\"首页\" href=\"index.htm\">首页</A>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"学校概况\" href=\"xxgk.htm\">学校概况</A>\r\n                <ul id=\"sub_02\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xxgk/xxjj.htm\" target=\"_blank\" title=\"学校简介\">学校简介</a></li>\r\n                    <li><a href=\"xxgk/xxzc.htm\" target=\"_blank\" title=\"学校章程\">学校章程</a></li>\r\n                    <li><a href=\"xxgk/xrld.htm\" title=\"现任领导\">现任领导</a></li>\r\n                    <li><a href=\"xxgk/lrld.htm\" target=\"_blank\" title=\"历任领导\">历任领导</a></li>\r\n                    <li><a href=\"xxgk/jgsz.htm\" target=\"_blank\" title=\"机构设置\">机构设置</a></li>\r\n                    <li><a href=\"xxgk/bxwl.htm\" target=\"_blank\" title=\"办学网络\">办学网络</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"新闻资讯\" href=\"xwzx.htm\">新闻资讯</A>\r\n                <ul id=\"sub_03\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xwzx/kdyw.htm\" title=\"开大要闻\">开大要闻</a></li>\r\n                    <li><a href=\"xwzx/djgz.htm\" title=\"党建工作\">党建工作</a></li>\r\n                    <li><a href=\"xwzx/ggtz.htm\" title=\"公告通知\">公告通知</a></li>\r\n                    <li><a href=\"xwzx/bxdt.htm\" title=\"办学动态\">办学动态</a></li>\r\n                    <li><a href=\"xwzx/txzs.htm\" title=\"体系之声\">体系之声</a></li>\r\n                    <li><a href=\"xwzx/mtjj.htm\" title=\"媒体聚焦\">媒体聚焦</a></li>\r\n                    <li><a href=\"xwzx/xywh.htm\" title=\"校园文化\">校园文化</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"教学教务\" href=\"jxjw.htm\">教学教务</A>\r\n                <ul id=\"sub_04\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"jxjw/jwgl.htm\" title=\"教务管理\">教务管理</a></li>\r\n                    <li><a href=\"jxjw/jxdt.htm\" title=\"教学动态\">教学动态</a></li>\r\n                    <li><a href=\"jxjw/ksxx.htm\" title=\"考试信息\">考试信息</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"信息公开\" href=\"xxgk1.htm\">信息公开</A>\r\n                <ul id=\"sub_05\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"xxgk1/zywj.htm\" title=\"重要文件\">重要文件</a></li>\r\n                    <li><a href=\"xxgk1/zbcg.htm\" title=\"招标采购\">招标采购</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"科学研究\" href=\"kxyj.htm\">科学研究</A>\r\n                <ul id=\"sub_06\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"kxyj/kydt.htm\" title=\"科研动态\">科研动态</a></li>\r\n                    <li><a href=\"kxyj/glgz.htm\" title=\"管理规章\">管理规章</a></li>\r\n                    <li><a href=\"kxyj/kyys.htm\" title=\"科研院所\">科研院所</a></li>\r\n                    <li><a href=\"https://fjkfdxxb.publish.founderss.cn/\" target=\"_blank\" title=\"开大学报\">开大学报</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"人才招聘\" href=\"rczp.htm\">人才招聘</A>\r\n                <ul id=\"sub_07\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"rczp/rczp.htm\" title=\"人才招聘\">人才招聘</a></li>\r\n                    <li><a href=\"http://zpxt.fjou.edu.cn\" target=\"_blank\" title=\"招聘报名\">招聘报名</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"图书馆\" href=\"http://lib.fjou.edu.cn\">图书馆</A>\r\n\r\n\r\n</LI>\r\n<LI><A title=\"智慧校园平台\" href=\"https://i.fjou.edu.cn/\">智慧校园平台</A>\r\n                <ul id=\"sub_09\" style=\"background-color:#eee\"> \r\n                    <li><a href=\"http://oa.fjou.edu.cn\" title=\"新OA系统\">新OA系统</a></li>\r\n                    <li><a href=\"http://mail.fjou.edu.cn/\" target=\"_blank\" title=\"邮件系统\">邮件系统</a></li>\r\n                    <li><a href=\"http://oa.fjrtvu.cn\" title=\"原OA系统\">原OA系统</a></li>\r\n                </ul>\r\n\r\n\r\n</LI>\r\n  </ul>\r\n        </div></div>\r\n<div class=\"clear\"></div>\r\n<div class=\"banner\">    <script language=\"javascript\" src=\"/system/resource/js/dynclicks.js\"></script><div class=\"DB_tab25\">\r\n<ul class=\"DB_bgSet\">\r\n\r\n<li style=\"background:url(images/wuzhong.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"https://d20z.fjou.edu.cn/\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/63.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"slhjxzqzjgxxjy.htm\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/weixintupian_20260226152904_8_539.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"#\" target=\"_blank\" style=\"display:block;width:100%;height:100%;\">\r\n\r\n\r\n\r\n\r\n\r\n\r\n</a></li>\r\n\r\n<li style=\"background:url(img/xw241105.jpg) no-repeat 100% 100%;background-size:1050px 290px\"><a href=\"zyjhjs.htm\" target",
+        "set_cookies": []
+      },
+      "sigs": [
+        "VSB 网站群@port_443",
+        "VSB 网站群@port_80_followed"
+      ],
+      "state": "up"
+    },
+    {
+      "host": "www2.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "www5a.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "xcb.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "xk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 19
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://xk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "xmlk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 16
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://xmlk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "xq40.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 17
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://xq40.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "xs.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "xsz.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 5
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://xsz.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "xxzyq.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 17
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://xxzyq.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "xy.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 14
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://xy.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "xyzpb.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "yalk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 18
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://yalk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "yjxy.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "zb.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 14
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://zb.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "zc.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "zgm.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 15
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://zgm.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "zjpx.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 18
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://zjpx.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "zpxt.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "zs.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "zsb.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "zsjy.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "zyk.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "zypx.fjou.cn",
+      "dns": {
+        "ok": true,
+        "ip": "8.139.6.68",
+        "ms": 4
+      },
+      "ip": "8.139.6.68",
+      "port_443": {
+        "status": 200,
+        "len": 18777,
+        "title": "福建开放大学 - 人社培训平台",
+        "server": "nginx",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE html>\n<!--[if lt IE 7]>\n<html class=\"lt-ie9 lt-ie8 lt-ie7\"> <![endif]-->\n<!--[if IE 7]>\n<html class=\"lt-ie9 lt-ie8\"> <![endif]-->\n<!--[if IE 8]>\n<html class=\"lt-ie9\"> <![endif]-->\n<!--[if gt IE 8]><!-->\n<html> <!--<![endif]-->\n\n\n\n<html lang=\"zh_CN\" class=\"\">\n<head>\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,Chrome=1\">\n  <meta name=\"renderer\" content=\"webkit\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover\">\n  <title>福建开放大学 - 人社培训平台</title>\n      <meta content=\"igwdMdJvDdpQWXVik-EDyl1cFGe9TEnj0L1sqLcfXQc\" name=\"csrf-token\"/>\n    <meta content=\"0\" name=\"is-login\"/>\n    <meta content=\"0\" name=\"is-open\"/>\n  \n\n  \n      <link rel=\"icon\" href=\"/files/system/2024/07-12/121659b6b163568284.jpg?version=21.2.8.2\" type=\"image/x-icon\"/>\n    <link rel=\"shortcut icon\" href=\"/files/system/2024/07-12/121659b6b163568284.jpg?version=21.2.8.2\" type=\"image/x-icon\" media=\"screen\"/>\n  \n  <!--[if lt IE 9]>\n  <script src=\"/static-dist/libs/html5shiv.js?version=21.2.8.2\"></script>\n  <script src=\"/static-dist/es5-shim/es5-shim.js?version=21.2.8.2\"></script>\n  <script src=\"/static-dist/es5-shim/es5-sham.js?version=21.2.8.2\"></script>\n  <![endif]-->\n\n          <link href=\"/static-dist/app/css/bootstrap.css?version=21.2.8.2\" rel=\"stylesheet\" />\n<link href=\"/static-dist/app/css/main.css?version=21.2.8.2\" rel=\"stylesheet\" />\n<link href=\"/static-dist/app/css/main-v2.css?version=21.2.8.2\" rel=\"stylesheet\" />\n<link href=\"/static-dist/corporatetrainingbundle/css/main.css?version=21.2.8.2\" rel=\"stylesheet\">\n\n  <link href=\"/static-dist/app/css/main-blue.css?version=21.2.8.2\" rel=\"stylesheet\" />\n  <link href=\"/static-dist/corporatetrainingbundle/css/main-blue.css?version=21.2.8.2\" rel=\"stylesheet\">\n\n  <link href=\"/static-dist/app/css/header-white.css?version=21.2.8.2\" rel=\"stylesheet\" />\n    <link href=\"/static-dist/corporatetrainingbundle/css/header-white.css?version=21.2.8.2\" rel=\"stylesheet\" />\n\n\n\n  \n  </head>\n<body data-now-date=\"2026-12-09 15:56:59\" class=\"es-main-blue es-nav-white homepage\">\n\n<!--[if lt IE 9]>\n<script src=\"/static-dist/libs/fix-ie.js?version=21.2.8.2\"></script>\n<style>\n  .lt-ie9 {\n    overflow: hidden;\n  }\n  .ie-mask {\n    z-index: 999999;\n    position: fixed;\n    top: 0;\n    right: 0;\n    bottom: 0;\n    left: 0;\n    filter: alpha(opacity=50);\n    opacity: 0.5;\n    background: #000;\n  }\n  .ie-alert-wrap {\n    position: absolute;\n    z-index: 1000000;\n    margin: -200px auto 0;\n    top: 50%;\n    left: 0;\n    right: 0;\n    text-align: center;\n  }\n  .ie-alert {\n    width: 514px;\n    height: 397px;\n    margin: 0 auto;\n  }\n  .ie-alert__chrome,\n  .ie-alert__firefox {\n    position: absolute;\n    z-index: 1000001;\n    display: block;\n    bottom: 48px;\n    width: 60px;\n    height: 80px;\n  }\n  .ie-alert__chrome {\n    left: 50%;\n    margin-left: -80px;\n  }\n  .ie-alert__firefox {\n    right: 50%;\n    margin-right: -80px;\n  }\n</style>\n<div class=\"ie-mask\"></div>\n<div class=\"ie-alert-wrap\">\n  <div class=\"ie-alert\" style=\"background:url('/static-dist/app/img/browser/browser_update.png?version=21.2.8.2')\">\n    <a href=\"http://www.baidu.com/s?wd=%E8%B0%B7%E6%AD%8C%E6%B5%8F%E8%A7%88%E5%99%A8\" target=\"_blank\" class=\"ie-alert__chrome\"></a>\n    <a href=\"http://firefox.com.cn/download/\" target=\"_blank\" class=\"ie-alert__firefox\"></a>\n  </div>\n</div>\n\n<![endif]-->\n\n  <div class=\"es-wrap\">\n                      \n      <input type=\"hidden\" value=\"[{&quot;id&quot;:&quot;163&quot;,&quot;title&quot;:&quot;admin.homepage.navigation&quot;,&quot;code&quot;:&quot;navigation&quot;,&quot;seq&quot;:&quot;1&quot;,&quot;rules&quot;:{&quot;num&quot;:5},&quot;homepageId&quot;:&quot;0&quot;,&quot;draftId&quot;:&quot;1&quot;,&quot;creator&quot;:&quot;2&quot;,&quot;createdTime&quot;:&quot;1734690799&quot;,&quot;updatedTime&quot;:&quot;1734690799&quot;},{&quot;id&quot;:&quot;164&quot;,&quot;title&quot;:&quot;admin.homepage.rotation_chart&quot;,&quot;code&quot;:&quot;rotation-chart&quot;,&quot;seq&quot;:&quot;2&quot;,&quot;rules&quot;:{&quot;posters&quot;:{&quot;2&quot;:{&quot;src&quot;:&quot;public:\\/\\/default\\/2021\\/06-10\\/210235b30d6c156837.jpg&quot;,&quot;link&quot;:&quot;&quot;}}},&quot;homepageId&quot;:&quot;0&quot;,&quot;draftId&quot;:&quot;2&quot;,&quot;creator&quot;:&quot;2&quot;,&quot;createdTime&quot;:&quot;1734690799&quot;,&quot;updatedTime&quot;:&quot;1734690799&quot;},{&quot;id&quot;:&quot;165&quot;,&quot;title&quot;:&quot;admin.homepage.online_course_one&quot;,&quot;code&quot;:&quot;online-course-one&quot;,&quot;seq&quot;:&quot;3&quot;,&quot;rules&quot;:{&quot;title&quot;:&quot;\\u5728\\u7ebf\\u8bfe\\u7a0b&quot;,&quot;categoryIds&quot;:[&quot;1&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],&quot;num&quot;:&quot;8&quot;,&quot;resourceType&quot;:&quot;online-course-one-comp&quot;},&quot;homepageId&quot;:&quot;0&quot;,&quot;draftId&quot;:&quot;21&quot;,&quot;creator&quot;:&quot;2&quot;,&quot;createdTime&quot;:&quot;1734690799&quot;,&quot;updatedTime&quot;:&quot;1734690799&quot;},{&quot;id&quot;:&quot;166&quot;,&quot;title&quot;:&quot;admin.homepage.activity_registration&quot;,&quot;code&quot;:&quot;activity-registration&quot;,&quot;seq&quot;:&quot;4&quot;,&quot;rules&quot;:{&quot;title&quot;:&quot;\\u6d3b\\u52a8\\u62a5\\u540d&quot;,&quot;num&quot;:4},&quot;homepageId&quot;:&quot;0&quot;,&quot;draftId&quot;:&quot;5&quot;,&quot;creator&quot;:&quot;2&quot;,&quot;createdTime&quot;:&quot;1734690799&quot;,&quot;updatedTime&quot;:&quot;1734690799&quot;},{&quot;id&quot;:&quot;167&quot;,&quot;title&quot;:&quot;admin.homepage.instructor&quot;,&quot;code&quot;:&quot;instructor&quot;,&quot;seq&quot;:&quot;5&quot;,&quot;rules&quot;:{&quot;title&quot;:&quot;\\u8bb2\\u5e08\\u5bfc\\u5e08&quot;,&quot;num&quot;:6},&quot;homepageId&quot;:&quot;0&quot;,&quot;draftId&quot;:&quot;11&quot;,&quot;creator&quot;:&quot;2&quot;,&quot;createdTime&quot;:&quot;1734690799&quot;,&quot;u",
+        "set_cookies": [
+          "PHPSESSID=tcbtuuga1fjpel1ga7vonjied4; path=/; HttpOnly"
+        ]
+      },
+      "port_80": {
+        "status": 200,
+        "len": 18777,
+        "title": "福建开放大学 - 人社培训平台",
+        "server": "nginx",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE html>\n<!--[if lt IE 7]>\n<html class=\"lt-ie9 lt-ie8 lt-ie7\"> <![endif]-->\n<!--[if IE 7]>\n<html class=\"lt-ie9 lt-ie8\"> <![endif]-->\n<!--[if IE 8]>\n<html class=\"lt-ie9\"> <![endif]-->\n<!--[if gt IE 8]><!-->\n<html> <!--<![endif]-->\n\n\n\n<html lang=\"zh_CN\" class=\"\">\n<head>\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,Chrome=1\">\n  <meta name=\"renderer\" content=\"webkit\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover\">\n  <title>福建开放大学 - 人社培训平台</title>\n      <meta content=\"PFFzl3BE0wS8M5HdXk5l7g8udP-DlTW7_QeOOr3y3F8\" name=\"csrf-token\"/>\n    <meta content=\"0\" name=\"is-login\"/>\n    <meta content=\"0\" name=\"is-open\"/>\n  \n\n  \n      <link rel=\"icon\" href=\"/files/system/2024/07-12/121659b6b163568284.jpg?version=21.2.8.2\" type=\"image/x-icon\"/>\n    <link rel=\"shortcut icon\" href=\"/files/system/2024/07-12/121659b6b163568284.jpg?version=21.2.8.2\" type=\"image/x-icon\" media=\"screen\"/>\n  \n  <!--[if lt IE 9]>\n  <script src=\"/static-dist/libs/html5shiv.js?version=21.2.8.2\"></script>\n  <script src=\"/static-dist/es5-shim/es5-shim.js?version=21.2.8.2\"></script>\n  <script src=\"/static-dist/es5-shim/es5-sham.js?version=21.2.8.2\"></script>\n  <![endif]-->\n\n          <link href=\"/static-dist/app/css/bootstrap.css?version=21.2.8.2\" rel=\"stylesheet\" />\n<link href=\"/static-dist/app/css/main.css?version=21.2.8.2\" rel=\"stylesheet\" />\n<link href=\"/static-dist/app/css/main-v2.css?version=21.2.8.2\" rel=\"stylesheet\" />\n<link href=\"/static-dist/corporatetrainingbundle/css/main.css?version=21.2.8.2\" rel=\"stylesheet\">\n\n  <link href=\"/static-dist/app/css/main-blue.css?version=21.2.8.2\" rel=\"stylesheet\" />\n  <link href=\"/static-dist/corporatetrainingbundle/css/main-blue.css?version=21.2.8.2\" rel=\"stylesheet\">\n\n  <link href=\"/static-dist/app/css/header-white.css?version=21.2.8.2\" rel=\"stylesheet\" />\n    <link href=\"/static-dist/corporatetrainingbundle/css/header-white.css?version=21.2.8.2\" rel=\"stylesheet\" />\n\n\n\n  \n  </head>\n<body data-now-date=\"2026-12-09 15:56:59\" class=\"es-main-blue es-nav-white homepage\">\n\n<!--[if lt IE 9]>\n<script src=\"/static-dist/libs/fix-ie.js?version=21.2.8.2\"></script>\n<style>\n  .lt-ie9 {\n    overflow: hidden;\n  }\n  .ie-mask {\n    z-index: 999999;\n    position: fixed;\n    top: 0;\n    right: 0;\n    bottom: 0;\n    left: 0;\n    filter: alpha(opacity=50);\n    opacity: 0.5;\n    background: #000;\n  }\n  .ie-alert-wrap {\n    position: absolute;\n    z-index: 1000000;\n    margin: -200px auto 0;\n    top: 50%;\n    left: 0;\n    right: 0;\n    text-align: center;\n  }\n  .ie-alert {\n    width: 514px;\n    height: 397px;\n    margin: 0 auto;\n  }\n  .ie-alert__chrome,\n  .ie-alert__firefox {\n    position: absolute;\n    z-index: 1000001;\n    display: block;\n    bottom: 48px;\n    width: 60px;\n    height: 80px;\n  }\n  .ie-alert__chrome {\n    left: 50%;\n    margin-left: -80px;\n  }\n  .ie-alert__firefox {\n    right: 50%;\n    margin-right: -80px;\n  }\n</style>\n<div class=\"ie-mask\"></div>\n<div class=\"ie-alert-wrap\">\n  <div class=\"ie-alert\" style=\"background:url('/static-dist/app/img/browser/browser_update.png?version=21.2.8.2')\">\n    <a href=\"http://www.baidu.com/s?wd=%E8%B0%B7%E6%AD%8C%E6%B5%8F%E8%A7%88%E5%99%A8\" target=\"_blank\" class=\"ie-alert__chrome\"></a>\n    <a href=\"http://firefox.com.cn/download/\" target=\"_blank\" class=\"ie-alert__firefox\"></a>\n  </div>\n</div>\n\n<![endif]-->\n\n  <div class=\"es-wrap\">\n                      \n      <input type=\"hidden\" value=\"[{&quot;id&quot;:&quot;163&quot;,&quot;title&quot;:&quot;admin.homepage.navigation&quot;,&quot;code&quot;:&quot;navigation&quot;,&quot;seq&quot;:&quot;1&quot;,&quot;rules&quot;:{&quot;num&quot;:5},&quot;homepageId&quot;:&quot;0&quot;,&quot;draftId&quot;:&quot;1&quot;,&quot;creator&quot;:&quot;2&quot;,&quot;createdTime&quot;:&quot;1734690799&quot;,&quot;updatedTime&quot;:&quot;1734690799&quot;},{&quot;id&quot;:&quot;164&quot;,&quot;title&quot;:&quot;admin.homepage.rotation_chart&quot;,&quot;code&quot;:&quot;rotation-chart&quot;,&quot;seq&quot;:&quot;2&quot;,&quot;rules&quot;:{&quot;posters&quot;:{&quot;2&quot;:{&quot;src&quot;:&quot;public:\\/\\/default\\/2021\\/06-10\\/210235b30d6c156837.jpg&quot;,&quot;link&quot;:&quot;&quot;}}},&quot;homepageId&quot;:&quot;0&quot;,&quot;draftId&quot;:&quot;2&quot;,&quot;creator&quot;:&quot;2&quot;,&quot;createdTime&quot;:&quot;1734690799&quot;,&quot;updatedTime&quot;:&quot;1734690799&quot;},{&quot;id&quot;:&quot;165&quot;,&quot;title&quot;:&quot;admin.homepage.online_course_one&quot;,&quot;code&quot;:&quot;online-course-one&quot;,&quot;seq&quot;:&quot;3&quot;,&quot;rules&quot;:{&quot;title&quot;:&quot;\\u5728\\u7ebf\\u8bfe\\u7a0b&quot;,&quot;categoryIds&quot;:[&quot;1&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;],&quot;num&quot;:&quot;8&quot;,&quot;resourceType&quot;:&quot;online-course-one-comp&quot;},&quot;homepageId&quot;:&quot;0&quot;,&quot;draftId&quot;:&quot;21&quot;,&quot;creator&quot;:&quot;2&quot;,&quot;createdTime&quot;:&quot;1734690799&quot;,&quot;updatedTime&quot;:&quot;1734690799&quot;},{&quot;id&quot;:&quot;166&quot;,&quot;title&quot;:&quot;admin.homepage.activity_registration&quot;,&quot;code&quot;:&quot;activity-registration&quot;,&quot;seq&quot;:&quot;4&quot;,&quot;rules&quot;:{&quot;title&quot;:&quot;\\u6d3b\\u52a8\\u62a5\\u540d&quot;,&quot;num&quot;:4},&quot;homepageId&quot;:&quot;0&quot;,&quot;draftId&quot;:&quot;5&quot;,&quot;creator&quot;:&quot;2&quot;,&quot;createdTime&quot;:&quot;1734690799&quot;,&quot;updatedTime&quot;:&quot;1734690799&quot;},{&quot;id&quot;:&quot;167&quot;,&quot;title&quot;:&quot;admin.homepage.instructor&quot;,&quot;code&quot;:&quot;instructor&quot;,&quot;seq&quot;:&quot;5&quot;,&quot;rules&quot;:{&quot;title&quot;:&quot;\\u8bb2\\u5e08\\u5bfc\\u5e08&quot;,&quot;num&quot;:6},&quot;homepageId&quot;:&quot;0&quot;,&quot;draftId&quot;:&quot;11&quot;,&quot;creator&quot;:&quot;2&quot;,&quot;createdTime&quot;:&quot;1734690799&quot;,&quot;u",
+        "set_cookies": [
+          "PHPSESSID=a3edrpkphbqmn3odqvs5qsqhpb; path=/; HttpOnly"
+        ]
+      },
+      "sigs": [],
+      "state": "up"
+    },
+    {
+      "host": "zyzx.fjrtvu.edu.cn",
+      "dns": {
+        "ok": false,
+        "err": "gaierror"
+      },
+      "state": "dns_fail"
+    },
+    {
+      "host": "zzlk.fjrtvu.cn",
+      "dns": {
+        "ok": true,
+        "ip": "112.51.26.27",
+        "ms": 19
+      },
+      "ip": "112.51.26.27",
+      "port_443": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "port_80": {
+        "status": 301,
+        "len": 0,
+        "title": "",
+        "server": "",
+        "xpowered": "",
+        "location": "https://zzlk.fjrtvu.cn/",
+        "text": "",
+        "set_cookies": []
+      },
+      "port_80_followed": {
+        "status": 403,
+        "len": 199,
+        "title": "403 Forbidden",
+        "server": "",
+        "xpowered": "",
+        "location": "",
+        "text": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n",
+        "set_cookies": []
+      },
+      "sigs": [],
+      "state": "up"
+    }
+  ]
+}

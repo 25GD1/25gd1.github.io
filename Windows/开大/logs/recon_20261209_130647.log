@@ -1,0 +1,210 @@
+﻿[13:06:47] 开大侦察脚本 v1.9 启动
+[13:06:47] 模式: 主动 | 目标: www.fjou.cn,www.fjrtvu.cn,bank.fjou.cn,sso.fjrtvu.cn | 端口: [443, 80] | 固定IP: - | 代理: -
+[13:06:47] === M1 资产解析 ===
+[13:06:47]   www.fjou.cn                -> 112.51.26.27 
+[13:06:47]   www.fjrtvu.cn              -> 112.51.26.27 
+[13:06:47]   bank.fjou.cn               -> 112.51.26.27 
+[13:06:47]   sso.fjrtvu.cn              -> 112.51.26.27 
+[13:06:47] === M1b TLS 证书 ===
+[13:06:47]   www.fjou.cn:443 TLS=TLSv1.3 证书时间=2026-07-10,2027-01-24 SAN=6
+[13:06:47]   www.fjrtvu.cn:443 TLS=TLSv1.3 证书时间=2026-07-10,2027-01-24 SAN=6
+[13:06:47]   bank.fjou.cn:443 TLS=TLSv1.3 证书时间=2026-07-10,2027-01-24 SAN=6
+[13:06:47]   sso.fjrtvu.cn:443 TLS=TLSv1.3 证书时间=2026-07-10,2027-01-24 SAN=6
+[13:06:47] === M2 指纹识别 ===
+[13:06:47]   www.fjou.cn:443 status=200 len=55121 64ms server=- title=福建开放大学 vsb=con_g.jsp 新闻详情页,system/resource 静态目录,vsb 附件机制,_sitegray 变灰脚本,vsb 样式表
+[13:06:47] [信息] 确认 VSB（维赛）网站群产品特征 | www.fjou.cn:443
+[13:06:48]   www.fjou.cn:80 status=301 len=0 66ms server=- title=- vsb=-
+[13:06:48]   www.fjrtvu.cn:443 status=200 len=55121 63ms server=- title=福建开放大学 vsb=con_g.jsp 新闻详情页,system/resource 静态目录,vsb 附件机制,_sitegray 变灰脚本,vsb 样式表
+[13:06:48] [信息] 确认 VSB（维赛）网站群产品特征 | www.fjrtvu.cn:443
+[13:06:48]   www.fjrtvu.cn:80 status=301 len=0 60ms server=- title=- vsb=-
+[13:06:49]   bank.fjou.cn:443 status=403 len=199 49ms server=- title=403 Forbidden vsb=-
+[13:06:49]   bank.fjou.cn:80 status=301 len=0 59ms server=- title=- vsb=-
+[13:06:49]   sso.fjrtvu.cn:443 status=403 len=199 47ms server=- title=403 Forbidden vsb=-
+[13:06:50]   sso.fjrtvu.cn:80 status=301 len=0 61ms server=- title=- vsb=-
+[13:06:50] === M4 敏感路径探测（预算 55 条） ===
+[13:06:50]   可用组合 2 个，跳过 6 个
+[13:06:50]   错误页基线 www.fjou.cn:443 status=404 len=1693 title=404错误提示
+[13:06:54]   [熔断] www.fjou.cn:443 连续 8 次超时，停止对它的后续探测
+[13:06:54] [低危] 探测被提前中断：连续超时 8 次 | www.fjou.cn:443
+[13:06:55]   错误页基线 www.fjrtvu.cn:443 status=404 len=1693 title=404错误提示
+[13:06:59]   [熔断] www.fjrtvu.cn:443 连续 8 次超时，停止对它的后续探测
+[13:06:59] [低危] 探测被提前中断：连续超时 8 次 | www.fjrtvu.cn:443
+[13:07:01] === M5 VSB 专项 ===
+[13:07:01]   www.fjou.cn:443 /_sitegray/_sitegray.js                              -> 200 命中
+[13:07:01] [信息] VSB 变灰脚本（产品确认） 可访问 | www.fjou.cn:443/_sitegray/_sitegray.js
+[13:07:01]   www.fjou.cn:443 /system/resource/code/auth/ipauth.htm                -> 200 命中
+[13:07:01] [低危] IP 认证组件页面 可访问 | www.fjou.cn:443/system/resource/code/auth/ipauth.htm
+[13:07:02]   www.fjou.cn:443 /system/resource/smalledit/smalledit.htm             -> 200 命中
+[13:07:02] [中危] 内置富文本编辑器入口 可访问 | www.fjou.cn:443/system/resource/smalledit/smalledit.htm
+[13:07:02]   www.fjou.cn:443 /hytg_login.jsp                                      -> 200 命中
+[13:07:02] [中危] 会员投稿/通行证登录入口 可访问 | www.fjou.cn:443/hytg_login.jsp
+[13:07:03]   www.fjou.cn:443 /system/resource/code/news/click/dynclicks.jsp       -> 200 
+[13:07:03]   www.fjou.cn:443 /system/resource/code/news/click/dynid.jsp           -> 404 
+[13:07:04]   www.fjou.cn:443 /system/resource/code/medialist.jsp                  -> 404 
+[13:07:04]   www.fjou.cn:443 /searchrvs.jsp                                       -> 404 
+[13:07:05]   www.fjou.cn:443 /nmbgcx.jsp                                          -> 404 
+[13:07:05]   www.fjou.cn:80 /_sitegray/_sitegray.js                              -> 301 
+[13:07:06]   www.fjou.cn:80 /system/resource/code/auth/ipauth.htm                -> 301 
+[13:07:06]   www.fjou.cn:80 /system/resource/smalledit/smalledit.htm             -> 301 
+[13:07:07]   www.fjou.cn:80 /hytg_login.jsp                                      -> 301 
+[13:07:07]   www.fjou.cn:80 /system/resource/code/news/click/dynclicks.jsp       -> 301 
+[13:07:08]   www.fjou.cn:80 /system/resource/code/news/click/dynid.jsp           -> 301 
+[13:07:08]   www.fjou.cn:80 /system/resource/code/medialist.jsp                  -> 301 
+[13:07:09]   www.fjou.cn:80 /searchrvs.jsp                                       -> 301 
+[13:07:09]   www.fjou.cn:80 /nmbgcx.jsp                                          -> 301 
+[13:07:09]   www.fjrtvu.cn:443 /_sitegray/_sitegray.js                              -> 200 命中
+[13:07:09] [信息] VSB 变灰脚本（产品确认） 可访问 | www.fjrtvu.cn:443/_sitegray/_sitegray.js
+[13:07:10]   www.fjrtvu.cn:443 /system/resource/code/auth/ipauth.htm                -> 200 命中
+[13:07:10] [低危] IP 认证组件页面 可访问 | www.fjrtvu.cn:443/system/resource/code/auth/ipauth.htm
+[13:07:10]   www.fjrtvu.cn:443 /system/resource/smalledit/smalledit.htm             -> 200 命中
+[13:07:10] [中危] 内置富文本编辑器入口 可访问 | www.fjrtvu.cn:443/system/resource/smalledit/smalledit.htm
+[13:07:11]   www.fjrtvu.cn:443 /hytg_login.jsp                                      -> 200 命中
+[13:07:11] [中危] 会员投稿/通行证登录入口 可访问 | www.fjrtvu.cn:443/hytg_login.jsp
+[13:07:11]   www.fjrtvu.cn:443 /system/resource/code/news/click/dynclicks.jsp       -> 200 
+[13:07:12]   www.fjrtvu.cn:443 /system/resource/code/news/click/dynid.jsp           -> 404 
+[13:07:12]   www.fjrtvu.cn:443 /system/resource/code/medialist.jsp                  -> 404 
+[13:07:13]   www.fjrtvu.cn:443 /searchrvs.jsp                                       -> 404 
+[13:07:13]   www.fjrtvu.cn:443 /nmbgcx.jsp                                          -> 404 
+[13:07:14]   www.fjrtvu.cn:80 /_sitegray/_sitegray.js                              -> 301 
+[13:07:14]   www.fjrtvu.cn:80 /system/resource/code/auth/ipauth.htm                -> 301 
+[13:07:15]   www.fjrtvu.cn:80 /system/resource/smalledit/smalledit.htm             -> 301 
+[13:07:15]   www.fjrtvu.cn:80 /hytg_login.jsp                                      -> 301 
+[13:07:16]   www.fjrtvu.cn:80 /system/resource/code/news/click/dynclicks.jsp       -> 301 
+[13:07:16]   www.fjrtvu.cn:80 /system/resource/code/news/click/dynid.jsp           -> 301 
+[13:07:17]   www.fjrtvu.cn:80 /system/resource/code/medialist.jsp                  -> 301 
+[13:07:17]   www.fjrtvu.cn:80 /searchrvs.jsp                                       -> 301 
+[13:07:18]   www.fjrtvu.cn:80 /nmbgcx.jsp                                          -> 301 
+[13:07:18]   bank.fjou.cn:443 /_sitegray/_sitegray.js                              -> 403 
+[13:07:18]   bank.fjou.cn:443 /system/resource/code/auth/ipauth.htm                -> 403 
+[13:07:19]   bank.fjou.cn:443 /system/resource/smalledit/smalledit.htm             -> 403 
+[13:07:19]   bank.fjou.cn:443 /hytg_login.jsp                                      -> 403 
+[13:07:20]   bank.fjou.cn:443 /system/resource/code/news/click/dynclicks.jsp       -> 403 
+[13:07:20]   bank.fjou.cn:443 /system/resource/code/news/click/dynid.jsp           -> 403 
+[13:07:21]   bank.fjou.cn:443 /system/resource/code/medialist.jsp                  -> 403 
+[13:07:21]   bank.fjou.cn:443 /searchrvs.jsp                                       -> 403 
+[13:07:22]   bank.fjou.cn:443 /nmbgcx.jsp                                          -> 403 
+[13:07:22]   bank.fjou.cn:80 /_sitegray/_sitegray.js                              -> 301 
+[13:07:23]   bank.fjou.cn:80 /system/resource/code/auth/ipauth.htm                -> 301 
+[13:07:23]   bank.fjou.cn:80 /system/resource/smalledit/smalledit.htm             -> 301 
+[13:07:24]   bank.fjou.cn:80 /hytg_login.jsp                                      -> 301 
+[13:07:24]   bank.fjou.cn:80 /system/resource/code/news/click/dynclicks.jsp       -> 301 
+[13:07:25]   bank.fjou.cn:80 /system/resource/code/news/click/dynid.jsp           -> 301 
+[13:07:25]   bank.fjou.cn:80 /system/resource/code/medialist.jsp                  -> 301 
+[13:07:26]   bank.fjou.cn:80 /searchrvs.jsp                                       -> 301 
+[13:07:26]   bank.fjou.cn:80 /nmbgcx.jsp                                          -> 301 
+[13:07:26]   sso.fjrtvu.cn:443 /_sitegray/_sitegray.js                              -> 403 
+[13:07:27]   sso.fjrtvu.cn:443 /system/resource/code/auth/ipauth.htm                -> 403 
+[13:07:27]   sso.fjrtvu.cn:443 /system/resource/smalledit/smalledit.htm             -> 403 
+[13:07:28]   sso.fjrtvu.cn:443 /hytg_login.jsp                                      -> 403 
+[13:07:28]   sso.fjrtvu.cn:443 /system/resource/code/news/click/dynclicks.jsp       -> 403 
+[13:07:29]   sso.fjrtvu.cn:443 /system/resource/code/news/click/dynid.jsp           -> 403 
+[13:07:29]   sso.fjrtvu.cn:443 /system/resource/code/medialist.jsp                  -> 403 
+[13:07:30]   sso.fjrtvu.cn:443 /searchrvs.jsp                                       -> 403 
+[13:07:30]   sso.fjrtvu.cn:443 /nmbgcx.jsp                                          -> 403 
+[13:07:31]   sso.fjrtvu.cn:80 /_sitegray/_sitegray.js                              -> 301 
+[13:07:31]   sso.fjrtvu.cn:80 /system/resource/code/auth/ipauth.htm                -> 301 
+[13:07:32]   sso.fjrtvu.cn:80 /system/resource/smalledit/smalledit.htm             -> 301 
+[13:07:32]   sso.fjrtvu.cn:80 /hytg_login.jsp                                      -> 301 
+[13:07:33]   sso.fjrtvu.cn:80 /system/resource/code/news/click/dynclicks.jsp       -> 301 
+[13:07:33]   sso.fjrtvu.cn:80 /system/resource/code/news/click/dynid.jsp           -> 301 
+[13:07:34]   sso.fjrtvu.cn:80 /system/resource/code/medialist.jsp                  -> 301 
+[13:07:34]   sso.fjrtvu.cn:80 /searchrvs.jsp                                       -> 301 
+[13:07:35]   sso.fjrtvu.cn:80 /nmbgcx.jsp                                          -> 301 
+[13:07:35] === M6 布尔对照（只读，成对条件差异） ===
+[13:07:35]   www.fjou.cn:443 con_g.jsp [原值] -> 200 len=920
+[13:07:36]   www.fjou.cn:443 con_g.jsp [单引号] -> 200 len=920
+[13:07:36]   www.fjou.cn:443 con_g.jsp [布尔真] -> 0 len=0
+[13:07:37]   www.fjou.cn:443 con_g.jsp [布尔假] -> 0 len=0
+[13:07:37]   www.fjou.cn:443 con_g.jsp [算术真] -> 0 len=0
+[13:07:37]   con_g.jsp 无有效响应，跳过布尔对照
+[13:07:38]   www.fjou.cn:80 con_g.jsp [原值] -> 302 len=0
+[13:07:38]   www.fjou.cn:80 con_g.jsp [单引号] -> 302 len=0
+[13:07:39]   www.fjou.cn:80 con_g.jsp [布尔真] -> 302 len=0
+[13:07:39]   www.fjou.cn:80 con_g.jsp [布尔假] -> 302 len=0
+[13:07:40]   www.fjou.cn:80 con_g.jsp [算术真] -> 302 len=0
+[13:07:40]   con_g.jsp 无有效响应，跳过布尔对照
+[13:07:40]   www.fjrtvu.cn:443 con_g.jsp [原值] -> 200 len=920
+[13:07:40]   www.fjrtvu.cn:443 con_g.jsp [单引号] -> 200 len=920
+[13:07:41]   www.fjrtvu.cn:443 con_g.jsp [布尔真] -> 0 len=0
+[13:07:41]   www.fjrtvu.cn:443 con_g.jsp [布尔假] -> 0 len=0
+[13:07:42]   www.fjrtvu.cn:443 con_g.jsp [算术真] -> 0 len=0
+[13:07:42]   con_g.jsp 无有效响应，跳过布尔对照
+[13:07:42]   www.fjrtvu.cn:80 con_g.jsp [原值] -> 302 len=0
+[13:07:43]   www.fjrtvu.cn:80 con_g.jsp [单引号] -> 302 len=0
+[13:07:43]   www.fjrtvu.cn:80 con_g.jsp [布尔真] -> 302 len=0
+[13:07:44]   www.fjrtvu.cn:80 con_g.jsp [布尔假] -> 302 len=0
+[13:07:44]   www.fjrtvu.cn:80 con_g.jsp [算术真] -> 302 len=0
+[13:07:44]   con_g.jsp 无有效响应，跳过布尔对照
+[13:07:44]   bank.fjou.cn:443 con_g.jsp [原值] -> 403 len=199
+[13:07:45]   bank.fjou.cn:443 con_g.jsp [单引号] -> 403 len=199
+[13:07:45]   bank.fjou.cn:443 con_g.jsp [布尔真] -> 0 len=0
+[13:07:46]   bank.fjou.cn:443 con_g.jsp [布尔假] -> 0 len=0
+[13:07:46]   bank.fjou.cn:443 con_g.jsp [算术真] -> 0 len=0
+[13:07:46]   con_g.jsp 无有效响应，跳过布尔对照
+[13:07:47]   bank.fjou.cn:80 con_g.jsp [原值] -> 302 len=0
+[13:07:47]   bank.fjou.cn:80 con_g.jsp [单引号] -> 302 len=0
+[13:07:48]   bank.fjou.cn:80 con_g.jsp [布尔真] -> 302 len=0
+[13:07:48]   bank.fjou.cn:80 con_g.jsp [布尔假] -> 302 len=0
+[13:07:49]   bank.fjou.cn:80 con_g.jsp [算术真] -> 302 len=0
+[13:07:49]   con_g.jsp 无有效响应，跳过布尔对照
+[13:07:49]   sso.fjrtvu.cn:443 con_g.jsp [原值] -> 403 len=199
+[13:07:49]   sso.fjrtvu.cn:443 con_g.jsp [单引号] -> 403 len=199
+[13:07:50]   sso.fjrtvu.cn:443 con_g.jsp [布尔真] -> 0 len=0
+[13:07:50]   sso.fjrtvu.cn:443 con_g.jsp [布尔假] -> 0 len=0
+[13:07:51]   sso.fjrtvu.cn:443 con_g.jsp [算术真] -> 0 len=0
+[13:07:51]   con_g.jsp 无有效响应，跳过布尔对照
+[13:07:51]   sso.fjrtvu.cn:80 con_g.jsp [原值] -> 302 len=0
+[13:07:52]   sso.fjrtvu.cn:80 con_g.jsp [单引号] -> 302 len=0
+[13:07:52]   sso.fjrtvu.cn:80 con_g.jsp [布尔真] -> 302 len=0
+[13:07:53]   sso.fjrtvu.cn:80 con_g.jsp [布尔假] -> 302 len=0
+[13:07:53]   sso.fjrtvu.cn:80 con_g.jsp [算术真] -> 302 len=0
+[13:07:53]   con_g.jsp 无有效响应，跳过布尔对照
+[13:07:53] === M7 安全响应头与 Cookie 属性 ===
+[13:07:53]   www.fjou.cn:443 缺失头=- Cookie问题=-
+[13:07:53]   www.fjrtvu.cn:443 缺失头=- Cookie问题=-
+[13:07:53]   bank.fjou.cn:443 缺失头=- Cookie问题=-
+[13:07:54]   sso.fjrtvu.cn:443 缺失头=- Cookie问题=-
+[13:07:54] === M10 未授权暴露面（中间件/管理台/接口） ===
+[13:07:54]   可用组合 2 个，跳过 6 个
+[13:07:54]   错误页基线 www.fjou.cn:443 status=404 len=1693 title=404错误提示
+[13:07:54]   错误页基线 www.fjrtvu.cn:443 status=404 len=1693 title=404错误提示
+[13:07:54] === M11 目录穿越 / 任意文件读取 ===
+[13:07:54]   可用组合 2 个，跳过 6 个
+[13:07:54]   错误页基线 www.fjou.cn:443 status=404 len=1693 title=404错误提示
+[13:08:18]   错误页基线 www.fjrtvu.cn:443 status=404 len=1693 title=404错误提示
+[13:08:42] === M12 CORS 配置检查 ===
+[13:08:42]   可用组合 2 个，跳过 6 个
+[13:08:43] === M13 HTTP 方法检查 ===
+[13:08:43]   可用组合 2 个，跳过 6 个
+[13:08:44]   www.fjou.cn:443 OPTIONS=405 Allow=,
+[13:08:44]   www.fjrtvu.cn:443 OPTIONS=405 Allow=,
+[13:08:44] === M14 目录列表检查 ===
+[13:08:44]   可用组合 2 个，跳过 6 个
+[13:08:44] === M15 页面敏感信息提取 ===
+[13:08:44]   [信息] www.fjou.cn 邮箱地址: webmaster@fjou.edu.cn
+[13:08:44] [低危] 页面泄露邮箱地址 | www.fjou.cn:443
+[13:08:44]   [信息] www.fjrtvu.cn 邮箱地址: webmaster@fjou.edu.cn
+[13:08:44] [低危] 页面泄露邮箱地址 | www.fjrtvu.cn:443
+[13:08:45] === M16 备份衍生名探测 ===
+[13:08:45]   错误页基线 www.fjou.cn:443 status=404 len=1693 title=404错误提示
+[13:08:45]   错误页基线 www.fjou.cn:80 status=301 len=0 title=-
+[13:08:45]   错误页基线 www.fjrtvu.cn:443 status=404 len=1693 title=404错误提示
+[13:08:46]   错误页基线 www.fjrtvu.cn:80 status=301 len=0 title=-
+[13:08:46]   错误页基线 bank.fjou.cn:443 status=403 len=199 title=403 Forbidden
+[13:08:46]   错误页基线 bank.fjou.cn:80 status=301 len=0 title=-
+[13:08:46]   错误页基线 sso.fjrtvu.cn:443 status=403 len=199 title=403 Forbidden
+[13:08:47]   错误页基线 sso.fjrtvu.cn:80 status=301 len=0 title=-
+[13:08:47] === M17 邮件域安全（SPF/DMARC） ===
+[13:10:25]   fjou.cn SPF=- DMARC=-
+[13:10:25]   TXT 查询不可用，跳过 fjou.cn 的邮件判定，避免误报
+[13:12:03]   fjrtvu.cn SPF=- DMARC=-
+[13:12:03]   TXT 查询不可用，跳过 fjrtvu.cn 的邮件判定，避免误报
+[13:12:03] === M18 CNAME 接管线索 ===
+[13:12:03] === M9 首页线索提取 ===
+[13:12:03]   www.fjou.cn: 链接 210 动态入口 11 参数名 9 表单 0 外部域 72
+[13:12:03]   www.fjrtvu.cn: 链接 210 动态入口 11 参数名 9 表单 0 外部域 72
+[13:12:03]   bank.fjou.cn: 链接 0 动态入口 0 参数名 0 表单 0 外部域 0
+[13:12:03]   sso.fjrtvu.cn: 链接 0 动态入口 0 参数名 0 表单 0 外部域 0
+[13:12:03] 完成：请求 140，失败 138，重试 4
+[13:12:03] JSON: C:\Users\21305\Desktop\开大\reports\recon_20261209_131203.json
+[13:12:03] MD  : C:\Users\21305\Desktop\开大\reports\recon_20261209_131203.md

@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>政和周氏家族 · 关系图谱</title>
+<style>
+  :root{
+    --bg:#f3f2ee; --ink:#23262b; --ink2:#5c626b; --ink3:#8b9099;
+    --card:rgba(255,255,255,.97);
+    --shadow:0 10px 34px rgba(30,35,45,.13), 0 2px 6px rgba(30,35,45,.06);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%; margin:0; overflow:hidden}
+  body{
+    background:radial-gradient(1200px 820px at 50% 44%, #fbfaf7 0%, #f3f2ee 56%, #ecebe4 100%);
+    color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  #stage{position:fixed; inset:0}
+  #paint{position:absolute; inset:0; width:100%; height:100%; touch-action:none; cursor:grab; display:block}
+  #paint.grabbing{cursor:grabbing}
+  #paint.pointing{cursor:pointer}
+
+  .hud{position:absolute; z-index:6}
+  #brand{
+    left:18px; top:16px; padding:13px 17px 12px; border-radius:17px;
+    background:var(--card); border:1px solid rgba(255,255,255,.9);
+    box-shadow:var(--shadow);
+    max-width:min(430px,calc(100vw - 36px));
+  }
+  #brand h1{font-size:16.5px; margin:0 0 3px; letter-spacing:.2px; font-weight:600; display:flex; align-items:center; gap:8px; padding-right:26px; cursor:pointer}
+  #brand h1 .dot{width:7px; height:7px; border-radius:50%; background:#d4553f; box-shadow:0 0 0 3px rgba(212,85,63,.14)}
+  #brand .sub{font-size:12.5px; color:var(--ink3); letter-spacing:.2px}
+  #brand .sub b{color:var(--ink2); font-weight:600}
+  #foldBtn{
+    position:absolute; right:8px; top:8px; width:24px; height:24px; border:0; border-radius:8px;
+    background:rgba(20,25,35,.05); color:#7c828b; cursor:pointer; font-size:14px; line-height:1;
+    display:grid; place-items:center; transition:.15s;
+  }
+  #foldBtn:hover{background:rgba(20,25,35,.12); color:#23262b}
+  #brand .bbody{max-height:560px; opacity:1; overflow:hidden; transition:max-height .28s cubic-bezier(.2,.9,.25,1), opacity .2s ease}
+  #brand.fold .bbody{max-height:0; opacity:0; pointer-events:none}
+  #filters{display:flex; gap:7px; margin-top:10px}
+  #filters button{
+    font:inherit; font-size:12.5px; padding:5px 12px; border-radius:999px; cursor:pointer;
+    border:1px solid rgba(20,25,35,.1); background:rgba(255,255,255,.7); color:var(--ink2);
+    transition:.16s ease;
+  }
+  #filters button:hover{border-color:rgba(20,25,35,.22); color:var(--ink)}
+  #filters button.on{background:#2c2f35; border-color:#2c2f35; color:#fbfaf7; box-shadow:0 3px 10px rgba(30,35,45,.18)}
+
+  #legend{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; font-size:11.5px; color:var(--ink3); letter-spacing:.2px}
+  #legend span{display:flex; align-items:center; gap:4px; white-space:nowrap}
+  #legend i{width:9px; height:9px; display:inline-block; border:1px solid rgba(20,25,35,.18); background:#fff; flex:none}
+  #legend i.per{border-radius:3px; background:#f4cfc5; border-color:#cf7d68}
+  #legend i.org{border-radius:2.5px; background:#f6f7f4; border-color:#aeb6bf}
+  #legend i.mini{width:7px; height:7px; border-radius:50%; background:#e2e6eb; border-color:#bcc3cc}
+  #legend i.unk{border-radius:50%; background:#3b3f46; border-color:#3b3f46}
+  #legend i.line{width:16px; height:0; border:0; border-top:2px solid #999; border-radius:0}
+  #legend span.sep{width:100%; border:0; border-top:1px dashed rgba(20,25,35,.14); margin:2px 0; padding:0}
+
+  #efilters{display:flex; flex-wrap:wrap; gap:6px; margin-top:7px}
+  #efilters button{
+    font:inherit; font-size:11.5px; padding:4px 10px; border-radius:999px; cursor:pointer;
+    border:1px solid rgba(20,25,35,.1); background:rgba(255,255,255,.7); color:var(--ink2); transition:.16s ease;
+    display:inline-flex; align-items:center; gap:5px;
+  }
+  #efilters button i{width:12px; height:0; border-top:2px solid currentColor; display:inline-block; border-radius:0}
+  #efilters button:hover{border-color:rgba(20,25,35,.22); color:var(--ink)}
+  #efilters button.on{background:#2c2f35; border-color:#2c2f35; color:#fbfaf7}
+  #efilters button.on i{border-top-color:#fbfaf7}
+
+  /* v13.2：底部对照条已按需求移除（同号异名不再特殊标注） */
+
+  .cpy{
+    border:0; background:rgba(20,25,35,.06); border-radius:6px; cursor:pointer;
+    padding:2px 7px; margin-left:7px; color:var(--ink2); font:inherit; font-size:10.5px; white-space:nowrap;
+  }
+  .cpy:hover{background:rgba(20,25,35,.13); color:var(--ink)}
+  .backbtn{
+    border:0; background:rgba(20,25,35,.05); border-radius:8px; cursor:pointer;
+    font:inherit; font-size:11.5px; color:var(--ink2); padding:5px 11px; margin:-6px 0 10px; display:inline-block;
+  }
+  .backbtn:hover{background:rgba(20,25,35,.11); color:var(--ink)}
+
+  #searchwrap{
+    right:18px; top:16px; display:flex; align-items:center; gap:9px; height:47px; padding:0 15px;
+    border-radius:14px; background:var(--card); border:1px solid rgba(255,255,255,.9);
+    box-shadow:var(--shadow);
+    transition:box-shadow .18s;
+  }
+  #searchwrap svg{flex:none; opacity:.5}
+  #search{
+    border:0; outline:0; background:transparent; font:inherit; font-size:13.5px; color:var(--ink);
+    width:232px; padding:0;
+  }
+  #search::placeholder{color:#a6abb3}
+  #searchwrap:focus-within{box-shadow:0 0 0 3px rgba(40,60,90,.09), var(--shadow)}
+
+  #reset{
+    left:18px; bottom:18px; display:flex; align-items:center; gap:8px;
+    height:47px; padding:0 19px 0 14px; border-radius:999px; cursor:pointer;
+    border:1px solid rgba(255,255,255,.9); background:var(--card); color:var(--ink2);
+    font:inherit; font-size:13.5px; box-shadow:var(--shadow);
+    transition:.18s ease;
+  }
+  #reset:hover{color:var(--ink); transform:translateY(-1px); box-shadow:0 14px 34px rgba(30,35,45,.18)}
+  #reset svg{transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+  #reset:hover svg{transform:rotate(-180deg)}
+
+  #zoombar{right:18px; bottom:18px; display:flex; flex-direction:column; gap:8px}
+  #zoombar button{
+    width:46px; height:46px; border-radius:15px; cursor:pointer; border:1px solid rgba(255,255,255,.9);
+    background:var(--card); color:var(--ink2); font-size:18px; line-height:1; display:grid; place-items:center;
+    box-shadow:var(--shadow); transition:.16s ease;
+  }
+  #zoombar button:hover{color:var(--ink); transform:translateY(-1px)}
+  #zoombar button svg{display:block}
+
+  #panel{
+    position:absolute; z-index:8; right:18px; top:80px; width:362px; max-height:calc(100% - 156px);
+    border-radius:18px; background:var(--card); border:1px solid rgba(255,255,255,.9);
+    box-shadow:var(--shadow);
+    padding:16px 18px 18px; overflow:auto; overscroll-behavior:contain;
+    transform:translateX(18px) scale(.98); opacity:0; pointer-events:none;
+    transition:transform .26s cubic-bezier(.2,.9,.25,1), opacity .22s ease;
+  }
+  #panel.open{transform:none; opacity:1; pointer-events:auto}
+  #panel::-webkit-scrollbar{width:7px}
+  #panel::-webkit-scrollbar-thumb{background:rgba(30,35,45,.16); border-radius:8px}
+  #panel .close{
+    position:absolute; right:12px; top:12px; width:26px; height:26px; border-radius:9px; border:0; cursor:pointer;
+    background:rgba(20,25,35,.05); color:#7c828b; font-size:15px; line-height:1; display:grid; place-items:center;
+  }
+  #panel .close:hover{background:rgba(20,25,35,.1); color:#23262b}
+  #panel .ptitle{font-size:20px; font-weight:600; margin:0 0 2px; padding-right:30px; letter-spacing:.2px; word-break:break-all}
+  #panel .prole{font-size:12.5px; color:var(--ink3); margin-bottom:10px; line-height:1.5}
+  .tags{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px}
+  .tags span{font-size:11.5px; padding:4px 10px; border-radius:999px; background:rgba(20,25,35,.045); color:var(--ink2)}
+  .tags span.warn{background:rgba(212,85,63,.09); color:#b8492f}
+  .kv{width:100%; border-collapse:collapse; font-size:12.5px}
+  .kv td{padding:6px 2px; border-bottom:1px solid rgba(20,25,35,.06); vertical-align:top; line-height:1.55; word-break:break-all}
+  .kv td.k{width:66px; color:var(--ink3); white-space:nowrap}
+  .kv td.v{color:#33383f}
+  #panel h3{font-size:13px; color:var(--ink3); font-weight:600; margin:16px 0 8px; letter-spacing:.4px}
+  .rel{display:flex; flex-direction:column; gap:4px}
+  .rel button{
+    display:flex; align-items:center; gap:8px; width:100%; text-align:left; cursor:pointer;
+    border:1px solid transparent; background:rgba(20,25,35,.032); border-radius:10px; padding:7px 10px;
+    font:inherit; font-size:12.5px; color:#33383f; transition:.15s;
+  }
+  .rel button:hover{background:rgba(20,25,35,.07); border-color:rgba(20,25,35,.08)}
+  .rel button .lb{color:var(--ink3); font-size:11.5px; margin-left:auto; text-align:right; max-width:52%}
+  .rel .sw{width:7px; height:7px; border-radius:50%; flex:none; background:#b9bec6}
+
+  #tip{
+    position:fixed; z-index:9; display:none; pointer-events:none; max-width:300px;
+    padding:9px 12px; border-radius:12px; background:rgba(255,255,255,.97); border:1px solid rgba(20,25,35,.07);
+    box-shadow:0 12px 34px rgba(30,35,45,.16); font-size:12.5px; line-height:1.6; color:#33383f;
+  }
+  #tip b{font-weight:600}
+  #tip .m{color:var(--ink3); font-size:11.5px}
+  #toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%,14px); opacity:0; z-index:10;
+    background:rgba(38,42,48,.94); color:#f6f5f2; font-size:12.5px; padding:9px 15px; border-radius:999px;
+    transition:.25s ease; pointer-events:none; white-space:nowrap;
+  }
+  #toast.show{opacity:1; transform:translate(-50%,0)}
+  #fallback{display:none; position:absolute; inset:0; place-items:center; color:#b8492f; font-size:14px}
+
+  @media (max-width:760px){
+    #brand{left:12px; top:calc(10px + env(safe-area-inset-top)); padding:9px 12px; border-radius:14px; max-width:calc(100vw - 24px)}
+    #brand h1{font-size:13.5px}
+    #brand .sub{font-size:10.5px}
+    #filters{margin-top:7px}
+    #legend{display:none}
+    #searchwrap{right:12px; top:auto; bottom:calc(12px + env(safe-area-inset-bottom)); left:12px; height:40px; border-radius:13px}
+    #search{width:100%}
+    #reset{left:12px; bottom:calc(64px + env(safe-area-inset-bottom)); height:38px; padding:0 14px 0 11px; font-size:12px; z-index:7}
+    #zoombar{right:12px; bottom:calc(64px + env(safe-area-inset-bottom)); gap:6px}
+    #zoombar button{width:38px; height:38px; border-radius:12px; font-size:16px}
+    #panel{
+      left:8px; right:8px; top:auto; bottom:8px; width:auto; max-height:52vh; border-radius:18px;
+      transform:translateY(18px) scale(.99); padding:14px 16px 20px;
+    }
+    #panel.open{transform:none}
+    #tip{max-width:min(280px,86vw)}
+    #toast{bottom:calc(60px + env(safe-area-inset-bottom))}
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="paint"></canvas>
+
+  <div class="hud" id="brand">
+    <button id="foldBtn" title="折叠 / 展开">−</button>
+    <h1 id="brandTitle"><span class="dot"></span>政和周氏家族业务网络</h1>
+    <div class="bbody">
+    <div class="sub"><b id="stat">—</b> · 以周式俊为关系锚点 · 保安/物业家族企业链</div>
+    <div id="filters">
+      <button data-f="all" class="on">全部</button>
+      <button data-f="person">人物</button>
+      <button data-f="org">机构</button>
+    </div>
+    <div id="efilters">
+      <button data-e="all" class="on">全部关系</button>
+      <button data-e="family"><i style="color:#9b78c9"></i>亲属</button>
+      <button data-e="coop"><i style="color:#3f8f74"></i>合作社</button>
+      <button data-e="company"><i style="color:#4a7ba6"></i>公司</button>
+      <button data-e="phone"><i style="color:#bf9538"></i>电话/代办</button>
+      <button data-e="address"><i style="color:#7f92a6"></i>地址/户籍</button>
+    </div>
+    <div id="legend">
+      <span><i class="per"></i>人物</span>
+      <span><i class="org"></i>合作社 / 公司</span>
+      <span><i class="mini"></i>地址 / 电话</span>
+      <span><i class="unk"></i>未知</span>
+      <span class="sep"></span>
+      <span><i class="line" style="border-top-color:#9b78c9"></i>亲属</span>
+      <span><i class="line" style="border-top-color:#d1699b"></i>婚姻</span>
+      <span><i class="line" style="border-top-color:#9aa0a8"></i>同号记录</span>
+      <span><i class="line" style="border-top-color:#4f9880"></i>合作 / 资金</span>
+      <span><i class="line" style="border-top-color:#3e9c8f"></i>业务</span>
+      <span><i class="line" style="border-top-color:#bf9538"></i>电话 / 代办</span>
+      <span><i class="line" style="border-top-color:#7f92a6"></i>地址 / 户籍</span>
+      <span class="sep"></span>
+      <span><i class="line" style="border-top-color:#5c626b"></i>实线＝已确认</span>
+      <span><i class="line" style="border-top-color:#5c626b;border-top-style:dashed"></i>虚线＝推断</span>
+      <span><i class="line" style="border-top-color:#5c626b;border-top-style:dotted"></i>点线＝待核</span>
+      <span class="sep"></span>
+      <span style="color:var(--ink2)"><b id="lstats">—</b></span>
+      <span>拖动节点＝固定位置 · 双击节点＝还原 / 聚焦 · 点分区名＝solo 该簇</span>
+    </div>
+    </div><!-- /bbody -->
+  </div>
+
+  <div class="hud" id="searchwrap">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="search" placeholder="搜索姓名 / 身份证 / 手机号" autocomplete="off" spellcheck="false" />
+  </div>
+
+  <button class="hud" id="reset">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+    还原
+  </button>
+
+  <div class="hud" id="zoombar">
+    <button id="zIn" title="放大"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button id="zOut" title="缩小"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+    <button id="zFit" title="全景">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5"/></svg>
+    </button>
+  </div>
+
+  <section id="panel"></section>
+</div>
+<div id="tip"></div>
+<div id="toast"></div>
+<div id="fallback">关系数据未能加载：请确认 关系数据.js 与本文件在同一目录。</div>
+
+<script src="关系数据.js?v=1.0"></script>
+<script>
+(function(){
+  var DATA = window.GRAPH_DATA;
+  if(!DATA){ document.getElementById('fallback').style.display='grid'; return; }
+
+  var ROOT='p_zhou_shijun';
+  var FONT='"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif';
+  var ORG_T={coop:1, company:1, org:1};
+  var TYPE_NAME={person:'人物',coop:'合作社',company:'公司',address:'地址',household:'户籍',phone:'手机号',org:'机构',unknown:'未知'};
+  var TYPE_GLYPH={person:'人',coop:'社',company:'企',address:'址',household:'户',phone:'电',org:'机',unknown:'?'};
+  var CL_COLOR={}, CL_NAME={};
+  DATA.clusters.forEach(function(c){ CL_COLOR[c.id]=c.color; CL_NAME[c.id]=c.name; });
+
+  var byId={}; DATA.nodes.forEach(function(n){ byId[n.id]=n; });
+  var adj={}, deg={};
+  DATA.edges.forEach(function(e){
+    (adj[e.s]=adj[e.s]||[]).push({e:e, other:e.t});
+    (adj[e.t]=adj[e.t]||[]).push({e:e, other:e.s});
+    deg[e.s]=(deg[e.s]||0)+1; deg[e.t]=(deg[e.t]||0)+1;
+  });
+  var identityIds={};
+  DATA.edges.forEach(function(e){ if(e.type==='identity'){ identityIds[e.s]=1; identityIds[e.t]=1; } });
+  /* v13：同号异名组计数 / 明细；边类型过滤；簇 solo；面板联动边 */
+  var idCount={}, identityEdges=[];
+  DATA.edges.forEach(function(e){
+    if(e.type!=='identity') return;
+    e.key=pairKey(e.s,e.t);
+    identityEdges.push(e);
+    idCount[e.s]=(idCount[e.s]||0)+1; idCount[e.t]=(idCount[e.t]||0)+1;
+  });
+  function pairKey(s,t){ return s<t? s+'|'+t : t+'|'+s; }
+  var EDGE_GROUPS={
+    family:['family','marriage'],
+    coop:['coop'],
+    company:['company'],
+    identity:['identity'],
+    phone:['phone','agency'],
+    address:['address','household']
+  };
+  var edgeFilter='all';
+  var soloBloc=null;            // 簇 solo 聚焦
+  var panelEdgeKey='';          // 档案面板悬停关系行 → 图上对应边加粗
+  var pillRects=[];             // 分区胶囊命中区域（solo 点击用）
+  function visibleEdge(e){
+    if(edgeFilter==='all') return true;
+    var g=EDGE_GROUPS[edgeFilter];
+    return !!(g&&g.indexOf(e.type)>=0);
+  }
+
+  /* ---------- 工具 ---------- */
+  function hex2rgb(h){
+    h=String(h||'#8b9099').replace('#','');
+    if(h.length===3) h=h.split('').map(function(c){return c+c;}).join('');
+    var n=parseInt(h.slice(0,6),16);
+    return [(n>>16)&255,(n>>8)&255,n&255];
+  }
+  function rgba(h,a){ var c=hex2rgb(h); return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'; }
+  function mix(h,to,t){
+    var a=hex2rgb(h), b=hex2rgb(to||'#ffffff');
+    return 'rgb('+Math.round(a[0]+(b[0]-a[0])*t)+','+Math.round(a[1]+(b[1]-a[1])*t)+','+Math.round(a[2]+(b[2]-a[2])*t)+')';
+  }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function trunc(s,n){ s=String(s||''); return s.length>n? s.slice(0,n)+'…' : s; }
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+
+  /* ============================================================
+   * 一、分组：先按连通分量切，再把最大分量按业务簇细分
+   * ============================================================ */
+  var seen={}, comps=[];
+  DATA.nodes.forEach(function(n){
+    if(seen[n.id]) return;
+    var st=[n.id], comp=[]; seen[n.id]=1;
+    while(st.length){
+      var x=st.pop(); comp.push(x);
+      (adj[x]||[]).forEach(function(a){ if(!seen[a.other]){ seen[a.other]=1; st.push(a.other); } });
+    }
+    comps.push(comp);
+  });
+  comps.sort(function(a,b){ return b.length-a.length; });
+
+  var blocs=[];
+  function addBloc(ids, cluster, name, kind){
+    var b={ids:ids, cluster:cluster, name:name, kind:kind||'cluster', cx:0, cy:0, r:60};
+    ids.forEach(function(id){ byId[id].__bloc=b; });
+    blocs.push(b);
+    return b;
+  }
+  var giant=comps[0];
+  var mainOrder=['core','yefamily','blueshield','chengxin','newbiz','finance','circle131','wei','other'];
+  mainOrder.forEach(function(c){
+    var ids=giant.filter(function(id){
+      var cc=byId[id].cluster;
+      return c==='core' ? (cc==='core'||cc==='unknown') : cc===c;
+    });
+    if(!ids.length) return;
+    addBloc(ids, c, (CL_NAME[c]||'').replace(/（.*?）/g,''), 'cluster');
+  });
+  // 游离的小家族：各自成一个气泡
+  comps.slice(1).forEach(function(ids){
+    var c=byId[ids[0]].cluster;
+    var persons=ids.filter(function(id){ return byId[id].type==='person'||byId[id].type==='unknown'; });
+    var pool=persons.length?persons:ids;
+    var top=pool.slice().sort(function(a,b){ return (deg[b]||0)-(deg[a]||0); })[0];
+    var nm=byId[top].label;
+    if(!persons.length) nm=(CL_NAME[c]||'外围小宗').replace(/（.*?）/g,'');
+    addBloc(ids, c, nm+(ids.length>1?'（'+ids.length+'）':''), 'satellite');
+  });
+
+  /* ============================================================
+   * 二、力导向布局（簇约束 + 气泡分离，结果确定）
+   * ============================================================ */
+  function nodeRadius(n){
+    if(n.id===ROOT) return 100;
+    if(n.type==='person'){
+      return 70 + Math.min(11,(deg[n.id]||0)*0.6);
+    }
+    if(n.type==='unknown') return 68;
+    if(ORG_T[n.type]) return 70 + Math.min(10,(deg[n.id]||0)*0.5);
+    if(n.type==='address'||n.type==='household') return 46;
+    if(n.type==='phone') return 36;
+    return 32;
+  }
+  function isCodeNode(n){ return /^9\d{7,}/.test(String(n.label||'')); }
+  function personName(n){ return String(n.label||'').replace(/[（(]\d{4}[)）]/g,''); }
+  function orgTitle(n){
+    if(n.type==='org') return String(n.label||'').replace(/村民委员会/,'村委');
+    if(isCodeNode(n)){
+      var r0=String((n.meta&&n.meta.role)||'');
+      var head=(r0.split(/[：:；;]/)[0]||'').trim();
+      head=head.replace(/[\d％%·\-—,\s]+$/,'');
+      if(head.length>=2&&head.length<=10&&/(合作社|公司|厂|店|部|社)/.test(head)) return head.slice(0,5);
+      return shortType(n);
+    }
+    var s0=String(n.label||'')
+      .replace(/^(福建省|福建|福州市|福州|闽侯县|闽侯|罗源县|罗源|古田县|古田|晋安区|晋安)/,'')
+      .replace(/^(厦门|龙岩|南平|三明|莆田|泉州|漳州|宁德)[\/、·\s]*/,'')
+      .replace(/^(福建省|福建)/,'')
+      .replace(/(农民专业合作社|专业合作社|有限责任公司|股份有限公司|有限公司|农业综合开发|农业开发|综合开发|种养殖|种植|养殖|金属材料|建筑材料|建材)/g,'');
+    var core=(s0||String(n.label||'')).replace(/[（(].*?[)）]/g,'').replace(/[\s·\-—]+$/,'');
+    return core.slice(0,5);
+  }
+  function orgSub(n){
+    if(isCodeNode(n)&&orgTitle(n)===shortType(n)) return '尾号 '+String(n.label||'').slice(-3);
+    return shortType(n);
+  }
+  function typeColor(n){
+    if(n.type==='coop') return '#3f8f74';
+    if(n.type==='company') return '#4a7ba6';
+    if(n.type==='org') return '#7a68a8';
+    return '#8b9099';
+  }
+  function shortType(n){
+    if(n.type==='coop') return '合作社';
+    if(n.type==='company') return '公司';
+    if(n.type==='org') return /村/.test(String(n.label||''))?'村委会':'机构';
+    return TYPE_NAME[n.type]||'';
+  }
+  function fitFont(text,maxW,maxFs,minFs){
+    ctx.font='600 '+Math.round(maxFs)+'px '+FONT;
+    var w=ctx.measureText(text).width||1;
+    var fs=maxFs;
+    if(w>maxW) fs=maxFs*maxW/w;
+    return Math.max(minFs,Math.round(fs));
+  }
+  /* v13.4：字号档位制 —— 缩放时字号在档位内恒定，消除逐帧抖动 */
+  var FS_STEPS=[11,12,13,14,15,16,17,18,19,20,22,24,26,28];
+  function qFs(v){
+    v=Math.max(FS_STEPS[0],v);
+    var f=FS_STEPS[0];
+    for(var i=0;i<FS_STEPS.length;i++){ if(FS_STEPS[i]<=v) f=FS_STEPS[i]; }
+    return f;
+  }
+  var nodes=DATA.nodes.slice();
+  nodes.forEach(function(n){ n.__r=nodeRadius(n); n.__rw=n.__r*1.3; n.__vx=0; n.__vy=0; n.__x=0; n.__y=0; });
+  // __rw：长方形碰撞半径（半宽 1.38×半高，取 1.3 折中），布局/避让用它，绘制仍用 __r
+
+  // 主簇环半径
+  var mainBlocs=blocs.filter(function(b){ return b.kind==='cluster'&&b.cluster!=='core'; });
+  var satBlocs=blocs.filter(function(b){ return b.kind==='satellite'; });
+  var coreBloc=blocs.filter(function(b){ return b.cluster==='core'&&b.kind==='cluster'; })[0];
+
+  function roughR(b){ return 62*Math.sqrt(b.ids.length)+120; }   // v13.6：框再大一档，间距同步
+  mainBlocs.forEach(function(b){ b.rough=roughR(b); });
+  satBlocs.forEach(function(b){ b.rough=roughR(b)*0.85; });
+
+  /* v13.6：宽屏横向分布 —— 按视口宽高比把簇往左右两边拉伸（24 寸宽屏上人物站左/右） */
+  var AR=(window.innerWidth||1440)/(window.innerHeight||900);
+  var EX=clamp(AR*0.95,1.15,2.0);
+  var EY=clamp(1.15/AR,0.5,1.0);
+  var RR=340, g=0;
+  while(g++<300){
+    var ok=true;
+    for(var i=0;i<mainBlocs.length;i++){
+      var a=mainBlocs[i], b2=mainBlocs[(i+1)%mainBlocs.length];
+      var dd=2*RR*Math.sin(Math.PI/mainBlocs.length);
+      if(dd < a.rough+b2.rough+150){ ok=false; break; }
+    }
+    if(ok) break; RR+=20;
+  }
+
+  // 主簇角度：core 在中心，其余按业务顺序均匀铺开
+  mainOrder.forEach(function(c){
+    var idx=mainBlocs.map(function(b){return b.cluster;}).indexOf(c);
+    if(idx<0) return;
+    var ang=-Math.PI/2 + idx*2*Math.PI/mainBlocs.length;
+    mainBlocs[idx].cx=Math.cos(ang)*RR*EX;
+    mainBlocs[idx].cy=Math.sin(ang)*RR*EY;
+    mainBlocs[idx].ang=ang;
+  });
+  if(coreBloc){ coreBloc.cx=0; coreBloc.cy=0; }
+
+  // 游离家族：外圈，靠近本簇角度
+  (function(){
+    var baseR=RR*1.0+160;
+    var clustersOnRing={};
+    mainBlocs.forEach(function(b){ clustersOnRing[b.cluster]=b.ang; });
+    var byCluster={};
+    satBlocs.forEach(function(b){ (byCluster[b.cluster]=byCluster[b.cluster]||[]).push(b); });
+    Object.keys(byCluster).forEach(function(c){
+      var arr=byCluster[c];
+      var base=clustersOnRing[c]!==undefined?clustersOnRing[c]:(Math.random()*Math.PI*2);
+      arr.forEach(function(b,k){
+        var spread=0.42;
+        var ang=base+(arr.length===1?0.2:(k/(arr.length-1)-0.5)*spread*2);
+        var rad=baseR+(k%2)*62;
+        b.cx=Math.cos(ang)*rad*EX;
+        b.cy=Math.sin(ang)*rad*EY;
+        b.ang=ang;
+      });
+    });
+  })();
+
+  // 初始位置：黄金角螺旋
+  var seed=20261205;
+  function rnd(){ seed=(seed*1664525+1013904223)%4294967296; return seed/4294967296; }
+  blocs.forEach(function(b){
+    var arr=b.ids.slice().sort(function(x,y){ return (deg[y]||0)-(deg[x]||0); });
+    var rad=roughR(b);
+    b.ids.forEach(function(id,i){
+      var n=byId[id];
+      var ang=rnd()*Math.PI*2, rr=Math.sqrt(rnd())*rad*0.86;
+      n.__x=b.cx+Math.cos(ang)*rr;
+      n.__y=b.cy+Math.sin(ang)*rr;
+      n.__homeX=b.cx; n.__homeY=b.cy;
+    });
+  });
+
+  // 边去重
+  var EDGE_W={family:0,marriage:1,identity:2,coop:3,company:3,business:4,household:5,address:6,phone:7,agency:8,unknown:9};
+  var pairMap={}, edges=[];
+  DATA.edges.forEach(function(e){
+    if(!byId[e.s]||!byId[e.t]) return;
+    var k=e.s<e.t?e.s+'|'+e.t:e.t+'|'+e.s;
+    var ex=pairMap[k];
+    // v13：identity 边永不合并 —— 黄式津—林坤妹「四同(family)+同号错配(identity)」两条都必须活着
+    if(ex&&ex.type!=='identity'&&e.type!=='identity'){
+      ex.labels.push(e.label);
+      if((EDGE_W[e.type]||9)<(EDGE_W[ex.type]||9)){ ex.type=e.type; ex.label=e.label; ex.conf=e.conf; }
+      return;
+    }
+    var o={s:e.s,t:e.t,type:e.type,label:e.label,conf:e.conf,labels:[e.label]};
+    if(!ex) pairMap[k]=o;
+    edges.push(o);
+  });
+  edges.forEach(function(e){
+    e.same = byId[e.s].__bloc===byId[e.t].__bloc;
+    e.col = edgeColor(e.type);
+    e.key = pairKey(e.s,e.t);
+    e.bow = !e.same;                       // 跨簇长边加曲率，避免直线横穿别的簇
+    e.bowSign = ((e.s.charCodeAt(2)+e.t.charCodeAt(3))%2)?1:-1;
+  });
+
+  /* 屏幕坐标下的边几何（跨簇边为二次贝塞尔），供绘制 / 标签共用 */
+  function edgeGeom(e){
+    var A=byId[e.s], B=byId[e.t];
+    var ax=sx(A.__x), ay=sy(A.__y), bx=sx(B.__x), by=sy(B.__y);
+    var mx=(ax+bx)/2, my=(ay+by)/2;
+    if(!e.bow){ return {ax:ax,ay:ay,bx:bx,by:by,cx:mx,cy:my,mx:mx,my:my}; }
+    var dx=bx-ax, dy=by-ay, dl=Math.hypot(dx,dy)||1;
+    var k=clamp(dl*0.13,10,64)*e.bowSign;
+    var cx=mx+(-dy/dl)*k, cy=my+(dx/dl)*k;
+    return {ax:ax,ay:ay,bx:bx,by:by,cx:cx,cy:cy,mx:mx,my:my};
+  }
+  function qpt(g,t){
+    var u=1-t;
+    return {x:u*u*g.ax+2*u*t*g.cx+t*t*g.bx, y:u*u*g.ay+2*u*t*g.cy+t*t*g.by};
+  }
+  function edgeColor(t){
+    if(t==='family') return '#9b78c9';
+    if(t==='marriage') return '#d1699b';
+    if(t==='identity') return '#9aa0a8';   // v13.2：同号记录降为普通灰边，不再特殊标注
+    if(t==='coop') return '#3f8f74';
+    if(t==='company') return '#4a7ba6';
+    if(t==='business') return '#3e9c8f';
+    if(t==='phone') return '#bf9538';
+    if(t==='household'||t==='address') return '#7f92a6';
+    return '#9aa0a8';
+  }
+  /* 置信度线型：confirmed 实线 / inferred 虚线 / pending 点线 */
+  function confDash(conf){
+    if(conf==='inferred') return [7,5];
+    if(conf==='pending') return [2,4.5];
+    return [];
+  }
+
+  function physics(iters){
+    var N=nodes.length, i, j, it;
+    for(it=0; it<iters; it++){
+      for(i=0;i<N;i++){
+        var a=nodes[i];
+        for(j=i+1;j<N;j++){
+          var b=nodes[j];
+          var dx=b.__x-a.__x, dy=b.__y-a.__y;
+          var d2=dx*dx+dy*dy;
+          if(d2<1){ d2=1; dx=0.9; dy=0.7; }
+          if(d2>220000) continue;
+          var d=Math.sqrt(d2);
+          var same=a.__bloc===b.__bloc;
+          var k=(same?15000:2800)/d2;
+          var fx=dx/d*k, fy=dy/d*k;
+          a.__vx-=fx; a.__vy-=fy; b.__vx+=fx; b.__vy+=fy;
+        }
+      }
+      for(i=0;i<edges.length;i++){
+        var e=edges[i], A=byId[e.s], B=byId[e.t];
+        var ex=B.__x-A.__x, ey=B.__y-A.__y;
+        var dl=Math.sqrt(ex*ex+ey*ey)||0.001;
+        var L=e.same?140:300;
+        var kk=e.same?0.03:0.006;
+        var f=(dl-L)*kk;
+        A.__vx+=ex/dl*f; A.__vy+=ey/dl*f;
+        B.__vx-=ex/dl*f; B.__vy-=ey/dl*f;
+      }
+      for(i=0;i<N;i++){
+        var n=nodes[i];
+        n.__vx+=(n.__homeX-n.__x)*0.05;
+        n.__vy+=(n.__homeY-n.__y)*0.05;
+        n.__vx+=-n.__x*0.0025;
+        n.__vy+=-n.__y*0.0025;
+        n.__vx*=0.8; n.__vy*=0.8;
+        var sp=Math.sqrt(n.__vx*n.__vx+n.__vy*n.__vy);
+        if(sp>12){ n.__vx*=12/sp; n.__vy*=12/sp; }
+        n.__x+=n.__vx; n.__y+=n.__vy;
+      }
+    }
+  }
+  function collision(iters,gap1,gap2){
+    var N=nodes.length, i, j, it;
+    for(it=0; it<iters; it++){
+      for(i=0;i<N;i++){
+        var a=nodes[i];
+        for(j=i+1;j<N;j++){
+          var b=nodes[j];
+          var dx=b.__x-a.__x, dy=b.__y-a.__y;
+          var dist=Math.sqrt(dx*dx+dy*dy)||0.01;
+          var same=a.__bloc===b.__bloc;
+          var extra=((a.__r<26||b.__r<26)?8:0)+4;
+          var min=a.__rw+b.__rw+extra+(same?gap1:gap2);
+          if(dist<min){
+            var push=(min-dist)*(it<iters*0.6?0.52:0.34);
+            var nx=dx/dist, ny=dy/dist;
+            a.__x-=nx*push; a.__y-=ny*push;
+            b.__x+=nx*push; b.__y+=ny*push;
+          }
+        }
+      }
+    }
+  }
+  function measureBlocs(){
+    blocs.forEach(function(b){
+      var sx=0, sy=0;
+      b.ids.forEach(function(id){ sx+=byId[id].__x; sy+=byId[id].__y; });
+      b.cx=sx/b.ids.length; b.cy=sy/b.ids.length;
+      var mr=0;
+      b.ids.forEach(function(id){
+        var n=byId[id];
+        mr=Math.max(mr, Math.hypot(n.__x-b.cx, n.__y-b.cy)+n.__rw);
+      });
+      b.r=mr+9;
+    });
+  }
+  // 气泡互不重叠：圆盘挤压（core 固定）
+  function packBlocs(){
+    for(var it=0; it<260; it++){
+      for(var i=0;i<blocs.length;i++){
+        for(var j=i+1;j<blocs.length;j++){
+          var a=blocs[i], b=blocs[j];
+          var dx=b.cx-a.cx, dy=b.cy-a.cy;
+          var d=Math.hypot(dx,dy)||0.01;
+          var min=a.r+b.r+(a.kind==='satellite'&&b.kind==='satellite'?40:60);
+          if(d<min){
+            var push=(min-d)*0.42, nx=dx/d, ny=dy/d;
+            var fa=(a===coreBloc)?0:1, fb=(b===coreBloc)?0:1;
+            var w=fa+fb; if(!w){ w=2; fa=1; fb=1; }
+            a.cx-=nx*push*(fa/w*2); a.cy-=ny*push*(fa/w*2);
+            b.cx+=nx*push*(fb/w*2); b.cy+=ny*push*(fb/w*2);
+          }
+        }
+      }
+    }
+  }
+
+  // 记录位移前的中心，便于整体平移
+  measureBlocs();
+  var shift=blocs.map(function(b){ return {x:b.cx, y:b.cy, b:b}; });
+  physics(420);
+  collision(90, 22, 40);
+  measureBlocs();
+  packBlocs();
+  // 按气泡中心变化整体平移该气泡内节点
+  blocs.forEach(function(b){
+    var old=null;
+    shift.forEach(function(s){ if(s.b===b) old=s; });
+    var dx=b.cx-old.x, dy=b.cy-old.y;
+    b.ids.forEach(function(id){ var n=byId[id]; n.__x+=dx; n.__y+=dy; n.__homeX+=dx; n.__homeY+=dy; });
+  });
+  physics(70);
+  collision(240, 28, 48);
+  measureBlocs();
+
+  // 记录布局原位：拖拽固定后双击节点可还原到这里
+  nodes.forEach(function(n){ n.__origX=n.__x; n.__origY=n.__y; });
+
+  // 边界
+  var BX0=1e9,BY0=1e9,BX1=-1e9,BY1=-1e9;
+  nodes.forEach(function(n){
+    BX0=Math.min(BX0,n.__x-n.__rw); BY0=Math.min(BY0,n.__y-n.__rw-28);
+    BX1=Math.max(BX1,n.__x+n.__rw); BY1=Math.max(BY1,n.__y+n.__rw+28);
+  });
+  var GW=Math.max(1,BX1-BX0), GH=Math.max(1,BY1-BY0);
+  // 主网络（不含游离家族）的边界，用于默认视角
+  var MBX0=1e9,MBY0=1e9,MBX1=-1e9,MBY1=-1e9;
+  giant.forEach(function(id){
+    var n=byId[id];
+    MBX0=Math.min(MBX0,n.__x-n.__r); MBY0=Math.min(MBY0,n.__y-n.__r-24);
+    MBX1=Math.max(MBX1,n.__x+n.__r); MBY1=Math.max(MBY1,n.__y+n.__r+24);
+  });
+  var MW=Math.max(1,MBX1-MBX0), MH=Math.max(1,MBY1-MBY0);
+
+  /* ============================================================
+   * 三、视图状态
+   * ============================================================ */
+  var canvas=document.getElementById('paint');
+  var mainCtx=canvas.getContext('2d');
+  var buf=document.createElement('canvas');
+  var bctx=buf.getContext('2d');
+  var ctx=mainCtx;
+  var stage=document.getElementById('stage');
+  var tipEl=document.getElementById('tip');
+  var panelEl=document.getElementById('panel');
+  var toastEl=document.getElementById('toast');
+
+  var view={x:0,y:0,z:1}, tgt={x:0,y:0,z:1};
+  var W=1,H=1,DPR=1;
+  var selectedId='', hoverId='';
+  var searchTerm='', filter='all';
+  var linkedSet=null;      // 边类型过滤时，仍连着可见边的节点集合（其余节点淡出）
+  var raf=0,lastT=0;
+  var LAMBDA=11;
+  var fading=false;   // v13.1：有节点透明度未到位时保持重绘，实现丝滑渐隐
+  var labels=[];   // 每帧重新计算的可画标签
+  var CS=1;        // 渲染倍率：严格 = devicePixelRatio，位图与屏幕设备像素 1:1（绝不做下采样）
+  var LOWQ=false;  // 性能兜底：只降装饰（渐变/投影），绝不降分辨率
+  var minZ=0.16;   // 最小缩放 = 刚好能看全所有节点，再小没意义
+  var frameMs=0, T={halo:0,edges:0,nodes:0,pills:0,labels:0,blit:0};
+
+  function resize(){
+    DPR=Math.min(2, window.devicePixelRatio||1);
+    // 1:1 像素映射：超采样后再下采样会用均值把笔画稀释成灰，正是"缩小发虚"的根因
+    CS=DPR;
+    W=stage.clientWidth||window.innerWidth;
+    H=stage.clientHeight||window.innerHeight;
+    var pw=Math.round(W*CS), ph=Math.round(H*CS);
+    if(canvas.width!==pw||canvas.height!==ph){ canvas.width=pw; canvas.height=ph; }
+    if(buf.width!==pw||buf.height!==ph){ buf.width=pw; buf.height=ph; }
+    computeMinZ();
+  }
+  /* 缩放下限：整图恰好装进视口（与「全景」同一个取景） */
+  function computeMinZ(){
+    var padX=Math.max(48,W*0.05), padY=Math.max(84,H*0.1);
+    minZ=clamp(Math.min((W-padX*2)/GW,(H-padY*2)/GH),0.12,1.3);
+    if(tgt.z<minZ) tgt.z=minZ;
+  }
+
+  /* 文本落点对齐到设备像素网格，避免半像素模糊 */
+  function px1(v){ return Math.round(v*CS)/CS; }
+  function fillT(t,x,y){ ctx.fillText(t,px1(x),px1(y)); }
+  function strokeT(t,x,y){ ctx.strokeText(t,px1(x),px1(y)); }
+  function visibleNode(n){
+    if(filter==='person') return n.type==='person'||n.type==='unknown';
+    if(filter==='org') return !(n.type==='person'||n.type==='unknown');
+    return true;
+  }
+  function sx(x){ return view.x+x*view.z; }
+  function sy(y){ return view.y+y*view.z; }
+
+  function neighborSet(id){
+    var s={}; s[id]=1;
+    (adj[id]||[]).forEach(function(a){ s[a.other]=1; });
+    return s;
+  }
+
+  /* ---------- 绘制 ---------- */
+  function draw(){
+    var t0=performance.now();
+    resize();
+    ctx=bctx;
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.setTransform(CS,0,0,CS,0,0);
+    ctx.lineJoin='round'; ctx.lineCap='round';
+    if('textRendering' in ctx) ctx.textRendering='optimizeLegibility';
+    if('fontKerning' in ctx) ctx.fontKerning='normal';
+
+    var z=view.z;
+    var focus=selectedId||hoverId;
+    var near=focus?neighborSet(focus):null;
+    var focusNode=focus?byId[focus]:null;
+
+    var __t=performance.now();
+    // 簇底柔光：圆角方块（原来是圆形光晕，缩小时会被节点压出残缺圆边）
+    if(z>0.2&&!LOWQ){
+      for(var bi=0;bi<blocs.length;bi++){
+        var b=blocs[bi];
+        var px=sx(b.cx), py=sy(b.cy), rr=Math.max(b.r,40)*z*1.14;
+        if(rr<22) continue;
+        if(px+rr<-40||px-rr>W+40||py+rr<-40||py-rr>H+40) continue;
+        ctx.drawImage(haloSprite(CL_COLOR[b.cluster]||'#8b9099'),px-rr,py-rr,rr*2,rr*2);
+      }
+    }
+
+
+    T.halo=performance.now()-__t; __t=performance.now();
+    // 连线：边类型过滤 + 置信度线型 + 跨簇曲率；选中/面板悬停的边加粗高亮
+    var linked=null;
+    if(edgeFilter!=='all'){
+      linked={};
+      for(var le=0;le<edges.length;le++){
+        var eL=edges[le];
+        if(visibleEdge(eL)){ linked[eL.s]=1; linked[eL.t]=1; }
+      }
+    }
+    for(var i=0;i<edges.length;i++){
+      var e=edges[i], A=byId[e.s], B=byId[e.t];
+      if(!visibleNode(A)||!visibleNode(B)) continue;
+      var ev=visibleEdge(e);
+      var hot = !!(near&&(e.s===focus||e.t===focus)) || (panelEdgeKey&&e.key===panelEdgeKey);
+      var strong = (e.type==='family'||e.type==='marriage');
+      var baseA = ev?1:0.05;
+      if(soloBloc && A.__bloc!==soloBloc && B.__bloc!==soloBloc) baseA=Math.min(baseA,0.08);
+      ctx.globalAlpha = baseA*((near&&!hot)?0.05:1);
+      var gm=edgeGeom(e);
+      if(hot){
+        var wid=Math.max(2.2,(strong?3.0:2.5)*Math.min(1.28,Math.max(0.95,z)));
+        ctx.setLineDash([]);
+        ctx.strokeStyle=rgba(e.col,0.18); ctx.lineWidth=wid+4.5;
+        ctx.beginPath(); ctx.moveTo(gm.ax,gm.ay); ctx.quadraticCurveTo(gm.cx,gm.cy,gm.bx,gm.by); ctx.stroke();
+        ctx.strokeStyle=e.col; ctx.lineWidth=wid;
+      }else{
+        var rootEdge = e.s===ROOT||e.t===ROOT;
+        ctx.strokeStyle=rgba(e.col,edgeBaseAlpha(e.type)*(rootEdge?1.16:1));
+        ctx.lineWidth=(strong?1.5:1.15)*(rootEdge?1.12:1)*Math.min(1.45,Math.max(0.92,z));
+        ctx.setLineDash(confDash(e.conf));
+      }
+      ctx.beginPath(); ctx.moveTo(gm.ax,gm.ay); ctx.quadraticCurveTo(gm.cx,gm.cy,gm.bx,gm.by); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.globalAlpha=1;
+    linkedSet=linked;
+
+    T.edges=performance.now()-__t; __t=performance.now();
+    // 节点：小节点（地址/手机）压在最上层，避免被大块方框盖住
+    fading=false;
+    var order=nodes.slice().sort(function(a,b){ return layerOf(a,focus)-layerOf(b,focus); });
+    for(var k=0;k<order.length;k++) drawNode(order[k],z,near,focus);
+
+    T.nodes=performance.now()-__t; __t=performance.now();
+    // 分区名称胶囊（节点之后画，且避让节点）
+    drawBlocPills(z);
+    T.pills=performance.now()-__t; __t=performance.now();
+
+    // 标签（统一碰撞剔除）
+    layoutLabels(z);
+
+    if(focusNode) drawFocusLabels(focusNode,z);
+    ctx.globalAlpha=1;
+
+    T.labels=performance.now()-__t; __t=performance.now();
+    // 整帧一次性上屏，避免中途刷新造成闪烁
+    mainCtx.setTransform(1,0,0,1,0,0);
+    mainCtx.imageSmoothingEnabled=false;
+    mainCtx.clearRect(0,0,canvas.width,canvas.height);
+    mainCtx.drawImage(buf,0,0);
+    ctx=mainCtx;
+    T.blit=performance.now()-__t;
+    frameMs=performance.now()-t0;
+    notePerf(frameMs);
+    // v13.3 修复：渐隐需要连续帧。蚂蚁线常驻循环已删，若本帧发现有节点透明度未到位且当前无 rAF 循环，立即启动
+    if(fading&&!raf) kick();
+  }
+
+  /* 帧耗时看门狗：只降装饰质量，绝不降渲染分辨率（降分辨率 = 模糊） */
+  var perfHist=[], perfFrames=0;
+  function notePerf(ms){
+    if(LOWQ) return;
+    if(perfFrames++<6) return;
+    perfHist.push(ms); if(perfHist.length>12) perfHist.shift();
+    if(perfHist.length<12) return;
+    var sum=0; for(var i=0;i<perfHist.length;i++) sum+=perfHist[i];
+    if(sum/perfHist.length>40){ LOWQ=true; draw(); }
+  }
+
+  function layerOf(n,focus){
+    if(n.id===focus) return 9;
+    if(n.type==='address'||n.type==='household'||n.type==='phone') return 6;
+    if(n.type==='unknown') return 5;
+    if(ORG_T[n.type]) return 4;
+    return 3;
+  }
+
+  function edgeBaseAlpha(t){
+    if(t==='family'||t==='marriage') return 0.46;
+    if(t==='identity') return 0.5;
+    if(t==='coop'||t==='company'||t==='business') return 0.3;
+    if(t==='household'||t==='address') return 0.26;
+    if(t==='phone') return 0.22;
+    return 0.28;
+  }
+
+  /* 分区名称胶囊：节点之上绘制，压到节点就跳过；记录命中区域供 solo 点击 */
+  function drawBlocPills(z){
+    pillRects.length=0;
+    if(z<=0.22) return;   // v13.3：0.34→0.22，全景下簇名胶囊不再消失
+    var placedP=[]; var hudP=hudBoxes(8);
+    for(var ci=0;ci<blocs.length;ci++){
+      var bl=blocs[ci];
+      if(bl.r*z<48) continue;
+      var wtx=sx(bl.cx), wty=sy(bl.cy-bl.r)-18;
+      if(wtx<-140||wtx>W+140) continue;
+      wty=clamp(wty,26,H-30);
+      var nm=trunc(bl.name,10);
+      var fsP=13;
+      ctx.font='600 '+fsP+'px '+FONT;
+      var tw=ctx.measureText(nm).width;
+      var bw=tw+24, bh=fsP+12;
+      var bx=wtx-bw/2, by=wty-bh/2;
+      var dup=false;
+      for(var pk=0;pk<placedP.length;pk++){
+        var pb=placedP[pk];
+        if(bx<pb.x+pb.w+8&&bx+bw>pb.x-8&&by<pb.y+pb.h+6&&by+bh>pb.y-6){ dup=true; break; }
+      }
+      if(dup) continue;
+      for(var hb=0;hb<hudP.length;hb++){
+        var hr2=hudP[hb];
+        if(bx<hr2.x+hr2.w&&bx+bw>hr2.x&&by<hr2.y+hr2.h&&by+bh>hr2.y){ dup=true; break; }
+      }
+      if(dup) continue;
+      for(var q=0;q<nodes.length&&!dup;q++){
+        var on=nodes[q];
+        if(!visibleNode(on)) continue;
+        var ox=sx(on.__x), oy=sy(on.__y), orr=Math.max(3,on.__rw*z)+2;
+        if(ox+orr<bx||ox-orr>bx+bw||oy+orr<by||oy-orr>by+bh) continue;
+        var cxp=clamp(ox,bx,bx+bw), cyp=clamp(oy,by,by+bh);
+        if(Math.hypot(ox-cxp,oy-cyp)<=orr){ dup=true; break; }
+      }
+      if(dup) continue;
+      placedP.push({x:bx,y:by,w:bw,h:bh});
+      pillRects.push({x:bx,y:by,w:bw,h:bh,bloc:bl});
+      ctx.fillStyle='rgba(255,255,255,.97)';
+      roundRect(bx,by,bw,bh,bh/2); ctx.fill();
+      ctx.lineWidth=1;
+      ctx.strokeStyle=rgba(CL_COLOR[bl.cluster]||'#8b9099',0.24);
+      roundRect(bx,by,bw,bh,bh/2); ctx.stroke();
+      ctx.fillStyle=rgba(CL_COLOR[bl.cluster]||'#8b9099',0.95);
+      ctx.beginPath(); ctx.arc(px1(bx+12),px1(by+bh/2),3.2,0,Math.PI*2); ctx.fill();
+      ctx.textAlign='left'; ctx.textBaseline='middle';
+      ctx.font='600 '+fsP+'px '+FONT;
+      ctx.fillStyle='#4d545e';
+      fillT(nm,bx+20,by+bh/2+0.5);
+      ctx.textAlign='left'; ctx.textBaseline='top';
+    }
+  }
+
+  function hudBoxes(pad){
+    var out=[];
+    ['brand','searchwrap','reset','zoombar'].forEach(function(id){
+      var el=document.getElementById(id); if(!el) return;
+      var rc=el.getBoundingClientRect();
+      out.push({x:rc.left-pad,y:rc.top-pad,w:rc.width+pad*2,h:rc.height+pad*2});
+    });
+    return out;
+  }
+  function rrPath(c,x,y,w,h,r){
+    r=Math.max(0,Math.min(r,w/2,h/2));
+    c.beginPath();
+    c.moveTo(x+r,y);
+    c.arcTo(x+w,y,x+w,y+h,r);
+    c.arcTo(x+w,y+h,x,y+h,r);
+    c.arcTo(x,y+h,x,y,r);
+    c.arcTo(x,y,x+w,y,r);
+    c.closePath();
+  }
+  function roundRect(x,y,w,h,r){ rrPath(ctx,x,y,w,h,r); }
+
+  /* 簇底柔光：圆角方形渐变，缓存成 sprite，缩小时不会露出圆形边 */
+  var haloCache={};
+  function haloSprite(col){
+    var hit=haloCache[col]; if(hit) return hit;
+    var S=192, cv=document.createElement('canvas');
+    cv.width=S; cv.height=S;
+    var c=cv.getContext('2d');
+    var g=c.createRadialGradient(S/2,S/2,S*0.03,S/2,S/2,S*0.52);
+    g.addColorStop(0,rgba(col,0.075));
+    g.addColorStop(0.55,rgba(col,0.045));
+    g.addColorStop(1,rgba(col,0));
+    c.fillStyle=g; c.fillRect(0,0,S,S);
+    c.globalCompositeOperation='destination-in';
+    rrPath(c,S*0.04,S*0.04,S*0.92,S*0.92,S*0.24);
+    c.fillStyle='#000'; c.fill();
+    haloCache[col]=cv;
+    return cv;
+  }
+  function minorLabel(n,z){
+    var s0=String(n.label||'');
+    if(n.type==='phone'){
+      var m=/\d{4}[^\d]*$/.exec(s0);
+      return '尾号 '+(m?m[0].slice(0,4):s0.slice(-4));
+    }
+    // v13.2：放大后完整显示，不再省略
+    return (z>=1.05)? s0 : trunc(s0,9);
+  }
+
+  function drawNode(n,z,near,focus){
+    if(!visibleNode(n)) return;
+    var b=n.__bloc;
+    var px=sx(n.__x), py=sy(n.__y);
+    var r=Math.max(3, n.__r*z*(n.id===focus?1.1:1));
+    if(px+r<-40||px-r>W+40||py+r<-40||py-r>H+40) return;
+
+    var col=CL_COLOR[n.cluster]||'#8b9099';
+    var hot=n.id===focus;
+    var isNear=!near||near[n.id];
+    var ta=isNear?1:0.1;    // v13.1：聚焦/悬停时无关节点目标透明度 10%
+    if(searchTerm&&!matches(n)&&!hot) ta=Math.min(ta,0.16);
+    if(soloBloc&&n.__bloc!==soloBloc&&!hot) ta=Math.min(ta,0.12);
+    if(linkedSet&&!linkedSet[n.id]&&!hot) ta=Math.min(ta,0.22);
+    // 丝滑渐隐：每帧向目标透明度缓动
+    if(n.__a===undefined) n.__a=1;
+    if(Math.abs(ta-n.__a)>0.02){ n.__a+=(ta-n.__a)*0.16; fading=true; }
+    else n.__a=ta;
+    ctx.globalAlpha=n.__a;
+
+    if(ORG_T[n.type]) drawOrgNode(n,px,py,r,col,hot);
+    else drawBoxNode(n,px,py,r,col,hot);
+
+    ctx.globalAlpha=1;
+  }
+
+  /* 方框节点（v13.2：长方形，宽=1.38×高）：人物 / 待查 / 地址电话 */
+  function drawBoxNode(n,px,py,s,col,hot){
+    var isRoot=n.id===ROOT, isUnk=n.type==='unknown';
+    var minor=(n.type==='address'||n.type==='household'||n.type==='phone');
+    var hw=s*1.38, hh=s;
+    var rr=minor? Math.min(hh*0.2,hh*0.2) : hh*0.28;
+
+    // 硬投影（替代 shadowBlur：更锐利，也更快）
+    if(s>6&&!LOWQ){
+      ctx.fillStyle='rgba(30,36,46,'+(hot?0.1:0.062)+')';
+      roundRect(px-hw,py-hh+Math.max(1,hh*0.045),hw*2,hh*2,rr); ctx.fill();
+    }
+    var gd=ctx.createLinearGradient(px-hw,py-hh,px+hw,py+hh);
+    if(isRoot){ gd.addColorStop(0,'#e3917f'); gd.addColorStop(1,'#bd4632'); }
+    else if(isUnk){ gd.addColorStop(0,mix(col,'#ffffff',0.86)); gd.addColorStop(1,mix(col,'#ffffff',0.55)); }
+    else if(minor){ gd.addColorStop(0,'#ffffff'); gd.addColorStop(1,mix(col,'#ffffff',0.74)); }
+    else { gd.addColorStop(0,mix(col,'#ffffff',0.86)); gd.addColorStop(1,mix(col,'#ffffff',0.55)); }
+    ctx.fillStyle=gd;
+    roundRect(px-hw,py-hh,hw*2,hh*2,rr); ctx.fill();
+
+    ctx.lineWidth=Math.max(1,Math.min(1.8,1.15*s/26));
+    ctx.strokeStyle=isRoot?'rgba(150,45,30,.5)':rgba(col,minor?0.72:0.55);
+    roundRect(px-hw,py-hh,hw*2,hh*2,rr); ctx.stroke();
+
+    if(hot){
+      ctx.lineWidth=2.2; ctx.strokeStyle=rgba(col,0.9);
+      roundRect(px-hw-4,py-hh-4,(hw+4)*2,(hh+4)*2,rr+3); ctx.stroke();
+      ctx.lineWidth=1; ctx.strokeStyle=rgba(col,0.26);
+      roundRect(px-hw-8,py-hh-8,(hw+8)*2,(hh+8)*2,rr+5); ctx.stroke();
+    }
+
+    if(isRoot){
+      var nm=personName(n);
+      var fs=qFs(fitFont(nm, hw*1.9, Math.min(30,s*0.68), 13));
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.font='700 '+fs+'px '+FONT; ctx.fillStyle='#ffffff';
+      fillT(nm,px,py-s*0.14);
+      ctx.font='600 '+qFs(clamp(s*0.24,12,14))+'px '+FONT;
+      ctx.fillStyle='rgba(255,255,255,.8)';
+      fillT('关系锚点',px,py+s*0.4);
+      ctx.textAlign='left'; ctx.textBaseline='top';
+      return;
+    }
+    if(isUnk){
+      var gU=(n.meta&&n.meta.glyph)||'?';
+      var sU=(n.meta&&n.meta.sub)||'未知';
+      if(s>=6&&s<14){
+        ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.font='700 '+qFs(clamp(s*0.9,12,14))+'px '+FONT; ctx.fillStyle=mix(col,'#12161c',0.92);
+        fillT(String(gU).slice(0,1),px,py);
+        ctx.textAlign='left'; ctx.textBaseline='top';
+      }
+      if(s>=14){
+        ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.font='600 '+qFs(clamp(s*0.5,13,20))+'px '+FONT; ctx.fillStyle=mix(col,'#12161c',0.9);
+        fillT(String(n.label||'').replace(/[（(].*?[)）]/g,'').slice(0,4),px,py-s*0.24);
+        ctx.font='500 '+qFs(clamp(s*0.36,11,14))+'px '+FONT; ctx.fillStyle=rgba(col,0.9);
+        fillT(String(sU).slice(0,4),px,py+s*0.34);
+        ctx.textAlign='left'; ctx.textBaseline='top';
+      }
+      return;
+    }
+    if(minor){
+      if(s>=5.5){
+        var gl=TYPE_GLYPH[n.type]||'·';
+        var fsm=qFs(clamp(s*0.9,12,18));
+        ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.font='600 '+fsm+'px '+FONT;
+        ctx.fillStyle=mix(col,'#12161c',0.72);
+        fillT(gl,px,py);
+        ctx.textAlign='left'; ctx.textBaseline='top';
+      }
+      return;
+    }
+    if(s>=11){
+      var name=personName(n);
+      var ym=/[（(](\d{4})[)）]/.exec(String(n.label||''));   // 同名区分：赖作木(1958)/(1981)
+      // v13.4：放宽宽度预算（长方形左右有富余），保证缩到全景时完整人名仍可显示
+      var fs2=qFs(fitFont(name, hw*2.0, Math.min(22,s*0.92), 12));
+      ctx.font='600 '+fs2+'px '+FONT;
+      if(ctx.measureText(name).width<=hw*2.15){
+        ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.fillStyle=mix(col,'#12161c',0.92);
+        fillT(name,px,ym?py-s*0.16:py);
+        if(ym&&s>=14){   // v13.4：14→全景也能区分赖作木 1958/1981
+          ctx.font='500 '+qFs(Math.max(10,s*0.32))+'px '+FONT;
+          ctx.fillStyle=rgba(col,0.9);
+          fillT(ym[1],px,py+s*0.48);
+        }
+        ctx.textAlign='left'; ctx.textBaseline='top';
+        return;
+      }
+    }
+    if(s>=5.5){
+      var ch=personName(n).slice(0,1);
+      var fsc=qFs(clamp(s*1.2,12,20));
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.font='700 '+fsc+'px '+FONT;
+      ctx.fillStyle=mix(col,'#12161c',0.95);
+      fillT(ch,px,py);
+      ctx.textAlign='left'; ctx.textBaseline='top';
+    }
+  }
+
+  /* 长方形节点：合作社 / 公司 / 机构 */
+  function drawOrgNode(n,px,py,s,col,hot){
+    var hw=s*1.38, hh=s, rr=hh*0.26;
+    if(s>6&&!LOWQ){
+      ctx.fillStyle='rgba(35,40,50,'+(hot?0.1:0.06)+')';
+      roundRect(px-hw,py-hh+Math.max(1,hh*0.05),hw*2,hh*2,rr); ctx.fill();
+    }
+    var gd=ctx.createLinearGradient(px-hw,py-hh,px+hw,py+hh);
+    gd.addColorStop(0,'#ffffff'); gd.addColorStop(1,mix(col,'#ffffff',0.68));
+    ctx.fillStyle=gd;
+    roundRect(px-hw,py-hh,hw*2,hh*2,rr); ctx.fill();
+
+    ctx.lineWidth=Math.max(1,Math.min(1.8,1.2*s/28));
+    ctx.strokeStyle=rgba(col,0.66);
+    roundRect(px-hw,py-hh,hw*2,hh*2,rr); ctx.stroke();
+
+    if(hot){
+      ctx.lineWidth=2.2; ctx.strokeStyle=rgba(col,0.9);
+      roundRect(px-hw-4,py-hh-4,(hw+4)*2,(hh+4)*2,rr+4); ctx.stroke();
+    }
+    // 顶部类型条
+    if(s>=19){
+      ctx.fillStyle=rgba(typeColor(n),0.92);
+      roundRect(px-hw*0.72,py-hh+3,hw*1.44,Math.max(2,hh*0.1),Math.max(1,hh*0.05)); ctx.fill();
+    }
+
+    if(s>=20){
+      var title=orgTitle(n), type=orgSub(n);
+      // 没有企业名的机构：主行用注册号后 4 位（比重复"公司"更有区分度），副行给类型
+      if(title===shortType(n)&&/^尾号/.test(type)){
+        title=type.replace(/^尾号\s*/,'');
+        type=shortType(n);
+      }
+      var fs1=qFs(fitFont(title, hw*2.0, Math.min(21,s*0.66), 12));
+      ctx.font='600 '+fs1+'px '+FONT;
+      if(ctx.measureText(title).width<=hw*2.15){
+        var fs2=qFs(fitFont(type, hw*1.7, Math.min(14,s*0.4), 11));
+        ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.font='600 '+fs1+'px '+FONT;
+        ctx.fillStyle=mix(col,'#12161c',0.9);
+        fillT(title,px,py-s*0.2);
+        ctx.font='600 '+fs2+'px '+FONT;
+        ctx.fillStyle=rgba(typeColor(n),0.95);
+        fillT(type,px,py+s*0.42);
+        ctx.textAlign='left'; ctx.textBaseline='top';
+        return;
+      }
+    }
+    if(s>=9){   // v13.3：阈值 12→9，缩到全景时机构框不再空白
+      var gl2=(n.type==='coop')?'社':(n.type==='company'?'企':'机');
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.font='700 '+qFs(clamp(s*1.1,12,24))+'px '+FONT;
+      ctx.fillStyle=rgba(typeColor(n),0.9);
+      fillT(gl2,px,py);
+      ctx.textAlign='left'; ctx.textBaseline='top';
+    }
+  }
+
+  /* 标签：只给地址 / 户籍 / 手机这类小节点；四周逐位试探，尽量不缺席、不被压 */
+  function layoutLabels(z){
+    labels=[];
+    if(z<0.5){ window.__labels=labels; return; }   // v13.3：0.62→0.5，中低倍率也保留地址/电话标签
+    var fs=qFs(clamp(13.5*Math.min(1.25,Math.max(0.95,z)),12,16));   // v13.5：档位字号（+1 档）
+    var hud=hudBoxes(8);
+    var placed=[];
+    ctx.font='500 '+fs+'px '+FONT;
+
+    var hN=hoverId?neighborSet(hoverId):null;   // v13：悬停时强制显示一跳邻居标签
+    var cand=[];
+    for(var i=0;i<nodes.length;i++){
+      var n=nodes[i];
+      if(!visibleNode(n)) continue;
+      var force=hN&&hN[n.id]&&n.id!==hoverId;
+      if(!force){
+        if(!(n.type==='phone'||n.type==='address'||n.type==='household')) continue;
+        if(n.type==='phone'){ if(z<0.85) continue; }
+        else if(z<0.62) continue;
+      }
+      cand.push(n);
+    }
+    cand.sort(function(a,b){ return (deg[b.id]||0)-(deg[a.id]||0); });
+
+    function hitsNode(box,self){
+      for(var q=0;q<nodes.length;q++){
+        var o=nodes[q];
+        if(o===self||!visibleNode(o)) continue;
+        var ox=sx(o.__x), oy=sy(o.__y), orr=Math.max(3,o.__rw*z)+1;
+        if(ox+orr<box.x||ox-orr>box.x+box.w||oy+orr<box.y||oy-orr>box.y+box.h) continue;
+        var cxp=clamp(ox,box.x,box.x+box.w), cyp=clamp(oy,box.y,box.y+box.h);
+        if(Math.hypot(ox-cxp,oy-cyp)<=orr) return true;
+      }
+      return false;
+    }
+    function hitsPlaced(box){
+      for(var p=0;p<placed.length;p++){
+        var b=placed[p];
+        if(box.x<b.x+b.w-1&&box.x+box.w>b.x+1&&box.y<b.y+b.h-1&&box.y+box.h>b.y+1) return true;
+      }
+      return false;
+    }
+    function hitsHud(box){
+      for(var h=0;h<hud.length;h++){
+        var hr=hud[h];
+        if(box.x<hr.x+hr.w&&box.x+box.w>hr.x&&box.y<hr.y+hr.h&&box.y+box.h>hr.y) return true;
+      }
+      return false;
+    }
+
+    for(var ci=0;ci<cand.length;ci++){
+      var nn=cand[ci];
+      var txt=minorLabel(nn,z);
+      var tw=ctx.measureText(txt).width;
+      var pxp=sx(nn.__x), pyp=sy(nn.__y), r=Math.max(3,nn.__r*z), gp=6;
+      var spots=[
+        [pxp-tw/2, pyp+r+gp],
+        [pxp-tw/2, pyp-r-gp-fs-2],
+        [pxp+r+gp,  pyp-fs/2-2],
+        [pxp-r-gp-tw, pyp-fs/2-2],
+        [pxp-tw/2, pyp+r+gp+fs+3],
+        [pxp-tw/2, pyp-r-gp-fs*2-5]
+      ];
+      var box=null;
+      for(var si2=0;si2<spots.length;si2++){
+        var b2={x:spots[si2][0]-3,y:spots[si2][1]-2,w:tw+6,h:fs+5};
+        if(b2.x<2||b2.x+b2.w>W-2||b2.y<2||b2.y+b2.h>H-2) continue;
+        if(hitsHud(b2)||hitsNode(b2,nn)||hitsPlaced(b2)) continue;
+        box=b2; break;
+      }
+      if(!box) continue;
+      placed.push(box);
+      labels.push({n:nn,txt:txt,x:box.x+3,y:box.y+2,fs:fs});
+    }
+
+    // v13：占比标签常显 —— 放大到无焦点状态时，合作社/公司边中点直接画「20%/24万」
+    if(z>=0.9&&!selectedId&&!hoverId){
+      var relFs=qFs(clamp(fs*0.92,12,16));
+      ctx.font='500 '+relFs+'px '+FONT;
+      for(var re=0;re<edges.length;re++){
+        var eR=edges[re];
+        if(!visibleEdge(eR)) continue;
+        if(eR.type!=='coop'&&eR.type!=='company') continue;
+        if(!visibleNode(byId[eR.s])||!visibleNode(byId[eR.t])) continue;
+        var txtR=String(eR.label||'');
+        if(txtR.indexOf('%')<0&&txtR.indexOf('％')<0) continue;
+        txtR=txtR.split(/[；;]/)[0];   // v13.2：不截断，放不下自动跳过
+        var twR=ctx.measureText(txtR).width;
+        var pR=qpt(edgeGeom(eR),0.5);
+        var boxR={x:pR.x-twR/2-3,y:pR.y-relFs/2-2,w:twR+6,h:relFs+5};
+        if(boxR.x<2||boxR.x+boxR.w>W-2||boxR.y<2||boxR.y+boxR.h>H-2) continue;
+        if(hitsHud(boxR)||hitsPlaced(boxR)) continue;
+        if(hitsNode(boxR,null)) continue;
+        placed.push(boxR);
+        labels.push({txt:txtR,x:boxR.x+3,y:boxR.y+2,fs:relFs,col:rgba(eR.col,0.95)});
+      }
+      ctx.font='500 '+fs+'px '+FONT;
+    }
+
+    var focusId2=selectedId||hoverId;
+    var near2=focusId2?neighborSet(focusId2):null;
+    ctx.textAlign='left'; ctx.textBaseline='top'; ctx.lineJoin='round';
+    for(var li=0;li<labels.length;li++){
+      var L=labels[li];
+      ctx.globalAlpha=(near2&&L.n)?(near2[L.n.id]?1:0.3):1;
+      ctx.font='500 '+L.fs+'px '+FONT;
+      ctx.lineWidth=Math.max(3,L.fs*0.48);
+      ctx.strokeStyle='rgba(248,247,243,.96)';
+      strokeT(L.txt,L.x,L.y);
+      ctx.fillStyle=L.col||((L.n&&(L.n.id===selectedId||L.n.id===hoverId))?'#0f1216':'#3f4650');
+      fillT(L.txt,L.x,L.y);
+    }
+    ctx.globalAlpha=1;
+    ctx.textAlign='left'; ctx.textBaseline='top';
+    window.__labels=labels;
+  }
+
+  function drawFocusLabels(n,z){
+    var list=adj[n.id]||[];
+    if(!list.length) return;
+    var fs=qFs(clamp(13.5*Math.min(1.3,Math.max(0.95,z)),12,16));   // v13.5：档位字号（+1 档）
+    ctx.font='500 '+fs+'px '+FONT;
+    var placed=[]; var hudF=hudBoxes(6);
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    var fx=sx(n.__x), fy=sy(n.__y);
+    for(var i=0;i<list.length;i++){
+      var a=list[i], o=byId[a.other];
+      if(!o||!visibleNode(o)) continue;
+      if(!visibleEdge(a.e)) continue;
+      var gL=edgeGeom(a.e);
+      var ox=sx(o.__x), oy=sy(o.__y);
+      var dx=gL.bx-gL.ax, dy=gL.by-gL.ay, dl=Math.hypot(dx,dy);
+      if(dl<64) continue;
+      // v13.2：优先完整说明文字，放不下再逐级缩短
+      var fullT=String(a.e.label||'');
+      var variants=(z>=1.0)?[fullT,trunc(fullT,14),trunc(fullT,7)]:[trunc(fullT,10),trunc(fullT,7)];
+      var nx=-dy/dl, ny=dx/dl;
+      var cands=[], sgn=[1,-1,0], tv=[0.5,0.62,0.74];
+      for(var si=0;si<sgn.length;si++){
+        for(var ti=0;ti<tv.length;ti++){
+          for(var mi=0;mi<2;mi++){
+            var mag=(mi===0)?fs*1.0:fs*1.7;
+            cands.push({t:tv[ti], off:(sgn[si]===0)?0:sgn[si]*mag});
+          }
+        }
+      }
+      var chosen=null;
+      for(var vi=0;vi<variants.length&&!chosen;vi++){
+        var txtV=variants[vi];
+        var tw=ctx.measureText(txtV).width;
+        for(var ci2=0;ci2<cands.length&&!chosen;ci2++){
+          var c2=cands[ci2];
+          var qp=qpt(gL,c2.t);
+          var tx=qp.x+nx*c2.off;
+          var ty=qp.y+ny*c2.off;
+          var box={x:tx-tw/2-2,y:ty-fs/2-2,w:tw+4,h:fs+4};
+          if(box.x<2||box.x+box.w>W-2||box.y<2||box.y+box.h>H-2) continue;
+          var bad=false;
+          for(var hb2=0;hb2<hudF.length;hb2++){
+            var hf=hudF[hb2];
+            if(box.x<hf.x+hf.w&&box.x+box.w>hf.x&&box.y<hf.y+hf.h&&box.y+box.h>hf.y){ bad=true; break; }
+          }
+          if(bad) continue;
+          for(var p=0;p<placed.length;p++){
+            var bb=placed[p];
+            if(box.x<bb.x+bb.w+3&&box.x+box.w>bb.x-3&&box.y<bb.y+bb.h+2&&box.y+box.h>bb.y-2){ bad=true; break; }
+          }
+          if(bad) continue;
+          // 不能压住任何节点（包括两端）
+          for(var q=0;q<nodes.length&&!bad;q++){
+            var nn=nodes[q];
+            if(nn===n||nn===o) continue;   // 两端节点本身允许贴边，否则密集处一条标签都放不下
+            if(!visibleNode(nn)) continue;
+            var qx=sx(nn.__x), qy=sy(nn.__y), qr=Math.max(3,nn.__rw*z)+5;
+            if(qx+qr<box.x||qx-qr>box.x+box.w||qy+qr<box.y||qy-qr>box.y+box.h) continue;
+            var cxp=clamp(qx,box.x,box.x+box.w), cyp=clamp(qy,box.y,box.y+box.h);
+            if(Math.hypot(qx-cxp,qy-cyp)<=qr){ bad=true; break; }
+          }
+          if(bad) continue;
+          chosen={x:tx,y:ty,box:box,txt:txtV};
+        }
+      }
+      if(!chosen) continue;
+      var tx=chosen.x, ty=chosen.y;
+      var box=chosen.box;
+      placed.push(box);
+      ctx.lineWidth=Math.max(2.6,fs*0.36); ctx.strokeStyle='rgba(248,247,243,.95)'; ctx.lineJoin='round';
+      strokeT(chosen.txt,tx,ty);
+      ctx.fillStyle=rgba(edgeColor(a.e.type),0.95);
+      fillT(chosen.txt,tx,ty);
+    }
+    ctx.textAlign='left'; ctx.textBaseline='top';
+  }
+
+  /* ---------- 动画 ---------- */
+  function kick(){
+    // 不重置 lastT：rAF 时间戳单调递增，重置会造成负 dt（缩放发散）或 dt=0（永不收敛）
+    if(raf) return;
+    raf=requestAnimationFrame(step);
+  }
+  function step(t){
+    raf=0;
+    // dt 夹紧到 [0,0.05]：rAF 帧时间戳可能早于 kick() 里的 performance.now()（软件渲染一帧 > 16ms 时必发生），
+    // 负 dt 会让缓动方向反转、缩放指数发散（v13 修复的空白全景 bug）
+    var dt=clamp((t-lastT)/1000,0,0.05); lastT=t;
+    var a=1-Math.exp(-LAMBDA*dt);
+    var dx=tgt.x-view.x, dy=tgt.y-view.y, dz=tgt.z/view.z;
+    var moving=true;
+    if(Math.abs(dx)<0.3&&Math.abs(dy)<0.3&&Math.abs(dz-1)<0.0006){
+      view={x:tgt.x,y:tgt.y,z:tgt.z}; moving=false;
+    }else{
+      view.x+=dx*a; view.y+=dy*a; view.z*=Math.exp(Math.log(dz)*a);
+    }
+    if(moving){ draw(); kick(); }
+    else if(fading){ draw(); kick(); }   // v13.1：渐隐动画帧（由 draw() 末尾 kick 兜底启动）
+    else draw();
+  }
+  function setNow(x,y,z){
+    tgt={x:x,y:y,z:z}; view={x:x,y:y,z:z};
+    if(raf){ cancelAnimationFrame(raf); raf=0; }
+    draw();
+  }
+  function zoomAt(cx,cy,z){
+    z=clamp(z,minZ,3.6);
+    var r=z/tgt.z;
+    tgt={x:cx-(cx-tgt.x)*r, y:cy-(cy-tgt.y)*r, z:z};
+    kick();
+  }
+  function fitAll(animated){
+    resize();
+    var z=minZ;
+    var tx=(W-GW*z)/2-BX0*z;
+    var ty=(H-GH*z)/2-BY0*z;
+    if(animated===false) setNow(tx,ty,z); else { tgt={x:tx,y:ty,z:z}; kick(); }
+  }
+  function homeView(animated){
+    resize();
+    var n=byId[ROOT];
+    // 首屏比原来更近：节点和字在 1080P 上有足够像素
+    // 倍率随视口缩放：1080P 基准 0.88，小屏按比例退让，既不裁太多也不把字压小
+    var z = (W<720) ? clamp(W/1600, 0.32, 0.95)
+                    : 0.8*clamp(Math.min(W/1920,H/1080), 0.75, 1.15);   // v13.5：0.88→0.8，适配放大后的框
+    z = clamp(z, minZ, 1.3);
+    // 以主网络几何中心为主、锚点为辅居中，避免一侧大片空白、另一侧被裁
+    var cx=(MBX0+MBX1)/2*0.72+n.__x*0.28;
+    var cy=(MBY0+MBY1)/2*0.72+n.__y*0.28;
+    var tx=W/2-cx*z, ty=H*0.5-cy*z;
+    if(animated===false) setNow(tx,ty,z); else { tgt={x:tx,y:ty,z:z}; kick(); }
+  }
+  function focusOn(id,zoom){
+    var n=byId[id]; if(!n) return;
+    resize();
+    var z=clamp(zoom||1.1,0.45,2.2);
+    tgt={x:W/2-n.__x*z, y:H/2-n.__y*z, z:z};
+    kick();
+  }
+
+  function pick(cx,cy){
+    var z=view.z, best=null, bestD=1e9;
+    for(var i=0;i<nodes.length;i++){
+      var n=nodes[i];
+      if(!visibleNode(n)) continue;
+      var px=sx(n.__x), py=sy(n.__y);
+      var r=Math.max(8,n.__r*z+5);
+      var d=Math.hypot(cx-px,cy-py);
+      if(d<=r&&d<bestD){ bestD=d; best=n; }
+    }
+    return best;
+  }
+
+  /* ---------- 交互 ---------- */
+  var pts={}, drag=null, moved=false, pinch=null, nodeDrag=null;
+
+  canvas.addEventListener('wheel',function(e){
+    e.preventDefault();
+    var rect=canvas.getBoundingClientRect();
+    zoomAt(e.clientX-rect.left,e.clientY-rect.top,tgt.z*Math.exp(-e.deltaY*0.00085));
+  },{passive:false});
+
+  function twoFinger(){
+    var p=Object.keys(pts).map(function(k){return pts[k];});
+    if(p.length<2) return null;
+    return {d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y),mx:(p[0].x+p[1].x)/2,my:(p[0].y+p[1].y)/2};
+  }
+
+  canvas.addEventListener('pointerdown',function(e){
+    try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+    pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    if(Object.keys(pts).length===2){ pinch=twoFinger(); drag=null; nodeDrag=null; return; }
+    var rect=canvas.getBoundingClientRect();
+    var hit=pick(e.clientX-rect.left,e.clientY-rect.top);
+    if(hit){
+      // v13：按住节点 = 拖拽固定位置（松手后停在新位置）；空白处拖拽 = 平移画布
+      nodeDrag={n:hit,ox:e.clientX,oy:e.clientY,x:hit.__x,y:hit.__y,moved:false};
+      drag=null;
+    }else{
+      drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y}; moved=false;
+    }
+    canvas.classList.add('grabbing');
+  });
+
+  canvas.addEventListener('pointermove',function(e){
+    if(pts[e.pointerId]) pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    if(pinch){
+      var now=twoFinger(); if(!now) return;
+      var z=clamp(view.z*now.d/Math.max(1,pinch.d),minZ,3.6);
+      var rr=z/view.z;
+      var rect=canvas.getBoundingClientRect();
+      var cx=now.mx-rect.left, cy=now.my-rect.top;
+      setNow(cx-(cx-view.x)*rr, cy-(cy-view.y)*rr, z);
+      pinch=now; return;
+    }
+    if(nodeDrag){
+      var dxn=(e.clientX-nodeDrag.ox)/view.z, dyn=(e.clientY-nodeDrag.oy)/view.z;
+      if(Math.hypot(e.clientX-nodeDrag.ox,e.clientY-nodeDrag.oy)>4) nodeDrag.moved=true;
+      if(nodeDrag.moved){
+        nodeDrag.n.__x=nodeDrag.x+dxn;
+        nodeDrag.n.__y=nodeDrag.y+dyn;
+        tipEl.style.display='none';
+        draw();
+      }
+      return;
+    }
+    if(drag){
+      if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4) moved=true;
+      if(moved){ setNow(drag.vx+e.clientX-drag.x, drag.vy+e.clientY-drag.y, view.z); tipEl.style.display='none'; }
+      return;
+    }
+    var rect2=canvas.getBoundingClientRect();
+    var n=pick(e.clientX-rect2.left,e.clientY-rect2.top);
+    var id=n?n.id:'';
+    if(id!==hoverId){
+      hoverId=id; draw();
+      if(n) showTip(n,e); else tipEl.style.display='none';
+      canvas.classList.toggle('pointing',!!n);
+    }else if(n){ showTip(n,e); }
+  });
+
+  function endPointer(e){
+    delete pts[e.pointerId];
+    if(pinch){
+      if(Object.keys(pts).length<2) pinch=null;
+      return;
+    }
+    if(nodeDrag){
+      if(nodeDrag.moved){
+        nodeDrag.n.__moved=true;
+        nodeDrag.n.__homeX=nodeDrag.n.__x; nodeDrag.n.__homeY=nodeDrag.n.__y;
+        toast('已固定位置 · 双击该节点还原');
+        draw();
+      }else{
+        select(nodeDrag.n.id);
+      }
+      nodeDrag=null;
+      drag=null; canvas.classList.remove('grabbing');
+      return;
+    }
+    if(drag&&!moved){
+      var rect=canvas.getBoundingClientRect();
+      var cxp=e.clientX-rect.left, cyp=e.clientY-rect.top;
+      // v13：点分区名胶囊 = solo 该簇（其余淡到 12%，再点恢复）
+      for(var pi=pillRects.length-1;pi>=0;pi--){
+        var pr=pillRects[pi];
+        if(cxp>=pr.x&&cxp<=pr.x+pr.w&&cyp>=pr.y&&cyp<=pr.y+pr.h){
+          soloBloc=(soloBloc===pr.bloc)?null:pr.bloc;
+          toast(soloBloc?('聚焦：'+pr.bloc.name):'取消簇聚焦');
+          draw();
+          drag=null; canvas.classList.remove('grabbing');
+          return;
+        }
+      }
+      var n=pick(cxp,cyp);
+      if(n) select(n.id); else if(selectedId) select('');
+    }
+    drag=null; canvas.classList.remove('grabbing');
+  }
+  canvas.addEventListener('pointerup',endPointer);
+  canvas.addEventListener('pointercancel',function(e){
+    delete pts[e.pointerId]; drag=null; pinch=null; nodeDrag=null; canvas.classList.remove('grabbing');
+  });
+  canvas.addEventListener('dblclick',function(e){
+    var rect=canvas.getBoundingClientRect();
+    var n=pick(e.clientX-rect.left,e.clientY-rect.top);
+    if(n){
+      if(n.__moved){   // v13：双击被拖拽固定的节点 = 还原到布局原位
+        n.__x=n.__homeX=n.__origX; n.__y=n.__homeY=n.__origY; n.__moved=false;
+        draw(); toast('已还原位置');
+      }else focusOn(n.id,1.7);
+    }else fitAll();
+  });
+
+  function showTip(n,e){
+    var t=n.meta||{};
+    var html='<b>'+esc(n.label)+'</b><br/><span class="m">'+(TYPE_NAME[n.type]||n.type)+' · '+(CL_NAME[n.cluster]||'')+' · '+(deg[n.id]||0)+' 条关系</span>';
+    if(t.role) html+='<br/>'+esc(t.role);          // v13.2：完整显示，不再截断
+    if(t.idcard) html+='<br/><span class="m">身份证 '+esc(t.idcard)+(t.idcardNote?'（'+esc(t.idcardNote)+'）':'')+'</span>';
+    if(t.phone) html+='<br/><span class="m">'+esc(t.phone)+'</span>';
+    tipEl.innerHTML=html;
+    tipEl.style.display='block';
+    var lx=e.clientX+16, ly=e.clientY+16;
+    var tw=tipEl.offsetWidth||240, th=tipEl.offsetHeight||70;
+    tipEl.style.left=Math.min(lx,window.innerWidth-tw-12)+'px';
+    tipEl.style.top=Math.min(ly,window.innerHeight-th-12)+'px';
+  }
+
+  document.getElementById('zIn').onclick=function(){ zoomAt(W/2,H/2,tgt.z*1.4); };
+  document.getElementById('zOut').onclick=function(){ zoomAt(W/2,H/2,tgt.z/1.4); };
+  document.getElementById('zFit').onclick=function(){ fitAll(); };
+
+  document.getElementById('reset').onclick=function(){
+    selectedId=''; hoverId=''; searchTerm='';
+    hist.length=0; soloBloc=null; panelEdgeKey='';
+    document.getElementById('search').value='';
+    document.getElementById('search').blur();
+    panelEl.classList.remove('open');
+    homeView();
+    toast('已回到周式俊');
+  };
+
+  /* v13.1：左上角信息卡可折叠 —— 点右上角 −/＋ 或标题均可，折叠后不再挡视野 */
+  var brandEl=document.getElementById('brand'), foldBtn=document.getElementById('foldBtn');
+  function setFold(f){
+    brandEl.classList.toggle('fold',f);
+    foldBtn.textContent=f?'+':'−';
+    foldBtn.title=f?'展开':'折叠';
+  }
+  foldBtn.onclick=function(){ setFold(!brandEl.classList.contains('fold')); };
+  document.getElementById('brandTitle').onclick=function(){ setFold(!brandEl.classList.contains('fold')); };
+
+  Array.prototype.forEach.call(document.querySelectorAll('#filters button'),function(b){
+    b.onclick=function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#filters button'),function(x){x.classList.remove('on');});
+      b.classList.add('on'); filter=b.dataset.f; draw();
+      toast(filter==='person'?'仅显示人物节点':(filter==='org'?'仅显示机构 / 地址 / 电话节点':'全部节点'));
+    };
+  });
+
+  /* v13：边类型过滤 —— 点「同号异名」一键只剩红线 */
+  var EF_NAMES={all:'全部关系',family:'仅亲属 / 婚姻',coop:'仅合作社成员线',company:'仅公司股权线',phone:'仅电话 / 代办线',address:'仅地址 / 户籍线'};
+  Array.prototype.forEach.call(document.querySelectorAll('#efilters button'),function(b){
+    b.onclick=function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#efilters button'),function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      edgeFilter=b.dataset.e||'all';
+      toast(EF_NAMES[edgeFilter]||'已过滤关系');
+      draw();
+    };
+  });
+
+  /* v13：档案卡一键复制（file:// 下自动回退 execCommand） */
+  function copyText(v){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(v).then(function(){ toast('已复制 '+v); },function(){ fallbackCopy(v); });
+    }else fallbackCopy(v);
+  }
+  function fallbackCopy(v){
+    var ta=document.createElement('textarea'); ta.value=v;
+    ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('已复制 '+v); }catch(err){ toast('复制失败'); }
+    document.body.removeChild(ta);
+  }
+  panelEl.addEventListener('click',function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest('.cpy'):null;
+    if(b) copyText(b.getAttribute('data-cpy')||'');
+  });
+
+  /* ---------- 详情 ---------- */
+  var hist=[];   // v13：访问历史面包屑，Esc / 「返回」逐级回退
+  function select(id,noHist){
+    if(id&&id===selectedId) id='';
+    if(id&&!noHist&&selectedId) hist.push(selectedId);
+    if(!id) hist.length=0;
+    selectedId=id;
+    if(!id){ panelEdgeKey=''; panelEl.classList.remove('open'); draw(); return; }
+    var n=byId[id]; if(!n) return;
+    var t=n.meta||{};
+    var col=CL_COLOR[n.cluster]||'#8b9099';
+    var rows=[];
+    function push(k,v,copyVal){
+      if(!v) return;
+      rows.push('<tr><td class="k">'+esc(k)+'</td><td class="v">'+esc(v)+
+        (copyVal?'<button class="cpy" data-cpy="'+esc(copyVal)+'">复制</button>':'')+'</td></tr>');
+    }
+    if(t.idcard) push('身份证', t.idcard+(t.idcardNote?'（'+t.idcardNote+'）':''), t.idcard);
+    push('手机',t.phone,t.phone); push('微信',t.wechat);
+    push('地址',t.addr); push('信用代码',t.code,t.code); push('注册资本',t.capital);
+    push('成立',t.founded); push('备注',t.note);
+
+    var rels=(adj[id]||[]).slice().sort(function(a,b){ return (EDGE_W[a.e.type]||9)-(EDGE_W[b.e.type]||9); });
+    var relHtml=rels.map(function(a){
+      var o=byId[a.other]; if(!o) return '';
+      return '<button data-go="'+esc(a.other)+'" data-ek="'+esc(pairKey(a.e.s,a.e.t))+'"><span class="sw" style="background:'+edgeColor(a.e.type)+'"></span>'+esc(o.label)+'<span class="lb">'+esc(a.e.label)+'</span></button>';
+    }).join('');
+
+    panelEl.innerHTML=
+      '<button class="close" data-close="1">×</button>'+
+      '<div class="ptitle">'+esc(n.label)+'</div>'+
+      '<div class="prole">'+esc(t.role||'—')+'</div>'+
+      '<div class="tags">'+
+        '<span>'+esc(TYPE_NAME[n.type]||n.type)+'</span>'+
+        '<span style="color:'+col+'">'+esc(CL_NAME[n.cluster]||'')+'</span>'+
+        '<span>'+rels.length+' 条关系</span>'+
+      '</div>'+
+      (hist.length?'<button class="backbtn" data-back="1">‹ 返回上一个节点（'+hist.length+'）</button>':'')+
+      (rows.length?'<table class="kv">'+rows.join('')+'</table>':'')+
+      '<h3>直接关系（'+rels.length+'）</h3>'+
+      '<div class="rel">'+(relHtml||'<span style="font-size:12px;color:#8b9099">无</span>')+'</div>';
+
+    panelEl.classList.add('open');
+    panelEl.querySelector('[data-close]').onclick=function(){ select(''); };
+    var bk=panelEl.querySelector('[data-back]');
+    if(bk) bk.onclick=function(){ if(hist.length) select(hist.pop(),true); };
+    Array.prototype.forEach.call(panelEl.querySelectorAll('[data-go]'),function(b){
+      b.onclick=function(){
+        var gid=b.getAttribute('data-go');
+        if(!byId[gid]) return;
+        select(gid);
+        focusOn(gid,Math.max(view.z,0.85));
+        panelEl.classList.add('open');
+      };
+    });
+    // v13：悬停关系行 → 图上对应边加粗（双向联动）
+    Array.prototype.forEach.call(panelEl.querySelectorAll('[data-ek]'),function(b){
+      b.addEventListener('mouseenter',function(){ panelEdgeKey=b.getAttribute('data-ek'); draw(); });
+      b.addEventListener('mouseleave',function(){ panelEdgeKey=''; draw(); });
+    });
+    draw();
+  }
+
+  /* ---------- 搜索 ---------- */
+  function matches(n){
+    if(!searchTerm) return false;
+    var t=n.meta||{};
+    var hay=[n.label,n.id,t.idcard,t.phone,t.wechat,t.addr,t.role,t.note,t.code,t.capital].filter(Boolean).join(' ').toLowerCase();
+    return hay.indexOf(searchTerm)>=0;
+  }
+  var searchEl=document.getElementById('search');
+  searchEl.addEventListener('input',function(){
+    searchTerm=searchEl.value.trim().toLowerCase();
+    draw();
+    if(searchTerm){
+      var hits=nodes.filter(matches);
+      if(hits.length){
+        // v13：名称命中优先于 meta 字段命中（搜「刘用仙」先出本人，再出坝坑社备注）
+        hits.sort(function(a,b){
+          var la=(String(a.label||'').toLowerCase().indexOf(searchTerm)>=0)?0:1;
+          var lb=(String(b.label||'').toLowerCase().indexOf(searchTerm)>=0)?0:1;
+          return la-lb;
+        });
+        select(hits[0].id);
+        if(hits.length===1){ focusOn(hits[0].id,Math.max(view.z,1.05)); toast('找到 1 个节点'); }
+        else { draw(); toast('匹配 '+hits.length+' 个节点'); }
+      }
+    }
+  });
+  searchEl.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ searchEl.value=''; searchTerm=''; select(''); draw(); searchEl.blur(); }
+  });
+
+  var toastTimer=0;
+  function toast(msg){
+    toastEl.textContent=msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ toastEl.classList.remove('show'); },1800);
+  }
+
+  window.addEventListener('resize',function(){ draw(); });
+  window.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      if(selectedId&&hist.length) select(hist.pop(),true);   // v13：Esc 逐级回退
+      else select('');
+    }
+  });
+
+  document.getElementById('stat').textContent=DATA.nodes.length+' 节点 · '+DATA.edges.length+' 关系';
+  document.getElementById('lstats').textContent=DATA.nodes.length+' 节点 · '+DATA.edges.length+' 关系 · '+identityEdges.length+' 组同号/共号 · 数据 v1(政和线v6档案)';
+  resize();
+  homeView(false);
+  setFold(true);   // v13.2：信息卡默认折叠，不挡视野
+  toast('滚轮缩放 · 拖动平移 · 点住节点拖拽固定 · 点分区名聚焦');
+  window.__graph={nodes:nodes, blocs:blocs, edges:edges, bounds:{x0:BX0,y0:BY0,w:GW,h:GH}, view:view};
+  window.__api={select:select, focusOn:focusOn, fitAll:fitAll, homeView:homeView, zoom:zoomAt,
+    minZ:function(){ return minZ; },
+    perf:{boot:Math.round(performance.now())}, stats:function(){ return {frameMs:frameMs, T:T, labels:labels.length, z:view.z, cs:CS, linked:linkedSet?Object.keys(linkedSet).length:0, solo:soloBloc?soloBloc.cluster:null, ef:edgeFilter, tgt:{x:tgt.x,y:tgt.y,z:tgt.z}, raf:!!raf}; },
+    redraw:draw};
+})();
+</script>
+</body>
+</html>
+

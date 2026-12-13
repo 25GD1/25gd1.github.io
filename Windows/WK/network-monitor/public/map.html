@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIVE NET · 连接地图</title>
+<style>
+:root{
+  --bg0:#0a0e13; --bg1:#12181f; --ink:#e2e8f0; --muted:#a0aec0; --dim:#718096;
+  --card:rgba(148,163,184,.07); --line:rgba(148,163,184,.16);
+  --blue:#60a5fa; --cyan:#22d3ee; --green:#4ade80; --red:#f87171;
+  --r-lg:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
+body{
+  background:
+    radial-gradient(ellipse 70% 50% at 25% 8%, rgba(96,165,250,.07), transparent 55%),
+    radial-gradient(ellipse 60% 45% at 80% 95%, rgba(45,212,191,.05), transparent 55%),
+    linear-gradient(180deg,var(--bg0),var(--bg1));
+  color:var(--ink);
+  font-family:'Segoe UI','Microsoft YaHei UI','Microsoft YaHei',sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+#map{position:absolute;inset:0;display:block;cursor:grab}
+#map.dragging{cursor:grabbing}
+
+.hud{position:absolute;top:22px;left:26px;z-index:10;pointer-events:none}
+.hud h1{font-size:19px;font-weight:800;letter-spacing:3px;display:flex;align-items:center;gap:12px}
+.hud h1 .pulse{width:9px;height:9px;border-radius:3px;background:#60a5fa;
+  box-shadow:0 0 10px #60a5fa;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.hud .sub{margin-top:5px;font-size:12px;color:var(--dim);letter-spacing:1px}
+.hud .stats{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.hud .chip{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 13px;
+  font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;backdrop-filter:blur(6px)}
+.hud .chip b{color:var(--ink);font-weight:700;margin-left:5px}
+.hud .chip.hot b{color:#60a5fa}
+.hud .chip .dir-out{color:#60a5fa;font-weight:700}
+.hud .chip .dir-in{color:#22d3ee;font-weight:700}
+.hud .home-line{margin-top:12px;font-size:12px;color:var(--muted);letter-spacing:.5px}
+.hud .home-line b{color:#93c5fd;font-weight:700}
+
+.clockbox{
+  position:absolute;top:22px;right:22px;z-index:10;
+  background:rgba(13,18,24,.75);border:1px solid var(--line);border-radius:16px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:14px 20px 16px;text-align:right;overflow:hidden}
+.clockbox .clk-label{font-size:10.5px;color:var(--dim);letter-spacing:3px;font-weight:700;margin-bottom:4px}
+.clockbox .clk-time{
+  font-family:'Consolas','JetBrains Mono',monospace;font-variant-numeric:tabular-nums;
+  font-size:34px;font-weight:800;color:var(--ink);line-height:1;
+  text-shadow:0 0 24px rgba(96,165,250,.22)}
+.clockbox .clk-time .tenth{font-size:16px;color:var(--muted);font-weight:600;min-width:24px;display:inline-block;text-align:left}
+.clockbox .clk-sweep{margin-top:10px;height:2px;background:rgba(148,163,184,.15);border-radius:2px;overflow:hidden}
+.clockbox .clk-sweep .fill{height:100%;width:100%;transform-origin:0 50%;
+  background:linear-gradient(90deg,#3b82f6,#22d3ee)}
+
+.panel{
+  position:absolute;top:130px;right:22px;bottom:22px;width:330px;z-index:10;
+  background:rgba(13,18,24,.75);border:1px solid var(--line);border-radius:16px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:flex;flex-direction:column;overflow:hidden;
+  transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.panel.collapsed{transform:translateX(calc(100% + 30px))}
+#panelToggle{
+  position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:11;
+  width:26px;height:58px;border-radius:10px 0 0 10px;
+  background:rgba(13,18,24,.8);border:1px solid var(--line);border-right:none;
+  color:var(--muted);cursor:pointer;font-size:13px;
+  display:flex;align-items:center;justify-content:center;
+  transition:color .2s,background .2s}
+#panelToggle:hover{color:var(--ink);background:rgba(96,165,250,.25)}
+#panelToggle .p-toggle-arrow{transition:transform .4s cubic-bezier(.16,1,.3,1);display:block}
+.panel .p-head{padding:14px 18px 10px;border-bottom:1px solid var(--line);
+  font-size:13px;font-weight:700;letter-spacing:2px;color:var(--muted);
+  display:flex;justify-content:space-between;align-items:center}
+.panel .p-head .cnt{color:#60a5fa;font-variant-numeric:tabular-nums}
+.panel .p-list{flex:1;overflow-y:auto;padding:8px 10px}
+.panel .p-list::-webkit-scrollbar{width:5px}
+.panel .p-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.t-item{padding:10px 12px;border-radius:10px;margin-bottom:6px;cursor:default;
+  border:1px solid transparent;transition:background .2s,border-color .2s;animation:tIn .5s cubic-bezier(.16,1,.3,1)}
+@keyframes tIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.t-item:hover{background:rgba(96,165,250,.08);border-color:var(--line)}
+.t-item .t-city{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink)}
+.t-item .t-city .dot{width:7px;height:7px;border-radius:2px;background:#60a5fa;
+  box-shadow:0 0 8px #60a5fa;flex-shrink:0;transform:rotate(45deg)}
+.t-item .t-city .badge-abroad{font-size:10px;padding:1px 6px;border-radius:4px;
+  background:rgba(34,211,238,.12);color:#22d3ee;font-weight:700;flex-shrink:0}
+.t-item .t-city .isp{margin-left:auto;font-size:11px;color:var(--dim);font-weight:500;max-width:110px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-item .t-meta{margin-top:4px;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;
+  display:flex;gap:10px;flex-wrap:wrap}
+.t-item .t-meta .proc{color:var(--muted)}
+.t-item.fresh{background:rgba(96,165,250,.10);border-color:rgba(96,165,250,.3)}
+.empty-hint{padding:30px 18px;text-align:center;color:var(--dim);font-size:13px;line-height:2}
+
+.p-wan{border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:12px;background:rgba(13,18,24,.5)}
+.wan-block{flex:1;text-align:center}
+.wan-block .w-label{font-size:10.5px;color:var(--dim);letter-spacing:2px;font-weight:700;margin-bottom:3px}
+.wan-block .w-num{
+  font-family:'Consolas','JetBrains Mono',monospace;font-variant-numeric:tabular-nums;
+  font-size:21px;font-weight:800;line-height:1.1}
+.wan-block.down .w-num{color:#60a5fa;text-shadow:0 0 14px rgba(96,165,250,.3)}
+.wan-block.up .w-num{color:#22d3ee;text-shadow:0 0 14px rgba(34,211,238,.3)}
+.wan-block .w-num .unit{font-size:11px;color:var(--dim);font-weight:600;margin-left:3px}
+.wan-spark{height:26px;margin-top:6px;position:relative}
+.wan-spark canvas{position:absolute;inset:0;width:100%;height:100%}
+
+.ticker{
+  position:absolute;left:26px;bottom:20px;right:370px;z-index:10;pointer-events:none;
+  font-size:11.5px;color:var(--dim);letter-spacing:.5px;font-variant-numeric:tabular-nums;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:right .45s cubic-bezier(.16,1,.3,1)}
+body.panel-hidden .ticker{right:40px}
+.ticker b{color:var(--muted)}
+@media(max-width:1100px){.panel{width:280px}.ticker{right:300px}}
+
+/* 亮色主题 */
+body.light{
+  --bg0:#eef1f5; --bg1:#e4e9f0;
+  --ink:#101828; --muted:#47546c; --dim:#667085;
+  --card:rgba(16,24,48,.05); --line:rgba(16,24,48,.14);
+}
+body.light{
+  background:
+    radial-gradient(ellipse 70% 50% at 25% 8%, rgba(37,99,235,.06), transparent 55%),
+    radial-gradient(ellipse 60% 45% at 80% 95%, rgba(8,145,178,.05), transparent 55%),
+    linear-gradient(180deg,var(--bg0),var(--bg1))}
+body.light .clockbox,body.light .panel{background:rgba(255,255,255,.85);box-shadow:0 8px 28px rgba(16,24,48,.08)}
+body.light .hud .chip{background:rgba(255,255,255,.8)}
+body.light .p-wan{background:rgba(255,255,255,.6)}
+</style>
+</head>
+<body>
+<canvas id="map"></canvas>
+
+<div class="hud">
+  <h1><span class="pulse"></span>LIVE NET · 连接地图</h1>
+  <div class="stats">
+    <span class="chip">目标 <b id="stTargets">0</b></span>
+    <span class="chip hot">连接 <b id="stConn">0</b></span>
+    <span class="chip">进程 <b id="stProc">0</b></span>
+    <span class="chip"><span class="dir-out">▶</span> 发出</span>
+    <span class="chip"><span class="dir-in">◀</span> 接收</span>
+  </div>
+  <div class="home-line" id="homeLine">🏠 本机定位：<b>解析中…</b></div>
+</div>
+
+<div class="clockbox">
+  <div class="clk-label">北京时间 · BEIJING TIME</div>
+  <div class="clk-time"><span id="clkHMS">--:--:--</span><span class="tenth" id="clkTenth">.0</span></div>
+  <div class="clk-sweep"><div class="fill" id="clkFill"></div></div>
+</div>
+
+<button id="panelToggle" title="收起 / 展开目标列表"><span class="p-toggle-arrow" id="pArrow">❯</span></button>
+
+<div class="panel">
+  <div class="p-head"><span>目标列表 · TARGETS</span><span class="cnt" id="pCnt">0</span></div>
+  <div class="p-list" id="pList"><div class="empty-hint">等待连接数据…<br>打开任意网页 / 播放视频即可看到飞线</div></div>
+  <div class="p-wan">
+    <div class="wan-block down">
+      <div class="w-label">↓ 下载</div>
+      <div class="w-num"><span id="wanDown">0.0</span><span class="unit">KB/s</span></div>
+      <div class="wan-spark"><canvas id="sparkDown"></canvas></div>
+    </div>
+    <div class="wan-block up">
+      <div class="w-label">↑ 上传</div>
+      <div class="w-num"><span id="wanUp">0.0</span><span class="unit">KB/s</span></div>
+      <div class="wan-spark"><canvas id="sparkUp"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<div class="ticker" id="ticker"></div>
+
+<script>
+(function(){
+'use strict';
+const canvas = document.getElementById('map');
+const ctx = canvas.getContext('2d');
+let W = innerWidth, H = innerHeight, DPR = Math.min(devicePixelRatio || 1, 2);
+
+var state = {
+  home: null,
+  features: [],
+  cnPaths: [],
+  provinces: [],
+  targets: new Map(),
+  order: [],
+  comets: [],           // flow 事件驱动的瞬态彗星
+  routes: new Map(),    // ip+dir+拱高 组合的随机折线路径缓存
+  userMoved: false,
+  mapDirty: true,        // 静态层需要重建
+};
+window.__nmMapState = state;
+
+/* ================= 墨卡托投影 ================= */
+function mercX(lon){ return lon * Math.PI / 180; }
+function mercY(lat){
+  const s = Math.max(-85, Math.min(85, lat));
+  return Math.log(Math.tan(Math.PI / 4 + s * Math.PI / 360));
+}
+function toScreen(lon, lat){
+  return [ W / 2 + (mercX(lon) - view.cx) * view.k,
+           H / 2 - (mercY(lat) - view.cy) * view.k ];
+}
+const view = { cx: mercX(105), cy: mercY(35), k: 300, kMin: 150, kMax: 4000 };
+function clampView(){ view.k = Math.max(view.kMin, Math.min(view.kMax, view.k)); }
+
+/* ================= TopoJSON → features ================= */
+function topoToFeatures(topo){
+  const tr = topo.transform || { scale: [1, 1], translate: [0, 0] };
+  const arcs = topo.arcs.map(arc => {
+    let x = 0, y = 0;
+    return arc.map(([dx, dy]) => {
+      x += dx; y += dy;
+      return [x * tr.scale[0] + tr.translate[0], y * tr.scale[1] + tr.translate[1]];
+    });
+  });
+  function ring(arcIdxs){
+    let pts = [];
+    arcIdxs.forEach((i, j) => {
+      const idx = i < 0 ? ~i : i;
+      let seg = arcs[idx].slice();
+      if (i < 0) seg.reverse();
+      if (j > 0) seg = seg.slice(1);
+      pts = pts.concat(seg);
+    });
+    return pts;
+  }
+  const out = [];
+  for (const g of topo.objects.countries.geometries) {
+    if (!g.arcs) continue;
+    if (g.type === 'Polygon') {
+      out.push({ name: g.properties && g.properties.name, rings: g.arcs.map(ring) });
+    } else if (g.type === 'MultiPolygon') {
+      const rings = [];
+      for (const poly of g.arcs) for (const r of poly) rings.push(ring(r));
+      out.push({ name: g.properties && g.properties.name, rings });
+    }
+  }
+  return out;
+}
+const CN_NAME = { 'China':'中国', 'Japan':'日本', 'South Korea':'韩国', 'North Korea':'朝鲜', 'Mongolia':'蒙古', 'India':'印度', 'Russia':'俄罗斯', 'United States of America':'美国', 'Canada':'加拿大', 'Mexico':'墨西哥', 'Brazil':'巴西', 'Argentina':'阿根廷', 'Singapore':'新加坡', 'Indonesia':'印度尼西亚', 'Malaysia':'马来西亚', 'Thailand':'泰国', 'Vietnam':'越南', 'Philippines':'菲律宾', 'Australia':'澳大利亚', 'New Zealand':'新西兰', 'United Kingdom':'英国', 'France':'法国', 'Germany':'德国', 'Italy':'意大利', 'Spain':'西班牙', 'Netherlands':'荷兰', 'Saudi Arabia':'沙特阿拉伯', 'United Arab Emirates':'阿联酋', 'Turkey':'土耳其', 'Kazakhstan':'哈萨克斯坦', 'Pakistan':'巴基斯坦', 'Myanmar':'缅甸', 'Cambodia':'柬埔寨', 'Laos':'老挝', 'Bangladesh':'孟加拉国', 'Sri Lanka':'斯里兰卡', 'Nepal':'尼泊尔', 'Afghanistan':'阿富汗', 'Iran':'伊朗', 'Iraq':'伊拉克', 'Israel':'以色列', 'Egypt':'埃及', 'South Africa':'南非', 'Nigeria':'尼日利亚', 'Chile':'智利', 'Peru':'秘鲁', 'Colombia':'哥伦比亚', 'Venezuela':'委内瑞拉', 'Finland':'芬兰', 'Sweden':'瑞典', 'Norway':'挪威', 'Poland':'波兰', 'Ukraine':'乌克兰', 'Greenland':'格陵兰', 'Papua New Guinea':'巴布亚新几内亚', 'Taiwan':'台湾', 'Hong Kong':'香港', 'Macao':'澳门', 'Brunei':'文莱' };
+function cnGeoRings(geo){
+  return geo.features.filter(f => f.geometry).map(f => ({
+    name: (f.properties && f.properties.name) || '',
+    rings: f.geometry.type === 'Polygon' ? f.geometry.coordinates : (f.geometry.coordinates || []).flat(),
+  }));
+}
+
+/* ================= 路径 + 标注锚点 ================= */
+function pathFromRings(rings){
+  const p = new Path2D();
+  rings.forEach(ring => {
+    let prevX = null;
+    ring.forEach(([lon, lat], i) => {
+      const x = mercX(lon), y = mercY(lat);
+      if (i === 0) p.moveTo(x, y);
+      else if (prevX !== null && Math.abs(x - prevX) > Math.PI) p.moveTo(x, y);
+      else p.lineTo(x, y);
+      prevX = x;
+    });
+    p.closePath();
+  });
+  return p;
+}
+function anchorOf(rings){
+  let best = null, bestN = -1;
+  for (const r of rings) {
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    r.forEach(([lon, lat]) => {
+      const x = mercX(lon), y = mercY(lat);
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+    });
+    if (r.length > bestN) { bestN = r.length; best = { mx: (minX + maxX) / 2, my: (minY + maxY) / 2, span: Math.max(maxX - minX, maxY - minY) }; }
+  }
+  return best || { mx: 0, my: 0, span: 0 };
+}
+function buildPaths(){
+  state.features = state.features.map(f => {
+    try { return { name: f.name, path: pathFromRings(f.rings), anchor: anchorOf(f.rings) }; }
+    catch (e) { return { name: f.name, path: null, anchor: null }; }
+  }).filter(f => f.path);
+  state.cnPaths = state.provinces.map(f => {
+    try { return { name: f.name, path: pathFromRings(f.rings), anchor: anchorOf(f.rings) }; }
+    catch (e) { return { name: f.name, path: null, anchor: null }; }
+  }).filter(f => f.path);
+  state.mapDirty = true;
+}
+
+/* ================= 视图控制 ================= */
+function chinaFit(){
+  const spanX = (135 - 73) * Math.PI / 180;
+  const spanY = mercY(54) - mercY(18);
+  const availW = Math.max(300, W - 420), availH = Math.max(300, H - 140);
+  return Math.min(availW * 0.72 / spanX, availH * 0.72 / spanY);
+}
+function worldFit(){ return Math.min(W, H) / (2 * Math.PI) * 0.96; }
+function setView(cx, cy, k){ view.cx = cx; view.cy = cy; view.k = k; clampView(); state.mapDirty = true; }
+function focusChina(){ setView(mercX(105), mercY(35), chinaFit()); state.userMoved = false; }
+function focusWorld(){ setView(mercX(105), mercY(30), worldFit()); state.userMoved = false; }
+function autoFit(){
+  const pts = [];
+  if (state.home) pts.push([mercX(state.home.lon), mercY(state.home.lat)]);
+  for (const t of state.targets.values()) if (t.lat != null) pts.push([mercX(t.lon), mercY(t.lat)]);
+  if (!pts.length) { focusChina(); return; }
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const [x, y] of pts) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
+  const availW = Math.max(300, W - 420), availH = Math.max(300, H - 140);
+  const spanX = Math.max(maxX - minX, 0.02), spanY = Math.max(maxY - minY, 0.02);
+  const k = Math.min(availW * 0.8 / spanX, availH * 0.8 / spanY, chinaFit() * 1.6);
+  setView((minX + maxX) / 2, (minY + maxY) / 2, Math.max(k, worldFit() * 0.9));
+}
+
+/* ---------- 交互 ---------- */
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const r = canvas.getBoundingClientRect();
+  const mx = e.clientX - r.left, my = e.clientY - r.top;
+  const wx = view.cx + (mx - W / 2) / view.k;
+  const wy = view.cy - (my - H / 2) / view.k;
+  const k2 = Math.max(view.kMin, Math.min(view.kMax, view.k * Math.exp(-e.deltaY * 0.0016)));
+  view.cx = wx - (mx - W / 2) / k2;
+  view.cy = wy + (my - H / 2) / k2;
+  view.k = k2;
+  state.userMoved = true; state.mapDirty = true;
+}, { passive: false });
+
+let drag = null;
+canvas.addEventListener('pointerdown', e => {
+  drag = { x: e.clientX, y: e.clientY };
+  canvas.classList.add('dragging');
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  drag = { x: e.clientX, y: e.clientY };
+  view.cx -= dx / view.k;
+  view.cy += dy / view.k;
+  clampView();
+  state.userMoved = true; state.mapDirty = true;
+});
+canvas.addEventListener('pointerup', () => { drag = null; canvas.classList.remove('dragging'); });
+canvas.addEventListener('pointercancel', () => { drag = null; canvas.classList.remove('dragging'); });
+
+function resize(){
+  DPR = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  canvas.width = W * DPR; canvas.height = H * DPR;
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  staticCv.width = W * DPR; staticCv.height = H * DPR;
+  view.kMin = Math.min(W, H) / (2 * Math.PI) * 0.9;
+  clampView();
+  state.mapDirty = true;
+}
+addEventListener('resize', resize);
+
+/* ================= 静态地图层（只在视图/主题变化时重绘一次） ================= */
+const staticCv = document.createElement('canvas');
+const staticCtx = staticCv.getContext('2d');
+function pal(){
+  const light = document.body.classList.contains('light');
+  return light ? {
+    fill: 'rgba(30,41,59,.06)', stroke: 'rgba(30,41,59,.38)',
+    cnStroke: 'rgba(30,41,59,.26)', chinaFill: 'rgba(37,99,235,.10)', chinaStroke: 'rgba(30,41,59,.55)',
+    grid: 'rgba(30,41,59,.08)', labelC: 'rgba(30,41,59,.62)', labelP: 'rgba(91,33,182,.55)',
+    labelChina: '#101828'
+  } : {
+    fill: 'rgba(148,163,184,.045)', stroke: 'rgba(148,163,184,.30)',
+    cnStroke: 'rgba(125,211,252,.26)', chinaFill: 'rgba(96,165,250,.12)', chinaStroke: 'rgba(226,232,240,.5)',
+    grid: 'rgba(148,163,184,.06)', labelC: 'rgba(148,163,184,.60)', labelP: 'rgba(125,211,252,.50)',
+    labelChina: 'rgba(226,232,240,.92)'
+  };
+}
+function rebuildStatic(){
+  const p = pal();
+  staticCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  staticCtx.clearRect(0, 0, W, H);
+  /* 经纬网格 */
+  staticCtx.save();
+  staticCtx.translate(W / 2, H / 2);
+  staticCtx.scale(view.k, -view.k);
+  staticCtx.translate(-view.cx, -view.cy);
+  staticCtx.lineWidth = Math.max(0.4, 0.7 * Math.min(1.2, view.k / chinaFit())) / view.k;
+  staticCtx.strokeStyle = p.grid;
+  for (let lon = -180; lon <= 180; lon += 20) {
+    staticCtx.beginPath(); staticCtx.moveTo(mercX(lon), -4); staticCtx.lineTo(mercX(lon), 4); staticCtx.stroke();
+  }
+  for (let lat = -75; lat <= 75; lat += 15) {
+    staticCtx.beginPath(); staticCtx.moveTo(-Math.PI, mercY(lat)); staticCtx.lineTo(Math.PI, mercY(lat)); staticCtx.stroke();
+  }
+  /* 国家 */
+  staticCtx.lineJoin = 'round';
+  for (const f of state.features) {
+    const isChina = f.name === 'China';
+    staticCtx.fillStyle = isChina ? p.chinaFill : p.fill;
+    staticCtx.strokeStyle = isChina ? p.chinaStroke : p.stroke;
+    staticCtx.lineWidth = (isChina ? 1.5 : 0.9) * Math.max(0.35, Math.min(1.5, view.k / chinaFit())) / view.k;
+    if (f.path) { staticCtx.fill(f.path); staticCtx.stroke(f.path); }
+  }
+  /* 中国省界 */
+  if (state.cnPaths.length && view.k > worldFit() * 1.6) {
+    staticCtx.strokeStyle = p.cnStroke;
+    staticCtx.lineWidth = 0.7 * Math.max(0.35, Math.min(1.5, view.k / chinaFit())) / view.k;
+    for (const f of state.cnPaths) if (f.path) staticCtx.stroke(f.path);
+  }
+  staticCtx.restore();
+  /* 地名标注（屏幕坐标） */
+  staticCtx.textAlign = 'center'; staticCtx.textBaseline = 'middle';
+  if (state.features.length) {
+    staticCtx.font = '600 11.5px "Segoe UI","Microsoft YaHei",sans-serif';
+    for (const f of state.features) {
+      const a = f.anchor; if (!a) continue;
+      const spanPx = a.span * view.k;
+      if (spanPx < 56) continue;
+      const sx = W / 2 + (a.mx - view.cx) * view.k;
+      const sy = H / 2 - (a.my - view.cy) * view.k;
+      if (sx < 30 || sx > W - 380 || sy < 20 || sy > H - 30) continue;
+      staticCtx.fillStyle = f.name === 'China' ? p.labelChina : p.labelC;
+      staticCtx.fillText(CN_NAME[f.name] || f.name, sx, sy);
+    }
+    if (state.cnPaths.length && view.k > chinaFit() * 0.55) {
+      staticCtx.font = '500 10.5px "Segoe UI","Microsoft YaHei",sans-serif';
+      for (const f of state.cnPaths) {
+        if (!f.name || f.name === '台湾省') continue;
+        const spanPx = f.anchor.span * view.k;
+        if (spanPx < 52) continue;
+        const sx = W / 2 + (f.anchor.mx - view.cx) * view.k;
+        const sy = H / 2 - (f.anchor.my - view.cy) * view.k;
+        if (sx < 30 || sx > W - 370 || sy < 20 || sy > H - 30) continue;
+        staticCtx.fillStyle = p.labelP;
+        staticCtx.fillText(f.name, sx, sy);
+      }
+    }
+  }
+  state.mapDirty = false;
+}
+
+/* ================= 数据 ================= */
+async function loadGeo(){
+  try {
+    const [topo, cn] = await Promise.all([
+      fetch('/geo/world.json').then(r => r.json()),
+      fetch('/geo/china.json').then(r => r.json()).catch(() => null),
+    ]);
+    state.features = topoToFeatures(topo);
+    state.provinces = cn ? cnGeoRings(cn) : [];
+    buildPaths();
+  } catch (e) {
+    document.getElementById('ticker').textContent = '⚠ 地图数据加载失败: ' + (e.stack || e.message);
+  }
+}
+function upsertTarget(t, fresh){
+  if (!t.city) return;   // 无城市名 = 海洋/anycast 假定位，不显示
+  const isNew = !state.targets.has(t.ip);
+  state.targets.set(t.ip, Object.assign({}, t, { freshUntil: fresh ? Date.now() + 2500 : 0 }));
+  if (isNew || !state.order.includes(t.ip)) {
+    state.order = [t.ip, ...state.order.filter(ip => ip !== t.ip)].slice(0, 60);
+    renderList();
+  } else renderList();
+}
+async function loadMap(){
+  try {
+    const d = await fetch('/api/map').then(r => r.json());
+    if (d.home) { state.home = d.home; updateHome(); }
+    if (d.targets) d.targets.forEach(t => upsertTarget(t, false));
+    if (d.wan) setWanTarget(d.wan.up, d.wan.down);
+    updateStats();
+  } catch (e) {}
+}
+function connectSSE(){
+  const es = new EventSource('/api/events');
+  es.addEventListener('target', e => {
+    try { const t = JSON.parse(e.data); upsertTarget(t, true); updateStats(); } catch (err) {}
+  });
+  es.addEventListener('wan', e => {
+    try { const w = JSON.parse(e.data); setWanTarget(w.up, w.down); } catch (err) {}
+  });
+  /* ★ 真实数据流：服务端每轮上报的活跃连接 → 生成彗星 */
+  es.addEventListener('flow', e => {
+    try { const f = JSON.parse(e.data); spawnComet(f.ip, f.dir, f.rateKBps); } catch (err) {}
+  });
+  es.onerror = () => { try { es.close(); } catch (err) {} setTimeout(connectSSE, 3000); };
+}
+
+/* ---------- 目标列表 收起/展开 ---------- */
+const panel = document.querySelector('.panel');
+const panelToggle = document.getElementById('panelToggle');
+const pArrow = document.getElementById('pArrow');
+function setPanel(hidden){
+  panel.classList.toggle('collapsed', hidden);
+  document.body.classList.toggle('panel-hidden', hidden);
+  pArrow.textContent = hidden ? '❮' : '❯';
+  try { localStorage.setItem('nm-panel-hidden', hidden ? '1' : '0'); } catch (e) {}
+}
+panelToggle.addEventListener('click', () => setPanel(!panel.classList.contains('collapsed')));
+try { if (localStorage.getItem('nm-panel-hidden') === '1') setPanel(true); } catch (e) {}
+
+/* ---------- HUD ---------- */
+function updateHome(){
+  const h = state.home;
+  document.getElementById('homeLine').innerHTML = h
+    ? '🏠 本机定位：<b>' + esc(h.region + ' ' + h.city) + '</b> · ' + esc(h.isp || '') + ' · ' + esc(h.ip || '')
+    : '🏠 本机定位：<b>解析中…</b>';
+}
+function updateStats(){
+  let conn = 0; const procs = new Set();
+  for (const t of state.targets.values()) { conn += t.count; t.processes.forEach(p => procs.add(p)); }
+  document.getElementById('stTargets').textContent = state.targets.size;
+  document.getElementById('stConn').textContent = conn;
+  document.getElementById('stProc').textContent = procs.size;
+  document.getElementById('pCnt').textContent = state.order.length;
+}
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fmtTime(ts){ const d = new Date(ts), p = n => String(n).padStart(2, '0'); return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); }
+
+const DOMESTIC = ['中国', '香港', '澳门', '台湾'];
+let listTimer = null;
+function renderList(){
+  if (listTimer) return;
+  listTimer = setTimeout(() => {
+    listTimer = null;
+    const el = document.getElementById('pList');
+    if (!state.order.length) return;
+    /* 境外目标置顶，其后按最近活跃排序 */
+    const items = state.order.map(ip => state.targets.get(ip)).filter(Boolean);
+    items.sort((a, b) => {
+      const ab = x => (x.country && !DOMESTIC.includes(x.country)) ? 1 : 0;
+      if (ab(a) !== ab(b)) return ab(b) - ab(a);
+      return b.last - a.last;
+    });
+    el.innerHTML = items.map(t => {
+      if (!t) return '';
+      const fresh = t.freshUntil > Date.now();
+      const abroad = t.country && !DOMESTIC.includes(t.country);
+      const city = esc((t.region || '') + ' ' + (t.city || ''));
+      return '<div class="t-item' + (fresh ? ' fresh' : '') + '">' +
+        '<div class="t-city"><span class="dot"></span>' + city +
+        (abroad ? '<span class="badge-abroad">境外</span>' : '') +
+        '<span class="isp">' + esc(t.isp || '') + '</span></div>' +
+        '<div class="t-meta"><span>' + esc(t.ip) + '</span>' +
+        '<span class="proc">' + esc(t.processes.join(' / ')) + '</span>' +
+        '<span>×' + t.count + '</span><span>' + fmtTime(t.last) + '</span></div></div>';
+    }).join('');
+    document.getElementById('ticker').textContent = state.order.slice(0, 8).map(ip => {
+      const t = state.targets.get(ip);
+      return t ? '「' + (t.city || t.region || t.ip) + '」' + esc(t.processes.join('/')) : '';
+    }).join('   ➤   ');
+  }, 120);
+}
+
+/* ================= 绘制：静态层贴图 + 动态飞线（144fps 友好） ================= */
+function pointOnCubic(x0, y0, c1x, c1y, c2x, c2y, x1, y1, t){
+  const it = 1 - t, a = it * it * it, b = 3 * it * it * t, c = 3 * it * t * t, d = t * t * t;
+  return [a * x0 + b * c1x + c * c2x + d * x1, a * y0 + b * c1y + c * c2y + d * y1];
+}
+function easeInOutCubic(t){ return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+function arcFor(t, time, hMul){
+  if (!state.home) return null;
+  const [x0, y0] = toScreen(state.home.lon, state.home.lat);
+  const [x1, y1] = toScreen(t.lon, t.lat);
+  const dx = x1 - x0, dy = y1 - y0;
+  const len = Math.hypot(dx, dy) || 1;
+  const h = Math.min(len * 0.22 * (hMul || 1), 160);
+  const nx = -dy / len, ny = dx / len;
+  const c1x = x0 + dx * 0.28 + nx * h, c1y = y0 + dy * 0.28 + ny * h;
+  const c2x = x0 + dx * 0.72 + nx * h, c2y = y0 + dy * 0.72 + ny * h;
+  const period = 2800 + (t.ip.charCodeAt(0) % 5) * 260;
+  const phase = (time % period) / period;
+  return { x0, y0, c1x, c1y, c2x, c2y, x1, y1, phase };
+}
+/* 彗星飞线：小亮头 + 锥形拖尾，长度按弧长比例、粗细按屏幕像素，任何缩放都协调 */
+const COMET_STYLE = {
+  out: { main: '96,165,250', head: '#dbeafe' },
+  in:  { main: '34,211,238', head: '#cffafe' }
+};
+function drawComet(arc, f, dir, fade, zr){
+  const C = COMET_STYLE[dir];
+  const seg = 0.18, steps = 12;
+  ctx.lineCap = 'round';
+  let prev = null;
+  for (let s = 0; s <= steps; s++) {
+    const off = seg * (1 - s / steps) * (dir === 'out' ? -1 : 1);
+    const ff = Math.max(0, Math.min(1, f + off));
+    const [ax, ay] = pointOnCubic(arc.x0, arc.y0, arc.c1x, arc.c1y, arc.c2x, arc.c2y, arc.x1, arc.y1, ff);
+    if (prev) {
+      const k = 1 - s / steps;
+      ctx.strokeStyle = 'rgba(' + C.main + ',' + (fade * (0.85 * k + 0.12)).toFixed(3) + ')';
+      ctx.lineWidth = 0.4 + 2.0 * k;
+      ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(ax, ay); ctx.stroke();
+    }
+    prev = [ax, ay];
+  }
+  /* 头部亮点：固定屏幕尺寸，任何缩放都清晰锐利 */
+  const [hx2, hy2] = pointOnCubic(arc.x0, arc.y0, arc.c1x, arc.c1y, arc.c2x, arc.c2y, arc.x1, arc.y1, f);
+  ctx.fillStyle = 'rgba(' + C.main + ',' + (0.35 * fade).toFixed(3) + ')';
+  ctx.beginPath(); ctx.arc(hx2, hy2, 5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = C.head;
+  ctx.beginPath(); ctx.arc(hx2, hy2, 2.2, 0, Math.PI * 2); ctx.fill();
+}
+/* 数据流彗星：由 flow 事件生成，飞完即消失 */
+/* 随机折线路径：本机 → 若干随机转角 → 目标（类似电路走线），每颗彗星路线不同 */
+
+/* 折线长度参数化采样：f∈[0,1] → 空间坐标（每段内部按段长比例匀速） */
+
+function spawnComet(ip, dir, rateKBps){
+  rateKBps = Math.max(1, Number(rateKBps) || 1);
+  const t = state.targets.get(ip);
+  if (!t || t.lat == null) return;
+  if (state.comets.length > 120) state.comets.shift();
+  /* 平滑曲线：拱高随机（0.7~1.5×），仍是同一条弧系的柔滑变体 */
+  const hMul = 0.7 + Math.random() * 0.8;
+  state.comets.push({
+    ip, dir, hMul,
+    born: performance.now(),
+    /* 真实速率 → 表现：流速越大飞得越快越粗（对数压缩 1~1000KB/s） */
+    dur: 2400 - Math.min(1500, Math.log10(rateKBps + 1) * 620) + Math.random() * 300,
+    size: 0.65 + Math.min(1.35, Math.log10(rateKBps + 1) * 0.62) * (0.85 + Math.random() * 0.3),
+    accel: 0.75 + Math.random() * 0.5,
+    rateKBps,
+  });
+}
+
+
+function drawCometTrail(arc, f, dir, alpha, sizeMul){
+  const col = dir === 'out' ? '96,165,250' : '34,211,238';
+  const seg = 0.22, steps = 10;
+  ctx.lineCap = 'round';
+  let prev = null;
+  for (let s = 0; s <= steps; s++) {
+    const off = seg * (1 - s / steps) * (dir === 'out' ? -1 : 1);
+    const ff = Math.max(0, Math.min(1, f + off));
+    const [ax, ay] = pointOnCubic(arc.x0, arc.y0, arc.c1x, arc.c1y, arc.c2x, arc.c2y, arc.x1, arc.y1, ff);
+    if (prev) {
+      const k = 1 - s / steps;
+      ctx.strokeStyle = 'rgba(' + col + ',' + (alpha * (0.85 * k + 0.12)).toFixed(3) + ')';
+      ctx.lineWidth = (0.4 + 2.0 * k) * sizeMul;
+      ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(ax, ay); ctx.stroke();
+    }
+    prev = [ax, ay];
+  }
+}
+function drawCometHead(arc, f, dir, alpha, sizeMul){
+  const head = dir === 'out' ? '#dbeafe' : '#cffafe';
+  const halo = dir === 'out' ? '96,165,250' : '34,211,238';
+  const [px, py] = pointOnCubic(arc.x0, arc.y0, arc.c1x, arc.c1y, arc.c2x, arc.c2y, arc.x1, arc.y1, f);
+  ctx.fillStyle = 'rgba(' + halo + ',' + (0.35 * alpha).toFixed(3) + ')';
+  ctx.beginPath(); ctx.arc(px, py, 4.5 * sizeMul, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = head;
+  ctx.beginPath(); ctx.arc(px, py, 2.2 * sizeMul, 0, Math.PI * 2); ctx.fill();
+}
+function draw(time){
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  if (state.mapDirty) rebuildStatic();
+  ctx.drawImage(staticCv, 0, 0, W, H);
+
+  if (!state.home) { requestAnimationFrame(draw); return; }
+  const [hx, hy] = toScreen(state.home.lon, state.home.lat);
+  const zr = Math.max(0.05, Math.min(1.3, view.k / chinaFit()));
+  const fade = Math.max(0, Math.min(1, (zr - 0.18) / 0.4));
+
+  /* 本机数据块（方形脉冲） */
+  const pulse = 1 + 0.18 * Math.sin(time / 300);
+  const homeSize = Math.max(4, 9 * Math.min(1, zr + 0.25)) * pulse;
+  ctx.save();
+  ctx.translate(hx, hy);
+  ctx.rotate(Math.PI / 4);
+  ctx.fillStyle = 'rgba(236,139,247,' + (0.45 + 0.55 * fade).toFixed(3) + ')';
+  ctx.fillRect(-homeSize / 2, -homeSize / 2, homeSize, homeSize);
+  ctx.strokeStyle = 'rgba(226,232,240,.9)';
+  ctx.lineWidth = 1.2;
+  ctx.strokeRect(-homeSize / 2, -homeSize / 2, homeSize, homeSize);
+  ctx.restore();
+
+  /* 目标 + 双向数据飞线 */
+  const mul = Math.min(1, zr + 0.15);
+  const wMul = Math.min(1, zr + 0.25);
+  const barScale = Math.max(0.75, Math.min(1.25, zr + 0.3));
+  for (const t of state.targets.values()) {
+    if (t.lat == null) continue;
+    const [tx, ty] = toScreen(t.lon, t.lat);
+    if (tx < -80 || tx > W + 80 || ty < -80 || ty > H + 80) continue;
+    const arc = arcFor(t, time);
+    if (!arc) continue;
+
+    ctx.strokeStyle = 'rgba(96,165,250,.18)';
+    ctx.lineWidth = Math.max(0.5, zr);
+    ctx.beginPath(); ctx.moveTo(arc.x0, arc.y0);
+    ctx.bezierCurveTo(arc.c1x, arc.c1y, arc.c2x, arc.c2y, arc.x1, arc.y1); ctx.stroke();
+
+    /* 目标数据块 */
+    const tSize = Math.max(3.5, 6 * Math.min(1, zr + 0.25));
+    ctx.save();
+    ctx.translate(tx, ty); ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = '#93c5fd';
+    ctx.fillRect(-tSize / 2, -tSize / 2, tSize, tSize);
+    ctx.strokeStyle = 'rgba(226,232,240,.8)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(-tSize / 2, -tSize / 2, tSize, tSize);
+    ctx.restore();
+  }
+  /* 真实数据流彗星：flow 事件驱动，飞完即逝 */
+  const nowMs = performance.now();
+  for (let i = state.comets.length - 1; i >= 0; i--) {
+    const c = state.comets[i];
+    const t = state.targets.get(c.ip);
+    if (!t || t.lat == null) { state.comets.splice(i, 1); continue; }
+    const prog = (nowMs - c.born) / c.dur;
+    if (prog >= 1) { state.comets.splice(i, 1); continue; }
+    const f = Math.min(1, Math.max(0, (nowMs - c.born) / c.dur));
+    const p = Math.pow(f, c.accel);          // 速度曲线（非匀速）
+    const alpha = Math.min(1, Math.min(f, 1 - f) / 0.1 + 0.1);
+    const arc = arcFor(t, nowMs, c.hMul);
+    const fp = c.dir === 'out' ? p : 1 - p;   // 接收方向反向沿弧
+    drawCometTrail(arc, fp, c.dir, alpha, c.size);
+    drawCometHead(arc, fp, c.dir, alpha, c.size);
+  }
+  requestAnimationFrame(draw);
+}
+
+/* ---------- 时钟 ---------- */
+const clkHMS = document.getElementById('clkHMS');
+const clkTenth = document.getElementById('clkTenth');
+const clkFill = document.getElementById('clkFill');
+let lastSS2 = '';
+(function clockFrame(){
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const ss = p(d.getSeconds());
+  if (ss !== lastSS2) {
+    lastSS2 = ss;
+    clkHMS.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + ss;
+  }
+  clkTenth.textContent = '.' + Math.floor(d.getMilliseconds() / 100);
+  clkFill.style.transform = 'scaleX(' + ((d.getSeconds() + d.getMilliseconds() / 1000) / 60).toFixed(4) + ')';
+  requestAnimationFrame(clockFrame);
+})();
+
+/* ---------- WAN ---------- */
+const wanState = {
+  up: { show: 0, target: 0 }, down: { show: 0, target: 0 },
+  histDown: new Array(60).fill(0), histUp: new Array(60).fill(0), lastPush: Date.now(),
+};
+const wanDownEl = document.getElementById('wanDown');
+const wanUpEl = document.getElementById('wanUp');
+const sparkCtx = {};
+function setWanTarget(upBps, downBps){
+  wanState.up.target = upBps / 1024;
+  wanState.down.target = downBps / 1024;
+}
+function drawSpark(id, hist, color){
+  const cv = document.getElementById(id);
+  if (!cv) return;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (!w || !h) return;
+  if (!sparkCtx[id] || cv.width !== w * DPR) {
+    cv.width = w * DPR; cv.height = h * DPR;
+    const c = cv.getContext('2d'); c.setTransform(DPR, 0, 0, DPR, 0, 0); sparkCtx[id] = c;
+  }
+  const c = sparkCtx[id];
+  c.clearRect(0, 0, w, h);
+  const max = Math.max(...hist, 1);
+  c.beginPath();
+  hist.forEach((v, i) => {
+    const x = i / (hist.length - 1) * w;
+    const y = h - 2 - (v / max) * (h - 6);
+    if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+  });
+  c.strokeStyle = color; c.lineWidth = 1.5; c.stroke();
+  c.lineTo(w, h); c.lineTo(0, h); c.closePath();
+  c.fillStyle = color + '1f'; c.globalAlpha = 0.14; c.fill(); c.globalAlpha = 1;
+}
+(function wanFrame(){
+  for (const key of ['up', 'down']) {
+    const w = wanState[key];
+    w.show += (w.target - w.show) * 0.12;
+    if (Math.abs(w.target - w.show) < 0.05) w.show = w.target;
+    const el = key === 'up' ? wanUpEl : wanDownEl;
+    const txt = w.show >= 1024 ? (w.show / 1024).toFixed(2) : w.show.toFixed(1);
+    if (el.textContent !== txt) el.textContent = txt;
+  }
+  const now = Date.now();
+  if (now - wanState.lastPush >= 500) {
+    wanState.lastPush = now;
+    wanState.histDown.push(wanState.down.show); wanState.histDown.shift();
+    wanState.histUp.push(wanState.up.show); wanState.histUp.shift();
+    drawSpark('sparkDown', wanState.histDown, '#60a5fa');
+    drawSpark('sparkUp', wanState.histUp, '#22d3ee');
+  }
+  requestAnimationFrame(wanFrame);
+})();
+
+/* ---------- 全站主题（联动 + 地图静态层标记重建） ----------
+   注：本页没有主题按钮（nmThemeBtn 不存在），按钮操作是可选的，
+   服务端同步必须无条件执行，否则地图页永远停在 dark 主题 */
+function nmApply(light){
+  document.body.classList.toggle('light', light);
+  document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+  const btn = document.getElementById('nmThemeBtn');
+  if (btn) btn.textContent = light ? '🌙' : '☀️';
+  try { localStorage.setItem('nm-theme', light ? 'light' : 'dark'); } catch (e) {}
+  state.mapDirty = true;
+}
+function nmSetTheme(light, push){
+  nmApply(light);
+  if (push !== false) {
+    fetch('/api/theme', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ theme: light ? 'light' : 'dark' }) }).catch(() => {});
+  }
+}
+try { if (localStorage.getItem('nm-theme') === 'light') nmApply(true); } catch (e) {}
+fetch('/api/theme').then(r => r.json()).then(d => { if (d && d.theme) nmSetTheme(d.theme === 'light', false); }).catch(() => {});
+(function nmPoll(){
+  setTimeout(() => {
+    fetch('/api/theme').then(r => r.json()).then(d => {
+      if (d && d.theme) {
+        const light = d.theme === 'light';
+        if (light !== document.body.classList.contains('light')) nmSetTheme(light, false);
+      }
+    }).catch(() => {});
+    nmPoll();
+  }, 2000);
+})();
+const _themeBtn = document.getElementById('nmThemeBtn');
+if (_themeBtn) _themeBtn.addEventListener('click', () => { nmSetTheme(!document.body.classList.contains('light')); });
+
+/* ---------- 启动 ---------- */
+resize();
+loadGeo().then(() => {
+  if (!state.userMoved) autoFit();
+}).catch(e => {
+  document.getElementById('ticker').textContent = '⚠ 地图数据加载失败: ' + (e.stack || e.message);
+});
+loadMap();
+connectSSE();
+setInterval(loadMap, 5000);
+requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

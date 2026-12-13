@@ -1,0 +1,176 @@
+{"kind":"frame","seq":1,"cards":[4,4,6,8],"text":"4 4 6 8","confidence":0.177,"margin":0.002,"empty":false,"uncertain":true,"slots":4,"img_bytes_saved":0,"note":"低置信度","play":[8,15,6],"play_empty":false,"play_conf":0.117,"ts":1796717233.886}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：启发式选择（分数 -26.4）","ts":1796717238.151}
+{"kind":"decision","move_id":0,"move":"对子 4 4","source":"ai","ts":1796717238.151}
+{"kind":"frame","seq":2,"cards":[6,6,4],"text":"4 6 6","confidence":0.251,"margin":0.002,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[9,11,8],"play_empty":false,"play_conf":0.206,"ts":1796717239.766}
+{"kind":"frame","seq":3,"cards":[6,6,4],"text":"4 6 6","confidence":0.251,"margin":0.002,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[9,11,8],"play_empty":false,"play_conf":0.206,"ts":1796717240.283}
+{"kind":"frame","seq":4,"cards":[6,6,4],"text":"4 6 6","confidence":0.251,"margin":0.002,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[9,11,8],"play_empty":false,"play_conf":0.206,"ts":1796717241.281}
+{"kind":"frame","seq":5,"cards":[6,6,4],"text":"4 6 6","confidence":0.251,"margin":0.002,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[9,11,8],"play_empty":false,"play_conf":0.206,"ts":1796717241.942}
+{"kind":"frame","seq":6,"cards":[6,6,4],"text":"4 6 6","confidence":0.251,"margin":0.002,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[9,11,8],"play_empty":false,"play_conf":0.206,"ts":1796717242.718}
+{"kind":"frame","seq":7,"cards":[6,6,6],"text":"6 6 6","confidence":0.279,"margin":0.024,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.193,"ts":1796717243.389}
+{"kind":"frame","seq":8,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.024,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.204,"ts":1796717244.0}
+{"kind":"frame","seq":9,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717244.733}
+{"kind":"frame","seq":10,"cards":[6,6,6],"text":"6 6 6","confidence":0.279,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717245.389}
+{"kind":"frame","seq":11,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.192,"ts":1796717245.98}
+{"kind":"frame","seq":12,"cards":[6,6,4],"text":"4 6 6","confidence":0.252,"margin":0.002,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[9,11,8],"play_empty":false,"play_conf":0.206,"ts":1796717246.847}
+{"kind":"frame","seq":13,"cards":[6,6,4],"text":"4 6 6","confidence":0.252,"margin":0.002,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[9,11,8],"play_empty":false,"play_conf":0.206,"ts":1796717247.543}
+{"kind":"frame","seq":14,"cards":[6,6,6],"text":"6 6 6","confidence":0.281,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717248.178}
+{"kind":"frame","seq":15,"cards":[6,6,6],"text":"6 6 6","confidence":0.281,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.192,"ts":1796717248.854}
+{"kind":"frame","seq":16,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717249.776}
+{"kind":"frame","seq":17,"cards":[6,6,6],"text":"6 6 6","confidence":0.278,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.193,"ts":1796717250.742}
+{"kind":"frame","seq":18,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.193,"ts":1796717251.491}
+{"kind":"frame","seq":19,"cards":[6,6,6],"text":"6 6 6","confidence":0.281,"margin":0.024,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.192,"ts":1796717252.374}
+{"kind":"frame","seq":20,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717253.371}
+{"kind":"frame","seq":21,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.193,"ts":1796717254.237}
+{"kind":"frame","seq":22,"cards":[6,6,6],"text":"6 6 6","confidence":0.279,"margin":0.024,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.202,"ts":1796717255.095}
+{"kind":"frame","seq":23,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717256.088}
+{"kind":"frame","seq":24,"cards":[6,6,6],"text":"6 6 6","confidence":0.281,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.192,"ts":1796717256.704}
+{"kind":"frame","seq":25,"cards":[6,6,6],"text":"6 6 6","confidence":0.282,"margin":0.024,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717257.424}
+{"kind":"frame","seq":26,"cards":[6,6,6],"text":"6 6 6","confidence":0.281,"margin":0.024,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717258.302}
+{"kind":"frame","seq":27,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.192,"ts":1796717259.103}
+{"kind":"frame","seq":28,"cards":[6,6,6],"text":"6 6 6","confidence":0.279,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717260.071}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：启发式选择（分数 -15.6）","ts":1796717264.229}
+{"kind":"decision","move_id":0,"move":"单张 6","source":"ai","ts":1796717264.229}
+{"kind":"frame","seq":29,"cards":[6,6,6],"text":"6 6 6","confidence":0.279,"margin":0.024,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.192,"ts":1796717265.302}
+{"kind":"frame","seq":30,"cards":[6,6,6],"text":"6 6 6","confidence":0.281,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.202,"ts":1796717266.191}
+{"kind":"frame","seq":31,"cards":[6,6,6],"text":"6 6 6","confidence":0.282,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.204,"ts":1796717267.053}
+{"kind":"frame","seq":32,"cards":[6,6,6],"text":"6 6 6","confidence":0.282,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.193,"ts":1796717267.613}
+{"kind":"frame","seq":33,"cards":[6,6,6],"text":"6 6 6","confidence":0.281,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717268.365}
+{"kind":"frame","seq":34,"cards":[6,6,6],"text":"6 6 6","confidence":0.281,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717269.172}
+{"kind":"frame","seq":35,"cards":[6,6,6],"text":"6 6 6","confidence":0.281,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.193,"ts":1796717269.789}
+{"kind":"frame","seq":36,"cards":[6,6,6],"text":"6 6 6","confidence":0.279,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.204,"ts":1796717270.432}
+{"kind":"frame","seq":37,"cards":[6,6,6],"text":"6 6 6","confidence":0.279,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717271.189}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717275.658}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717275.659}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717275.659}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717275.659}
+{"kind":"frame","seq":38,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.024,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.192,"ts":1796717275.745}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717280.229}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717280.229}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717280.229}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717280.229}
+{"kind":"frame","seq":39,"cards":[6,6,6],"text":"6 6 6","confidence":0.279,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.192,"ts":1796717280.298}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717284.54}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717284.54}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717284.54}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717284.54}
+{"kind":"frame","seq":40,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717284.621}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717288.943}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717288.943}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717288.943}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717288.943}
+{"kind":"frame","seq":41,"cards":[6,6,6],"text":"6 6 6","confidence":0.281,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.192,"ts":1796717289.038}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717293.405}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717293.405}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717293.405}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717293.405}
+{"kind":"frame","seq":42,"cards":[6,6,6],"text":"6 6 6","confidence":0.279,"margin":0.024,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.193,"ts":1796717293.478}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717297.813}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717297.813}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717297.813}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717297.813}
+{"kind":"frame","seq":43,"cards":[6,6,6],"text":"6 6 6","confidence":0.282,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.202,"ts":1796717297.901}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717301.923}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717301.923}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717301.923}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717301.923}
+{"kind":"frame","seq":44,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.024,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.192,"ts":1796717301.984}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717305.637}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717305.637}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717305.637}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717305.637}
+{"kind":"frame","seq":45,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.202,"ts":1796717305.699}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717310.352}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717310.352}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717310.352}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717310.352}
+{"kind":"frame","seq":46,"cards":[6,6,6],"text":"6 6 6","confidence":0.279,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717310.418}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717314.189}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717314.189}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717314.189}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717314.189}
+{"kind":"frame","seq":47,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.204,"ts":1796717314.25}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717318.953}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717318.953}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717318.953}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717318.953}
+{"kind":"frame","seq":48,"cards":[6,6,6],"text":"6 6 6","confidence":0.281,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717319.021}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717323.042}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717323.042}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717323.042}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717323.042}
+{"kind":"frame","seq":49,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.024,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.192,"ts":1796717323.115}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717327.448}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717327.448}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717327.448}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717327.448}
+{"kind":"frame","seq":50,"cards":[6,6,6],"text":"6 6 6","confidence":0.282,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.193,"ts":1796717327.519}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717332.17}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717332.17}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717332.17}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717332.17}
+{"kind":"frame","seq":51,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.024,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717332.256}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717336.267}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717336.267}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717336.267}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717336.267}
+{"kind":"frame","seq":52,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.193,"ts":1796717336.365}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717340.064}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717340.064}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717340.064}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717340.064}
+{"kind":"frame","seq":53,"cards":[6,6,6],"text":"6 6 6","confidence":0.279,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.202,"ts":1796717340.131}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717343.935}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717343.935}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717343.935}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717343.935}
+{"kind":"frame","seq":54,"cards":[6,6,6],"text":"6 6 6","confidence":0.279,"margin":0.024,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.193,"ts":1796717344.004}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717348.073}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717348.073}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717348.073}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717348.073}
+{"kind":"frame","seq":55,"cards":[6,6,6],"text":"6 6 6","confidence":0.281,"margin":0.024,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.202,"ts":1796717348.168}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717352.671}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717352.671}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717352.671}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717352.671}
+{"kind":"frame","seq":56,"cards":[6,6,6],"text":"6 6 6","confidence":0.281,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.192,"ts":1796717352.762}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717357.29}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717357.29}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717357.29}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717357.29}
+{"kind":"frame","seq":57,"cards":[6,6,6],"text":"6 6 6","confidence":0.282,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.192,"ts":1796717357.409}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717361.813}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717361.813}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717361.813}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717361.813}
+{"kind":"frame","seq":58,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.024,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.193,"ts":1796717361.883}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717365.555}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717365.555}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717365.555}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717365.555}
+{"kind":"frame","seq":59,"cards":[6,6,6],"text":"6 6 6","confidence":0.28,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.192,"ts":1796717365.653}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717370.024}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717370.024}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717370.024}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717370.024}
+{"kind":"frame","seq":60,"cards":[6,6,6],"text":"6 6 6","confidence":0.279,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.204,"ts":1796717370.099}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717374.806}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717374.806}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717374.806}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717374.806}
+{"kind":"frame","seq":61,"cards":[6,6,6],"text":"6 6 6","confidence":0.279,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717374.877}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717379.536}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717379.536}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717379.536}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717379.536}
+{"kind":"frame","seq":62,"cards":[6,6,6],"text":"6 6 6","confidence":0.281,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.203,"ts":1796717379.62}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717383.843}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717383.843}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717383.843}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717383.843}
+{"kind":"frame","seq":63,"cards":[6,6,6],"text":"6 6 6","confidence":0.279,"margin":0.024,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.192,"ts":1796717383.926}
+{"kind":"note","msg":"决策","move_id":0,"why":"等待超时，改用启发式：一手出完","ts":1796717387.857}
+{"kind":"decision","move_id":0,"move":"单张 8","source":"ai","ts":1796717387.857}
+{"kind":"note","msg":"选牌失败：无法定位目标牌","cards":[8],"ts":1796717387.857}
+{"kind":"note","msg":"执行失败，状态未推进","cards":[8],"ts":1796717387.857}
+{"kind":"frame","seq":64,"cards":[6,6,6],"text":"6 6 6","confidence":0.281,"margin":0.023,"empty":false,"uncertain":true,"slots":3,"img_bytes_saved":0,"note":"低置信度","play":[15,17,17,4],"play_empty":false,"play_conf":0.202,"ts":1796717387.923}

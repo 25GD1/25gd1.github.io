@@ -1,0 +1,355 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-10T15:23:38.079Z",
+  "settings": {
+    "warnDays": 7
+  },
+  "items": [
+    {
+      "id": "imxg97zpgrtfp",
+      "name": "智谱清言",
+      "unit": "积分",
+      "total": null,
+      "batches": [
+        {
+          "id": "imxg9ud14cg6c",
+          "amount": 1000,
+          "expireAt": "2027-11-25",
+          "src": "manual",
+          "createdAt": "2026-12-09"
+        },
+        {
+          "id": "imxg9w00wnpu9",
+          "amount": 8096,
+          "expireAt": "2027-11-30",
+          "src": "manual",
+          "createdAt": "2026-12-09"
+        },
+        {
+          "id": "imxgaucsniqhm",
+          "amount": 500,
+          "expireAt": "2027-12-09",
+          "src": "task",
+          "createdAt": "2026-12-09"
+        },
+        {
+          "id": "imxgaue0hvb24",
+          "amount": 500,
+          "expireAt": "2027-12-09",
+          "src": "task",
+          "createdAt": "2026-12-09"
+        },
+        {
+          "id": "imxgavljp4vom",
+          "amount": 200,
+          "expireAt": "2026-12-10",
+          "src": "manual",
+          "createdAt": "2026-12-09"
+        },
+        {
+          "id": "imxh2r1164y00",
+          "amount": 500,
+          "expireAt": "2027-12-10",
+          "src": "task",
+          "createdAt": "2026-12-10"
+        },
+        {
+          "id": "imxh2r2982nt8",
+          "amount": 500,
+          "expireAt": "2027-12-10",
+          "src": "task",
+          "createdAt": "2026-12-10"
+        }
+      ],
+      "claim": {
+        "enabled": true,
+        "amount": 200,
+        "label": "签到",
+        "lastDate": "2026-12-10",
+        "streak": 2,
+        "expireDays": 1
+      },
+      "taskExpireDays": 365,
+      "tasks": [
+        {
+          "id": "imxh34ywy5znd",
+          "name": "与伙伴对话",
+          "amount": 500,
+          "lastDate": "2026-12-10",
+          "batchId": "imxh2r1164y00"
+        },
+        {
+          "id": "imxh34ywydfq2",
+          "name": "与群聊对话",
+          "amount": 500,
+          "lastDate": "2026-12-10",
+          "batchId": "imxh2r2982nt8"
+        }
+      ],
+      "url": "",
+      "note": "每天登录可领额度",
+      "color": "#5aa9ff",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "imxhpiccm0ray",
+      "name": "火山方舟",
+      "unit": "积分",
+      "total": 20000,
+      "batches": [
+        {
+          "id": "imxhpgrde7v5d",
+          "amount": 11000,
+          "expireAt": "2026-12-27",
+          "src": "manual",
+          "createdAt": "2026-12-10"
+        }
+      ],
+      "claim": {
+        "enabled": false,
+        "amount": 0,
+        "label": "签到",
+        "lastDate": null,
+        "streak": 0,
+        "expireDays": null
+      },
+      "taskExpireDays": null,
+      "tasks": [],
+      "url": "https://ark.volcengine.com/region:cn-beijing/subscription/agent-plan",
+      "note": "",
+      "color": "#8b7bff",
+      "createdAt": "2026-12-10"
+    },
+    {
+      "id": "imxg97zpgxkfd",
+      "name": "谷歌AI",
+      "unit": "次数",
+      "total": 100,
+      "claim": {
+        "enabled": false,
+        "amount": 0,
+        "label": "签到",
+        "lastDate": null,
+        "streak": 0,
+        "expireDays": null
+      },
+      "tasks": [
+        {
+          "id": "imxg9u0k30np3",
+          "name": "每日固定额度",
+          "amount": 0,
+          "lastDate": "2026-12-09"
+        }
+      ],
+      "url": "",
+      "note": "",
+      "color": "#ff8fb1",
+      "createdAt": "2026-12-09",
+      "batches": [
+        {
+          "id": "imxg9ud14ue5t",
+          "amount": 100,
+          "expireAt": null,
+          "src": "manual",
+          "createdAt": "2026-12-09"
+        }
+      ],
+      "taskExpireDays": null
+    },
+    {
+      "id": "imxg97zpg7rbt",
+      "name": "豆包",
+      "unit": "积分",
+      "total": 400,
+      "batches": [
+        {
+          "id": "imxh2rfb8murr",
+          "amount": 200,
+          "expireAt": "2027-01-09",
+          "src": "claim",
+          "createdAt": "2026-12-10"
+        }
+      ],
+      "claim": {
+        "enabled": true,
+        "amount": 200,
+        "label": "签到",
+        "lastDate": "2026-12-10",
+        "streak": 2,
+        "expireDays": 30
+      },
+      "taskExpireDays": null,
+      "tasks": [],
+      "url": "",
+      "note": "填一下剩余积分就能看到进度",
+      "color": "#8b7bff",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "imxh2yhb459af",
+      "name": "MiniMax",
+      "unit": "积分",
+      "total": 400,
+      "batches": [],
+      "claim": {
+        "enabled": true,
+        "amount": 400,
+        "label": "签到",
+        "lastDate": null,
+        "streak": 0,
+        "expireDays": 30
+      },
+      "taskExpireDays": 30,
+      "tasks": [
+        {
+          "id": "imxhpinxpldeg",
+          "name": "1000",
+          "amount": 0,
+          "lastDate": null,
+          "batchId": null
+        }
+      ],
+      "url": "",
+      "note": "",
+      "color": "#8b7bff",
+      "createdAt": "2026-12-10"
+    },
+    {
+      "id": "imxgb2jcnulx8",
+      "name": "魔搭算力",
+      "unit": "次数",
+      "total": 250,
+      "batches": [
+        {
+          "id": "imxgb2sqzub5k",
+          "amount": 18,
+          "expireAt": "2026-12-09",
+          "src": "claim",
+          "createdAt": "2026-12-09"
+        },
+        {
+          "id": "imxh1a9qlvfw7",
+          "amount": 250,
+          "expireAt": "2026-12-11",
+          "src": "claim",
+          "createdAt": "2026-12-10"
+        }
+      ],
+      "claim": {
+        "enabled": true,
+        "amount": 250,
+        "label": "签到",
+        "lastDate": "2026-12-10",
+        "streak": 2,
+        "expireDays": 1
+      },
+      "taskExpireDays": null,
+      "tasks": [],
+      "url": "https://modelscope.cn/my/overview",
+      "note": "每天登录可领额度",
+      "color": "#8b7bff",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "imxg9jruzd5mg",
+      "name": "WorkBuddy",
+      "unit": "积分",
+      "total": 1300,
+      "batches": [
+        {
+          "id": "imxg9ud142i2g",
+          "amount": 441,
+          "expireAt": "2026-12-31",
+          "src": "manual",
+          "createdAt": "2026-12-09"
+        },
+        {
+          "id": "imxgadww2s92f",
+          "amount": 400,
+          "expireAt": "2027-01-02",
+          "src": "manual",
+          "createdAt": "2026-12-09"
+        },
+        {
+          "id": "imxgag9vhk87s",
+          "amount": 100,
+          "expireAt": "2027-01-08",
+          "src": "claim",
+          "createdAt": "2026-12-09"
+        },
+        {
+          "id": "imxh2ro25fms3",
+          "amount": 100,
+          "expireAt": "2027-01-09",
+          "src": "claim",
+          "createdAt": "2026-12-10"
+        }
+      ],
+      "claim": {
+        "enabled": true,
+        "amount": 100,
+        "label": "签到",
+        "lastDate": "2026-12-10",
+        "streak": 2,
+        "expireDays": 30
+      },
+      "taskExpireDays": null,
+      "tasks": [],
+      "url": "",
+      "note": "",
+      "color": "#8b7bff",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "imxg97zpgjutw",
+      "name": "Manus",
+      "unit": "积分",
+      "total": null,
+      "claim": {
+        "enabled": false,
+        "amount": 0,
+        "label": "签到",
+        "lastDate": null,
+        "streak": 0,
+        "expireDays": null
+      },
+      "tasks": [],
+      "url": "",
+      "note": "",
+      "color": "#ffb454",
+      "createdAt": "2026-12-09",
+      "batches": [],
+      "taskExpireDays": null
+    },
+    {
+      "id": "imxg97zpgsz6t",
+      "name": "DeepSeek API",
+      "unit": "元",
+      "total": 0,
+      "claim": {
+        "enabled": false,
+        "amount": 0,
+        "label": "签到",
+        "lastDate": null,
+        "streak": 0,
+        "expireDays": null
+      },
+      "tasks": [],
+      "url": "",
+      "note": "余额不过期，记得充值",
+      "color": "#5fd4d4",
+      "createdAt": "2026-12-09",
+      "batches": [
+        {
+          "id": "imxg9ud14tgtf",
+          "amount": 0,
+          "expireAt": null,
+          "src": "manual",
+          "createdAt": "2026-12-09"
+        }
+      ],
+      "taskExpireDays": null
+    }
+  ],
+  "seeded": true
+}

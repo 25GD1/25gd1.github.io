@@ -1,0 +1,46 @@
+{"logTime": "1130/082612", "session": "START"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": true,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:450 EdgeLogLastSessionExitTypeOnStartup", "message": "Previous Session Exit Type: PreviousSessionExitType::kBrowserCrash"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1746 DetermineURLsAndLaunch", "message": "Startup Preference: 2"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1748 DetermineURLsAndLaunch", "message": "Browser Open Behavior: 1"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\sessions\\session_restore.cc:3261 RestoreSession", "message": "Session restore started"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\sessions\\session_restore.cc:3286 RestoreSession", "message": "Last session exit type : Session ended due to browser crash"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\sessions\\session_restore.cc:3313 RestoreSession", "message": "Session restore started with behavior bitmask: 30, last session exit type: Session ended due to browser crash"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\sessions\\session_restore.cc:3317 RestoreSession", "message": "Session Restore source: SessionRestoreAttemptSource::kAutoRestore"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kRestoreInitiated - {\r\n   \"restore_browser\": true,\r\n   \"synchronous\": true,\r\n   \"type\": 5\r\n}\r\n"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\sessions\\session_restore.cc:841 Restore", "message": "Session service data found"}
+{"logTime": "1130/082612", "level": "INFO", "location": "components\\sessions\\core\\command_storage_manager.cc:644 operator()", "message": "Delete session file Session_13440499079595199, for SessionType SessionRestore"}
+{"logTime": "1130/082612", "level": "INFO", "location": "components\\sessions\\core\\command_storage_manager.cc:644 operator()", "message": "Last session file : Session_13440499625113748"}
+{"logTime": "1130/082612", "level": "INFO", "location": "components\\sessions\\core\\session_service_commands.cc:841 CreateTabsAndWindows", "message": "Commands to decode: 94"}
+{"logTime": "1130/082612", "level": "INFO", "location": "components\\sessions\\core\\session_service_commands.cc:2247 RestoreSessionFromCommands", "message": "Parse from commands results: Tabs 1, groups 0, windows 1, discarded windows 0"}
+{"logTime": "1130/082612", "level": "INFO", "location": "components\\sessions\\core\\session_service_commands.cc:598 EdgeLogDecodeResults", "message": "All tabs/windows/tab groups decoded"}
+{"logTime": "1130/082612", "level": "INFO", "location": "components\\sessions\\core\\session_service_commands.cc:600 EdgeLogDecodeResults", "message": "Decoded windows: 1, discarded windows: 0"}
+{"logTime": "1130/082612", "level": "INFO", "location": "components\\sessions\\core\\command_storage_manager.cc:644 operator()", "message": "Last session file : Session_13440499625113748"}
+{"logTime": "1130/082612", "level": "INFO", "location": "components\\sessions\\core\\session_service_commands.cc:841 CreateTabsAndWindows", "message": "Commands to decode: 94"}
+{"logTime": "1130/082612", "level": "INFO", "location": "components\\sessions\\core\\session_service_commands.cc:2247 RestoreSessionFromCommands", "message": "Parse from commands results: Tabs 1, groups 0, windows 1, discarded windows 0"}
+{"logTime": "1130/082612", "level": "INFO", "location": "components\\sessions\\core\\session_service_commands.cc:598 EdgeLogDecodeResults", "message": "All tabs/windows/tab groups decoded"}
+{"logTime": "1130/082612", "level": "INFO", "location": "components\\sessions\\core\\session_service_commands.cc:600 EdgeLogDecodeResults", "message": "Decoded windows: 1, discarded windows: 0"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\sessions\\session_restore.cc:1492 ProcessSessionWindowsIfReady", "message": "All session reads complete (session data read succeeded)"}
+{"logTime": "1130/082612", "level": "INFO", "location": "components\\sessions\\core\\edge_session_restore_telemetry_helper.cc:221 RecordProcessingStarted", "message": "Processing session windows: 1"}
+{"logTime": "1130/082612", "level": "INFO", "location": "components\\sessions\\core\\edge_session_restore_telemetry_helper.cc:239 RecordPostPruningResult", "message": "After PruneWindows: 1 windows remaining"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\sessions\\session_restore.cc:1839 ProcessSessionWindows", "message": "Restoring tabs to existing browser, window SessionId: 1328429371, browser id: 1328429504"}
+{"logTime": "1130/082612", "level": "INFO", "location": "components\\sessions\\core\\edge_session_restore_telemetry_helper.cc:291 RecordWindowTabRestoreStarted", "message": "Restoring tabs to browser, initial tab count: 1"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\sessions\\session_restore.cc:2090 ProcessSessionWindows", "message": "Restored tabs to window SessionId: 1328429371, browser id: 1328429504, tab count: 1"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\sessions\\session_restore.cc:1304 FinishedTabCreation", "message": "Creating all tabs/browsers completed"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\sessions\\session_restore.cc:1612 LogEdgeSessionRestoreTelemetry", "message": "Session restore completed successfully"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\sessions\\session_restore.cc:1619 LogEdgeSessionRestoreTelemetry", "message": "1 tabs restored and loaded"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\sessions\\session_restore.cc:2198 ProcessSessionWindows", "message": "Session restore restored all windows"}
+{"logTime": "1130/082612", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kRestore - {\r\n   \"errored_reading\": false,\r\n   \"tab_count\": 1,\r\n   \"type\": 1,\r\n   \"window_count\": 1\r\n}\r\n"}
+{"logTime": "1210/040628", "session": "START"}
+{"logTime": "1210/040628", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": true,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1210/040628", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:450 EdgeLogLastSessionExitTypeOnStartup", "message": "Previous Session Exit Type: PreviousSessionExitType::kBrowserCrash"}
+{"logTime": "1210/040628", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1746 DetermineURLsAndLaunch", "message": "Startup Preference: 2"}
+{"logTime": "1210/040628", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1748 DetermineURLsAndLaunch", "message": "Browser Open Behavior: 0"}
+{"logTime": "1210/040628", "level": "INFO", "location": "components\\sessions\\core\\command_storage_manager.cc:644 operator()", "message": "Last session file : Session_13440500778712837"}
+{"logTime": "1210/040628", "level": "INFO", "location": "components\\sessions\\core\\session_service_commands.cc:841 CreateTabsAndWindows", "message": "Commands to decode: 32"}
+{"logTime": "1210/040628", "level": "INFO", "location": "components\\sessions\\core\\session_service_commands.cc:2247 RestoreSessionFromCommands", "message": "Parse from commands results: Tabs 1, groups 0, windows 1, discarded windows 0"}
+{"logTime": "1210/040628", "level": "INFO", "location": "components\\sessions\\core\\session_service_commands.cc:598 EdgeLogDecodeResults", "message": "All tabs/windows/tab groups decoded"}
+{"logTime": "1210/040628", "level": "INFO", "location": "components\\sessions\\core\\session_service_commands.cc:600 EdgeLogDecodeResults", "message": "Decoded windows: 1, discarded windows: 0"}
+{"logTime": "1210/040628", "level": "INFO", "location": "chrome\\browser\\ui\\views\\session_crashed_bubble_view.cc:362 ShowBubbleImpl", "message": "Session crashed bubble shown. PWILO checkbox present: false"}
+{"logTime": "1210/040628", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionService exit: 1 tabs, 1 windows across the session."}
+{"logTime": "1210/040634", "session": "END"}

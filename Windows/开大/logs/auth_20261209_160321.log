@@ -1,0 +1,5 @@
+﻿[16:03:38]   请求异常 i.fjou.edu.cn/oss/..%%2f..%%2fetc%%2fpasswd -> Remote end closed connection without response
+[16:03:39]   请求异常 i.fjou.edu.cn/oss/iconLab/ -> Remote end closed connection without response
+[16:03:40]   [高危] CAS 注册了 http:// 回跳：i.fjou.edu.cn 的 SSO 票据将经明文传输 <- authserver.fjou.edu.cn (service=http://i.fjou.edu.cn/)
+[16:03:44]   页面没找到带数字 id 的链接，跳过 IDOR
+[16:04:00]   未提供 --student-id 与 --idor-path，跳过枚举检查

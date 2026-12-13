@@ -1,0 +1,1693 @@
+{
+  "version": "1.9",
+  "stamp": "20261209_131203",
+  "args": {
+    "targets": [
+      "www.fjou.cn",
+      "www.fjrtvu.cn",
+      "bank.fjou.cn",
+      "sso.fjrtvu.cn"
+    ],
+    "ports": [
+      443,
+      80
+    ],
+    "force_ip": "",
+    "proxy": "",
+    "passive": false,
+    "max_paths": 55,
+    "qps": 2.0,
+    "concurrency": 4
+  },
+  "stats": {
+    "requests": 140,
+    "errors": 138,
+    "retried": 4
+  },
+  "findings": [
+    {
+      "level": "info",
+      "level_cn": "信息",
+      "title": "确认 VSB（维赛）网站群产品特征",
+      "target": "www.fjou.cn:443",
+      "evidence": "命中标记: con_g.jsp 新闻详情页; system/resource 静态目录; vsb 附件机制; _sitegray 变灰脚本; vsb 样式表",
+      "confidence": "verified",
+      "verify": "访问 /_sitegray/_sitegray.js 与 /system/resource/ 进一步确认",
+      "fix": "记录版本并核对厂商补丁级别",
+      "module": "M2"
+    },
+    {
+      "level": "info",
+      "level_cn": "信息",
+      "title": "确认 VSB（维赛）网站群产品特征",
+      "target": "www.fjrtvu.cn:443",
+      "evidence": "命中标记: con_g.jsp 新闻详情页; system/resource 静态目录; vsb 附件机制; _sitegray 变灰脚本; vsb 样式表",
+      "confidence": "verified",
+      "verify": "访问 /_sitegray/_sitegray.js 与 /system/resource/ 进一步确认",
+      "fix": "记录版本并核对厂商补丁级别",
+      "module": "M2"
+    },
+    {
+      "level": "low",
+      "level_cn": "低危",
+      "title": "探测被提前中断：连续超时 8 次",
+      "target": "www.fjou.cn:443",
+      "evidence": "连续 8 次请求无响应，后续字典探测已跳过；成因可能是 WAF 限速、临时封禁、链路抖动或本地网络",
+      "confidence": "inferred",
+      "verify": "换时段、降 --qps 复测：若间歇出现即本地/链路问题，若稳定在特定请求量后出现即防护策略",
+      "fix": "无需修复漏洞；如确属 WAF 限速策略，记录为环境约束",
+      "module": "M4"
+    },
+    {
+      "level": "low",
+      "level_cn": "低危",
+      "title": "探测被提前中断：连续超时 8 次",
+      "target": "www.fjrtvu.cn:443",
+      "evidence": "连续 8 次请求无响应，后续字典探测已跳过；成因可能是 WAF 限速、临时封禁、链路抖动或本地网络",
+      "confidence": "inferred",
+      "verify": "换时段、降 --qps 复测：若间歇出现即本地/链路问题，若稳定在特定请求量后出现即防护策略",
+      "fix": "无需修复漏洞；如确属 WAF 限速策略，记录为环境约束",
+      "module": "M4"
+    },
+    {
+      "level": "info",
+      "level_cn": "信息",
+      "title": "VSB 变灰脚本（产品确认） 可访问",
+      "target": "www.fjou.cn:443/_sitegray/_sitegray.js",
+      "evidence": "HTTP 200，长度 95",
+      "confidence": "verified",
+      "verify": "存在性确认；注入判定交给 M6 布尔对照",
+      "fix": "按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行",
+      "module": "M5"
+    },
+    {
+      "level": "low",
+      "level_cn": "低危",
+      "title": "IP 认证组件页面 可访问",
+      "target": "www.fjou.cn:443/system/resource/code/auth/ipauth.htm",
+      "evidence": "HTTP 200，长度 920",
+      "confidence": "inferred",
+      "verify": "存在性确认；注入判定交给 M6 布尔对照",
+      "fix": "按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行",
+      "module": "M5"
+    },
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "内置富文本编辑器入口 可访问",
+      "target": "www.fjou.cn:443/system/resource/smalledit/smalledit.htm",
+      "evidence": "HTTP 200，长度 9666",
+      "confidence": "inferred",
+      "verify": "存在性确认；注入判定交给 M6 布尔对照",
+      "fix": "按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行",
+      "module": "M5"
+    },
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "会员投稿/通行证登录入口 可访问",
+      "target": "www.fjou.cn:443/hytg_login.jsp",
+      "evidence": "HTTP 200，长度 63",
+      "confidence": "inferred",
+      "verify": "存在性确认；注入判定交给 M6 布尔对照",
+      "fix": "按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行",
+      "module": "M5"
+    },
+    {
+      "level": "info",
+      "level_cn": "信息",
+      "title": "VSB 变灰脚本（产品确认） 可访问",
+      "target": "www.fjrtvu.cn:443/_sitegray/_sitegray.js",
+      "evidence": "HTTP 200，长度 95",
+      "confidence": "verified",
+      "verify": "存在性确认；注入判定交给 M6 布尔对照",
+      "fix": "按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行",
+      "module": "M5"
+    },
+    {
+      "level": "low",
+      "level_cn": "低危",
+      "title": "IP 认证组件页面 可访问",
+      "target": "www.fjrtvu.cn:443/system/resource/code/auth/ipauth.htm",
+      "evidence": "HTTP 200，长度 920",
+      "confidence": "inferred",
+      "verify": "存在性确认；注入判定交给 M6 布尔对照",
+      "fix": "按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行",
+      "module": "M5"
+    },
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "内置富文本编辑器入口 可访问",
+      "target": "www.fjrtvu.cn:443/system/resource/smalledit/smalledit.htm",
+      "evidence": "HTTP 200，长度 9666",
+      "confidence": "inferred",
+      "verify": "存在性确认；注入判定交给 M6 布尔对照",
+      "fix": "按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行",
+      "module": "M5"
+    },
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "会员投稿/通行证登录入口 可访问",
+      "target": "www.fjrtvu.cn:443/hytg_login.jsp",
+      "evidence": "HTTP 200，长度 63",
+      "confidence": "inferred",
+      "verify": "存在性确认；注入判定交给 M6 布尔对照",
+      "fix": "按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行",
+      "module": "M5"
+    },
+    {
+      "level": "low",
+      "level_cn": "低危",
+      "title": "页面泄露邮箱地址",
+      "target": "www.fjou.cn:443",
+      "evidence": "样例: webmaster@fjou.edu.cn",
+      "confidence": "verified",
+      "verify": "核对是否属页面必要展示；内网 IP 与连接串属异常泄露",
+      "fix": "清理模板与注释；密钥立即轮换；错误页关闭堆栈",
+      "module": "M15"
+    },
+    {
+      "level": "low",
+      "level_cn": "低危",
+      "title": "页面泄露邮箱地址",
+      "target": "www.fjrtvu.cn:443",
+      "evidence": "样例: webmaster@fjou.edu.cn",
+      "confidence": "verified",
+      "verify": "核对是否属页面必要展示；内网 IP 与连接串属异常泄露",
+      "fix": "清理模板与注释；密钥立即轮换；错误页关闭堆栈",
+      "module": "M15"
+    }
+  ],
+  "records": {
+    "targets": [
+      {
+        "host": "www.fjou.cn",
+        "ips": [
+          "112.51.26.27"
+        ],
+        "error": ""
+      },
+      {
+        "host": "www.fjrtvu.cn",
+        "ips": [
+          "112.51.26.27"
+        ],
+        "error": ""
+      },
+      {
+        "host": "bank.fjou.cn",
+        "ips": [
+          "112.51.26.27"
+        ],
+        "error": ""
+      },
+      {
+        "host": "sso.fjrtvu.cn",
+        "ips": [
+          "112.51.26.27"
+        ],
+        "error": ""
+      }
+    ],
+    "tls": [
+      {
+        "host": "www.fjou.cn",
+        "port": 443,
+        "version": "TLSv1.3",
+        "cipher": "TLS_AES_128_GCM_SHA256",
+        "cert_len": 1959,
+        "cert_times": [
+          "2026-07-10",
+          "2027-01-24"
+        ],
+        "sans": [
+          "*.fjou.cn",
+          "*.fjou.edu.cn",
+          "*.fjrtvu.cn",
+          "cacerts.digicert.cn",
+          "crl.digicert.cn",
+          "www.digicert.com"
+        ]
+      },
+      {
+        "host": "www.fjrtvu.cn",
+        "port": 443,
+        "version": "TLSv1.3",
+        "cipher": "TLS_AES_128_GCM_SHA256",
+        "cert_len": 1959,
+        "cert_times": [
+          "2026-07-10",
+          "2027-01-24"
+        ],
+        "sans": [
+          "*.fjou.cn",
+          "*.fjou.edu.cn",
+          "*.fjrtvu.cn",
+          "cacerts.digicert.cn",
+          "crl.digicert.cn",
+          "www.digicert.com"
+        ]
+      },
+      {
+        "host": "bank.fjou.cn",
+        "port": 443,
+        "version": "TLSv1.3",
+        "cipher": "TLS_AES_128_GCM_SHA256",
+        "cert_len": 1959,
+        "cert_times": [
+          "2026-07-10",
+          "2027-01-24"
+        ],
+        "sans": [
+          "*.fjou.cn",
+          "*.fjou.edu.cn",
+          "*.fjrtvu.cn",
+          "cacerts.digicert.cn",
+          "crl.digicert.cn",
+          "www.digicert.com"
+        ]
+      },
+      {
+        "host": "sso.fjrtvu.cn",
+        "port": 443,
+        "version": "TLSv1.3",
+        "cipher": "TLS_AES_128_GCM_SHA256",
+        "cert_len": 1959,
+        "cert_times": [
+          "2026-07-10",
+          "2027-01-24"
+        ],
+        "sans": [
+          "*.fjou.cn",
+          "*.fjou.edu.cn",
+          "*.fjrtvu.cn",
+          "cacerts.digicert.cn",
+          "crl.digicert.cn",
+          "www.digicert.com"
+        ]
+      }
+    ],
+    "fingerprints": [
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "scheme": "https",
+        "status": 200,
+        "length": 55121,
+        "elapsed_ms": 64.0,
+        "title": "福建开放大学",
+        "server": "",
+        "x_powered_by": "",
+        "set_cookie": "",
+        "location": "",
+        "generator": "",
+        "error": "",
+        "vsb_markers": [
+          "con_g.jsp 新闻详情页",
+          "system/resource 静态目录",
+          "vsb 附件机制",
+          "_sitegray 变灰脚本",
+          "vsb 样式表"
+        ]
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 80,
+        "scheme": "http",
+        "status": 301,
+        "length": 0,
+        "elapsed_ms": 66.1,
+        "title": "",
+        "server": "",
+        "x_powered_by": "",
+        "set_cookie": "",
+        "location": "https://www.fjou.cn/",
+        "generator": "",
+        "error": "",
+        "vsb_markers": []
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "scheme": "https",
+        "status": 200,
+        "length": 55121,
+        "elapsed_ms": 62.6,
+        "title": "福建开放大学",
+        "server": "",
+        "x_powered_by": "",
+        "set_cookie": "",
+        "location": "",
+        "generator": "",
+        "error": "",
+        "vsb_markers": [
+          "con_g.jsp 新闻详情页",
+          "system/resource 静态目录",
+          "vsb 附件机制",
+          "_sitegray 变灰脚本",
+          "vsb 样式表"
+        ]
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 80,
+        "scheme": "http",
+        "status": 301,
+        "length": 0,
+        "elapsed_ms": 59.7,
+        "title": "",
+        "server": "",
+        "x_powered_by": "",
+        "set_cookie": "",
+        "location": "https://www.fjrtvu.cn/",
+        "generator": "",
+        "error": "",
+        "vsb_markers": []
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 443,
+        "scheme": "https",
+        "status": 403,
+        "length": 199,
+        "elapsed_ms": 49.2,
+        "title": "403 Forbidden",
+        "server": "",
+        "x_powered_by": "",
+        "set_cookie": "",
+        "location": "",
+        "generator": "",
+        "error": "",
+        "vsb_markers": []
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 80,
+        "scheme": "http",
+        "status": 301,
+        "length": 0,
+        "elapsed_ms": 59.4,
+        "title": "",
+        "server": "",
+        "x_powered_by": "",
+        "set_cookie": "",
+        "location": "https://bank.fjou.cn/",
+        "generator": "",
+        "error": "",
+        "vsb_markers": []
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 443,
+        "scheme": "https",
+        "status": 403,
+        "length": 199,
+        "elapsed_ms": 46.8,
+        "title": "403 Forbidden",
+        "server": "",
+        "x_powered_by": "",
+        "set_cookie": "",
+        "location": "",
+        "generator": "",
+        "error": "",
+        "vsb_markers": []
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 80,
+        "scheme": "http",
+        "status": 301,
+        "length": 0,
+        "elapsed_ms": 61.2,
+        "title": "",
+        "server": "",
+        "x_powered_by": "",
+        "set_cookie": "",
+        "location": "https://sso.fjrtvu.cn/",
+        "generator": "",
+        "error": "",
+        "vsb_markers": []
+      }
+    ],
+    "paths": [
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/.git/config",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 42.9,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/.git/HEAD",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 43.4,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/.svn/entries",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 43.5,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/.svn/wc.db",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 41.3,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/.hg/hgrc",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 45.6,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/www.zip",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 39.5,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/www.rar",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 41.7,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/wwwroot.zip",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 49.0,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/web.zip",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 42.4,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/site.zip",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 41.7,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/backup.zip",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 45.2,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/.git/config",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 44.3,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/.git/HEAD",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 78.9,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/.svn/entries",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 46.5,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/.svn/wc.db",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 38.4,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/.hg/hgrc",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 39.9,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/www.zip",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 46.8,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/www.rar",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 43.7,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/wwwroot.zip",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 52.3,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/web.zip",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 40.7,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/site.zip",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 42.1,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/backup.zip",
+        "status": 0,
+        "length": 0,
+        "title": "",
+        "elapsed_ms": 48.1,
+        "error": "RemoteDisconnected: Remote end closed connection without response"
+      }
+    ],
+    "vsb": [
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/_sitegray/_sitegray.js",
+        "status": 200,
+        "length": 95,
+        "hit": true
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/auth/ipauth.htm",
+        "status": 200,
+        "length": 920,
+        "hit": true
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/smalledit.htm",
+        "status": 200,
+        "length": 9666,
+        "hit": true
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/hytg_login.jsp",
+        "status": 200,
+        "length": 63,
+        "hit": true
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynclicks.jsp",
+        "status": 200,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynid.jsp",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/medialist.jsp",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/searchrvs.jsp",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "path": "/nmbgcx.jsp",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 80,
+        "path": "/_sitegray/_sitegray.js",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 80,
+        "path": "/system/resource/code/auth/ipauth.htm",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 80,
+        "path": "/system/resource/smalledit/smalledit.htm",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 80,
+        "path": "/hytg_login.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 80,
+        "path": "/system/resource/code/news/click/dynclicks.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 80,
+        "path": "/system/resource/code/news/click/dynid.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 80,
+        "path": "/system/resource/code/medialist.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 80,
+        "path": "/searchrvs.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 80,
+        "path": "/nmbgcx.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/_sitegray/_sitegray.js",
+        "status": 200,
+        "length": 95,
+        "hit": true
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/auth/ipauth.htm",
+        "status": 200,
+        "length": 920,
+        "hit": true
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/smalledit.htm",
+        "status": 200,
+        "length": 9666,
+        "hit": true
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/hytg_login.jsp",
+        "status": 200,
+        "length": 63,
+        "hit": true
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynclicks.jsp",
+        "status": 200,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynid.jsp",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/medialist.jsp",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/searchrvs.jsp",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "path": "/nmbgcx.jsp",
+        "status": 404,
+        "length": 1693,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 80,
+        "path": "/_sitegray/_sitegray.js",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 80,
+        "path": "/system/resource/code/auth/ipauth.htm",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 80,
+        "path": "/system/resource/smalledit/smalledit.htm",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 80,
+        "path": "/hytg_login.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 80,
+        "path": "/system/resource/code/news/click/dynclicks.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 80,
+        "path": "/system/resource/code/news/click/dynid.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 80,
+        "path": "/system/resource/code/medialist.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 80,
+        "path": "/searchrvs.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 80,
+        "path": "/nmbgcx.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 443,
+        "path": "/_sitegray/_sitegray.js",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/auth/ipauth.htm",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/smalledit.htm",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 443,
+        "path": "/hytg_login.jsp",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynclicks.jsp",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynid.jsp",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 443,
+        "path": "/system/resource/code/medialist.jsp",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 443,
+        "path": "/searchrvs.jsp",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 443,
+        "path": "/nmbgcx.jsp",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 80,
+        "path": "/_sitegray/_sitegray.js",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 80,
+        "path": "/system/resource/code/auth/ipauth.htm",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 80,
+        "path": "/system/resource/smalledit/smalledit.htm",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 80,
+        "path": "/hytg_login.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 80,
+        "path": "/system/resource/code/news/click/dynclicks.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 80,
+        "path": "/system/resource/code/news/click/dynid.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 80,
+        "path": "/system/resource/code/medialist.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 80,
+        "path": "/searchrvs.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 80,
+        "path": "/nmbgcx.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 443,
+        "path": "/_sitegray/_sitegray.js",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/auth/ipauth.htm",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/smalledit/smalledit.htm",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 443,
+        "path": "/hytg_login.jsp",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynclicks.jsp",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/news/click/dynid.jsp",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 443,
+        "path": "/system/resource/code/medialist.jsp",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 443,
+        "path": "/searchrvs.jsp",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 443,
+        "path": "/nmbgcx.jsp",
+        "status": 403,
+        "length": 199,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 80,
+        "path": "/_sitegray/_sitegray.js",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 80,
+        "path": "/system/resource/code/auth/ipauth.htm",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 80,
+        "path": "/system/resource/smalledit/smalledit.htm",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 80,
+        "path": "/hytg_login.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 80,
+        "path": "/system/resource/code/news/click/dynclicks.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 80,
+        "path": "/system/resource/code/news/click/dynid.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 80,
+        "path": "/system/resource/code/medialist.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 80,
+        "path": "/searchrvs.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 80,
+        "path": "/nmbgcx.jsp",
+        "status": 301,
+        "length": 0,
+        "hit": false
+      }
+    ],
+    "headers": [
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "missing": [],
+        "cookie": "",
+        "cookie_issues": []
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "missing": [],
+        "cookie": "",
+        "cookie_issues": []
+      },
+      {
+        "target": "bank.fjou.cn",
+        "port": 443,
+        "missing": [],
+        "cookie": "",
+        "cookie_issues": []
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "port": 443,
+        "missing": [],
+        "cookie": "",
+        "cookie_issues": []
+      }
+    ],
+    "host_enum": [],
+    "links": [
+      {
+        "target": "www.fjou.cn",
+        "hrefs": [
+          "#",
+          "/system/resource/images/component/close.gif",
+          "/system/resource/js/ajax.js",
+          "/system/resource/js/base64.js",
+          "/system/resource/js/centerCutImg.js",
+          "/system/resource/js/counter.js",
+          "/system/resource/js/dynclicks.js",
+          "/system/resource/js/jquery/jquery-latest.min.js",
+          "/system/resource/js/openlink.js",
+          "/system/resource/js/vsbscreen.min.js",
+          "/system/resource/openapp/search/js/containsHtmlTags.js",
+          "/system/resource/openapp/search/layui/layui.js",
+          "/system/resource/vue/axios.js",
+          "/system/resource/vue/bluebird.min.js",
+          "/system/resource/vue/polyfill.js",
+          "/system/resource/vue/static/element/index.css",
+          "/system/resource/vue/static/element/index.js",
+          "/system/resource/vue/static/public.js",
+          "/system/resource/vue/token.js",
+          "/system/resource/vue/vue.js",
+          "_sitegray/_sitegray.js",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14257",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14258",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14259",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14260",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14270",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14271",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14272",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14840",
+          "http://bszs.conac.cn/sitename?method=show&id=069E9EEAD1170DF3E053022819AC2E5C",
+          "http://cwc.fjou.edu.cn",
+          "http://d19.fjou.edu.cn",
+          "http://d20z.fjou.edu.cn",
+          "http://df.fjou.cn/",
+          "http://df.fjou.edu.cn",
+          "http://dgb.fjou.edu.cn",
+          "http://dsj.fjou.edu.cn/",
+          "http://dzb.fjou.edu.cn",
+          "http://fj.people.com.cn/n2/2026/1121/c181466-41757048.html",
+          "http://fy.fjou.edu.cn/",
+          "http://fzdd.fvti.cn/",
+          "http://gggl.fjou.edu.cn",
+          "http://gh.fjou.edu.cn",
+          "http://jjb.fjou.edu.cn",
+          "http://jsc.fjou.edu.cn/",
+          "http://jwc.fjou.edu.cn",
+          "http://jxjy.fjou.edu.cn/",
+          "http://jyt.fujian.gov.cn/",
+          "http://kyc.fjou.edu.cn",
+          "http://lgxy.fjou.edu.cn/",
+          "http://lib.fjou.edu.cn",
+          "http://mail.fjou.edu.cn/",
+          "http://oa.fjou.edu.cn",
+          "http://oa.fjrtvu.cn",
+          "http://pxxy.fjou.edu.cn/",
+          "http://rsc.fjou.edu.cn",
+          "http://tljd.fjou.edu.cn/",
+          "http://wjxy.fjou.edu.cn",
+          "http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=35011102350141",
+          "http://www.fj51e.cn",
+          "http://www.lyrtv.com.cn/",
+          "http://www.ndtvu.com/",
+          "http://www.nprtvu.com/",
+          "http://www.ouchn.cn/",
+          "http://www.ouchn.edu.cn/",
+          "http://www.ptrtvu.com/",
+          "http://www.qzrtvu.com/",
+          "http://www.zzrtvu.com.cn/",
+          "http://xcb.fjou.edu.cn",
+          "http://yjxy.fjou.edu.cn",
+          "http://yjxy.fjou.edu.cn/",
+          "http://zc.fjou.edu.cn/",
+          "http://zpxt.fjou.edu.cn",
+          "http://zsb.fjou.edu.cn",
+          "http://zsjy.fjou.edu.cn",
+          "http://zyk.fjou.edu.cn",
+          "http://zyzx.fjou.edu.cn",
+          "https://ai.fjou.edu.cn/chat/hv4D6q3SzsfCCuoL",
+          "https://beian.miit.gov.cn/",
+          "https://bwc.fjou.cn/"
+        ],
+        "dynamic": [
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14257",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14258",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14259",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14260",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14270",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14271",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14272",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14840",
+          "copy_1_ldxx-tj.jsp?urltype=leadermail.LeaderMailsAddUrl&amp;wbtreeid=1081",
+          "hytg.jsp?urltype=tree.TreeTempUrl&amp;wbtreeid=1121",
+          "zsjh1216.jsp?urltype=tree.TreeTempUrl&wbtreeid=1498"
+        ],
+        "param_names": [
+          "afc",
+          "id",
+          "method",
+          "oid",
+          "query",
+          "recordcode",
+          "urltype",
+          "wbnewsid",
+          "wbtreeid"
+        ],
+        "forms": [],
+        "external_hosts": [
+          "ai.fjou.edu.cn",
+          "beian.miit.gov.cn",
+          "bszs.conac.cn",
+          "bwc.fjou.cn",
+          "cgj.fjou.edu.cn",
+          "cwc.fjou.edu.cn",
+          "d19.fjou.edu.cn",
+          "d20z.fjou.edu.cn",
+          "df.fjou.cn",
+          "df.fjou.edu.cn",
+          "dgb.fjou.edu.cn",
+          "djzb.fjou.edu.cn",
+          "dsj.fjou.edu.cn",
+          "dzb.fjou.edu.cn",
+          "epaper.gmw.cn",
+          "fj.people.com.cn",
+          "fjkfdxxb.publish.founderss.cn",
+          "fjln.fjzsjy.cn",
+          "fjrb.fjdaily.com",
+          "fjrtvumarx.ulearning.cn",
+          "fy.fjou.edu.cn",
+          "fzdd.fvti.cn",
+          "gggl.fjou.edu.cn",
+          "gh.fjou.edu.cn",
+          "gqtw.fjou.edu.cn",
+          "hqxy.fjou.edu.cn",
+          "hxwyxpt.t-px.cn",
+          "i.fjou.edu.cn",
+          "jjb.fjou.edu.cn",
+          "jsc.fjou.edu.cn",
+          "jwc.fjou.edu.cn",
+          "jxjy.fjou.edu.cn",
+          "jyt.fujian.gov.cn",
+          "kcsz.fjou.edu.cn",
+          "kyc.fjou.edu.cn",
+          "lgxy.fjou.edu.cn",
+          "lib.fjou.edu.cn",
+          "mail.fjou.edu.cn",
+          "oa.fjou.edu.cn",
+          "oa.fjrtvu.cn"
+        ]
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "hrefs": [
+          "#",
+          "/system/resource/images/component/close.gif",
+          "/system/resource/js/ajax.js",
+          "/system/resource/js/base64.js",
+          "/system/resource/js/centerCutImg.js",
+          "/system/resource/js/counter.js",
+          "/system/resource/js/dynclicks.js",
+          "/system/resource/js/jquery/jquery-latest.min.js",
+          "/system/resource/js/openlink.js",
+          "/system/resource/js/vsbscreen.min.js",
+          "/system/resource/openapp/search/js/containsHtmlTags.js",
+          "/system/resource/openapp/search/layui/layui.js",
+          "/system/resource/vue/axios.js",
+          "/system/resource/vue/bluebird.min.js",
+          "/system/resource/vue/polyfill.js",
+          "/system/resource/vue/static/element/index.css",
+          "/system/resource/vue/static/element/index.js",
+          "/system/resource/vue/static/public.js",
+          "/system/resource/vue/token.js",
+          "/system/resource/vue/vue.js",
+          "_sitegray/_sitegray.js",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14257",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14258",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14259",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14260",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14270",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14271",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14272",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14840",
+          "http://bszs.conac.cn/sitename?method=show&id=069E9EEAD1170DF3E053022819AC2E5C",
+          "http://cwc.fjou.edu.cn",
+          "http://d19.fjou.edu.cn",
+          "http://d20z.fjou.edu.cn",
+          "http://df.fjou.cn/",
+          "http://df.fjou.edu.cn",
+          "http://dgb.fjou.edu.cn",
+          "http://dsj.fjou.edu.cn/",
+          "http://dzb.fjou.edu.cn",
+          "http://fj.people.com.cn/n2/2026/1121/c181466-41757048.html",
+          "http://fy.fjou.edu.cn/",
+          "http://fzdd.fvti.cn/",
+          "http://gggl.fjou.edu.cn",
+          "http://gh.fjou.edu.cn",
+          "http://jjb.fjou.edu.cn",
+          "http://jsc.fjou.edu.cn/",
+          "http://jwc.fjou.edu.cn",
+          "http://jxjy.fjou.edu.cn/",
+          "http://jyt.fujian.gov.cn/",
+          "http://kyc.fjou.edu.cn",
+          "http://lgxy.fjou.edu.cn/",
+          "http://lib.fjou.edu.cn",
+          "http://mail.fjou.edu.cn/",
+          "http://oa.fjou.edu.cn",
+          "http://oa.fjrtvu.cn",
+          "http://pxxy.fjou.edu.cn/",
+          "http://rsc.fjou.edu.cn",
+          "http://tljd.fjou.edu.cn/",
+          "http://wjxy.fjou.edu.cn",
+          "http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=35011102350141",
+          "http://www.fj51e.cn",
+          "http://www.lyrtv.com.cn/",
+          "http://www.ndtvu.com/",
+          "http://www.nprtvu.com/",
+          "http://www.ouchn.cn/",
+          "http://www.ouchn.edu.cn/",
+          "http://www.ptrtvu.com/",
+          "http://www.qzrtvu.com/",
+          "http://www.zzrtvu.com.cn/",
+          "http://xcb.fjou.edu.cn",
+          "http://yjxy.fjou.edu.cn",
+          "http://yjxy.fjou.edu.cn/",
+          "http://zc.fjou.edu.cn/",
+          "http://zpxt.fjou.edu.cn",
+          "http://zsb.fjou.edu.cn",
+          "http://zsjy.fjou.edu.cn",
+          "http://zyk.fjou.edu.cn",
+          "http://zyzx.fjou.edu.cn",
+          "https://ai.fjou.edu.cn/chat/hv4D6q3SzsfCCuoL",
+          "https://beian.miit.gov.cn/",
+          "https://bwc.fjou.cn/"
+        ],
+        "dynamic": [
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14257",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14258",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14259",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14260",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14270",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14271",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14272",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14840",
+          "copy_1_ldxx-tj.jsp?urltype=leadermail.LeaderMailsAddUrl&amp;wbtreeid=1081",
+          "hytg.jsp?urltype=tree.TreeTempUrl&amp;wbtreeid=1121",
+          "zsjh1216.jsp?urltype=tree.TreeTempUrl&wbtreeid=1498"
+        ],
+        "param_names": [
+          "afc",
+          "id",
+          "method",
+          "oid",
+          "query",
+          "recordcode",
+          "urltype",
+          "wbnewsid",
+          "wbtreeid"
+        ],
+        "forms": [],
+        "external_hosts": [
+          "ai.fjou.edu.cn",
+          "beian.miit.gov.cn",
+          "bszs.conac.cn",
+          "bwc.fjou.cn",
+          "cgj.fjou.edu.cn",
+          "cwc.fjou.edu.cn",
+          "d19.fjou.edu.cn",
+          "d20z.fjou.edu.cn",
+          "df.fjou.cn",
+          "df.fjou.edu.cn",
+          "dgb.fjou.edu.cn",
+          "djzb.fjou.edu.cn",
+          "dsj.fjou.edu.cn",
+          "dzb.fjou.edu.cn",
+          "epaper.gmw.cn",
+          "fj.people.com.cn",
+          "fjkfdxxb.publish.founderss.cn",
+          "fjln.fjzsjy.cn",
+          "fjrb.fjdaily.com",
+          "fjrtvumarx.ulearning.cn",
+          "fy.fjou.edu.cn",
+          "fzdd.fvti.cn",
+          "gggl.fjou.edu.cn",
+          "gh.fjou.edu.cn",
+          "gqtw.fjou.edu.cn",
+          "hqxy.fjou.edu.cn",
+          "hxwyxpt.t-px.cn",
+          "i.fjou.edu.cn",
+          "jjb.fjou.edu.cn",
+          "jsc.fjou.edu.cn",
+          "jwc.fjou.edu.cn",
+          "jxjy.fjou.edu.cn",
+          "jyt.fujian.gov.cn",
+          "kcsz.fjou.edu.cn",
+          "kyc.fjou.edu.cn",
+          "lgxy.fjou.edu.cn",
+          "lib.fjou.edu.cn",
+          "mail.fjou.edu.cn",
+          "oa.fjou.edu.cn",
+          "oa.fjrtvu.cn"
+        ]
+      },
+      {
+        "target": "bank.fjou.cn",
+        "hrefs": [],
+        "dynamic": [],
+        "param_names": [],
+        "forms": [],
+        "external_hosts": []
+      },
+      {
+        "target": "sso.fjrtvu.cn",
+        "hrefs": [],
+        "dynamic": [],
+        "param_names": [],
+        "forms": [],
+        "external_hosts": []
+      }
+    ],
+    "exposure": [],
+    "traversal": [],
+    "cors": [
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "origin": "https://evil.example.com",
+        "acao": "",
+        "acac": ""
+      },
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "origin": "null",
+        "acao": "",
+        "acac": ""
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "origin": "https://evil.example.com",
+        "acao": "",
+        "acac": ""
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "origin": "null",
+        "acao": "",
+        "acac": ""
+      }
+    ],
+    "methods": [
+      {
+        "target": "www.fjou.cn",
+        "port": 443,
+        "status": 405,
+        "allow": ","
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "port": 443,
+        "status": 405,
+        "allow": ","
+      }
+    ],
+    "dirlist": [],
+    "info_leak": [
+      {
+        "target": "www.fjou.cn",
+        "type": "邮箱地址",
+        "samples": [
+          "webmaster@fjou.edu.cn"
+        ],
+        "level": "low"
+      },
+      {
+        "target": "www.fjrtvu.cn",
+        "type": "邮箱地址",
+        "samples": [
+          "webmaster@fjou.edu.cn"
+        ],
+        "level": "low"
+      }
+    ],
+    "backup": [],
+    "mail": [
+      {
+        "domain": "fjou.cn",
+        "spf": "",
+        "dmarc": "",
+        "error": "",
+        "queried": false
+      },
+      {
+        "domain": "fjrtvu.cn",
+        "spf": "",
+        "dmarc": "",
+        "error": "",
+        "queried": false
+      }
+    ],
+    "cname": [],
+    "waf": [],
+    "passive": {},
+    "modules": {
+      "M1": "done",
+      "M1b": "done",
+      "M2": "done",
+      "M4": "done",
+      "M5": "done",
+      "M6": "done",
+      "M7": "done",
+      "M10": "done",
+      "M11": "done",
+      "M12": "done",
+      "M13": "done",
+      "M14": "done",
+      "M15": "done",
+      "M16": "done",
+      "M17": "done",
+      "M8": "skipped",
+      "M18": "done",
+      "M9": "done"
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "hubPort": 3006,
+  "openBrowserOnStart": true,
+  "services": {
+    "dashboard": {
+      "enabled": true,
+      "port": 3000,
+      "name": "监控大屏",
+      "desc": "延迟 / 实时流量 / 游戏时段"
+    },
+    "stats": {
+      "enabled": true,
+      "port": 3001,
+      "name": "流量分布",
+      "desc": "月度流量与套餐账单"
+    },
+    "admin": {
+      "enabled": true,
+      "port": 3002,
+      "name": "后台管理",
+      "desc": "黑名单 / 套餐到期自动断网"
+    },
+    "unicom": {
+      "enabled": true,
+      "port": 3003,
+      "name": "联通线路",
+      "desc": "GitHub / 仓库站点连通性"
+    },
+    "qos": {
+      "enabled": true,
+      "port": 3004,
+      "name": "QoS 限速",
+      "desc": "定时 / 套餐 / 手动 / 游戏加速仲裁"
+    },
+    "usage": {
+      "enabled": true,
+      "port": 3005,
+      "name": "用网时段",
+      "desc": "每台设备的分钟级用网记录"
+    },
+    "screen": {
+      "enabled": true,
+      "name": "屏幕定时器",
+      "desc": "定时关屏 / 唤醒（无端口）"
+    },
+    "geomap": {
+      "enabled": true,
+      "port": 3007,
+      "name": "连接地图",
+      "desc": "本机出站连接 · 目标归属地飞线可视化"
+    }
+  },
+  "router": {
+    "gateway": "auto"
+  },
+  "latencyTargets": [
+    {
+      "id": "gateway",
+      "name": "路由器延迟",
+      "host": "auto"
+    },
+    {
+      "id": "cmcc",
+      "name": "中国移动 DNS",
+      "host": "223.113.113.113"
+    },
+    {
+      "id": "baidu",
+      "name": "百度服务器",
+      "host": "www.baidu.com"
+    }
+  ],
+  "bandwidth": {
+    "uploadMbps": 20,
+    "downloadMbps": 100
+  },
+  "adminPassword": "FX666",
+  "gamePin": "",
+  "people": [
+    {
+      "person": "me",
+      "devices": [
+        "me的电脑",
+        "巴巴博一"
+      ]
+    },
+    {
+      "person": "周文博",
+      "devices": [
+        "周文博手机",
+        "周文博电脑"
+      ]
+    },
+    {
+      "person": "尹可豪",
+      "devices": [
+        "尹可豪"
+      ]
+    },
+    {
+      "person": "李远晖",
+      "devices": [
+        "李远晖电脑",
+        "李远晖手机"
+      ]
+    },
+    {
+      "person": "郑煜涵",
+      "devices": [
+        "郑煜涵"
+      ]
+    }
+  ],
+  "planFile": "data/套餐数据.xlsx",
+  "game": {
+    "excludedPeople": [
+      "me",
+      "郑煜涵"
+    ],
+    "types": {
+      "1": {
+        "down": 80,
+        "up": 18,
+        "label": "会员游戏加速"
+      },
+      "2": {
+        "down": 70,
+        "up": 15,
+        "label": "尊享游戏加速"
+      }
+    },
+    "rules": {
+      "1": {
+        "maxCount": 0,
+        "maxSingle": 0,
+        "maxDay": 0,
+        "allowType": []
+      },
+      "2": {
+        "maxCount": 1,
+        "maxSingle": 60,
+        "maxDay": 60,
+        "allowType": [
+          1
+        ]
+      },
+      "3": {
+        "maxCount": 2,
+        "maxSingle": 120,
+        "maxDay": 120,
+        "allowType": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "stats": {
+    "perGbPrice": 10,
+    "startDate": "2026-11-07"
+  },
+  "unicom": {
+    "intervalMs": 1000,
+    "startHour": 8,
+    "endHour": 23,
+    "targets": [
+      {
+        "id": "github",
+        "name": "GitHub",
+        "host": "github.com",
+        "port": 443,
+        "url": "https://github.com/"
+      },
+      {
+        "id": "repo",
+        "name": "仓库主页",
+        "host": "25gd1.github.io",
+        "port": 443,
+        "url": "https://25gd1.github.io/"
+      },
+      {
+        "id": "repo504",
+        "name": "/504",
+        "host": "25gd1.github.io",
+        "port": 443,
+        "url": "https://25gd1.github.io/504"
+      }
+    ]
+  },
+  "screen": {
+    "offAt": "23:00",
+    "workdayOnAt": "11:30",
+    "holidayOnAt": "08:00",
+    "holidays": [],
+    "workdays": []
+  },
+  "tunnel": {
+    "enabled": false,
+    "port": 6666,
+    "targetPort": 3000
+  },
+  "memberPerks": {
+    "svip": {
+      "label": "SVIP",
+      "tag": "尊享会员",
+      "perks": "尊享游戏加速 · 线路优先 · 专属通道"
+    },
+    "vip": {
+      "label": "VIP",
+      "tag": "高级会员",
+      "perks": "会员游戏加速 · 标准优先级"
+    },
+    "normal": null
+  }
+}

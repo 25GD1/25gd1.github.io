@@ -1,0 +1,168 @@
+2026-11-29 23:41:07.013: [INFO] CurrentProfilePath: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-29 23:41:07.013: [INFO] Profiles total count: 1
+2026-11-29 23:41:07.013: [INFO] Profile: name=用户配置 1 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=null
+2026-11-29 23:41:07.013: [INFO] LastUsedProfileDir: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-29 23:41:07.013: [INFO] VisibilityChanged: 0
+2026-11-29 23:41:07.065: [INFO] OnDoneLoading sync enabled: 0
+2026-11-29 23:41:07.065: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-29 23:41:07.065: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-29 23:41:07.065: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-29 23:41:07.104: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-11-29 23:41:07.986: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-11-29 23:41:07.989: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-29 23:41:07.990: [INFO] Primary account changed.
+2026-11-29 23:41:07.990: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-11-29 23:41:07.998: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-29 23:41:08.007: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 3
+2026-11-29 23:41:12.228: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.229: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.229: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.229: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.229: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.230: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.230: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.230: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.230: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.230: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.230: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.230: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.230: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.231: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.231: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.231: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.231: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.231: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.231: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.231: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.232: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.232: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.232: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.232: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.232: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.232: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.232: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.232: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.233: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.233: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.233: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.233: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.233: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.233: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.233: [INFO] BookmarkNodeAdded, ABU: 0
+2026-11-29 23:41:12.240: [INFO] BookmarkBarPrefChanged showBar=0 showBarNTP=1
+2026-11-29 23:41:17.486: [INFO] Sync initialization duration: 9330ms
+2026-11-29 23:42:45.139: [INFO] CurrentProfilePath: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-29 23:42:45.139: [INFO] Profiles total count: 1
+2026-11-29 23:42:45.139: [INFO] Profile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-29T23:42:11.754Z
+2026-11-29 23:42:45.139: [INFO] LastUsedProfileDir: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-29 23:42:45.139: [INFO] MostRecentlyActiveProfile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-29T23:42:11.754Z
+2026-11-29 23:42:45.139: [INFO] OnDoneLoading sync enabled: 0
+2026-11-29 23:42:45.139: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-29 23:42:45.139: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-29 23:42:45.139: [INFO] BookmarksSnapshot Startup total=34 bar=26 other=7 mobile=0 showBar=0 showBarNTP=1
+2026-11-29 23:42:45.208: [INFO] VisibilityChanged: 0
+2026-11-29 23:42:49.134: [INFO] BookmarksSnapshot Shutdown total=34 bar=26 other=7 mobile=0 showBar=0 showBarNTP=1
+2026-11-29 23:46:37.153: [INFO] CurrentProfilePath: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-29 23:46:37.153: [INFO] Profiles total count: 1
+2026-11-29 23:46:37.153: [INFO] Profile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-29T23:45:55.280Z
+2026-11-29 23:46:37.153: [INFO] LastUsedProfileDir: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-29 23:46:37.153: [INFO] MostRecentlyActiveProfile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-29T23:45:55.280Z
+2026-11-29 23:46:37.153: [INFO] OnDoneLoading sync enabled: 1
+2026-11-29 23:46:37.153: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-29 23:46:37.153: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-29 23:46:37.153: [INFO] BookmarksSnapshot Startup total=34 bar=26 other=7 mobile=0 showBar=0 showBarNTP=1
+2026-11-29 23:46:37.221: [INFO] VisibilityChanged: 0
+2026-11-29 23:46:39.159: [INFO] Sync initialization duration: 25ms
+2026-11-29 23:46:46.864: [INFO] VisibilityChanged: 1
+2026-11-29 23:46:50.671: [INFO] VisibilityChanged: 0
+2026-11-29 23:46:50.806: [INFO] BookmarksSnapshot Shutdown total=34 bar=26 other=7 mobile=0 showBar=0 showBarNTP=1
+2026-11-29 23:46:55.414: [INFO] CurrentProfilePath: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-29 23:46:55.414: [INFO] Profiles total count: 1
+2026-11-29 23:46:55.414: [INFO] Profile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-29T23:46:37.284Z
+2026-11-29 23:46:55.414: [INFO] LastUsedProfileDir: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-29 23:46:55.414: [INFO] MostRecentlyActiveProfile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-29T23:46:37.284Z
+2026-11-29 23:46:55.414: [INFO] OnDoneLoading sync enabled: 1
+2026-11-29 23:46:55.414: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-29 23:46:55.414: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-29 23:46:55.414: [INFO] BookmarksSnapshot Startup total=34 bar=26 other=7 mobile=0 showBar=0 showBarNTP=1
+2026-11-29 23:46:55.549: [INFO] VisibilityChanged: 0
+2026-11-29 23:46:56.025: [INFO] Sync initialization duration: 15ms
+2026-11-29 23:50:02.420: [INFO] CurrentProfilePath: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-29 23:50:02.420: [INFO] Profiles total count: 1
+2026-11-29 23:50:02.420: [INFO] Profile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-29T23:47:30.358Z
+2026-11-29 23:50:02.420: [INFO] LastUsedProfileDir: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-29 23:50:02.420: [INFO] MostRecentlyActiveProfile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-29T23:47:30.358Z
+2026-11-29 23:50:02.420: [INFO] OnDoneLoading sync enabled: 0
+2026-11-29 23:50:02.420: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-29 23:50:02.420: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-29 23:50:02.420: [INFO] BookmarksSnapshot Startup total=34 bar=26 other=7 mobile=0 showBar=0 showBarNTP=1
+2026-11-29 23:50:02.497: [INFO] VisibilityChanged: 0
+2026-11-29 23:50:07.138: [INFO] BookmarksSnapshot Shutdown total=34 bar=26 other=7 mobile=0 showBar=0 showBarNTP=1
+2026-11-30 03:52:17.944: [INFO] CurrentProfilePath: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-30 03:52:17.944: [INFO] Profiles total count: 1
+2026-11-30 03:52:17.944: [INFO] Profile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-29T23:52:59.646Z
+2026-11-30 03:52:17.944: [INFO] LastUsedProfileDir: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-30 03:52:17.944: [INFO] MostRecentlyActiveProfile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-29T23:52:59.646Z
+2026-11-30 03:52:17.944: [INFO] OnDoneLoading sync enabled: 1
+2026-11-30 03:52:17.944: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-30 03:52:17.944: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-30 03:52:17.944: [INFO] BookmarksSnapshot Startup total=34 bar=26 other=7 mobile=0 showBar=0 showBarNTP=1
+2026-11-30 03:52:18.024: [INFO] VisibilityChanged: 0
+2026-11-30 03:52:21.294: [INFO] Sync initialization duration: 24ms
+2026-11-30 07:57:36.560: [INFO] CurrentProfilePath: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-30 07:57:36.560: [INFO] Profiles total count: 1
+2026-11-30 07:57:36.560: [INFO] Profile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-30T03:59:58.697Z
+2026-11-30 07:57:36.560: [INFO] LastUsedProfileDir: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-30 07:57:36.560: [INFO] MostRecentlyActiveProfile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-30T03:59:58.697Z
+2026-11-30 07:57:36.560: [INFO] OnDoneLoading sync enabled: 1
+2026-11-30 07:57:36.560: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-30 07:57:36.560: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-30 07:57:36.560: [INFO] BookmarksSnapshot Startup total=34 bar=26 other=7 mobile=0 showBar=0 showBarNTP=1
+2026-11-30 07:57:36.641: [INFO] VisibilityChanged: 0
+2026-11-30 07:57:39.910: [INFO] Sync initialization duration: 19ms
+2026-11-30 07:57:54.857: [INFO] BookmarksSnapshot Shutdown total=34 bar=26 other=7 mobile=0 showBar=0 showBarNTP=1
+2026-11-30 07:57:57.128: [INFO] CurrentProfilePath: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-30 07:57:57.128: [INFO] Profiles total count: 1
+2026-11-30 07:57:57.128: [INFO] Profile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-30T07:57:36.676Z
+2026-11-30 07:57:57.128: [INFO] LastUsedProfileDir: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-30 07:57:57.128: [INFO] MostRecentlyActiveProfile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-30T07:57:36.676Z
+2026-11-30 07:57:57.128: [INFO] OnDoneLoading sync enabled: 1
+2026-11-30 07:57:57.128: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-30 07:57:57.128: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-30 07:57:57.128: [INFO] BookmarksSnapshot Startup total=34 bar=26 other=7 mobile=0 showBar=0 showBarNTP=1
+2026-11-30 07:57:57.205: [INFO] VisibilityChanged: 0
+2026-11-30 07:57:59.211: [INFO] Sync initialization duration: 14ms
+2026-11-30 07:58:04.194: [INFO] BookmarksSnapshot Shutdown total=34 bar=26 other=7 mobile=0 showBar=0 showBarNTP=1
+2026-11-30 08:07:02.647: [INFO] CurrentProfilePath: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-30 08:07:02.647: [INFO] Profiles total count: 1
+2026-11-30 08:07:02.647: [INFO] Profile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-30T07:57:57.269Z
+2026-11-30 08:07:02.647: [INFO] LastUsedProfileDir: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-30 08:07:02.647: [INFO] MostRecentlyActiveProfile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-30T07:57:57.269Z
+2026-11-30 08:07:02.647: [INFO] OnDoneLoading sync enabled: 1
+2026-11-30 08:07:02.647: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-30 08:07:02.647: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-30 08:07:02.647: [INFO] BookmarksSnapshot Startup total=34 bar=26 other=7 mobile=0 showBar=0 showBarNTP=1
+2026-11-30 08:07:02.719: [INFO] VisibilityChanged: 0
+2026-11-30 08:07:04.545: [INFO] Sync initialization duration: 21ms
+2026-11-30 08:26:12.174: [INFO] CurrentProfilePath: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-30 08:26:12.174: [INFO] Profiles total count: 1
+2026-11-30 08:26:12.174: [INFO] Profile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-30T08:07:02.785Z
+2026-11-30 08:26:12.174: [INFO] LastUsedProfileDir: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-11-30 08:26:12.174: [INFO] MostRecentlyActiveProfile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-30T08:07:02.785Z
+2026-11-30 08:26:12.174: [INFO] VisibilityChanged: 0
+2026-11-30 08:26:12.238: [INFO] OnDoneLoading sync enabled: 1
+2026-11-30 08:26:12.238: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-30 08:26:12.238: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-30 08:26:12.238: [INFO] BookmarksSnapshot Startup total=34 bar=26 other=7 mobile=0 showBar=0 showBarNTP=1
+2026-11-30 08:26:14.184: [INFO] Sync initialization duration: 11ms
+2026-12-10 04:06:28.162: [INFO] CurrentProfilePath: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-12-10 04:06:28.162: [INFO] Profiles total count: 1
+2026-12-10 04:06:28.162: [INFO] Profile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-30T08:34:39.220Z
+2026-12-10 04:06:28.162: [INFO] LastUsedProfileDir: C:\Users\21305\Desktop\WK\moda\profile\Default
+2026-12-10 04:06:28.162: [INFO] MostRecentlyActiveProfile: name=个人 path=C:\Users\21305\Desktop\WK\moda\profile\Default lastActive=2026-11-30T08:34:39.220Z
+2026-12-10 04:06:28.162: [INFO] VisibilityChanged: 0
+2026-12-10 04:06:28.190: [INFO] OnDoneLoading sync enabled: 0
+2026-12-10 04:06:28.190: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-10 04:06:28.190: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-10 04:06:28.190: [INFO] BookmarksSnapshot Startup total=34 bar=26 other=7 mobile=0 showBar=0 showBarNTP=1
+2026-12-10 04:06:34.642: [INFO] BookmarksSnapshot Shutdown total=34 bar=26 other=7 mobile=0 showBar=0 showBarNTP=1

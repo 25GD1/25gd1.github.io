@@ -1,0 +1,6 @@
+[12:47:24] ── hub 启动服务 ──
+[12:47:24] [12:47:24] ✅ 用网记录服务已启动：http://localhost:3005
+[12:47:24] [12:47:24]    数据源: ws://localhost:3000
+[12:47:24] [12:47:24]    数据目录: C:\Users\21305\Desktop\WK\network-monitor\data\usage-data
+[12:47:24] [12:47:24]    存储格式: usage-data/YYYY-MM-DD/设备MAC.json
+[12:47:24] [12:47:24] ✅ 已连接数据源 ws://localhost:3000

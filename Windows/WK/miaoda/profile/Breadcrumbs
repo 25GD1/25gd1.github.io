@@ -1,0 +1,112 @@
+0:00:06 Tab2 StartNav38 #renderer-script #link
+0:00:06 Tab2 FinishNav38
+0:00:07 Tab6 StartNav39 #renderer-script #auto_subframe
+0:00:07 Tab6 FinishNav39
+0:00:07 Tab6 PageLoad
+0:00:07 Tab6 StartNav40 #renderer-script #auto_subframe
+0:00:07 Tab6 FinishNav40
+0:00:07 Tab6 PageLoad
+0:00:07 Microsoft.Autofill.Password.SignIn.HasAutofillSuggestions
+0:00:07 Tab11 StartNav41 #renderer-user #link
+0:00:07 Tab11 FinishNav41
+0:00:07 Tab6 StartNav42 #renderer-script #auto_subframe
+0:00:07 Tab6 FinishNav42
+0:00:07 Tab6 PageLoad
+0:00:07 Tab11 StartNav43 #renderer-script #auto_subframe
+0:00:07 Tab11 FinishNav43
+0:00:07 Tab11 PageLoad
+0:00:08 Tab11 StartNav44 #renderer-script #auto_subframe
+0:00:08 Tab11 FinishNav44
+0:00:08 Tab11 PageLoad
+0:00:08 Tab11 StartNav45 #renderer-script #auto_subframe
+0:00:08 Tab11 FinishNav45
+0:00:08 Tab11 PageLoad
+0:00:08 Tab11 StartNav46 #renderer-script #auto_subframe
+0:00:08 Tab11 FinishNav46
+0:00:08 Tab11 PageLoad
+0:00:08 Tab11 StartNav47 #renderer-script #auto_subframe
+0:00:08 Tab11 FinishNav47
+0:00:08 Tab11 PageLoad
+0:00:08 Microsoft.Autofill.Password.SignIn.HasAutofillSuggestions
+0:00:08 Tab11 StartNav48 #renderer-script #auto_subframe
+0:00:08 Tab11 StartNav49 #renderer-script #auto_subframe
+0:00:08 Tab11 FinishNav49 ERR_ABORTED
+0:00:08 Microsoft.Autofill.Password.SignIn.HasAutofillSuggestions
+0:00:08 Microsoft.Autofill.Password.SignIn.HasAutofillSuggestions
+0:00:08 Tab11 FinishNav48
+0:00:08 Tab11 PageLoad
+0:00:08 Tab11 StartNav50 #renderer-script #auto_subframe
+0:00:08 Tab11 FinishNav50
+0:00:08 Tab11 PageLoad
+0:00:08 Tab11 PageLoad
+0:00:08 Tab11 StartNav51 #renderer-script #auto_subframe
+0:00:08 Tab11 FinishNav51
+0:00:08 Tab11 PageLoad
+0:00:09 Tab6 StartNav52 #renderer-script #auto_subframe
+0:00:09 Tab6 FinishNav52
+0:00:09 Tab6 PageLoad
+0:00:09 Tab3 StartNav53 #reload
+0:00:09 Tab3 FinishNav53
+0:00:09 Tab5 StartNav54 #reload
+0:00:09 Tab5 FinishNav54
+0:00:09 Tab5 PageLoad
+0:00:09 Tab3 StartNav55 #renderer-script #auto_subframe
+0:00:09 Tab3 FinishNav55
+0:00:09 Tab3 PageLoad
+0:00:09 Tab3 StartNav56 #renderer-script #auto_subframe
+0:00:09 Tab3 FinishNav56
+0:00:09 Tab3 PageLoad
+0:00:09 Tab3 StartNav57 #renderer-script #auto_subframe
+0:00:09 Tab3 StartNav58 #renderer-script #auto_subframe
+0:00:09 Tab3 FinishNav58 ERR_ABORTED
+0:00:09 Tab3 FinishNav57
+0:00:09 Tab3 PageLoad
+0:00:09 Tab3 StartNav59 #renderer-script #auto_subframe
+0:00:09 Tab3 FinishNav59
+0:00:09 Tab3 PageLoad
+0:00:09 Tab3 StartNav60 #renderer-script #auto_subframe
+0:00:10 Tab3 FinishNav60
+0:00:10 Tab3 PageLoad
+0:00:10 Tab3 PageLoad
+0:00:10 Tab6 StartNav61 #renderer-script #auto_subframe
+0:00:10 Tab6 FinishNav61
+0:00:10 Tab6 PageLoad
+0:00:10 Tab3 StartNav62 #renderer-script #auto_subframe
+0:00:10 Tab3 FinishNav62
+0:00:10 Tab3 PageLoad
+0:00:10 Tab3 StartNav63 #renderer-script #auto_subframe
+0:00:10 Tab3 FinishNav63
+0:00:10 Tab3 PageLoad
+0:00:10 Tab11 StartNav64 #renderer-script #auto_subframe
+0:00:10 Tab11 FinishNav64
+0:00:10 Tab11 PageLoad
+0:00:10 Microsoft.Autofill.Password.SignIn.HasAutofillSuggestions
+0:00:10 Tab3 StartNav65 #renderer-script #auto_subframe
+0:00:10 Tab3 FinishNav65
+0:00:10 Tab3 PageLoad
+0:00:11 Tab11 StartNav66 #renderer-script #auto_subframe
+0:00:11 Tab11 FinishNav66
+0:00:11 Tab11 PageLoad
+0:00:12 Tab3 StartNav67 #renderer-script #auto_subframe
+0:00:12 Tab3 FinishNav67
+0:00:12 Tab3 PageLoad
+0:00:12 Autofill_SelectedSuggestion
+0:00:12 Widget Closed: PopupBaseView
+0:00:13 Tab3 StartNav68 #renderer-script #auto_subframe
+0:00:13 Tab3 FinishNav68
+0:00:13 Tab3 PageLoad
+0:00:14 Microsoft.Autofill.Password.SignIn.HasAutofillSuggestions
+0:00:14 Microsoft.Autofill.Password.SignIn.HasAutofillSuggestions
+0:00:14 Microsoft.Autofill.Password.SignIn.HasAutofillSuggestions
+0:00:22 Tab11 StartNav69 #renderer-user #auto_subframe
+0:00:22 Tab11 FinishNav69 ERR_ABORTED
+0:00:22 Tab11 StartNav70 #renderer-user #auto_subframe
+0:00:22 Tab11 FinishNav70
+0:00:22 Tab11 PageLoad
+0:00:22 Tab11 StartNav71 #renderer-script #auto_subframe
+0:00:23 Tab11 FinishNav71
+0:00:23 Tab11 PageLoad
+0:00:24 Autofill_OnWillSubmitForm
+0:00:24 Tab11 StartNav72 #renderer-user #link
+0:00:25 Tab11 FinishNav72
+0:00:25 Tab11 StartNav73 #renderer-script #auto_subframe

@@ -1,0 +1,158 @@
+[
+  {
+    "service": "https://i.fjou.edu.cn/",
+    "status": 200,
+    "len": 18325,
+    "login_form": true,
+    "err_kw": [
+      "service",
+      "error",
+      "错误",
+      "invalid"
+    ],
+    "snippet": ""
+  },
+  {
+    "service": "https://fjou.edu.cn.evil.com/",
+    "status": 200,
+    "len": 5647,
+    "login_form": false,
+    "err_kw": [
+      "应用未注册",
+      "未注册",
+      "不允许",
+      "注册"
+    ],
+    "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=0.8, minimum-scale=0.8, maximum-scale=1.0, user-scalable=no\" /><meta name=\"r"
+  },
+  {
+    "service": "https://evil.com/",
+    "status": 200,
+    "len": 5647,
+    "login_form": false,
+    "err_kw": [
+      "应用未注册",
+      "未注册",
+      "不允许",
+      "注册"
+    ],
+    "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=0.8, minimum-scale=0.8, maximum-scale=1.0, user-scalable=no\" /><meta name=\"r"
+  },
+  {
+    "service": "https://i.fjou.edu.cn@evil.com/",
+    "status": 200,
+    "len": 5647,
+    "login_form": false,
+    "err_kw": [
+      "应用未注册",
+      "未注册",
+      "不允许",
+      "注册"
+    ],
+    "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=0.8, minimum-scale=0.8, maximum-scale=1.0, user-scalable=no\" /><meta name=\"r"
+  },
+  {
+    "service": "http://i.fjou.edu.cn/",
+    "status": 200,
+    "len": 18324,
+    "login_form": true,
+    "err_kw": [
+      "service",
+      "error",
+      "错误",
+      "invalid"
+    ],
+    "snippet": ""
+  },
+  {
+    "service": "https://fjou.cn.evil.com/",
+    "status": 200,
+    "len": 5647,
+    "login_form": false,
+    "err_kw": [
+      "应用未注册",
+      "未注册",
+      "不允许",
+      "注册"
+    ],
+    "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=0.8, minimum-scale=0.8, maximum-scale=1.0, user-scalable=no\" /><meta name=\"r"
+  },
+  {
+    "service": "//evil.com/",
+    "status": 200,
+    "len": 5647,
+    "login_form": false,
+    "err_kw": [
+      "应用未注册",
+      "未注册",
+      "不允许",
+      "注册"
+    ],
+    "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=0.8, minimum-scale=0.8, maximum-scale=1.0, user-scalable=no\" /><meta name=\"r"
+  },
+  {
+    "service": "https://127.0.0.1/",
+    "status": 200,
+    "len": 18321,
+    "login_form": true,
+    "err_kw": [
+      "service",
+      "error",
+      "错误",
+      "invalid"
+    ],
+    "snippet": ""
+  },
+  {
+    "service": "https://0.0.0.0/",
+    "status": 200,
+    "len": 5647,
+    "login_form": false,
+    "err_kw": [
+      "应用未注册",
+      "未注册",
+      "不允许",
+      "注册"
+    ],
+    "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=0.8, minimum-scale=0.8, maximum-scale=1.0, user-scalable=no\" /><meta name=\"r"
+  },
+  {
+    "service": "https://[::1]/",
+    "status": 200,
+    "len": 5647,
+    "login_form": false,
+    "err_kw": [
+      "应用未注册",
+      "未注册",
+      "不允许",
+      "注册"
+    ],
+    "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=0.8, minimum-scale=0.8, maximum-scale=1.0, user-scalable=no\" /><meta name=\"r"
+  },
+  {
+    "service": "https://fjou.edu.cn%00.evil.com/",
+    "status": 200,
+    "len": 5647,
+    "login_form": false,
+    "err_kw": [
+      "应用未注册",
+      "未注册",
+      "不允许",
+      "注册"
+    ],
+    "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=0.8, minimum-scale=0.8, maximum-scale=1.0, user-scalable=no\" /><meta name=\"r"
+  },
+  {
+    "service": "https://fjou.edu.cn/.evil.com/",
+    "status": 200,
+    "len": 5647,
+    "login_form": false,
+    "err_kw": [
+      "应用未注册",
+      "未注册",
+      "不允许",
+      "注册"
+    ],
+    "snippet": "<!DOCTYPE html><html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"/><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=0.8, minimum-scale=0.8, maximum-scale=1.0, user-scalable=no\" /><meta name=\"r"
+  }
+]

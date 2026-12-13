@@ -1,0 +1,20 @@
+﻿等级,标题,目标,判定,证据,复核建议,修复建议,模块
+信息,确认 VSB（维赛）网站群产品特征,127.0.0.1:59509,已验证,命中标记: con_g.jsp 新闻详情页; _sitegray 变灰脚本; vsb 样式表; upload/article 上传目录,访问 /_sitegray/_sitegray.js 与 /system/resource/ 进一步确认,记录版本并核对厂商补丁级别,M2
+高危,敏感路径可访问: /.git/config,127.0.0.1:59509/.git/config,已验证,HTTP 200，长度 36，标题『-』，证据 127_0_0_1_59509_.git_config.html,浏览器打开确认内容归属；对照错误页基线排除伪 200,源码/备份删除并轮换密钥；后台收敛内网；目录加鉴权,M4
+信息,VSB 变灰脚本（产品确认） 可访问,127.0.0.1:59509/_sitegray/_sitegray.js,已验证,HTTP 200，长度 15,存在性确认；注入判定交给 M6 布尔对照,按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行,M5
+低危,IP 认证组件页面 可访问,127.0.0.1:59509/system/resource/code/auth/ipauth.htm,推断待复核,HTTP 200，长度 20,存在性确认；注入判定交给 M6 布尔对照,按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行,M5
+中危,内置富文本编辑器入口 可访问,127.0.0.1:59509/system/resource/smalledit/smalledit.htm,推断待复核,HTTP 200，长度 19,存在性确认；注入判定交给 M6 布尔对照,按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行,M5
+中危,会员投稿/通行证登录入口 可访问,127.0.0.1:59509/hytg_login.jsp,推断待复核,HTTP 200，长度 18,存在性确认；注入判定交给 M6 布尔对照,按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行,M5
+高危,点击计数接口（历史注入点） 可访问,127.0.0.1:59509/system/resource/code/news/click/dynclicks.jsp,推断待复核,HTTP 200，长度 7,存在性确认；注入判定交给 M6 布尔对照,按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行,M5
+高危,点击计数接口 dynid 可访问,127.0.0.1:59509/system/resource/code/news/click/dynid.jsp,推断待复核,HTTP 200，长度 4,存在性确认；注入判定交给 M6 布尔对照,按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行,M5
+高危,con_g.jsp 参数疑似 SQL 注入（布尔条件响应差异）,127.0.0.1:59509/con_g.jsp,推断待复核,真 960 / 假 65 / 引号 50 / 原值 650,固定同一 wbnewsid 重复 5 次采样确认差异稳定；排除缓存与随机位,参数化查询改造；WAF 拦截 /system/resource/code/ 与 con_g.jsp,M6
+中危,"缺少安全响应头: HSTS,CSP,X-Frame-Options,X-Content-Type-Options,Referrer-Policy,Permissions-Policy",127.0.0.1:59509,已验证,"未出现: HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy",对照同产品其他站点，判断全局缺失还是单站遗漏,补齐 HSTS/CSP/XFO/XCTO/Referrer-Policy；HSTS ≥15552000 秒,M7
+严重,Spring Boot 暴露: /actuator/env,127.0.0.1:59509/actuator/env,已验证,HTTP 200，长度 102，证据 127_0_0_1_59509_actuator_env.html,打开确认是否需要认证；actuator/env 与 heapdump 命中即可读配置与内存,管理面收敛内网或加鉴权；关闭无用 actuator 端点；升级维护版本,M10
+中危,Swagger 暴露: /swagger-ui.html,127.0.0.1:59509/swagger-ui.html,已验证,HTTP 200，长度 45，证据 127_0_0_1_59509_swagger-ui.html.html,打开确认是否需要认证；actuator/env 与 heapdump 命中即可读配置与内存,管理面收敛内网或加鉴权；关闭无用 actuator 端点；升级维护版本,M10
+高危,疑似目录穿越/任意文件读取（file 参数）,127.0.0.1:59509/index.jsp?file=../../../../etc/passwd,推断待复核,响应出现 root:x:0:0，长度 80，证据 127_0_0_1_59509_traversal_file.html,确认内容来自系统文件而非模板文本；换读 /etc/hostname 交叉验证,参数白名单校验；用 ID 映射代替路径；读取根目录限制,M11
+高危,CORS 任意源可跨域读取且带凭据,127.0.0.1:59509,已验证,"Origin: https://evil.example.com -> ACAO: *, ACAC: true",浏览器在第三方页面发带 cookie 的 fetch，观察是否返回响应体,固定白名单；带凭据时禁止通配或反射 Origin,M12
+高危,CORS 任意源可跨域读取且带凭据,127.0.0.1:59509,已验证,"Origin: null -> ACAO: *, ACAC: true",浏览器在第三方页面发带 cookie 的 fetch，观察是否返回响应体,固定白名单；带凭据时禁止通配或反射 Origin,M12
+中危,"开放危险 HTTP 方法: PUT,DELETE,TRACE",127.0.0.1:59509,已验证,"Allow: GET,POST,PUT,DELETE,TRACE,OPTIONS,",仅用 OPTIONS 观察，不发 PUT/DELETE 实体,关闭 TRACE/PUT/DELETE；WebDAV 仅必要路径开启并加鉴权,M13
+中危,目录列表开放: /uploads/,127.0.0.1:59509/uploads/,已验证,长度 97，证据 127_0_0_1_59509_dirlist_uploads.html,确认目录内是否含备份、源码、日志文件,关闭 autoindex；目录加鉴权并移出 Web 根,M14
+低危,页面泄露内网 IP 地址,127.0.0.1:59509,已验证,样例: 10.10.100,核对是否属页面必要展示；内网 IP 与连接串属异常泄露,清理模板与注释；密钥立即轮换；错误页关闭堆栈,M15
+高危,页面泄露JDBC 连接串,127.0.0.1:59509,已验证,样例: jdbc:mysql://10.10.100.1:3306/school_db,核对是否属页面必要展示；内网 IP 与连接串属异常泄露,清理模板与注释；密钥立即轮换；错误页关闭堆栈,M15

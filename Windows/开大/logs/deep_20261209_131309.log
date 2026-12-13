@@ -1,0 +1,32 @@
+﻿[13:13:10]   发现 5 个真实注入点
+[13:13:17]     wbtreeid=1081' 仍返回 200，记录待复核
+[13:13:24]     wbtreeid=1121' 仍返回 200，记录待复核
+[13:13:31]     wbtreeid=1327' 仍返回 200，记录待复核
+[13:13:38]     wbnewsid=14270' 仍返回 200，记录待复核
+[13:13:45]     wbtreeid=1498' 仍返回 200，记录待复核
+[13:13:45]   发现 5 个真实注入点
+[13:13:52]     wbtreeid=1081' 仍返回 200，记录待复核
+[13:13:59]     wbtreeid=1121' 仍返回 200，记录待复核
+[13:14:06]     wbtreeid=1327' 仍返回 200，记录待复核
+[13:14:13]     wbnewsid=14270' 仍返回 200，记录待复核
+[13:14:20]     wbtreeid=1498' 仍返回 200，记录待复核
+[13:14:21]     POST /system/resource/smalledit/upload.jsp -> 400 len=226
+[13:14:23]     POST /system/resource/smalledit/fileupload.jsp -> 400 len=226
+[13:14:25]     POST /system/resource/smalledit/uploadfile.jsp -> 400 len=226
+[13:14:27]     POST /system/resource/smalledit/savefile.jsp -> 400 len=226
+[13:14:29]     POST /system/resource/smalledit/uploadimage.jsp -> 400 len=226
+[13:14:31]     POST /system/resource/code/upload.jsp -> 400 len=226
+[13:14:33]     POST /system/resource/code/fileupload.jsp -> 400 len=226
+[13:14:34]     POST /system/resource/smalledit/upload.jsp -> 400 len=226
+[13:14:36]     POST /system/resource/smalledit/fileupload.jsp -> 400 len=226
+[13:14:38]     POST /system/resource/smalledit/uploadfile.jsp -> 400 len=226
+[13:14:40]     POST /system/resource/smalledit/savefile.jsp -> 400 len=226
+[13:14:42]     POST /system/resource/smalledit/uploadimage.jsp -> 400 len=226
+[13:14:44]     POST /system/resource/code/upload.jsp -> 400 len=226
+[13:14:46]     POST /system/resource/code/fileupload.jsp -> 400 len=226
+[13:15:40]   首页提到 44 个子域，其中 42 个不在本地清单
+[13:15:40]   [中危] 首页泄露 42 个未登记子域（新增资产面） <- www.fjou.cn
+[13:15:40]   [低危] 首页外链子域可直接枚举（44 个） <- www.fjou.cn
+[13:15:41]   首页提到 44 个子域，其中 42 个不在本地清单
+[13:15:41]   [中危] 首页泄露 42 个未登记子域（新增资产面） <- www.fjrtvu.cn
+[13:15:41]   [低危] 首页外链子域可直接枚举（44 个） <- www.fjrtvu.cn

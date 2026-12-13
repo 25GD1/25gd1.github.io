@@ -1,0 +1,1052 @@
+{
+  "version": "2.0",
+  "stamp": "20261209_134511",
+  "args": {
+    "targets": [
+      "127.0.0.1"
+    ],
+    "ports": [
+      59509
+    ],
+    "force_ip": "",
+    "proxy": "",
+    "passive": false,
+    "max_paths": 14,
+    "qps": 0.0,
+    "concurrency": 4
+  },
+  "stats": {
+    "requests": 95,
+    "errors": 0,
+    "retried": 0
+  },
+  "findings": [
+    {
+      "level": "info",
+      "level_cn": "信息",
+      "title": "确认 VSB（维赛）网站群产品特征",
+      "target": "127.0.0.1:59509",
+      "evidence": "命中标记: con_g.jsp 新闻详情页; _sitegray 变灰脚本; vsb 样式表; upload/article 上传目录",
+      "confidence": "verified",
+      "verify": "访问 /_sitegray/_sitegray.js 与 /system/resource/ 进一步确认",
+      "fix": "记录版本并核对厂商补丁级别",
+      "module": "M2"
+    },
+    {
+      "level": "high",
+      "level_cn": "高危",
+      "title": "敏感路径可访问: /.git/config",
+      "target": "127.0.0.1:59509/.git/config",
+      "evidence": "HTTP 200，长度 36，标题『-』，证据 127_0_0_1_59509_.git_config.html",
+      "confidence": "verified",
+      "verify": "浏览器打开确认内容归属；对照错误页基线排除伪 200",
+      "fix": "源码/备份删除并轮换密钥；后台收敛内网；目录加鉴权",
+      "module": "M4"
+    },
+    {
+      "level": "info",
+      "level_cn": "信息",
+      "title": "VSB 变灰脚本（产品确认） 可访问",
+      "target": "127.0.0.1:59509/_sitegray/_sitegray.js",
+      "evidence": "HTTP 200，长度 15",
+      "confidence": "verified",
+      "verify": "存在性确认；注入判定交给 M6 布尔对照",
+      "fix": "按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行",
+      "module": "M5"
+    },
+    {
+      "level": "low",
+      "level_cn": "低危",
+      "title": "IP 认证组件页面 可访问",
+      "target": "127.0.0.1:59509/system/resource/code/auth/ipauth.htm",
+      "evidence": "HTTP 200，长度 20",
+      "confidence": "inferred",
+      "verify": "存在性确认；注入判定交给 M6 布尔对照",
+      "fix": "按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行",
+      "module": "M5"
+    },
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "内置富文本编辑器入口 可访问",
+      "target": "127.0.0.1:59509/system/resource/smalledit/smalledit.htm",
+      "evidence": "HTTP 200，长度 19",
+      "confidence": "inferred",
+      "verify": "存在性确认；注入判定交给 M6 布尔对照",
+      "fix": "按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行",
+      "module": "M5"
+    },
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "会员投稿/通行证登录入口 可访问",
+      "target": "127.0.0.1:59509/hytg_login.jsp",
+      "evidence": "HTTP 200，长度 18",
+      "confidence": "inferred",
+      "verify": "存在性确认；注入判定交给 M6 布尔对照",
+      "fix": "按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行",
+      "module": "M5"
+    },
+    {
+      "level": "high",
+      "level_cn": "高危",
+      "title": "点击计数接口（历史注入点） 可访问",
+      "target": "127.0.0.1:59509/system/resource/code/news/click/dynclicks.jsp",
+      "evidence": "HTTP 200，长度 7",
+      "confidence": "inferred",
+      "verify": "存在性确认；注入判定交给 M6 布尔对照",
+      "fix": "按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行",
+      "module": "M5"
+    },
+    {
+      "level": "high",
+      "level_cn": "高危",
+      "title": "点击计数接口 dynid 可访问",
+      "target": "127.0.0.1:59509/system/resource/code/news/click/dynid.jsp",
+      "evidence": "HTTP 200，长度 4",
+      "confidence": "inferred",
+      "verify": "存在性确认；注入判定交给 M6 布尔对照",
+      "fix": "按厂商补丁升级；接口前加 WAF；上传目录禁脚本执行",
+      "module": "M5"
+    },
+    {
+      "level": "high",
+      "level_cn": "高危",
+      "title": "con_g.jsp 参数疑似 SQL 注入（布尔条件响应差异）",
+      "target": "127.0.0.1:59509/con_g.jsp",
+      "evidence": "真 960 / 假 65 / 引号 50 / 原值 650",
+      "confidence": "inferred",
+      "verify": "固定同一 wbnewsid 重复 5 次采样确认差异稳定；排除缓存与随机位",
+      "fix": "参数化查询改造；WAF 拦截 /system/resource/code/ 与 con_g.jsp",
+      "module": "M6"
+    },
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "缺少安全响应头: HSTS,CSP,X-Frame-Options,X-Content-Type-Options,Referrer-Policy,Permissions-Policy",
+      "target": "127.0.0.1:59509",
+      "evidence": "未出现: HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy",
+      "confidence": "verified",
+      "verify": "对照同产品其他站点，判断全局缺失还是单站遗漏",
+      "fix": "补齐 HSTS/CSP/XFO/XCTO/Referrer-Policy；HSTS ≥15552000 秒",
+      "module": "M7"
+    },
+    {
+      "level": "critical",
+      "level_cn": "严重",
+      "title": "Spring Boot 暴露: /actuator/env",
+      "target": "127.0.0.1:59509/actuator/env",
+      "evidence": "HTTP 200，长度 102，证据 127_0_0_1_59509_actuator_env.html",
+      "confidence": "verified",
+      "verify": "打开确认是否需要认证；actuator/env 与 heapdump 命中即可读配置与内存",
+      "fix": "管理面收敛内网或加鉴权；关闭无用 actuator 端点；升级维护版本",
+      "module": "M10"
+    },
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "Swagger 暴露: /swagger-ui.html",
+      "target": "127.0.0.1:59509/swagger-ui.html",
+      "evidence": "HTTP 200，长度 45，证据 127_0_0_1_59509_swagger-ui.html.html",
+      "confidence": "verified",
+      "verify": "打开确认是否需要认证；actuator/env 与 heapdump 命中即可读配置与内存",
+      "fix": "管理面收敛内网或加鉴权；关闭无用 actuator 端点；升级维护版本",
+      "module": "M10"
+    },
+    {
+      "level": "high",
+      "level_cn": "高危",
+      "title": "疑似目录穿越/任意文件读取（file 参数）",
+      "target": "127.0.0.1:59509/index.jsp?file=../../../../etc/passwd",
+      "evidence": "响应出现 root:x:0:0，长度 80，证据 127_0_0_1_59509_traversal_file.html",
+      "confidence": "inferred",
+      "verify": "确认内容来自系统文件而非模板文本；换读 /etc/hostname 交叉验证",
+      "fix": "参数白名单校验；用 ID 映射代替路径；读取根目录限制",
+      "module": "M11"
+    },
+    {
+      "level": "high",
+      "level_cn": "高危",
+      "title": "CORS 任意源可跨域读取且带凭据",
+      "target": "127.0.0.1:59509",
+      "evidence": "Origin: https://evil.example.com -> ACAO: *, ACAC: true",
+      "confidence": "verified",
+      "verify": "浏览器在第三方页面发带 cookie 的 fetch，观察是否返回响应体",
+      "fix": "固定白名单；带凭据时禁止通配或反射 Origin",
+      "module": "M12"
+    },
+    {
+      "level": "high",
+      "level_cn": "高危",
+      "title": "CORS 任意源可跨域读取且带凭据",
+      "target": "127.0.0.1:59509",
+      "evidence": "Origin: null -> ACAO: *, ACAC: true",
+      "confidence": "verified",
+      "verify": "浏览器在第三方页面发带 cookie 的 fetch，观察是否返回响应体",
+      "fix": "固定白名单；带凭据时禁止通配或反射 Origin",
+      "module": "M12"
+    },
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "开放危险 HTTP 方法: PUT,DELETE,TRACE",
+      "target": "127.0.0.1:59509",
+      "evidence": "Allow: GET,POST,PUT,DELETE,TRACE,OPTIONS,",
+      "confidence": "verified",
+      "verify": "仅用 OPTIONS 观察，不发 PUT/DELETE 实体",
+      "fix": "关闭 TRACE/PUT/DELETE；WebDAV 仅必要路径开启并加鉴权",
+      "module": "M13"
+    },
+    {
+      "level": "medium",
+      "level_cn": "中危",
+      "title": "目录列表开放: /uploads/",
+      "target": "127.0.0.1:59509/uploads/",
+      "evidence": "长度 97，证据 127_0_0_1_59509_dirlist_uploads.html",
+      "confidence": "verified",
+      "verify": "确认目录内是否含备份、源码、日志文件",
+      "fix": "关闭 autoindex；目录加鉴权并移出 Web 根",
+      "module": "M14"
+    },
+    {
+      "level": "low",
+      "level_cn": "低危",
+      "title": "页面泄露内网 IP 地址",
+      "target": "127.0.0.1:59509",
+      "evidence": "样例: 10.10.100",
+      "confidence": "verified",
+      "verify": "核对是否属页面必要展示；内网 IP 与连接串属异常泄露",
+      "fix": "清理模板与注释；密钥立即轮换；错误页关闭堆栈",
+      "module": "M15"
+    },
+    {
+      "level": "high",
+      "level_cn": "高危",
+      "title": "页面泄露JDBC 连接串",
+      "target": "127.0.0.1:59509",
+      "evidence": "样例: jdbc:mysql://10.10.100.1:3306/school_db",
+      "confidence": "verified",
+      "verify": "核对是否属页面必要展示；内网 IP 与连接串属异常泄露",
+      "fix": "清理模板与注释；密钥立即轮换；错误页关闭堆栈",
+      "module": "M15"
+    }
+  ],
+  "records": {
+    "targets": [
+      {
+        "host": "127.0.0.1",
+        "ips": [
+          "127.0.0.1"
+        ],
+        "error": ""
+      }
+    ],
+    "tls": [],
+    "fingerprints": [
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "scheme": "http",
+        "status": 200,
+        "length": 596,
+        "elapsed_ms": 1.1,
+        "title": "福建开放大学",
+        "server": "BaseHTTP/0.6 Python/3.12.10",
+        "x_powered_by": "",
+        "set_cookie": "",
+        "location": "",
+        "generator": "VSB CMS",
+        "error": "",
+        "vsb_markers": [
+          "con_g.jsp 新闻详情页",
+          "_sitegray 变灰脚本",
+          "vsb 样式表",
+          "upload/article 上传目录"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/.git/config",
+        "status": 200,
+        "length": 36,
+        "title": "",
+        "elapsed_ms": 1.0,
+        "error": ""
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/.git/HEAD",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "elapsed_ms": 1.0,
+        "error": ""
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/.svn/entries",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "elapsed_ms": 2.0,
+        "error": ""
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/.svn/wc.db",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "elapsed_ms": 3.0,
+        "error": ""
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/.hg/hgrc",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "elapsed_ms": 1.0,
+        "error": ""
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/www.zip",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "elapsed_ms": 2.0,
+        "error": ""
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/www.rar",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "elapsed_ms": 2.0,
+        "error": ""
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/wwwroot.zip",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "elapsed_ms": 1.7,
+        "error": ""
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/web.zip",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "elapsed_ms": 2.2,
+        "error": ""
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/site.zip",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "elapsed_ms": 2.2,
+        "error": ""
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/backup.zip",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "elapsed_ms": 2.2,
+        "error": ""
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/bak.zip",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "elapsed_ms": 1.0,
+        "error": ""
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/htdocs.zip",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "elapsed_ms": 1.0,
+        "error": ""
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/db.sql",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "elapsed_ms": 1.0,
+        "error": ""
+      }
+    ],
+    "vsb": [
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/_sitegray/_sitegray.js",
+        "status": 200,
+        "length": 15,
+        "hit": true
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/system/resource/code/auth/ipauth.htm",
+        "status": 200,
+        "length": 20,
+        "hit": true
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/system/resource/smalledit/smalledit.htm",
+        "status": 200,
+        "length": 19,
+        "hit": true
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/hytg_login.jsp",
+        "status": 200,
+        "length": 18,
+        "hit": true
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/system/resource/code/news/click/dynclicks.jsp",
+        "status": 200,
+        "length": 7,
+        "hit": true
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/system/resource/code/news/click/dynid.jsp",
+        "status": 200,
+        "length": 4,
+        "hit": true
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/system/resource/code/medialist.jsp",
+        "status": 404,
+        "length": 400,
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/searchrvs.jsp",
+        "status": 404,
+        "length": 400,
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/nmbgcx.jsp",
+        "status": 404,
+        "length": 400,
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "con_g.jsp",
+        "bool_pair": {
+          "true": 960,
+          "false": 65
+        },
+        "quote_delta": true,
+        "bool_delta": true
+      }
+    ],
+    "headers": [
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "missing": [
+          "HSTS",
+          "CSP",
+          "X-Frame-Options",
+          "X-Content-Type-Options",
+          "Referrer-Policy",
+          "Permissions-Policy"
+        ],
+        "cookie": "",
+        "cookie_issues": []
+      }
+    ],
+    "host_enum": [],
+    "links": [
+      {
+        "target": "127.0.0.1",
+        "hrefs": [
+          "/_sitegray/_sitegray.js",
+          "/index.vsb.css",
+          "/upload/article/bb/d7/bbd7832ead5bb63d9880ac7c26687f4b.png",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14257",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14258"
+        ],
+        "dynamic": [
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14257",
+          "con_g.jsp?urltype=news.NewsContentUrl&wbtreeid=1327&wbnewsid=14258"
+        ],
+        "param_names": [
+          "urltype",
+          "wbnewsid",
+          "wbtreeid"
+        ],
+        "forms": [],
+        "external_hosts": []
+      }
+    ],
+    "exposure": [
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/actuator",
+        "product": "Spring Boot",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/actuator/env",
+        "product": "Spring Boot",
+        "status": 200,
+        "length": 102,
+        "title": "",
+        "hit": true
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/actuator/health",
+        "product": "Spring Boot",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/actuator/mappings",
+        "product": "Spring Boot",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/actuator/beans",
+        "product": "Spring Boot",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/actuator/heapdump",
+        "product": "Spring Boot",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/swagger-ui.html",
+        "product": "Swagger",
+        "status": 200,
+        "length": 45,
+        "title": "Swagger UI",
+        "hit": true
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/swagger-ui/index.html",
+        "product": "Swagger",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/v2/api-docs",
+        "product": "Swagger",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/v3/api-docs",
+        "product": "Swagger",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/swagger-resources",
+        "product": "Swagger",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/doc.html",
+        "product": "Knife4j",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/druid/index.html",
+        "product": "Druid",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/druid/websession.html",
+        "product": "Druid",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/nacos/",
+        "product": "Nacos",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/nacos/v1/auth/users",
+        "product": "Nacos",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/eureka/",
+        "product": "Eureka",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/consul/ui/",
+        "product": "Consul",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/apollo/",
+        "product": "Apollo",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/jenkins/",
+        "product": "Jenkins",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/jenkins/login",
+        "product": "Jenkins",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/manager/html",
+        "product": "Tomcat",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/host-manager/html",
+        "product": "Tomcat",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/console/login/LoginForm.jsp",
+        "product": "Weblogic",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/jmx-console/",
+        "product": "JBoss",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/web-console/",
+        "product": "JBoss",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/minio/",
+        "product": "MinIO",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/minio/login",
+        "product": "MinIO",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/solr/",
+        "product": "Solr",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/_cat/indices",
+        "product": "Elasticsearch",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/_cluster/health",
+        "product": "Elasticsearch",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/app/kibana",
+        "product": "Kibana",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/login",
+        "product": "Grafana",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/zabbix/",
+        "product": "Zabbix",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/gitlab/",
+        "product": "GitLab",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/users/sign_in",
+        "product": "GitLab",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/confluence/",
+        "product": "Confluence",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/wiki/",
+        "product": "Wiki",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/server-status",
+        "product": "Apache",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/nginx_status",
+        "product": "Nginx",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/metrics",
+        "product": "Prometheus",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/api/",
+        "product": "API",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "path": "/graphql",
+        "product": "GraphQL",
+        "status": 404,
+        "length": 400,
+        "title": "",
+        "hit": false
+      }
+    ],
+    "traversal": [
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "param": "file",
+        "payload": "../../../../etc/passwd",
+        "marker": "root:x:0:0"
+      }
+    ],
+    "cors": [
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "origin": "https://evil.example.com",
+        "acao": "*",
+        "acac": "true"
+      },
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "origin": "null",
+        "acao": "*",
+        "acac": "true"
+      }
+    ],
+    "methods": [
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "status": 200,
+        "allow": "GET,POST,PUT,DELETE,TRACE,OPTIONS,"
+      }
+    ],
+    "dirlist": [
+      {
+        "target": "127.0.0.1",
+        "port": 59509,
+        "dir": "/uploads/",
+        "length": 97
+      }
+    ],
+    "info_leak": [
+      {
+        "target": "127.0.0.1",
+        "type": "内网 IP 地址",
+        "samples": [
+          "10.10.100"
+        ],
+        "level": "low"
+      },
+      {
+        "target": "127.0.0.1",
+        "type": "JDBC 连接串",
+        "samples": [
+          "jdbc:mysql://10.10.100.1:3306/school_db"
+        ],
+        "level": "high"
+      }
+    ],
+    "backup": [],
+    "mail": [],
+    "cname": [],
+    "waf": [],
+    "passive": {},
+    "modules": {
+      "M1": "done",
+      "M1b": "done",
+      "M2": "done",
+      "M4": "done",
+      "M5": "done",
+      "M6": "done",
+      "M7": "done",
+      "M10": "done",
+      "M11": "done",
+      "M12": "done",
+      "M13": "done",
+      "M14": "done",
+      "M15": "done",
+      "M16": "done",
+      "M17": "skipped",
+      "M8": "skipped",
+      "M18": "done",
+      "M9": "done"
+    }
+  }
+}

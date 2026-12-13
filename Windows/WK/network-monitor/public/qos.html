@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QOS 管理 · BE3600</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;background:radial-gradient(ellipse at top,var(--nm-panel) 0%,var(--nm-bg) 70%);color:var(--nm-ink);min-height:100vh;padding:32px 16px;font-size:14px;line-height:1.5}
+.container{max-width:1140px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:16px}
+.brand h1{font-size:22px;font-weight:700;letter-spacing:-.02em;background:linear-gradient(135deg,var(--nm-ink) 0%,var(--nm-accent-text) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.brand p{font-size:12px;color:var(--nm-dim);margin-top:4px}
+.status-bar{display:flex;gap:8px;flex-wrap:wrap}
+.status-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:var(--nm-pill);border:1px solid var(--nm-line);border-radius:999px;font-size:12px;color:var(--nm-muted);backdrop-filter:blur(8px)}
+.status-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--nm-dim)}
+.status-pill .dot.ok{background:var(--nm-ok);box-shadow:0 0 8px rgba(16,185,129,.6)}
+.status-pill .dot.err{background:var(--nm-err);box-shadow:0 0 8px rgba(239,68,68,.6)}
+.status-pill .dot.warn{background:#f59e0b;box-shadow:0 0 8px rgba(245,158,11,.6)}
+.status-pill b{color:var(--nm-ink);font-weight:600;font-variant-numeric:tabular-nums}
+.card{background:linear-gradient(180deg,var(--nm-card),var(--nm-card2));border:1px solid var(--nm-line);border-radius:16px;padding:24px;margin-bottom:20px;backdrop-filter:blur(12px)}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.card-header h2{font-size:15px;font-weight:600;color:var(--nm-ink);display:flex;align-items:center;gap:8px}
+.count-badge{font-size:11px;padding:2px 8px;background:rgba(99,102,241,.15);color:var(--nm-accent-text);border-radius:999px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--nm-line);vertical-align:middle}
+th{font-size:11px;font-weight:500;color:var(--nm-dim);text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:none}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(99,102,241,.05)}
+.device-cell{display:flex;flex-direction:column;gap:2px}
+.device-cell .name{font-weight:500;color:var(--nm-name)}
+.device-cell .ip{font-size:11px;color:var(--nm-dim);font-variant-numeric:tabular-nums}
+.device-cell .offline{font-size:10px;color:var(--nm-dim);font-style:italic}
+.mac-text{font-family:'SF Mono','Consolas',monospace;font-size:11px;color:var(--nm-dim);letter-spacing:.02em}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag.unlimited{background:rgba(107,114,128,.15);color:var(--nm-muted)}
+.tag.limited{background:rgba(16,185,129,.12);color:var(--nm-ok-text)}
+.tag.active{background:rgba(16,185,129,.15);color:var(--nm-ok-text)}
+.tag.pending{background:rgba(99,102,241,.15);color:var(--nm-accent-text)}
+.tag.disabled{background:rgba(107,114,128,.15);color:var(--nm-dim)}
+.tag.global{background:rgba(168,85,247,.15);color:var(--nm-purple-text)}
+.tag.game-vip{background:rgba(59,130,246,.15);color:var(--nm-blue-text)}
+.tag.game-svip{background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(236,72,153,.18));color:var(--nm-warn)}
+.source-badge{display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-right:3px}
+.source-badge.manual{background:rgba(168,85,247,.2);color:var(--nm-purple-text)}
+.source-badge.schedule{background:rgba(59,130,246,.2);color:var(--nm-blue-text)}
+.source-badge.plan{background:rgba(245,158,11,.2);color:var(--nm-gold-text)}
+.source-badge.gameSession{background:rgba(236,72,153,.2);color:var(--nm-pink-text)}
+button{font-family:inherit;cursor:pointer;transition:all .15s}
+.btn{padding:9px 16px;border:none;border-radius:8px;font-size:13px;font-weight:600;white-space:nowrap}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-primary{background:linear-gradient(135deg,var(--nm-accent),var(--nm-accent2));color:#fff;box-shadow:0 4px 12px rgba(99,102,241,.3)}
+.btn-primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 16px rgba(99,102,241,.4)}
+.btn-secondary{background:var(--nm-line);color:var(--nm-ink);border:1px solid var(--nm-border2)}
+.btn-secondary:hover:not(:disabled){background:var(--nm-border2)}
+.btn-ghost{background:transparent;color:var(--nm-muted);border:1px solid var(--nm-border2);padding:6px 10px;border-radius:6px;font-size:12px}
+.btn-ghost:hover{background:var(--nm-hover);color:var(--nm-ink)}
+.btn-icon{padding:6px 8px;background:transparent;border:none;color:var(--nm-dim);border-radius:6px;font-size:14px}
+.btn-icon:hover{background:var(--nm-hover);color:var(--nm-ink)}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:12px;font-weight:500;color:var(--nm-muted);margin-bottom:8px}
+.form-input,.form-select{width:100%;padding:10px 14px;background:var(--nm-input);border:1px solid var(--nm-border2);border-radius:8px;color:var(--nm-ink);font-size:14px;font-family:inherit;outline:none;transition:border-color .15s}
+.form-input:focus,.form-select:focus{border-color:var(--nm-accent);box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+.input-with-unit{display:inline-flex;align-items:center;background:var(--nm-input);border:1px solid var(--nm-border2);border-radius:8px;overflow:hidden;transition:border-color .15s}
+.input-with-unit:focus-within{border-color:var(--nm-accent);box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+.input-with-unit input{background:transparent;border:none;padding:10px 14px;color:var(--nm-ink);font-size:14px;font-family:inherit;outline:none;width:100px;font-variant-numeric:tabular-nums}
+.input-with-unit .unit{padding:0 14px 0 0;color:var(--nm-dim);font-size:12px;font-weight:500}
+.quick-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{padding:6px 12px;background:var(--nm-chip);border:1px solid var(--nm-border2);border-radius:6px;color:var(--nm-muted);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.chip:hover{background:var(--nm-line);color:var(--nm-ink)}
+.chip.selected{background:linear-gradient(135deg,var(--nm-accent),var(--nm-accent2));color:#fff;border-color:transparent;box-shadow:0 2px 8px rgba(99,102,241,.3)}
+.chip-danger{color:var(--nm-err-text);border-color:rgba(239,68,68,.3)}
+.chip-danger:hover{background:rgba(239,68,68,.15);color:var(--nm-err-text)}
+.limit-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.limit-row .label{min-width:70px;font-size:12px;font-weight:500;color:var(--nm-muted)}
+.limit-row .quick-wrap{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.actions{display:flex;gap:10px;margin-top:20px;padding-top:20px;border-top:1px solid var(--nm-line);flex-wrap:wrap}
+.device-chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:var(--nm-input);border:1px solid var(--nm-line);border-radius:10px;min-height:52px;align-content:flex-start}
+.device-chips.disabled{opacity:.4;pointer-events:none}
+.device-chip{padding:6px 14px;background:var(--nm-modal);border:1px solid var(--nm-line);border-radius:999px;color:var(--nm-muted);font-size:12px;font-weight:500}
+.device-chip:hover{border-color:#4f46e5;color:var(--nm-ink)}
+.device-chip.active{background:linear-gradient(135deg,var(--nm-accent),var(--nm-accent2));color:#fff;border-color:transparent;box-shadow:0 2px 8px rgba(99,102,241,.3)}
+.device-chip.active::before{content:'✓ '}
+.schedule-form{padding:16px;background:var(--nm-subform);border:1px solid var(--nm-line);border-radius:10px;margin-bottom:20px}
+.schedule-form-grid{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:14px;align-items:end;margin-top:16px}
+.plan-form-grid{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:14px;align-items:end;margin-top:16px}
+.schedule-form-grid .form-label,.plan-form-grid .form-label{font-size:11px;margin-bottom:6px}
+.schedule-form-grid .btn,.plan-form-grid .btn{width:100%;align-self:end;min-height:40px}
+.global-toggle{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--nm-modal);border:1px solid var(--nm-line);border-radius:8px;margin-top:14px;cursor:pointer;user-select:none;transition:border-color .15s}
+.global-toggle:hover{border-color:#4f46e5}
+.global-toggle.on{border-color:rgba(168,85,247,.5);background:rgba(168,85,247,.1)}
+.global-toggle input{margin:0;cursor:pointer}
+.global-toggle .text{font-size:12px;color:var(--nm-muted)}
+.global-toggle.on .text{color:var(--nm-purple-text)}
+.global-toggle .hint{font-size:11px;color:var(--nm-dim);margin-left:auto}
+.weekday-row{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.weekday-row .label{font-size:11px;color:var(--nm-muted);font-weight:500;min-width:70px}
+.weekday-picker{display:flex;gap:6px;flex-wrap:wrap}
+.weekday-btn{width:36px;height:36px;border-radius:8px;background:var(--nm-modal);border:1px solid var(--nm-line);color:var(--nm-muted);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.weekday-btn:hover{background:var(--nm-line);color:var(--nm-ink);border-color:#4f46e5}
+.weekday-btn.active{background:linear-gradient(135deg,var(--nm-accent),var(--nm-accent2));color:#fff;border-color:transparent;box-shadow:0 2px 8px rgba(99,102,241,.3)}
+.weekday-quick{display:flex;gap:6px;margin-left:8px}
+.weekday-quick button{padding:5px 10px;background:transparent;border:1px solid var(--nm-border2);border-radius:5px;color:var(--nm-dim);font-size:11px}
+.weekday-quick button:hover{background:rgba(99,102,241,.1);color:var(--nm-accent-text)}
+.schedule-name{display:flex;align-items:center;gap:6px;font-weight:500;color:var(--nm-name);padding:2px 4px;margin:-2px -4px;border-radius:4px}
+.schedule-name .unnamed{color:var(--nm-dim);font-style:italic;font-weight:400}
+.schedule-devices{font-size:11px;color:var(--nm-dim);margin-top:3px}
+.schedule-devices .count{font-weight:600;color:var(--nm-muted);font-variant-numeric:tabular-nums}
+.time-range{display:inline-flex;align-items:center;gap:6px;font-family:'SF Mono','Consolas',monospace;font-size:12px;color:var(--nm-muted);font-variant-numeric:tabular-nums}
+.time-range .arrow{color:var(--nm-faint)}
+.badge-crossday{font-size:10px;padding:1px 5px;background:rgba(245,158,11,.15);color:var(--nm-warn);border-radius:3px;margin-left:4px;font-family:inherit}
+.weekday-display{display:block;margin-top:3px;font-size:10px;color:var(--nm-dim);font-family:inherit}
+.weekday-display .day{display:inline-block;width:16px;text-align:center;border-radius:3px;font-weight:600;margin-right:1px}
+.weekday-display .day.on{color:var(--nm-accent-text)}
+.weekday-display .day.off{color:var(--nm-border2);opacity:.5}
+.countdown{font-size:11px;color:var(--nm-dim);margin-left:6px;font-variant-numeric:tabular-nums}
+.row-actions{display:flex;gap:4px;align-items:center}
+.toggle{position:relative;display:inline-block;width:36px;height:20px;cursor:pointer}
+.toggle input{opacity:0;width:0;height:0}
+.toggle .slider{position:absolute;inset:0;background:var(--nm-slider);transition:.2s;border-radius:20px}
+.toggle .slider::before{content:"";position:absolute;height:14px;width:14px;left:3px;bottom:3px;background:var(--nm-knob);transition:.2s;border-radius:50%}
+.toggle input:checked+.slider{background:var(--nm-ok)}
+.toggle input:checked+.slider::before{transform:translateX(16px);background:#fff}
+.modal-backdrop{position:fixed;inset:0;background:var(--nm-backdrop);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal-backdrop.show{display:flex}
+.modal{background:var(--nm-modal);border:1px solid var(--nm-line);border-radius:16px;padding:24px;width:100%;max-width:640px;max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.modal h3{font-size:16px;font-weight:600;color:var(--nm-ink);margin-bottom:20px;display:flex;justify-content:space-between;align-items:center}
+.preset-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.preset-row{display:flex;gap:8px;align-items:center}
+.preset-row input{flex:1;padding:10px 14px;background:var(--nm-input);border:1px solid var(--nm-border2);border-radius:8px;color:var(--nm-ink);font-size:14px;font-family:inherit;font-variant-numeric:tabular-nums;outline:none}
+.preset-row input:focus{border-color:var(--nm-accent)}
+.preset-row .remove{padding:8px 12px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:var(--nm-err-text);border-radius:8px;font-size:16px;line-height:1}
+.preset-row .remove:hover{background:rgba(239,68,68,.25)}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:20px;border-top:1px solid var(--nm-line)}
+.progress-backdrop{position:fixed;inset:0;background:var(--nm-backdrop);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:none;align-items:center;justify-content:center;z-index:300;padding:20px;opacity:0;transition:opacity .35s}
+.progress-backdrop.show{display:flex;opacity:1}
+.progress-backdrop.closing{opacity:0}
+.progress-modal{background:linear-gradient(180deg,var(--nm-modal) 0%,var(--nm-input) 100%);border:1px solid var(--nm-line);border-radius:18px;padding:28px;width:100%;max-width:480px;box-shadow:0 24px 64px rgba(0,0,0,.6);transform:scale(.94);opacity:0;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .35s}
+.progress-backdrop.show .progress-modal{transform:scale(1);opacity:1}
+.progress-header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.progress-icon-wrap{width:52px;height:52px;border-radius:50%;background:rgba(99,102,241,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .3s}
+.progress-icon-wrap.success{background:rgba(16,185,129,.15);animation:pop .45s ease}
+.progress-icon-wrap.error{background:rgba(239,68,68,.15);animation:shake .45s ease}
+@keyframes pop{0%{transform:scale(.7)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.spinner{width:26px;height:26px;border:2.5px solid rgba(99,102,241,.2);border-top-color:var(--nm-accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.check-icon{font-size:30px;color:var(--nm-ok);font-weight:700;line-height:1;filter:drop-shadow(0 0 8px rgba(16,185,129,.5))}
+.error-icon{font-size:28px;color:var(--nm-err);font-weight:700;line-height:1}
+.progress-title-wrap{flex:1;min-width:0}
+.progress-title-wrap h3{font-size:16px;font-weight:600;color:var(--nm-ink);margin-bottom:3px}
+.progress-title-wrap p{font-size:12px;color:var(--nm-dim)}
+.progress-bar-wrap{height:4px;background:var(--nm-bg);border-radius:2px;overflow:hidden;margin-bottom:22px}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--nm-accent) 0%,var(--nm-accent2) 50%,var(--nm-ok) 100%);border-radius:2px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.progress-steps{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:18px}
+.progress-steps li{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--nm-faint);transition:color .3s}
+.progress-steps li.running{color:var(--nm-ink)}
+.progress-steps li.done{color:var(--nm-muted)}
+.progress-steps li.error{color:var(--nm-err-text)}
+.step-dot{width:18px;height:18px;border-radius:50%;background:var(--nm-line);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s}
+.progress-steps li.running .step-dot{background:transparent;border:2px solid rgba(99,102,241,.3);border-top-color:var(--nm-accent);animation:spin .8s linear infinite}
+.progress-steps li.done .step-dot{background:var(--nm-ok)}
+.progress-steps li.done .step-dot::after{content:'✓';font-size:11px;font-weight:700;color:#fff;line-height:1}
+.progress-steps li.error .step-dot{background:var(--nm-err)}
+.progress-steps li.error .step-dot::after{content:'✕';font-size:11px;font-weight:700;color:#fff;line-height:1}
+.progress-logs{background:var(--nm-bg);border:1px solid var(--nm-line);border-radius:9px;padding:12px 14px;font-family:'SF Mono','Consolas',monospace;font-size:11px;line-height:1.8;color:var(--nm-muted);max-height:150px;overflow-y:auto;display:none}
+.progress-logs.show{display:block;animation:logsIn .3s ease}
+@keyframes logsIn{from{opacity:0}to{opacity:1}}
+.progress-logs .log-line{animation:logFade .25s ease;white-space:pre-wrap;word-break:break-all}
+.progress-logs .log-line.success{color:var(--nm-ok-text)}
+.progress-logs .log-line.error{color:var(--nm-err-text)}
+.progress-logs .log-line.dim{color:var(--nm-faint)}
+@keyframes logFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.empty{text-align:center;padding:40px 20px;color:var(--nm-dim);font-size:13px}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 18px;background:var(--nm-modal);border:1px solid var(--nm-line);border-radius:10px;font-size:13px;color:var(--nm-ink);box-shadow:0 8px 32px rgba(0,0,0,.5);z-index:400;opacity:0;transform:translateY(20px);transition:all .3s;max-width:380px;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.success{border-color:rgba(16,185,129,.4);color:var(--nm-ok-text)}
+.toast.error{border-color:rgba(239,68,68,.4);color:var(--nm-err-text)}
+.toast.warn{border-color:rgba(245,158,11,.4);color:var(--nm-gold-text)}
+@media(max-width:768px){body{padding:16px 12px}.card{padding:16px}.limit-row{flex-direction:column;align-items:stretch}.limit-row .label{min-width:auto}.schedule-form-grid,.plan-form-grid{grid-template-columns:1fr 1fr}.schedule-form-grid .input-with-unit input,.plan-form-grid .input-with-unit input{width:100%}}
+</style>
+<style id="nm-qos-polish">
+/* ============ 变量体系（暗色为底） ============ */
+:root{
+  --nm-bg:#0a0f1a; --nm-panel:#1e2537; --nm-line:#2a3548;
+  --nm-ink:#e5e7eb; --nm-muted:#9ca3af; --nm-dim:#6b7280; --nm-faint:#4b5563;
+  --nm-accent:#6366f1; --nm-accent2:#8b5cf6; --nm-ok:#10b981; --nm-err:#ef4444; --nm-warn:#fbbf24;
+  --nm-shadow:0 14px 44px rgba(0,0,0,.45);
+  --nm-ease:cubic-bezier(.16,1,.3,1);
+}
+body.light{
+  --nm-bg:#eef1f6; --nm-panel:#ffffff; --nm-line:rgba(16,24,48,.10);
+  --nm-ink:#101828; --nm-muted:#47546c; --nm-dim:#667085; --nm-faint:#98a2b3;
+  --nm-accent:#4f46e5; --nm-accent2:#7c3aed; --nm-ok:#059669; --nm-err:#dc2626; --nm-warn:#d97706;
+  --nm-shadow:0 12px 36px rgba(16,24,48,.10);
+}
+body{background:
+  radial-gradient(ellipse 1100px 700px at 18% 0%, rgba(99,102,241,.10), transparent 55%),
+  radial-gradient(ellipse 900px 700px at 85% 100%, rgba(139,92,246,.08), transparent 55%),
+  var(--nm-bg)!important;transition:background .3s ease,color .3s ease}
+body.light{background:
+  radial-gradient(ellipse 1100px 700px at 18% 0%, rgba(79,70,229,.07), transparent 55%),
+  radial-gradient(ellipse 900px 700px at 85% 100%, rgba(124,58,237,.06), transparent 55%),
+  var(--nm-bg)!important}
+
+/* ============ 卡片：玻璃质感 + 悬停浮起 ============ */
+.card{position:relative;overflow:hidden;transition:transform .35s var(--nm-ease),box-shadow .35s,border-color .3s,background .3s ease}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent)}
+body.light .card::before{background:linear-gradient(90deg,transparent,rgba(16,24,48,.10),transparent)}
+.card:hover{transform:translateY(-3px);box-shadow:var(--nm-shadow)}
+.card-header{border-bottom:1px solid var(--nm-line);padding-bottom:12px;margin-bottom:16px}
+table tr{transition:background .2s}
+table tbody tr:hover{background:rgba(99,102,241,.06)}
+body.light table tbody tr:hover{background:rgba(79,70,229,.05)}
+.status-pill,.count-badge,.btn-ghost,.btn-icon,.chip,.tag{transition:all .2s}
+.status-pill{backdrop-filter:blur(6px)}
+.btn-ghost:hover,.btn-icon:hover{transform:translateY(-1px)}
+input,select{transition:border-color .2s,box-shadow .2s,background .25s ease,color .25s ease}
+input:focus,select:focus{box-shadow:0 0 0 3px rgba(99,102,241,.18)!important;outline:none}
+
+/* ============ 大屏布局：宽幅 + 双栏 ============ */
+@media(min-width:1500px){
+  .container{max-width:1720px;padding:26px 48px}
+  .container{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .container>header{grid-column:1/-1}
+  .container>section.card:first-of-type{grid-column:1/-1}
+  .container>.modal-backdrop,.container>#progressBackdrop,.container>#toast{grid-column:1/-1}
+}
+@media(max-width:1499px){.container{max-width:1400px}}
+
+/* 流光装饰 */
+.card>h2,.card-header h2{letter-spacing:.5px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+<style id="nm-qos-polish2">
+/* ============ 组件级变量（暗色 / 亮色） ============ */
+:root{
+  --nm-card:rgba(26,34,52,.9); --nm-card2:rgba(26,34,52,.7); --nm-pill:rgba(26,34,52,.8);
+  --nm-input:#0f1724; --nm-border2:#374151; --nm-chip:#1f2940; --nm-modal:#1a2234;
+  --nm-subform:rgba(15,23,36,.5); --nm-name:#f3f4f6;
+  --nm-ok-text:#6ee7b7; --nm-accent-text:#a5b4fc; --nm-purple-text:#c4b5fd;
+  --nm-blue-text:#93c5fd; --nm-gold-text:#fcd34d; --nm-pink-text:#f9a8d4; --nm-err-text:#fca5a5;
+  --nm-hover:rgba(255,255,255,.04); --nm-slider:#475569; --nm-knob:#cbd5e1;
+  --nm-backdrop:rgba(2,6,16,.72);
+}
+body.light{
+  --nm-card:#ffffff; --nm-card2:rgba(255,255,255,.86); --nm-pill:rgba(255,255,255,.88);
+  --nm-input:#f4f6fb; --nm-border2:rgba(16,24,48,.16); --nm-chip:#eef0f7; --nm-modal:#ffffff;
+  --nm-subform:#f6f8fc; --nm-name:#101828;
+  --nm-ok-text:#047857; --nm-accent-text:#4f46e5; --nm-purple-text:#6d28d9;
+  --nm-blue-text:#1d4ed8; --nm-gold-text:#b45309; --nm-pink-text:#be185d; --nm-err-text:#dc2626;
+  --nm-hover:rgba(16,24,48,.05); --nm-slider:#cbd5e1; --nm-knob:#ffffff;
+  --nm-backdrop:rgba(16,24,48,.38);
+}
+/* 卡片与弹窗阴影：亮色用柔和投影 */
+.card{box-shadow:0 2px 10px rgba(0,0,0,.12)}
+body.light .card{box-shadow:0 4px 18px rgba(16,24,48,.07)}
+.modal,.progress-modal,.toast{box-shadow:0 20px 60px rgba(0,0,0,.5)}
+body.light .modal,body.light .progress-modal{box-shadow:0 24px 64px rgba(16,24,48,.22)}
+body.light .toast{box-shadow:0 10px 36px rgba(16,24,48,.16)}
+/* 输入框：亮色下白底描边 */
+body.light .form-input,body.light .form-select,body.light .input-with-unit,
+body.light .preset-row input{background:var(--nm-input)!important;border-color:var(--nm-border2)!important;color:var(--nm-ink)!important}
+/* 渐变文字在亮色下加深 */
+body.light .brand h1{background:linear-gradient(135deg,var(--nm-ink) 0%,var(--nm-accent) 100%);-webkit-background-clip:text;background-clip:text}
+/* 主按钮阴影柔和 */
+body.light .btn-primary,body.light .chip.selected,body.light .device-chip.active,body.light .weekday-btn.active{
+  box-shadow:0 3px 10px rgba(79,70,229,.28)}
+/* 进度弹窗亮色底 */
+body.light .progress-modal{background:linear-gradient(180deg,#ffffff 0%,#f6f8fc 100%)}
+body.light .progress-logs{background:#f6f8fc;border-color:var(--nm-line)}
+/* toggle 滑块亮色 */
+body.light .toggle .slider{background:var(--nm-border2)}
+/* 表头小字亮色 */
+body.light th{color:var(--nm-muted)}
+</style>
+<style id="nm-qos-polish3">
+/* ============================================================
+   亮色模式整体重设计：柔和浅底 / 白卡层次 / 柔影 / 深色文字
+   （只影响 body.light，暗色完全不变）
+   ============================================================ */
+
+/* --- 页面底色：柔和冷灰渐变 + 双色氛围光 --- */
+body.light{
+  background:
+    radial-gradient(ellipse 1100px 620px at 12% -4%, rgba(79,70,229,.09), transparent 58%),
+    radial-gradient(ellipse 900px 560px at 92% 106%, rgba(124,58,237,.07), transparent 58%),
+    radial-gradient(ellipse 700px 400px at 55% 40%, rgba(2,132,199,.04), transparent 60%),
+    linear-gradient(180deg,#f5f7fc 0%,#e9edf6 100%)!important;
+  color:#1a2233;
+}
+
+/* --- 头部品牌 --- */
+body.light .brand h1{
+  background:linear-gradient(120deg,#1a2233 0%,#3b3f8f 55%,#6d28d9 100%);
+  -webkit-background-clip:text;background-clip:text}
+body.light .brand p{color:#667085}
+
+/* --- 状态胶囊：白底 + 主题色文字 --- */
+body.light .status-pill{
+  background:rgba(255,255,255,.92);
+  border:1px solid rgba(16,24,48,.10);
+  box-shadow:0 1px 3px rgba(16,24,48,.06);
+  color:#47546c}
+body.light .status-pill b{color:#101828}
+body.light .status-pill .dot.ok{box-shadow:0 0 0 3px rgba(5,150,105,.14)}
+body.light .status-pill .dot.err{box-shadow:0 0 0 3px rgba(220,38,38,.12)}
+
+/* --- 卡片：白卡 + 顶部主题色条 + 柔影 --- */
+body.light .card{
+  background:#ffffff!important;
+  border:1px solid rgba(16,24,48,.075);
+  box-shadow:0 1px 2px rgba(16,24,48,.04),0 6px 22px rgba(16,24,48,.055)}
+body.light .card::before{
+  background:linear-gradient(90deg,transparent,rgba(79,70,229,.35) 30%,rgba(124,58,237,.35) 70%,transparent)!important;
+  opacity:1!important}
+body.light .card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 2px 4px rgba(16,24,48,.04),0 14px 36px rgba(79,70,229,.13)}
+body.light .card-header{border-bottom:1px solid rgba(16,24,48,.07)}
+body.light .card-header h2{color:#1a2233}
+
+/* --- 计数徽章 --- */
+body.light .count-badge{background:rgba(79,70,229,.10);color:#4f46e5}
+
+/* --- 表格 --- */
+body.light th{color:#667085;letter-spacing:.06em}
+body.light td{border-bottom:1px solid rgba(16,24,48,.06)}
+body.light tbody tr:hover{background:rgba(79,70,229,.045)}
+body.light .device-cell .name{color:#101828}
+body.light .device-cell .ip{color:#98a2b3}
+body.light .mac-text{color:#98a2b3}
+
+/* --- 标签：粉彩底 + 深色字 --- */
+body.light .tag.unlimited{background:rgba(16,24,48,.06);color:#47546c}
+body.light .tag.limited{background:rgba(5,150,105,.10);color:#047857}
+body.light .tag.active{background:rgba(5,150,105,.12);color:#047857}
+body.light .tag.pending{background:rgba(79,70,229,.10);color:#4f46e5}
+body.light .tag.disabled{background:rgba(16,24,48,.06);color:#98a2b3}
+body.light .tag.global{background:rgba(124,58,237,.10);color:#6d28d9}
+body.light .tag.game-vip{background:rgba(37,99,235,.10);color:#1d4ed8}
+body.light .tag.game-svip{background:linear-gradient(135deg,rgba(217,119,6,.12),rgba(219,39,119,.12));color:#b45309}
+body.light .source-badge.manual{background:rgba(124,58,237,.10);color:#6d28d9}
+body.light .source-badge.schedule{background:rgba(37,99,235,.10);color:#1d4ed8}
+body.light .source-badge.plan{background:rgba(217,119,6,.12);color:#b45309}
+body.light .source-badge.gameSession{background:rgba(219,39,119,.10);color:#be185d}
+body.light .badge-crossday{background:rgba(217,119,6,.12);color:#b45309}
+
+/* --- 按钮 --- */
+body.light .btn-secondary{background:#eef0f6;border-color:rgba(16,24,48,.12);color:#1a2233}
+body.light .btn-secondary:hover:not(:disabled){background:#e3e7f2}
+body.light .btn-ghost{border-color:rgba(16,24,48,.14);color:#47546c}
+body.light .btn-ghost:hover{background:rgba(16,24,48,.045);color:#101828}
+body.light .btn-icon{color:#98a2b3}
+body.light .btn-icon:hover{background:rgba(16,24,48,.06);color:#101828}
+body.light .btn-primary{box-shadow:0 3px 12px rgba(79,70,229,.30)}
+
+/* --- 输入控件 --- */
+body.light .form-input,body.light .form-select{
+  background:#ffffff;border:1px solid rgba(16,24,48,.14);color:#101828}
+body.light .input-with-unit{background:#ffffff;border:1px solid rgba(16,24,48,.14)}
+body.light .input-with-unit input{color:#101828}
+body.light .input-with-unit .unit{color:#98a2b3}
+body.light .form-input:focus,body.light .form-select:focus,
+body.light .input-with-unit:focus-within{
+  border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.13)!important;
+  background:#ffffff}
+body.light ::placeholder{color:#98a2b3}
+
+/* --- 快捷 chips / 设备 chips --- */
+body.light .chip{background:#f1f3f9;border:1px solid rgba(16,24,48,.12);color:#47546c}
+body.light .chip:hover{background:#e8ecf6;color:#101828}
+body.light .chip.selected{color:#fff}
+body.light .chip-danger{color:#dc2626;border-color:rgba(220,38,38,.30)}
+body.light .chip-danger:hover{background:rgba(220,38,38,.08);color:#b91c1c}
+body.light .device-chips{background:#f6f8fc;border:1px solid rgba(16,24,48,.08)}
+body.light .device-chip{background:#ffffff;border:1px solid rgba(16,24,48,.12);color:#47546c}
+body.light .device-chip:hover{border-color:#4f46e5;color:#101828}
+body.light .device-chip.active{color:#fff}
+
+/* --- 定时 / 套餐表单 --- */
+body.light .schedule-form{background:#f6f8fc;border:1px solid rgba(16,24,48,.08)}
+body.light .global-toggle{background:#ffffff;border:1px solid rgba(16,24,48,.12)}
+body.light .global-toggle:hover{border-color:#4f46e5}
+body.light .global-toggle.on{border-color:rgba(124,58,237,.45);background:rgba(124,58,237,.06)}
+body.light .global-toggle.on .text{color:#6d28d9}
+body.light .weekday-btn{background:#ffffff;border:1px solid rgba(16,24,48,.12);color:#47546c}
+body.light .weekday-btn:hover{background:#eef0f7;border-color:#4f46e5}
+body.light .weekday-btn.active{color:#fff}
+body.light .weekday-quick button{border-color:rgba(16,24,48,.14);color:#667085}
+body.light .weekday-quick button:hover{background:rgba(79,70,229,.07);color:#4f46e5}
+body.light .weekday-display .day.on{color:#6d28d9}
+body.light .weekday-display .day.off{color:rgba(16,24,48,.20)}
+body.light .schedule-name{color:#101828}
+
+/* --- 开关 --- */
+body.light .toggle .slider{background:#cbd5e1}
+body.light .toggle .slider::before{background:#fff;box-shadow:0 1px 3px rgba(16,24,48,.25)}
+
+/* --- 弹窗 / 进度 / toast --- */
+body.light .modal-backdrop{background:rgba(16,24,48,.35)}
+body.light .modal{background:#ffffff;border-color:rgba(16,24,48,.08);
+  box-shadow:0 24px 64px rgba(16,24,48,.22)}
+body.light .modal h3,body.light .progress-title-wrap h3{color:#101828}
+body.light .progress-title-wrap p{color:#667085}
+body.light .progress-backdrop{background:rgba(238,241,246,.55)}
+body.light .progress-modal{background:linear-gradient(180deg,#ffffff 0%,#f6f8fc 100%);
+  border-color:rgba(16,24,48,.08);box-shadow:0 24px 64px rgba(16,24,48,.20)}
+body.light .progress-steps li{color:#98a2b3}
+body.light .progress-steps li.running{color:#101828}
+body.light .progress-steps li.done{color:#47546c}
+body.light .progress-steps li.error{color:#dc2626}
+body.light .progress-logs{background:#f6f8fc;border:1px solid rgba(16,24,48,.08);color:#667085}
+body.light .progress-logs .log-line.success{color:#047857}
+body.light .progress-logs .log-line.error{color:#dc2626}
+body.light .progress-bar-wrap{background:#e3e7f0}
+body.light .preset-row input{background:#ffffff;border:1px solid rgba(16,24,48,.14);color:#101828}
+body.light .preset-row .remove{background:rgba(220,38,38,.08);border-color:rgba(220,38,38,.25);color:#dc2626}
+body.light .preset-row .remove:hover{background:rgba(220,38,38,.15)}
+body.light .modal-actions{border-top:1px solid rgba(16,24,48,.08)}
+body.light .toast{background:#ffffff;border:1px solid rgba(16,24,48,.10);color:#101828;
+  box-shadow:0 10px 36px rgba(16,24,48,.16)}
+body.light .toast.success{border-color:rgba(5,150,105,.4);color:#047857}
+body.light .toast.error{border-color:rgba(220,38,38,.4);color:#dc2626}
+body.light .toast.warn{border-color:rgba(217,119,6,.4);color:#b45309}
+
+/* --- 其它 --- */
+body.light .empty{color:#98a2b3}
+body.light .time-range .arrow{color:#cbd5e1}
+body.light .countdown{color:#98a2b3}
+body.light .actions{border-top:1px solid rgba(16,24,48,.08)}
+
+/* --- 主题按钮同步呼吸 --- */
+#nmThemeBtn{transition:transform .15s,background .2s,border-color .2s}
+#nmThemeBtn:hover{transform:translateY(-1px)}
+
+/* ============ 套餐：模式切换 seg 控件 ============ */
+.seg-btn{padding:6px 14px;background:var(--nm-panel);border:none;color:var(--nm-muted);
+  font-size:12.5px;font-weight:600;cursor:pointer;transition:all .2s;font-family:inherit}
+.seg-btn+.seg-btn{border-left:1px solid var(--nm-line)}
+.seg-btn.active{background:linear-gradient(135deg,var(--nm-accent),var(--nm-accent2));color:#fff}
+.seg-btn:hover:not(.active){color:var(--nm-ink);background:var(--nm-hover)}
+</style>
+<style id="nm-qos-polish4">
+/* ============================================================
+   ① 字体清晰度：24寸 1080P 优化
+   - 基准字号 14 → 15px，小字号全面提级（11px 以下全部 ≥12px）
+   - 字重加粗、去中文 letter-spacing、抗锯齿 + 光学对齐
+   ============================================================ */
+body{
+  font-size:15px;line-height:1.6;
+  font-family:'Segoe UI','Microsoft YaHei UI','Microsoft YaHei',-apple-system,'PingFang SC',sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility}
+*{letter-spacing:normal}
+th,td{font-size:14px}
+th{font-size:12.5px;font-weight:700;letter-spacing:.04em}
+.card-header h2{font-size:16.5px;font-weight:700;letter-spacing:0;line-height:1.4}
+.brand h1{font-size:24px;font-weight:800}
+.brand p{font-size:13px}
+.count-badge{font-size:12px;font-weight:700;padding:3px 10px}
+.device-cell{gap:3px}
+.device-cell .name{font-size:15px;font-weight:600}
+.device-cell .ip{font-size:12.5px}
+.device-cell .offline{font-size:11.5px}
+.mac-text{font-size:12.5px;font-weight:500}
+.tag{font-size:12px;padding:4px 11px;border-radius:7px;font-weight:700}
+.source-badge{font-size:11px;padding:3px 8px;font-weight:700}
+.btn{font-size:14px}
+.btn-ghost{font-size:13px;padding:7px 12px}
+.btn-icon{font-size:15px}
+.form-label{font-size:13px;font-weight:600}
+.limit-row .label{font-size:13px;font-weight:600;min-width:76px}
+.chip{font-size:13px;padding:7px 13px}
+.device-chip{font-size:13px;padding:7px 15px;font-weight:600}
+.global-toggle .text{font-size:13px}
+.global-toggle .hint{font-size:12px}
+.weekday-btn{font-size:14px}
+.weekday-quick button{font-size:12px}
+.weekday-row .label{font-size:12.5px}
+.time-range{font-size:13px}
+.badge-crossday{font-size:11px}
+.weekday-display{font-size:11.5px}
+.countdown{font-size:12px}
+.schedule-devices{font-size:12px}
+.schedule-devices .count{font-weight:700}
+.progress-title-wrap h3{font-size:17px}
+.progress-title-wrap p{font-size:13px}
+.progress-steps li{font-size:13.5px}
+.progress-logs{font-size:12.5px;line-height:1.9}
+.toast{font-size:14px}
+.empty{font-size:14px}
+.status-pill{font-size:13px;padding:7px 14px}
+.status-pill b{font-weight:700}
+
+/* ============================================================
+   ② 边框可见度：整体提亮一档（暗色提亮 / 亮色加深）
+   ============================================================ */
+:root{--nm-line:#34405c;--nm-border2:#46536f}
+body.light{--nm-line:rgba(16,24,48,.14);--nm-border2:rgba(16,24,48,.22)}
+.card{border:1px solid var(--nm-line);box-shadow:0 2px 12px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.05)}
+body.light .card{border:1px solid rgba(16,24,48,.14);box-shadow:0 2px 6px rgba(16,24,48,.05),0 8px 26px rgba(16,24,48,.08)}
+body.light td{border-bottom:1px solid rgba(16,24,48,.11)}
+th{border-bottom:2px solid var(--nm-line)}
+body.light th{border-bottom:2px solid rgba(16,24,48,.16)}
+body.light .device-chips{border:1px solid rgba(16,24,48,.14)}
+body.light .form-input,body.light .form-select,body.light .input-with-unit{border:1px solid rgba(16,24,48,.20)!important}
+body.light .schedule-form{border:1px solid rgba(16,24,48,.13)}
+body.light .global-toggle{border:1px solid rgba(16,24,48,.16)}
+body.light .weekday-btn{border:1px solid rgba(16,24,48,.16)}
+body.light .device-chip{border:1px solid rgba(16,24,48,.16)}
+body.light .chip{border:1px solid rgba(16,24,48,.14)}
+body.light .btn-ghost{border:1px solid rgba(16,24,48,.18)}
+body.light .btn-secondary{border:1px solid rgba(16,24,48,.18)}
+body.light .weekday-quick button{border:1px solid rgba(16,24,48,.18)}
+body.light .modal{border:1px solid rgba(16,24,48,.12)}
+body.light .toast{border:1px solid rgba(16,24,48,.14)}
+
+/* ============================================================
+   ③ 对齐修复：网格统一列宽 / 表单基线对齐 / 表格动作列等宽
+   ============================================================ */
+.schedule-form-grid,.plan-form-grid{
+  grid-template-columns:repeat(3,minmax(150px,1fr));
+  align-items:start}
+.schedule-form-grid .form-label,.plan-form-grid .form-label{height:auto;margin-bottom:6px;line-height:1.4}
+.limit-row{align-items:center}
+.limit-row .quick-wrap{align-items:center}
+.actions{align-items:center}
+.actions .btn{min-height:38px}
+.row-actions{justify-content:flex-start}
+.row-actions .toggle{vertical-align:middle}
+.card-header{margin-bottom:18px;align-items:center}
+.card-header h2{display:flex;align-items:center;gap:8px}
+header{align-items:center}
+.status-bar{align-items:center}
+.device-cell{justify-content:flex-start}
+.table-actions{display:flex;gap:4px;align-items:center}
+@media(min-width:1500px){
+  .container>section.card{padding:26px 30px}
+  .container{gap:24px}
+}
+
+/* ============================================================
+   ④ 1080P 屏幕密度适配：1 字号基准微调（24寸 1080P 约 92PPI）
+   ============================================================ */
+@media(min-width:1200px) and (max-width:1919px){
+  body{font-size:15px}
+  .card{padding:22px 26px}
+}
+@media(min-width:1920px){
+  body{font-size:15.5px}
+}
+input[type="number"]{font-weight:600}
+</style>
+<style id="nm-qos-polish5">
+/* ============================================================
+   大屏布局重构（≥1500px）
+   DOM 顺序: ①在线设备 ②手动限速 ③定时策略 ④套餐策略 ⑤游戏时段
+   新分区:
+     第1行  ①在线设备（通栏）
+     第2行  ②手动限速 │ ④套餐策略   ← 两个纯表单卡配对，高度相近
+     第3行  ③定时策略（通栏：表单+表格都很高）
+     第4行  ⑤游戏时段（通栏）
+   卡片等高拉伸 + 操作栏吸底 → 底边整齐对齐
+   ============================================================ */
+@media(min-width:1500px){
+  .container{align-items:stretch;grid-auto-rows:minmax(0,auto)}
+  .container>section.card{display:flex;flex-direction:column}
+  .container>section.card:nth-of-type(1){grid-column:1/-1;grid-row:1}
+  .container>section.card:nth-of-type(2){grid-column:1;grid-row:2}
+  .container>section.card:nth-of-type(4){grid-column:2;grid-row:2}
+  .container>section.card:nth-of-type(3){grid-column:1/-1;grid-row:3}
+  .container>section.card:nth-of-type(5){grid-column:1/-1;grid-row:4}
+  /* 卡片内最后一段操作区吸底，两张配对卡底边对齐 */
+  .container>section.card .actions{margin-top:auto;padding-top:20px}
+  .container>section.card .card-header{flex-shrink:0}
+  .container>section.card table{flex-shrink:0}
+}
+
+/* 配对卡内部节奏统一：表单块间距一致 */
+.card .form-group{margin-bottom:16px}
+.card .form-group:last-child{margin-bottom:0}
+.limit-row:last-of-type{margin-bottom:0}
+
+/* ============================================================
+   中屏（<1500px）单栏：卡片间距统一，消除参差
+   ============================================================ */
+@media(max-width:1499px){
+  .container>section.card{margin-bottom:20px}
+  .container>section.card:last-of-type{margin-bottom:0}
+}
+
+/* ============================================================
+   通用对齐细节（所有断点生效）
+   ============================================================ */
+/* 表格动作列内容垂直居中 */
+td .row-actions,td .toggle,td .btn{vertical-align:middle}
+/* 快捷预设 chips 与输入框同一基线 */
+.limit-row .quick-chips{align-items:center}
+/* card-header 内按钮与标题同高 */
+.card-header .btn-ghost,.card-header .btn{flex-shrink:0}
+/* 输入框统一高度 */
+.form-input,.form-select{min-height:40px}
+.input-with-unit input{min-height:38px}
+.btn{min-height:38px}
+.btn-ghost{min-height:32px}
+/* 定时/套餐表单按钮与输入框底对齐 */
+.schedule-form-grid .btn,.plan-form-grid .btn{min-height:40px}
+/* 进度条与文字基线 */
+.rank-item{align-items:center}
+</style>
+<style id="nm-qos-polish6">
+/* ============================================================
+   ① 头部归位：显式占第 1 行，卡片行号顺延
+   （此前头部无行号，被自动放置推到了已占用行之后）
+   ============================================================ */
+@media(min-width:1500px){
+  .container>header{grid-column:1/-1;grid-row:1}
+  .container>section.card:nth-of-type(1){grid-column:1/-1;grid-row:2}
+  .container>section.card:nth-of-type(2){grid-column:1;grid-row:3}
+  .container>section.card:nth-of-type(4){grid-column:2;grid-row:3}
+  .container>section.card:nth-of-type(3){grid-column:1/-1;grid-row:4}
+  .container>section.card:nth-of-type(5){grid-column:1/-1;grid-row:5}
+}
+
+/* ============================================================
+   ② 滚动性能：去掉卡片/胶囊的实时模糊（底色已近不透明，模糊无意义
+      却让滚动每帧重算），渲染不再慢半拍
+   ============================================================ */
+.card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  contain:layout style}
+.status-pill{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* 悬停位移保留，但加 GPU 合成提示，滚动更顺 */
+.card{will-change:auto;transform:translateZ(0)}
+.card:hover{transform:translateY(-2px) translateZ(0)}
+</style>
+<style id="nm-qos-polish7">
+/* header 空间分配：品牌居左，状态胶囊+主题按钮成组居右 */
+header{justify-content:flex-start}
+.status-bar{order:1;margin-left:auto}
+#nmThemeBtn{order:2;margin-left:10px}
+/* 手机端换行时也保持成组 */
+@media(max-width:768px){
+  .status-bar{margin-left:auto}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">
+      <h1>QOS 管理器</h1>
+      <p>腾达 BE3600 · 多策略仲裁 · 手动 + 定时 + 套餐 + 游戏时段</p>
+    </div>
+    <button id="nmThemeBtn" title="切换亮色/暗色（全站同步）" style="width:36px;height:36px;border-radius:10px;background:var(--nm-panel);border:1px solid var(--nm-line);color:var(--nm-muted);cursor:pointer;font-size:16px;transition:all .2s;flex-shrink:0">☀️</button>
+    <div class="status-bar" id="statusBar"><div class="status-pill"><span class="dot"></span>加载中…</div></div>
+  </header>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>📱 在线设备 <span class="count-badge" id="deviceCount">0</span></h2>
+      <button class="btn-ghost" id="btnRefresh">刷新</button>
+    </div>
+    <table>
+      <thead><tr><th>设备</th><th>MAC</th><th>实际限速</th><th>来源</th><th style="width:120px;">快捷操作</th></tr></thead>
+      <tbody id="devicesBody"><tr><td colspan="5" class="empty">加载中…</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="card-header"><h2>⚡ 手动限速</h2></div>
+    <div class="form-group">
+      <label class="form-label">目标设备</label>
+      <select class="form-select" id="manualDevice"><option value="">— 选择设备 —</option></select>
+    </div>
+    <div class="limit-row">
+      <span class="label">下载限速</span>
+      <div class="input-with-unit"><input type="number" min="0" max="100" step="0.5" id="manualDown" placeholder="不限"><span class="unit">MB/s</span></div>
+      <div class="quick-wrap">
+        <div class="quick-chips" id="quickDownChips"></div>
+        <button class="btn-icon" data-edit="down" title="编辑下载快捷预设">⚙</button>
+      </div>
+    </div>
+    <div class="limit-row">
+      <span class="label">上传限速</span>
+      <div class="input-with-unit"><input type="number" min="0" max="100" step="0.5" id="manualUp" placeholder="不限"><span class="unit">MB/s</span></div>
+      <div class="quick-wrap">
+        <div class="quick-chips" id="quickUpChips"></div>
+        <button class="btn-icon" data-edit="up" title="编辑上传快捷预设">⚙</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="btnApply">应用手动限速</button>
+      <button class="btn btn-secondary" id="btnClear">解除手动限速</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header"><h2>⏰ 定时策略 <span class="count-badge" id="scheduleCount">0</span></h2></div>
+    <div class="schedule-form">
+      <label class="form-label">参与设备（可多选）</label>
+      <div class="device-chips" id="schedDeviceChips"><span style="color:var(--nm-dim);font-size:12px;">设备加载中…</span></div>
+      <label class="global-toggle" id="addGlobalToggle">
+        <input type="checkbox" id="addGlobal">
+        <span class="text">🌐 全局：适用于所有在线设备</span>
+        <span class="hint">开启后自动跟随设备列表变化</span>
+      </label>
+      <div class="schedule-form-grid">
+        <div><label class="form-label">策略名称（可选）</label><input type="text" class="form-input" id="schedName" placeholder="如：夜间限速" maxlength="30"></div>
+        <div><label class="form-label">下载 (MB/s)</label><div class="input-with-unit"><input type="number" min="0" max="100" step="0.5" id="schedDown" value="10"><span class="unit">MB/s</span></div></div>
+        <div><label class="form-label">上传 (MB/s)</label><div class="input-with-unit"><input type="number" min="0" max="100" step="0.5" id="schedUp" value="0"><span class="unit">MB/s</span></div></div>
+        <div><label class="form-label">开始</label><input type="time" class="form-input" id="schedStart" value="22:00"></div>
+        <div><label class="form-label">结束</label><input type="time" class="form-input" id="schedEnd" value="07:00"></div>
+        <div><button class="btn btn-primary" id="btnAddSchedule">添加策略</button></div>
+      </div>
+      <div class="weekday-row">
+        <span class="label">生效星期</span>
+        <div class="weekday-picker" id="schedWeekdays">
+          <button class="weekday-btn active" data-day="1">一</button>
+          <button class="weekday-btn active" data-day="2">二</button>
+          <button class="weekday-btn active" data-day="3">三</button>
+          <button class="weekday-btn active" data-day="4">四</button>
+          <button class="weekday-btn active" data-day="5">五</button>
+          <button class="weekday-btn active" data-day="6">六</button>
+          <button class="weekday-btn active" data-day="7">日</button>
+        </div>
+        <div class="weekday-quick">
+          <button data-preset="all">每天</button>
+          <button data-preset="workday">工作日</button>
+          <button data-preset="weekend">周末</button>
+        </div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>策略</th><th>限速</th><th>时间段</th><th>状态</th><th style="width:60px;">启用</th><th style="width:80px;">操作</th></tr></thead>
+      <tbody id="scheduleBody"><tr><td colspan="6" class="empty">暂无策略</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <div class="card-header"><h2>📦 套餐策略 <span class="count-badge" id="planCount">0</span></h2></div>
+    <div class="schedule-form">
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;">
+        <label class="form-label" style="margin:0;">设置对象</label>
+        <div id="planModeSeg" style="display:flex;gap:0;border:1px solid var(--nm-line);border-radius:8px;overflow:hidden;">
+          <button type="button" class="seg-btn active" data-mode="device">按设备</button>
+          <button type="button" class="seg-btn" data-mode="person">按人</button>
+        </div>
+        <span style="font-size:12px;color:var(--nm-dim);" id="planModeHint">选中设备后按 MAC 精确生效</span>
+      </div>
+      <div id="planDeviceWrap">
+        <label class="form-label">参与设备（可多选）</label>
+        <div class="device-chips" id="planDeviceChips"><span style="color:var(--nm-dim);font-size:12px;">设备加载中…</span></div>
+      </div>
+      <div id="planPersonWrap" style="display:none;">
+        <label class="form-label">目标人员（单选 · 名下所有设备名含人名即生效，自动跟随新设备）</label>
+        <div class="device-chips" id="planPersonChips"><span style="color:var(--nm-dim);font-size:12px;">加载中…</span></div>
+      </div>
+      <div class="plan-form-grid">
+        <div><label class="form-label">套餐名称（可选）</label><input type="text" class="form-input" id="planName" placeholder="如：月套餐" maxlength="30"></div>
+        <div><label class="form-label">下载 (MB/s)</label><div class="input-with-unit"><input type="number" min="0" max="100" step="0.5" id="planDown" value="20"><span class="unit">MB/s</span></div></div>
+        <div><label class="form-label">上传 (MB/s)</label><div class="input-with-unit"><input type="number" min="0" max="100" step="0.5" id="planUp" value="0"><span class="unit">MB/s</span></div></div>
+        <div><label class="form-label">开始日期</label><input type="date" class="form-input" id="planStart"></div>
+        <div><label class="form-label">结束日期</label><input type="date" class="form-input" id="planEnd"></div>
+        <div><button class="btn btn-primary" id="btnAddPlan">添加套餐</button></div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>套餐</th><th>限速</th><th>有效期</th><th>状态</th><th style="width:60px;">启用</th><th style="width:60px;"></th></tr></thead>
+      <tbody id="planBody"><tr><td colspan="6" class="empty">暂无套餐</td></tr></tbody>
+    </table>
+  </section>
+
+  <!-- ★ 游戏时段 -->
+  <section class="card">
+    <div class="card-header">
+      <h2>🎮 游戏时段 <span class="count-badge" id="gameSessionCount">0</span></h2>
+      <button class="btn-ghost" id="btnRefreshGame">刷新</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>申请人</th>
+          <th>加速类型</th>
+          <th>他人限速</th>
+          <th>时间段</th>
+          <th>状态</th>
+          <th style="width:120px;">操作</th>
+        </tr>
+      </thead>
+      <tbody id="gameSessionBody">
+        <tr><td colspan="6" class="empty">暂无游戏时段</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="editModal">
+  <div class="modal" style="max-width:420px;">
+    <h3><span id="modalTitle">编辑快捷预设</span><button class="btn-icon" id="modalClose">✕</button></h3>
+    <div class="preset-list" id="presetList"></div>
+    <button class="btn-ghost" id="btnAddPreset" style="width:100%;">+ 添加预设</button>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modalCancel">取消</button>
+      <button class="btn btn-primary" id="modalSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="editSchedModal">
+  <div class="modal">
+    <h3><span>编辑定时策略</span><button class="btn-icon" id="editSchedClose">✕</button></h3>
+    <div class="form-group">
+      <label class="form-label">策略名称</label>
+      <input type="text" class="form-input" id="editSchedName" placeholder="如：夜间限速" maxlength="30">
+    </div>
+    <label class="global-toggle" id="editGlobalToggle">
+      <input type="checkbox" id="editSchedGlobal">
+      <span class="text">🌐 全局：适用于所有在线设备</span>
+      <span class="hint">开启后自动跟随设备列表</span>
+    </label>
+    <div class="form-group" style="margin-top:16px;">
+      <label class="form-label">参与设备</label>
+      <div class="device-chips" id="editSchedDevices"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;">
+      <div><label class="form-label">下载 (MB/s)</label><input type="number" min="0" max="100" step="0.5" class="form-input" id="editSchedDown"></div>
+      <div><label class="form-label">上传 (MB/s)</label><input type="number" min="0" max="100" step="0.5" class="form-input" id="editSchedUp"></div>
+      <div><label class="form-label">开始</label><input type="time" class="form-input" id="editSchedStart"></div>
+      <div><label class="form-label">结束</label><input type="time" class="form-input" id="editSchedEnd"></div>
+    </div>
+    <div class="weekday-row">
+      <span class="label">生效星期</span>
+      <div class="weekday-picker" id="editSchedWeekdays"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="editSchedCancel">取消</button>
+      <button class="btn btn-primary" id="editSchedSave">保存修改</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="editPlanModal">
+  <div class="modal">
+    <h3><span>编辑套餐策略</span><button class="btn-icon" id="editPlanClose">✕</button></h3>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;">
+      <label class="form-label" style="margin:0;">设置对象</label>
+      <div id="editPlanModeSeg" style="display:flex;gap:0;border:1px solid var(--nm-line);border-radius:8px;overflow:hidden;">
+        <button type="button" class="seg-btn" data-mode="device">按设备</button>
+        <button type="button" class="seg-btn" data-mode="person">按人</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">套餐名称</label>
+      <input type="text" class="form-input" id="editPlanName" placeholder="如：月套餐" maxlength="30">
+    </div>
+    <div class="form-group" id="editPlanDeviceWrap">
+      <label class="form-label">参与设备</label>
+      <div class="device-chips" id="editPlanDevices"></div>
+    </div>
+    <div class="form-group" id="editPlanPersonWrap" style="display:none;">
+      <label class="form-label">目标人员</label>
+      <div class="device-chips" id="editPlanPersons"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;">
+      <div><label class="form-label">下载 (MB/s)</label><input type="number" min="0" max="100" step="0.5" class="form-input" id="editPlanDown"></div>
+      <div><label class="form-label">上传 (MB/s)</label><input type="number" min="0" max="100" step="0.5" class="form-input" id="editPlanUp"></div>
+      <div><label class="form-label">开始日期</label><input type="date" class="form-input" id="editPlanStart"></div>
+      <div><label class="form-label">结束日期</label><input type="date" class="form-input" id="editPlanEnd"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="editPlanCancel">取消</button>
+      <button class="btn btn-primary" id="editPlanSave">保存修改</button>
+    </div>
+  </div>
+</div>
+
+<div class="progress-backdrop" id="progressBackdrop">
+  <div class="progress-modal">
+    <div class="progress-header">
+      <div class="progress-icon-wrap" id="progressIcon"><div class="spinner"></div></div>
+      <div class="progress-title-wrap">
+        <h3 id="progressTitle">正在仲裁并应用限速</h3>
+        <p id="progressSubtitle">—</p>
+      </div>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <ul class="progress-steps" id="progressSteps">
+      <li><span class="step-dot"></span><span class="step-text">记录手动限速意图</span></li>
+      <li><span class="step-dot"></span><span class="step-text">采集所有活跃策略</span></li>
+      <li><span class="step-dot"></span><span class="step-text">计算最小值并下发</span></li>
+      <li><span class="step-dot"></span><span class="step-text">验证路由器反馈</span></li>
+    </ul>
+    <div class="progress-logs" id="progressLogs"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const KBPS_PER_MBPS = 1024;  // 1 MB/s = 1024 KB/s（与路由器 KB 单位一致）
+const ALL_WEEKDAYS = [1, 2, 3, 4, 5, 6, 7];
+const WEEKDAY_NAMES = { 1: '一', 2: '二', 3: '三', 4: '四', 5: '五', 6: '六', 7: '日' };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+let config = { quickDown: [5, 10, 20, 50, 80, 100], quickUp: [5, 10, 20, 50, 80, 100] };
+let lastDevices = [];
+let lastSchedules = [];
+let lastPlans = [];
+let lastGameSessions = [];
+let selectedSchedMacs = new Set();
+let selectedPlanMacs = new Set();
+let editingPresetType = null;
+let progressModalOpen = false;
+let selectedWeekdays = new Set([1, 2, 3, 4, 5, 6, 7]);
+let editingScheduleId = null;
+let editSelectedWeekdays = new Set();
+let editSelectedMacs = new Set();
+
+function kbpsToMbps(k) { return k ? k / 1024 : 0; }  // KB/s（路由器 1024 进制）→ MB/s
+function mbpsToKbps(m) { return Math.round(Number(m || 0) * 1024); }  // MB/s → KB/s
+function fmtMbps(v) { if (v === 0) return '0'; return Number.isInteger(v) ? String(v) : v.toFixed(1); }
+function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function toast(text, type = 'info') {
+  const el = $('toast');
+  el.textContent = text;
+  el.className = 'toast show ' + type;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.className = 'toast'; }, 3000);
+}
+function sanitizeWeekdays(w) {
+  if (!Array.isArray(w) || !w.length) return ALL_WEEKDAYS.slice();
+  const set = new Set(w.map(Number).filter(n => n >= 1 && n <= 7));
+  return set.size ? [...set].sort((a, b) => a - b) : ALL_WEEKDAYS.slice();
+}
+function isCrossDay(s, e) {
+  const [sh, sm] = s.split(':').map(Number), [eh, em] = e.split(':').map(Number);
+  return (sh * 60 + sm) > (eh * 60 + em);
+}
+function isActive(startTime, endTime, weekdays, now = new Date()) {
+  if (!startTime || !endTime) return false;
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  const [sh, sm] = startTime.split(':').map(Number);
+  const [eh, em] = endTime.split(':').map(Number);
+  const s = sh * 60 + sm, e = eh * 60 + em;
+  const allowed = sanitizeWeekdays(weekdays);
+  const jsDay = now.getDay();
+  const today = jsDay === 0 ? 7 : jsDay;
+  const yesterday = today === 1 ? 7 : today - 1;
+  if (s === e) return allowed.includes(today);
+  if (s < e) {
+    if (!allowed.includes(today)) return false;
+    return nowMin >= s && nowMin < e;
+  }
+  if (nowMin >= s) return allowed.includes(today);
+  if (nowMin < e) return allowed.includes(yesterday);
+  return false;
+}
+function nextValidOccurrence(timeStr, weekdays, now = new Date()) {
+  const allowed = sanitizeWeekdays(weekdays);
+  const [h, m] = timeStr.split(':').map(Number);
+  for (let offset = 0; offset < 8; offset++) {
+    const d = new Date(now);
+    d.setDate(d.getDate() + offset);
+    d.setHours(h, m, 0, 0);
+    if (d <= now) continue;
+    const jsDay = d.getDay();
+    const day = jsDay === 0 ? 7 : jsDay;
+    if (allowed.includes(day)) return d;
+  }
+  return now;
+}
+function nextEndOccurrence(endTime, now = new Date()) {
+  const [eh, em] = endTime.split(':').map(Number);
+  const d = new Date(now);
+  d.setHours(eh, em, 0, 0);
+  if (d <= now) d.setDate(d.getDate() + 1);
+  return d;
+}
+function formatDuration(ms) {
+  if (ms <= 0) return '即将';
+  const s = Math.floor(ms / 1000);
+  const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
+  if (d > 0) return `${d}天${h}时`;
+  if (h > 0) return `${h}时${m}分`;
+  if (m > 0) return `${m}分`;
+  return `${s}秒`;
+}
+function inDateRange(s, e, now = new Date()) {
+  /* 本地日期：toISOString() 是 UTC，早上 0-8 点会拿到"昨天"，套餐状态显示错 8 小时 */
+  const p = n => String(n).padStart(2, '0');
+  const today = now.getFullYear() + '-' + p(now.getMonth() + 1) + '-' + p(now.getDate());
+  if (s && today < s) return false;
+  if (e && today > e) return false;
+  return true;
+}
+function fmtHM(ts) {
+  const d = new Date(ts);
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+function isCrossDayTs(a, b) {
+  const da = new Date(a), db = new Date(b);
+  return da.getDate() !== db.getDate() || da.getMonth() !== db.getMonth() || da.getFullYear() !== db.getFullYear();
+}
+
+function renderWeekdayPicker() {
+  const picker = $('schedWeekdays');
+  picker.querySelectorAll('.weekday-btn').forEach(btn => {
+    const d = Number(btn.dataset.day);
+    if (selectedWeekdays.has(d)) btn.classList.add('active');
+    else btn.classList.remove('active');
+    btn.onclick = () => {
+      if (selectedWeekdays.has(d)) {
+        if (selectedWeekdays.size === 1) { toast('至少保留一天', 'error'); return; }
+        selectedWeekdays.delete(d);
+      } else selectedWeekdays.add(d);
+      renderWeekdayPicker();
+    };
+  });
+}
+document.querySelectorAll('.weekday-quick button').forEach(btn => {
+  btn.onclick = () => {
+    const p = btn.dataset.preset;
+    if (p === 'all') selectedWeekdays = new Set([1, 2, 3, 4, 5, 6, 7]);
+    else if (p === 'workday') selectedWeekdays = new Set([1, 2, 3, 4, 5]);
+    else if (p === 'weekend') selectedWeekdays = new Set([6, 7]);
+    renderWeekdayPicker();
+  };
+});
+function weekdayDisplayHtml(weekdays) {
+  const arr = sanitizeWeekdays(weekdays);
+  if (arr.length === 7) return '<span class="weekday-display"><span class="day on" style="width:auto;font-weight:500;">每天</span></span>';
+  return '<span class="weekday-display">' + [1,2,3,4,5,6,7].map(d => {
+    const on = arr.includes(d);
+    return `<span class="day ${on ? 'on' : 'off'}">${WEEKDAY_NAMES[d]}</span>`;
+  }).join('') + '</span>';
+}
+
+$('addGlobal').onchange = () => {
+  const on = $('addGlobal').checked;
+  $('addGlobalToggle').classList.toggle('on', on);
+  $('schedDeviceChips').classList.toggle('disabled', on);
+};
+
+function renderQuickChips(type) {
+  const c = $(type === 'down' ? 'quickDownChips' : 'quickUpChips');
+  const vals = config[type === 'down' ? 'quickDown' : 'quickUp'];
+  c.innerHTML = `<button class="chip chip-danger" data-value="0">不限</button>${vals.map(v => `<button class="chip" data-value="${v}">${v}</button>`).join('')}`;
+}
+function bindChipClick(cid, iid) {
+  $(cid).addEventListener('click', e => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    $(iid).value = chip.dataset.value === '0' ? '' : chip.dataset.value;
+    $(cid).querySelectorAll('.chip').forEach(x => x.classList.remove('selected'));
+    chip.classList.add('selected');
+  });
+}
+bindChipClick('quickDownChips', 'manualDown');
+bindChipClick('quickUpChips', 'manualUp');
+
+function openEditModal(type) {
+  editingPresetType = type;
+  $('modalTitle').textContent = type === 'down' ? '编辑下载快捷预设' : '编辑上传快捷预设';
+  renderPresetRows(type === 'down' ? [...config.quickDown] : [...config.quickUp]);
+  $('editModal').classList.add('show');
+}
+function renderPresetRows(vals) {
+  $('presetList').innerHTML = vals.map(v => `<div class="preset-row"><input type="number" min="0.5" step="0.5" value="${v}"><button class="remove" title="删除">✕</button></div>`).join('');
+  $('presetList').querySelectorAll('.remove').forEach(b => b.onclick = () => b.closest('.preset-row').remove());
+}
+$('btnAddPreset').onclick = () => {
+  const rows = $('presetList').children;
+  const last = rows.length ? Number(rows[rows.length - 1].querySelector('input').value) || 0 : 0;
+  const next = Math.min(100, Math.max(1, (last || 0) + 5));
+  $('presetList').insertAdjacentHTML('beforeend', `<div class="preset-row"><input type="number" min="0.5" step="0.5" value="${next}"><button class="remove" title="删除">✕</button></div>`);
+  $('presetList').lastElementChild.querySelector('.remove').onclick = e => e.target.closest('.preset-row').remove();
+};
+$('modalSave').onclick = async () => {
+  const vals = [];
+  $('presetList').querySelectorAll('input').forEach(i => { const v = Number(i.value); if (v > 0) vals.push(v); });
+  if (!vals.length) return toast('至少需要一个有效预设', 'error');
+  const body = editingPresetType === 'down' ? { quickDown: vals } : { quickUp: vals };
+  try {
+    const r = await fetch('/api/config', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await r.json();
+    if (!d.ok) return toast('保存失败', 'error');
+    config = d.config;
+    renderQuickChips('down'); renderQuickChips('up');
+    $('editModal').classList.remove('show');
+    toast('预设已保存', 'success');
+  } catch (e) { toast('保存失败：' + e.message, 'error'); }
+};
+$('modalClose').onclick = $('modalCancel').onclick = () => $('editModal').classList.remove('show');
+$('editModal').addEventListener('click', e => { if (e.target === $('editModal')) $('editModal').classList.remove('show'); });
+document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => openEditModal(b.dataset.edit));
+
+async function loadStatus() {
+  try {
+    const r = await fetch('/api/status');
+    const d = await r.json();
+    const activeS = lastSchedules.filter(s => s.enabled && isActive(s.startTime, s.endTime, s.weekdays)).length;
+    const activeP = lastPlans.filter(p => p.enabled && inDateRange(p.startDate, p.endDate)).length;
+    const now = Date.now();
+    const activeG = lastGameSessions.filter(g => g.enabled && now >= g.startTs && now < g.endTs).length;
+
+    let dotClass, bridgeText;
+    if (d.bridgeOnline) {
+      if (d.bridgeIdleSec > 20) { dotClass = 'warn'; bridgeText = `已连接(${d.bridgeIdleSec}s无响应)`; }
+      else { dotClass = 'ok'; bridgeText = '已连接'; }
+    } else {
+      dotClass = 'err';
+      bridgeText = d.disconnectSec !== null ? `未连接(${d.disconnectSec}s前断开)` : '未连接';
+    }
+
+    $('statusBar').innerHTML = `
+      <div class="status-pill"><span class="dot ${dotClass}"></span>桥接 ${bridgeText}</div>
+      <div class="status-pill">在线 <b>${d.deviceCount || 0}</b></div>
+      <div class="status-pill">限速中 <b>${d.qosCount || 0}</b></div>
+      <div class="status-pill">定时 <b>${d.scheduleCount || 0}</b>${activeS > 0 ? ` 生效 <b>${activeS}</b>` : ''}</div>
+      <div class="status-pill">套餐 <b>${d.planCount || 0}</b>${activeP > 0 ? ` 生效 <b>${activeP}</b>` : ''}</div>
+      <div class="status-pill">游戏 <b>${d.gameSessionCount || 0}</b>${activeG > 0 ? ` 生效 <b>${activeG}</b>` : ''}</div>
+      <div class="status-pill">手动 <b>${d.manualCount || 0}</b></div>
+    `;
+  } catch (e) {
+    $('statusBar').innerHTML = `<div class="status-pill"><span class="dot err"></span>服务不可达</div>`;
+  }
+}
+
+async function loadDevices() {
+  try {
+    const r = await fetch('/api/devices');
+    const d = await r.json();
+    const tb = $('devicesBody');
+    if (!d.ok) {
+      tb.innerHTML = `<tr><td colspan="5" class="empty" style="color:var(--nm-err-text)">${d.error}</td></tr>`;
+      return;
+    }
+    lastDevices = d.devices;
+    $('deviceCount').textContent = d.devices.filter(x => x.online).length;
+    if (!d.devices.length) {
+      tb.innerHTML = '<tr><td colspan="5" class="empty">暂无在线设备</td></tr>';
+    } else {
+      tb.innerHTML = d.devices.map(dev => {
+        const downMbps = kbpsToMbps(dev.downLimit), upMbps = kbpsToMbps(dev.upLimit);
+        const limited = downMbps > 0 || upMbps > 0;
+        const parts = [];
+        if (downMbps > 0) parts.push(`↓ ${fmtMbps(downMbps)}`);
+        if (upMbps > 0) parts.push(`↑ ${fmtMbps(upMbps)}`);
+        const limitTag = limited ? `<span class="tag limited">${parts.join(' · ')} MB/s</span>` : '<span class="tag unlimited">不限速</span>';
+        let sourcesHtml = '<span style="color:var(--nm-faint);font-size:11px;">—</span>';
+        if (dev.sources.length) {
+          const labels = { manual: '手动', schedule: '定时', plan: '套餐', gameSession: '游戏' };
+          sourcesHtml = dev.sources.map(s => {
+            const detail = `↓${fmtMbps(kbpsToMbps(s.down))} / ↑${fmtMbps(kbpsToMbps(s.up))} MB/s · ${s.name}${s.global ? ' (全局)' : ''}`;
+            return `<span class="source-badge ${s.type}" title="${escapeHtml(detail)}">${labels[s.type] || s.type}</span>`;
+          }).join('');
+        }
+        const offlineBadge = dev.online ? '' : '<span class="offline">（离线）</span>';
+        return `
+          <tr>
+            <td><div class="device-cell"><span class="name">${escapeHtml(dev.hostname)}${offlineBadge}</span><span class="ip">${dev.ip || '—'}</span></div></td>
+            <td><span class="mac-text">${dev.mac}</span></td>
+            <td>${limitTag}</td>
+            <td>${sourcesHtml}</td>
+            <td><button class="btn-ghost" onclick="quickLimit('${dev.mac}')">限速</button></td>
+          </tr>`;
+      }).join('');
+    }
+    const curSel = $('manualDevice').value;
+    $('manualDevice').innerHTML = '<option value="">— 选择设备 —</option>' +
+      d.devices.map(dev => `<option value="${dev.mac}">${escapeHtml(dev.hostname)} (${dev.ip || dev.mac})</option>`).join('');
+    if (curSel) $('manualDevice').value = curSel;
+    renderSchedChips();
+    renderPlanChips();
+  } catch (e) {
+    $('devicesBody').innerHTML = `<tr><td colspan="5" class="empty" style="color:var(--nm-err-text)">${e.message}</td></tr>`;
+  }
+}
+
+function renderSchedChips() {
+  const c = $('schedDeviceChips');
+  if (!lastDevices.length) { c.innerHTML = '<span style="color:var(--nm-dim);font-size:12px;">暂无在线设备</span>'; return; }
+  c.innerHTML = lastDevices.map(dev => `<button class="device-chip${selectedSchedMacs.has(dev.mac) ? ' active' : ''}" data-mac="${dev.mac}">${escapeHtml(dev.hostname)}</button>`).join('');
+  c.querySelectorAll('.device-chip').forEach(chip => chip.onclick = () => {
+    const m = chip.dataset.mac;
+    if (selectedSchedMacs.has(m)) { selectedSchedMacs.delete(m); chip.classList.remove('active'); }
+    else { selectedSchedMacs.add(m); chip.classList.add('active'); }
+  });
+}
+function renderPlanChips() {
+  const c = $('planDeviceChips');
+  if (!lastDevices.length) { c.innerHTML = '<span style="color:var(--nm-dim);font-size:12px;">暂无在线设备</span>'; return; }
+  c.innerHTML = lastDevices.map(dev => `<button class="device-chip${selectedPlanMacs.has(dev.mac) ? ' active' : ''}" data-mac="${dev.mac}">${escapeHtml(dev.hostname)}</button>`).join('');
+  c.querySelectorAll('.device-chip').forEach(chip => chip.onclick = () => {
+    const m = chip.dataset.mac;
+    if (selectedPlanMacs.has(m)) { selectedPlanMacs.delete(m); chip.classList.remove('active'); }
+    else { selectedPlanMacs.add(m); chip.classList.add('active'); }
+  });
+}
+
+window.quickLimit = mac => {
+  $('manualDevice').value = mac;
+  const dev = lastDevices.find(x => x.mac === mac);
+  const m = dev?.sources.find(s => s.type === 'manual');
+  if (m) {
+    $('manualDown').value = m.down > 0 ? fmtMbps(kbpsToMbps(m.down)) : '';
+    $('manualUp').value = m.up > 0 ? fmtMbps(kbpsToMbps(m.up)) : '';
+  } else { $('manualDown').value = ''; $('manualUp').value = ''; }
+  $('manualDevice').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => $('manualDown').focus(), 300);
+};
+
+function showProgressModal(hostname, limitText, titleText) {
+  const bd = $('progressBackdrop'), icon = $('progressIcon');
+  icon.className = 'progress-icon-wrap';
+  icon.innerHTML = '<div class="spinner"></div>';
+  $('progressTitle').textContent = titleText;
+  $('progressSubtitle').textContent = `${hostname} · ${limitText}`;
+  $('progressBar').style.width = '0%';
+  $('progressSteps').querySelectorAll('li').forEach(li => li.className = '');
+  $('progressLogs').innerHTML = '';
+  $('progressLogs').classList.remove('show');
+  bd.classList.remove('closing');
+  bd.classList.add('show');
+  progressModalOpen = true;
+}
+function closeProgressModal() {
+  const bd = $('progressBackdrop');
+  bd.classList.add('closing');
+  setTimeout(() => { bd.classList.remove('show', 'closing'); progressModalOpen = false; }, 350);
+}
+function setStep(i, st) { const li = $('progressSteps').querySelectorAll('li')[i]; if (li) li.className = st; }
+function setProgress(p) { $('progressBar').style.width = p + '%'; }
+function logLine(text, type = '') {
+  const logs = $('progressLogs');
+  logs.classList.add('show');
+  const line = document.createElement('div');
+  line.className = 'log-line ' + type;
+  line.textContent = text;
+  logs.appendChild(line);
+  logs.scrollTop = logs.scrollHeight;
+  while (logs.children.length > 20) logs.removeChild(logs.firstChild);
+}
+function setSuccess(t) { const icon = $('progressIcon'); icon.className = 'progress-icon-wrap success'; icon.innerHTML = '<span class="check-icon">✓</span>'; $('progressTitle').textContent = t || '操作完成'; }
+function setError(t) { const icon = $('progressIcon'); icon.className = 'progress-icon-wrap error'; icon.innerHTML = '<span class="error-icon">✕</span>'; $('progressTitle').textContent = t || '操作失败'; }
+
+async function runManualOp(mac, downMbps, upMbps, isClear = false) {
+  if (progressModalOpen) return;
+  const dev = lastDevices.find(d => d.mac === mac);
+  const hostname = dev ? dev.hostname : mac;
+  const limitText = isClear ? '解除手动层' : `↓ ${downMbps || 0} MB/s · ↑ ${upMbps || 0} MB/s`;
+  showProgressModal(hostname, limitText, isClear ? '正在解除手动限速' : '正在应用手动限速');
+  try {
+    setStep(0, 'running');
+    logLine(`> 记录手动限速意图: ↓${downMbps} ↑${upMbps} MB/s`, 'dim');
+    await sleep(200);
+    const downKbps = isClear ? 0 : mbpsToKbps(downMbps);
+    const upKbps = isClear ? 0 : mbpsToKbps(upMbps);
+    const url = isClear ? '/api/manual/clear' : '/api/manual/limit';
+    const body = isClear ? { mac } : { mac, down: downKbps, up: upKbps };
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
+    if (!res.ok) { setStep(0, 'error'); throw new Error(res.error || '请求失败'); }
+    setStep(0, 'done');
+    logLine('✓ 手动意图已记录', 'success');
+    if (res.warning) logLine('⏳ ' + res.warning, 'dim');
+    setProgress(25);
+
+    setStep(1, 'running');
+    logLine('> 采集所有活跃策略...', 'dim');
+    await sleep(250);
+    const src = res.result?.sources || [];
+    src.forEach(s => logLine(`  · ${s.type === 'manual' ? '手动' : s.type === 'schedule' ? '定时' : s.type === 'gameSession' ? '游戏时段' : '套餐'}: ↓${s.down} ↑${s.up} KB/s (${s.name})`, 'dim'));
+    setStep(1, 'done');
+    logLine(`✓ 活跃策略 ${src.length} 条`, 'success');
+    setProgress(50);
+
+    setStep(2, 'running');
+    logLine('> 计算最小值并下发...', 'dim');
+    await sleep(200);
+    const target = res.result?.to || { down: 0, up: 0 };
+    logLine(`  仲裁结果: ↓${target.down} ↑${target.up} KB/s`, 'dim');
+    if (res.result?.changed) logLine('✓ 已下发指令到桥接', 'success');
+    else logLine('✓ 路由器当前值已匹配或桥接断开', 'success');
+    setStep(2, 'done');
+    setProgress(75);
+
+    setStep(3, 'running');
+    logLine('> 等待路由器确认...', 'dim');
+    let verified = false, actual = '—';
+    for (let i = 0; i < 8; i++) {
+      await sleep(500);
+      const dr = await fetch('/api/devices').then(r => r.json());
+      const dd = (dr.devices || []).find(x => x.mac === mac);
+      if (dd) {
+        actual = `↓${dd.downLimit} ↑${dd.upLimit} KB/s`;
+        logLine(`  轮询 ${i + 1}: down=${dd.downLimit} up=${dd.upLimit}`, 'dim');
+        if (Math.abs(dd.downLimit - target.down) < 1 && Math.abs(dd.upLimit - target.up) < 1) { verified = true; break; }
+      }
+    }
+    if (!verified) {
+      setStep(3, 'done');
+      logLine(`⏳ 路由器暂未确认（当前 ${actual}）`, 'dim');
+      logLine('   指令已记录，桥接重连后立即应用', 'dim');
+    } else {
+      setStep(3, 'done');
+      logLine(`✓ 已生效：${actual}`, 'success');
+    }
+    setProgress(100);
+    await sleep(300);
+    setSuccess(verified ? '操作完成' : '指令已记录');
+    setTimeout(closeProgressModal, 2200);
+    loadDevices(); loadStatus();
+  } catch (err) {
+    setError('操作失败');
+    logLine('');
+    logLine('❌ ' + err.message, 'error');
+    setTimeout(closeProgressModal, 4000);
+  }
+}
+
+$('btnApply').onclick = () => {
+  const mac = $('manualDevice').value;
+  if (!mac) return toast('请先选择设备', 'error');
+  const d = Number($('manualDown').value || 0), u = Number($('manualUp').value || 0);
+  if (d === 0 && u === 0) return toast('上下行不能都为 0', 'error');
+  runManualOp(mac, d, u, false);
+};
+$('btnClear').onclick = () => {
+  const mac = $('manualDevice').value;
+  if (!mac) return toast('请先选择设备', 'error');
+  runManualOp(mac, 0, 0, true);
+};
+
+async function loadSchedules() {
+  try {
+    const r = await fetch('/api/schedules');
+    const d = await r.json();
+    lastSchedules = d.schedules || [];
+    $('scheduleCount').textContent = lastSchedules.length;
+    renderSchedules();
+  } catch (e) { $('scheduleBody').innerHTML = `<tr><td colspan="6" class="empty" style="color:var(--nm-err-text)">${e.message}</td></tr>`; }
+}
+
+function renderSchedules() {
+  const tb = $('scheduleBody');
+  if (!lastSchedules.length) { tb.innerHTML = '<tr><td colspan="6" class="empty">暂无策略</td></tr>'; return; }
+  const now = new Date();
+  tb.innerHTML = lastSchedules.map(s => {
+    const active = s.enabled && isActive(s.startTime, s.endTime, s.weekdays, now);
+    const cross = isCrossDay(s.startTime, s.endTime);
+    const d = s.down / KBPS_PER_MBPS, u = s.up / KBPS_PER_MBPS;
+    const lp = []; if (d > 0) lp.push(`↓${fmtMbps(d)}`); if (u > 0) lp.push(`↑${fmtMbps(u)}`);
+    const limitText = lp.join(' · ') + ' MB/s';
+    const isGlobal = !!s.global;
+    const dc = isGlobal ? 0 : (s.devices || []).length;
+    const names = (s.devices || []).map(d => d.hostname || d.mac).join(', ');
+    const dh = isGlobal
+      ? '<span class="tag global">🌐 全局</span> 所有在线设备'
+      : (dc === 1 ? escapeHtml(s.devices[0].hostname || s.devices[0].mac) : `<span class="count">${dc}</span> 台设备`);
+
+    let st;
+    if (!s.enabled) st = '<span class="tag disabled">已禁用</span>';
+    else if (active) {
+      const e = nextEndOccurrence(s.endTime, now);
+      st = `<span class="tag active">生效中</span><span class="countdown">${formatDuration(e - now)}后解除</span>`;
+    } else {
+      const st2 = nextValidOccurrence(s.startTime, s.weekdays, now);
+      st = `<span class="tag pending">等待</span><span class="countdown">${formatDuration(st2 - now)}后启动</span>`;
+    }
+
+    const name = s.name ? escapeHtml(s.name) : '<span class="unnamed">未命名策略</span>';
+    const wdHtml = weekdayDisplayHtml(s.weekdays);
+
+    return `
+      <tr>
+        <td>
+          <div class="schedule-name"><span class="name-text">${name}</span></div>
+          <div class="schedule-devices" title="${escapeHtml(names)}">${dh}</div>
+        </td>
+        <td><span class="tag limited">${limitText}</span></td>
+        <td>
+          <span class="time-range"><span>${s.startTime}</span><span class="arrow">→</span><span>${s.endTime}</span>${cross ? '<span class="badge-crossday">次日</span>' : ''}</span>
+          ${wdHtml}
+        </td>
+        <td>${st}</td>
+        <td><label class="toggle"><input type="checkbox" ${s.enabled ? 'checked' : ''} onchange="toggleSchedule('${s.id}', this.checked)"><span class="slider"></span></label></td>
+        <td>
+          <div class="row-actions">
+            <button class="btn-icon" onclick="openEditSched('${s.id}')" title="编辑">✎</button>
+            <button class="btn-icon" onclick="delSchedule('${s.id}')" title="删除">🗑</button>
+          </div>
+        </td>
+      </tr>`;
+  }).join('');
+}
+
+window.toggleSchedule = async (id, en) => {
+  try {
+    const r = await fetch('/api/schedules/' + id, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ enabled: en }) });
+    const d = await r.json();
+    if (!d.ok) return toast('操作失败', 'error');
+    loadSchedules(); loadStatus(); loadDevices();
+  } catch (e) { toast('❌ ' + e.message, 'error'); }
+};
+window.delSchedule = async id => {
+  if (!confirm('确定删除？')) return;
+  await fetch('/api/schedules/' + id, { method: 'DELETE' });
+  loadSchedules(); loadStatus(); loadDevices(); toast('已删除', 'success');
+};
+
+function renderEditWeekdays() {
+  const picker = $('editSchedWeekdays');
+  picker.innerHTML = [1,2,3,4,5,6,7].map(d =>
+    `<button class="weekday-btn${editSelectedWeekdays.has(d) ? ' active' : ''}" data-day="${d}">${WEEKDAY_NAMES[d]}</button>`
+  ).join('');
+  picker.querySelectorAll('.weekday-btn').forEach(btn => {
+    btn.onclick = () => {
+      const d = Number(btn.dataset.day);
+      if (editSelectedWeekdays.has(d)) {
+        if (editSelectedWeekdays.size === 1) { toast('至少保留一天', 'error'); return; }
+        editSelectedWeekdays.delete(d);
+      } else editSelectedWeekdays.add(d);
+      renderEditWeekdays();
+    };
+  });
+}
+
+function renderEditDevices() {
+  const c = $('editSchedDevices');
+  if (!lastDevices.length) { c.innerHTML = '<span style="color:var(--nm-dim);font-size:12px;">暂无在线设备</span>'; return; }
+  c.innerHTML = lastDevices.map(dev => {
+    const active = editSelectedMacs.has(dev.mac);
+    return `<button class="device-chip${active ? ' active' : ''}" data-mac="${dev.mac}">${escapeHtml(dev.hostname)}</button>`;
+  }).join('');
+  c.querySelectorAll('.device-chip').forEach(chip => chip.onclick = () => {
+    const m = chip.dataset.mac;
+    if (editSelectedMacs.has(m)) { editSelectedMacs.delete(m); chip.classList.remove('active'); }
+    else { editSelectedMacs.add(m); chip.classList.add('active'); }
+  });
+}
+
+window.openEditSched = (id) => {
+  const s = lastSchedules.find(x => x.id === id);
+  if (!s) return;
+  editingScheduleId = id;
+  $('editSchedName').value = s.name || '';
+  $('editSchedGlobal').checked = !!s.global;
+  $('editGlobalToggle').classList.toggle('on', !!s.global);
+  $('editSchedDevices').classList.toggle('disabled', !!s.global);
+  editSelectedMacs = new Set((s.devices || []).map(d => d.mac));
+  editSelectedWeekdays = new Set(sanitizeWeekdays(s.weekdays));
+  $('editSchedDown').value = fmtMbps(kbpsToMbps(s.down));
+  $('editSchedUp').value = fmtMbps(kbpsToMbps(s.up));
+  $('editSchedStart').value = s.startTime;
+  $('editSchedEnd').value = s.endTime;
+  renderEditDevices();
+  renderEditWeekdays();
+  $('editSchedModal').classList.add('show');
+};
+
+$('editSchedGlobal').onchange = () => {
+  const on = $('editSchedGlobal').checked;
+  $('editGlobalToggle').classList.toggle('on', on);
+  $('editSchedDevices').classList.toggle('disabled', on);
+};
+
+$('editSchedClose').onclick = $('editSchedCancel').onclick = () => $('editSchedModal').classList.remove('show');
+$('editSchedModal').addEventListener('click', e => { if (e.target === $('editSchedModal')) $('editSchedModal').classList.remove('show'); });
+
+$('editSchedSave').onclick = async () => {
+  const isGlobal = $('editSchedGlobal').checked;
+  if (!isGlobal && !editSelectedMacs.size) return toast('请至少选一台设备', 'error');
+  const d = Number($('editSchedDown').value || 0), u = Number($('editSchedUp').value || 0);
+  if (d === 0 && u === 0) return toast('上下行不能都为 0', 'error');
+  const body = {
+    name: $('editSchedName').value.trim(),
+    global: isGlobal,
+    devices: isGlobal ? [] : [...editSelectedMacs].map(mac => {
+      const dev = lastDevices.find(x => x.mac === mac);
+      return { mac, hostname: dev ? dev.hostname : '' };
+    }),
+    down: mbpsToKbps(d), up: mbpsToKbps(u),
+    startTime: $('editSchedStart').value,
+    endTime: $('editSchedEnd').value,
+    weekdays: [...editSelectedWeekdays].sort((a, b) => a - b),
+  };
+  try {
+    const r = await fetch('/api/schedules/' + editingScheduleId, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const res = await r.json();
+    if (!res.ok) return toast('❌ ' + res.error, 'error');
+    toast('已保存修改', 'success');
+    $('editSchedModal').classList.remove('show');
+    loadSchedules(); loadStatus(); loadDevices();
+  } catch (e) { toast('❌ ' + e.message, 'error'); }
+};
+
+$('btnAddSchedule').onclick = async () => {
+  const isGlobal = $('addGlobal').checked;
+  if (!isGlobal && !selectedSchedMacs.size) return toast('请至少选一台设备，或打开全局开关', 'error');
+  const d = Number($('schedDown').value || 0), u = Number($('schedUp').value || 0);
+  if (d === 0 && u === 0) return toast('上下行不能都为 0', 'error');
+  const devices = isGlobal ? [] : [...selectedSchedMacs].map(mac => {
+    const dev = lastDevices.find(x => x.mac === mac);
+    return { mac, hostname: dev ? dev.hostname : '' };
+  });
+  const body = {
+    name: $('schedName').value.trim(),
+    global: isGlobal,
+    devices,
+    down: mbpsToKbps(d), up: mbpsToKbps(u),
+    startTime: $('schedStart').value,
+    endTime: $('schedEnd').value,
+    weekdays: [...selectedWeekdays].sort((a, b) => a - b),
+  };
+  try {
+    const r = await fetch('/api/schedules', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const res = await r.json();
+    if (!res.ok) return toast('❌ ' + res.error, 'error');
+    toast('已创建策略', 'success');
+    $('schedName').value = '';
+    selectedSchedMacs.clear();
+    selectedWeekdays = new Set([1, 2, 3, 4, 5, 6, 7]);
+    $('addGlobal').checked = false;
+    $('addGlobalToggle').classList.remove('on');
+    $('schedDeviceChips').classList.remove('disabled');
+    renderSchedChips();
+    renderWeekdayPicker();
+    loadSchedules(); loadStatus(); loadDevices();
+  } catch (e) { toast('❌ ' + e.message, 'error'); }
+};
+
+async function loadPlans() {
+  try {
+    const r = await fetch('/api/plans');
+    const d = await r.json();
+    lastPlans = d.plans || [];
+    $('planCount').textContent = lastPlans.length;
+    renderPlans();
+  } catch (e) { $('planBody').innerHTML = `<tr><td colspan="6" class="empty" style="color:var(--nm-err-text)">${e.message}</td></tr>`; }
+}
+function renderPlans() {
+  const tb = $('planBody');
+  if (!lastPlans.length) { tb.innerHTML = '<tr><td colspan="6" class="empty">暂无套餐</td></tr>'; return; }
+  const now = new Date();
+  tb.innerHTML = lastPlans.map(p => {
+    const active = p.enabled && inDateRange(p.startDate, p.endDate, now);
+    const d = p.down / KBPS_PER_MBPS, u = p.up / KBPS_PER_MBPS;
+    const lp = []; if (d > 0) lp.push(`↓${fmtMbps(d)}`); if (u > 0) lp.push(`↑${fmtMbps(u)}`);
+    const limitText = lp.join(' · ') + ' MB/s';
+    const isPerson = !!p.person;
+    const dh = isPerson
+      ? `<span class="tag global">👤 ${escapeHtml(p.person)}</span>`
+      : (() => {
+          const dc = (p.devices || []).length;
+          const names = (p.devices || []).map(d => d.hostname || d.mac).join(', ');
+          return dc === 1 ? escapeHtml(p.devices[0].hostname || p.devices[0].mac) : `<span class="count">${dc}</span> 台设备`;
+        })();
+    let st;
+    if (!p.enabled) st = '<span class="tag disabled">已禁用</span>';
+    else if (active) st = '<span class="tag active">生效中</span>';
+    else st = '<span class="tag pending">未到/已过期</span>';
+    const name = p.name ? escapeHtml(p.name) : '<span class="unnamed">未命名套餐</span>';
+    const rangeText = p.startDate || p.endDate
+      ? `<span class="time-range">${p.startDate || '不限'} <span class="arrow">→</span> ${p.endDate || '不限'}</span>`
+      : '<span style="color:var(--nm-dim);font-size:11px;">永久</span>';
+    return `
+      <tr>
+        <td><div class="schedule-name"><span class="name-text">${name}</span>${isPerson ? '<span class="tag global" style="margin-left:6px;">按人</span>' : ''}</div><div class="schedule-devices" title="${isPerson ? escapeHtml('按人生效：' + p.person) : escapeHtml((p.devices || []).map(d => d.hostname || d.mac).join(', '))}">${dh}</div></td>
+        <td><span class="tag limited">${limitText}</span></td>
+        <td>${rangeText}</td>
+        <td>${st}</td>
+        <td><label class="toggle"><input type="checkbox" ${p.enabled ? 'checked' : ''} onchange="togglePlan('${p.id}', this.checked)"><span class="slider"></span></label></td>
+        <td><button class="btn-icon" onclick="editPlan('${p.id}')" title="编辑">✎</button><button class="btn-icon" onclick="delPlan('${p.id}')" title="删除">🗑</button></td>
+      </tr>`;
+  }).join('');
+}
+window.togglePlan = async (id, en) => {
+  try {
+    const r = await fetch('/api/plans/' + id, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ enabled: en }) });
+    const d = await r.json();
+    if (!d.ok) return toast('操作失败', 'error');
+    loadPlans(); loadStatus(); loadDevices();
+  } catch (e) { toast('❌ ' + e.message, 'error'); }
+};
+window.delPlan = async id => {
+  if (!confirm('确定删除？')) return;
+  await fetch('/api/plans/' + id, { method: 'DELETE' });
+  loadPlans(); loadStatus(); loadDevices(); toast('已删除', 'success');
+};
+
+/* ============ 套餐：按设备 / 按人 模式 ============ */
+let planMode = 'device';
+let selectedPlanPerson = '';
+let peopleList = [];
+async function loadPeople() {
+  try {
+    const d = await fetch('/api/people').then(r => r.json());
+    peopleList = d.people || [];
+  } catch (e) { peopleList = []; }
+  renderPlanPersonChips();
+}
+function renderPlanPersonChips() {
+  const c = $('planPersonChips');
+  if (!peopleList.length) { c.innerHTML = '<span style="color:var(--nm-dim);font-size:12px;">config.json 里未配置人员</span>'; return; }
+  c.innerHTML = peopleList.map(p =>
+    `<button class="device-chip${selectedPlanPerson === p ? ' active' : ''}" data-person="${escapeHtml(p)}">${escapeHtml(p)}</button>`).join('');
+  c.querySelectorAll('.device-chip').forEach(chip => chip.onclick = () => {
+    selectedPlanPerson = chip.dataset.person;
+    c.querySelectorAll('.device-chip').forEach(x => x.classList.remove('active'));
+    chip.classList.add('active');
+  });
+}
+document.querySelectorAll('#planModeSeg .seg-btn').forEach(btn => btn.onclick = () => {
+  planMode = btn.dataset.mode;
+  document.querySelectorAll('#planModeSeg .seg-btn').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  const person = planMode === 'person';
+  $('planDeviceWrap').style.display = person ? 'none' : '';
+  $('planPersonWrap').style.display = person ? '' : 'none';
+  $('planModeHint').textContent = person ? '设备名含人名即生效，自动跟随新设备' : '选中设备后按 MAC 精确生效';
+});
+$('btnAddPlan').onclick = async () => {
+  const d = Number($('planDown').value || 0), u = Number($('planUp').value || 0);
+  if (d === 0 && u === 0) return toast('上下行不能都为 0', 'error');
+  let body;
+  if (planMode === 'person') {
+    if (!selectedPlanPerson) return toast('请选择人员', 'error');
+    body = { name: $('planName').value.trim(), person: selectedPlanPerson, down: mbpsToKbps(d), up: mbpsToKbps(u), startDate: $('planStart').value || '', endDate: $('planEnd').value || '' };
+  } else {
+    if (!selectedPlanMacs.size) return toast('请至少选一台设备', 'error');
+    const devices = [...selectedPlanMacs].map(mac => {
+      const dev = lastDevices.find(x => x.mac === mac);
+      return { mac, hostname: dev ? dev.hostname : '' };
+    });
+    body = { name: $('planName').value.trim(), devices, down: mbpsToKbps(d), up: mbpsToKbps(u), startDate: $('planStart').value || '', endDate: $('planEnd').value || '' };
+  }
+  try {
+    const r = await fetch('/api/plans', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const res = await r.json();
+    if (!res.ok) return toast('❌ ' + res.error, 'error');
+    toast('已创建套餐', 'success');
+    $('planName').value = '';
+    selectedPlanMacs.clear(); selectedPlanPerson = '';
+    renderPlanChips(); renderPlanPersonChips();
+    loadPlans(); loadStatus(); loadDevices();
+  } catch (e) { toast('❌ ' + e.message, 'error'); }
+};
+
+/* ============ 编辑套餐（弹窗，支持按设备/按人） ============ */
+let editingPlanId = null;
+let editPlanMode = 'device';
+let editPlanMacs = new Set();
+let editPlanPerson = '';
+function renderEditPlanChips(planDevices) {
+  const c = $('editPlanDevices');
+  const known = new Map();
+  (planDevices || []).forEach(d => known.set(d.mac, d.hostname || ''));
+  lastDevices.forEach(dev => known.set(dev.mac, dev.hostname));
+  const list = [...known.entries()].map(([mac, hostname]) => ({ mac, hostname: hostname || mac }));
+  if (!list.length) { c.innerHTML = '<span style="color:var(--nm-dim);font-size:12px;">暂无设备</span>'; return; }
+  c.innerHTML = list.map(dev =>
+    `<button class="device-chip${editPlanMacs.has(dev.mac) ? ' active' : ''}" data-mac="${escapeHtml(dev.mac)}">${escapeHtml(dev.hostname)}</button>`).join('');
+  c.querySelectorAll('.device-chip').forEach(chip => chip.onclick = () => {
+    const m = chip.dataset.mac;
+    if (editPlanMacs.has(m)) { editPlanMacs.delete(m); chip.classList.remove('active'); }
+    else { editPlanMacs.add(m); chip.classList.add('active'); }
+  });
+}
+function renderEditPlanPersonChips() {
+  const c = $('editPlanPersons');
+  c.innerHTML = peopleList.map(p =>
+    `<button class="device-chip${editPlanPerson === p ? ' active' : ''}" data-person="${escapeHtml(p)}">${escapeHtml(p)}</button>`).join('');
+  c.querySelectorAll('.device-chip').forEach(chip => chip.onclick = () => {
+    editPlanPerson = chip.dataset.person;
+    c.querySelectorAll('.device-chip').forEach(x => x.classList.remove('active'));
+    chip.classList.add('active');
+  });
+}
+function setEditPlanMode(mode) {
+  editPlanMode = mode;
+  document.querySelectorAll('#editPlanModeSeg .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.mode === mode));
+  $('editPlanDeviceWrap').style.display = mode === 'person' ? 'none' : '';
+  $('editPlanPersonWrap').style.display = mode === 'person' ? '' : 'none';
+}
+document.querySelectorAll('#editPlanModeSeg .seg-btn').forEach(btn => btn.onclick = () => setEditPlanMode(btn.dataset.mode));
+window.editPlan = id => {
+  const p = lastPlans.find(x => x.id === id);
+  if (!p) return;
+  editingPlanId = id;
+  $('editPlanName').value = p.name || '';
+  $('editPlanDown').value = p.down > 0 ? fmtMbps(kbpsToMbps(p.down)) : '';
+  $('editPlanUp').value = p.up > 0 ? fmtMbps(kbpsToMbps(p.up)) : '';
+  $('editPlanStart').value = p.startDate || '';
+  $('editPlanEnd').value = p.endDate || '';
+  editPlanMacs.clear();
+  (p.devices || []).forEach(d => editPlanMacs.add(d.mac));
+  editPlanPerson = p.person || '';
+  setEditPlanMode(p.person ? 'person' : 'device');
+  renderEditPlanChips(p.devices || []);
+  renderEditPlanPersonChips();
+  $('editPlanModal').classList.add('show');
+};
+const closePlanModal = () => { $('editPlanModal').classList.remove('show'); editingPlanId = null; };
+$('editPlanClose').onclick = closePlanModal;
+$('editPlanCancel').onclick = closePlanModal;
+$('editPlanModal').addEventListener('click', e => { if (e.target === $('editPlanModal')) closePlanModal(); });
+$('editPlanSave').onclick = async () => {
+  if (!editingPlanId) return;
+  const d = Number($('editPlanDown').value || 0), u = Number($('editPlanUp').value || 0);
+  if (d === 0 && u === 0) return toast('上下行不能都为 0', 'error');
+  let body = { name: $('editPlanName').value.trim(), down: mbpsToKbps(d), up: mbpsToKbps(u),
+    startDate: $('editPlanStart').value || '', endDate: $('editPlanEnd').value || '' };
+  if (editPlanMode === 'person') {
+    if (!editPlanPerson) return toast('请选择人员', 'error');
+    body.person = editPlanPerson;
+  } else {
+    if (!editPlanMacs.size) return toast('请至少选一台设备', 'error');
+    body.person = '';
+    body.devices = [...editPlanMacs].map(mac => {
+      const dev = lastDevices.find(x => x.mac === mac);
+      const orig = (lastPlans.find(x => x.id === editingPlanId)?.devices || []).find(x => normMacQ(x.mac) === normMacQ(mac));
+      return { mac, hostname: dev ? dev.hostname : (orig ? orig.hostname : '') };
+    });
+  }
+  try {
+    const r = await fetch('/api/plans/' + editingPlanId, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const res = await r.json();
+    if (!res.ok) return toast('❌ ' + res.error, 'error');
+    toast('套餐已更新', 'success');
+    closePlanModal();
+    loadPlans(); loadStatus(); loadDevices();
+  } catch (e) { toast('❌ ' + e.message, 'error'); }
+};
+function normMacQ(m) { return String(m || '').toLowerCase().replace(/[^0-9a-f]/g, ''); }
+/* ============================================================
+   ★ 游戏时段
+   ============================================================ */
+async function loadGameSessions() {
+  try {
+    const r = await fetch('/api/game/sessions');
+    const d = await r.json();
+    lastGameSessions = d.sessions || [];
+    $('gameSessionCount').textContent = lastGameSessions.length;
+    renderGameSessions();
+  } catch (e) {
+    $('gameSessionBody').innerHTML = `<tr><td colspan="6" class="empty" style="color:var(--nm-err-text)">${e.message}</td></tr>`;
+  }
+}
+
+function renderGameSessions() {
+  const tb = $('gameSessionBody');
+  if (!lastGameSessions.length) {
+    tb.innerHTML = '<tr><td colspan="6" class="empty">暂无游戏时段</td></tr>';
+    return;
+  }
+  const now = Date.now();
+  tb.innerHTML = lastGameSessions.map(g => {
+    const active = g.enabled && now >= g.startTs && now < g.endTs;
+    const pending = g.enabled && now < g.startTs;
+    const ended = now >= g.endTs;
+    const typeName = g.type === 2 ? '尊享加速' : '会员加速';
+    const typeCls = g.type === 2 ? 'game-svip' : 'game-vip';
+    const cross = isCrossDayTs(g.startTs, g.endTs);
+
+    let st;
+    if (!g.enabled) st = '<span class="tag disabled">已禁用</span>';
+    else if (active) {
+      st = `<span class="tag active">生效中</span><span class="countdown">${formatDuration(g.endTs - now)}后结束</span>`;
+    } else if (pending) {
+      st = `<span class="tag pending">待生效</span><span class="countdown">${formatDuration(g.startTs - now)}后开始</span>`;
+    } else {
+      st = '<span class="tag disabled">已结束</span>';
+    }
+
+    const devices = g.devices || [];
+    const dc = devices.length;
+    const names = devices.map(d => d.hostname || d.mac).join(', ');
+    const devicesText = dc === 1
+      ? escapeHtml(devices[0].hostname || devices[0].mac)
+      : `<span class="count">${dc}</span> 台设备`;
+
+    const revokeBtn = !ended
+      ? `<button class="btn-icon" onclick="revokeGameSession('${g.id}')" title="撤回（回退配额）" style="color:var(--nm-warn)">↶</button>`
+      : '';
+    const delBtn = `<button class="btn-icon" onclick="delGameSession('${g.id}')" title="仅删除记录（不回退配额）">🗑</button>`;
+
+    return `
+      <tr>
+        <td>
+          <div class="schedule-name"><span class="name-text">${escapeHtml(g.person || '未知')}</span></div>
+          <div class="schedule-devices" title="${escapeHtml(names)}">${devicesText}</div>
+        </td>
+        <td><span class="tag ${typeCls}">${typeName}</span></td>
+        <td><span class="tag limited">↓${g.down} / ↑${g.up} MB/s</span></td>
+        <td>
+          <span class="time-range">
+            <span>${fmtHM(g.startTs)}</span>
+            <span class="arrow">→</span>
+            <span>${fmtHM(g.endTs)}</span>
+            ${cross ? '<span class="badge-crossday">次日</span>' : ''}
+          </span>
+        </td>
+        <td>${st}</td>
+        <td><div class="row-actions">${revokeBtn}${delBtn}</div></td>
+      </tr>`;
+  }).join('');
+}
+
+/* ★ 撤回：调 3000 的 revoke，删 3004 session + 回退 3000 配额 */
+window.revokeGameSession = async (id) => {
+  if (!confirm('确定撤回此游戏时段？\n撤回后申请人配额会自动回退。')) return;
+
+  /* 手机访问时 localhost 不是服务器，用当前 hostname 拼 */
+  const origin = location.protocol + '//' + location.hostname + ':3000';
+  const url = origin + '/api/game/revoke';
+
+  let pin = localStorage.getItem('game_pin_3004') || '';
+
+  async function attempt(pinVal) {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sessionId: id, pin: pinVal }),
+    });
+    return r.json();
+  }
+
+  try {
+    let res = await attempt(pin);
+
+    /* 服务端开了 PIN 且本地没存 / 存错了 → 弹窗输入 */
+    if (!res.ok && /口令/.test(res.err || '')) {
+      pin = (prompt('请输入操作口令：') || '').trim();
+      if (!pin) return;
+      res = await attempt(pin);
+      if (res.ok) localStorage.setItem('game_pin_3004', pin);
+    }
+
+    if (!res.ok) {
+      toast('❌ ' + (res.err || '撤回失败'), 'error');
+      return;
+    }
+    toast(`✅ 已撤回，回退 ${res.revokedMinutes || 0} 分钟`, 'success');
+    loadGameSessions();
+    loadDevices();
+    loadStatus();
+  } catch (e) {
+    toast('❌ 3000 不可达：' + e.message, 'error');
+  }
+};
+
+window.delGameSession = async (id) => {
+  if (!confirm('确定删除此游戏时段？\n（仅删除记录，不回退申请人配额）')) return;
+  try {
+    const r = await fetch('/api/game/sessions/' + id, { method: 'DELETE' });
+    const d = await r.json();
+    if (!d.ok) return toast('❌ ' + (d.error || '删除失败'), 'error');
+    toast('已删除', 'success');
+    loadGameSessions(); loadDevices(); loadStatus();
+  } catch (e) { toast('❌ ' + e.message, 'error'); }
+};
+
+async function loadConfig() {
+  try {
+    const r = await fetch('/api/config');
+    const d = await r.json();
+    if (d.ok && d.config) config = d.config;
+  } catch (e) {}
+  renderQuickChips('down'); renderQuickChips('up');
+}
+
+(async () => {
+  await loadConfig();
+  await loadDevices();
+  await loadPeople();
+  await loadSchedules();
+  await loadPlans();
+  await loadGameSessions();
+  await loadStatus();
+  renderWeekdayPicker();
+  $('btnRefresh').onclick = () => { loadDevices(); loadStatus(); };
+  $('btnRefreshGame').onclick = () => { loadGameSessions(); loadStatus(); };
+  setInterval(loadStatus, 8000);
+  setInterval(loadDevices, 5000);
+  setInterval(loadGameSessions, 10000);
+  setInterval(() => { if (lastSchedules.length) renderSchedules(); if (lastPlans.length) renderPlans(); if (lastGameSessions.length) renderGameSessions(); }, 30000);
+})();
+</script>
+<script id="nm-qos-theme">
+(function(){
+  const btn = document.getElementById('nmThemeBtn');
+  function apply(light){
+    document.body.classList.toggle('light', light);
+    document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+    btn.textContent = light ? '🌙' : '☀️';
+    try { localStorage.setItem('nm-theme', light ? 'light' : 'dark'); } catch (e) {}
+  }
+  function setTheme(light, push){
+    apply(light);
+    if (push !== false) {
+      fetch('/api/theme', { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ theme: light ? 'light' : 'dark' }) }).catch(function(){});
+    }
+  }
+  try { if (localStorage.getItem('nm-theme') === 'light') apply(true); } catch (e) {}
+  fetch('/api/theme').then(r=>r.json()).then(d=>{ if (d && d.theme) setTheme(d.theme === 'light', false); }).catch(function(){});
+  (function poll(){
+    setTimeout(function(){
+      fetch('/api/theme').then(r=>r.json()).then(d=>{
+        if (d && d.theme) {
+          const light = d.theme === 'light';
+          if (light !== document.body.classList.contains('light')) setTheme(light, false);
+        }
+      }).catch(function(){});
+      poll();
+    }, 2000);
+  })();
+  btn.addEventListener('click', function(){ setTheme(!document.body.classList.contains('light')); });
+})();
+</script>
+</body>
+</html>

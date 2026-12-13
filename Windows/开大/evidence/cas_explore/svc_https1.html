@@ -1,0 +1,91 @@
+<!DOCTYPE html><html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/><meta name="viewport" content="width=device-width,initial-scale=0.8, minimum-scale=0.8, maximum-scale=1.0, user-scalable=no" /><meta name="renderer" content="webkit"><title>统一身份认证</title>
+    <link rel="stylesheet" type="text/css" href="/authserver/default/static/custom/css/login.css?v=20260529.200429" /><link rel="stylesheet" type="text/css" href="/authserver/default/static/custom/css/content-base.css?v=20260529.200429" /><script type="text/javascript" src="/authserver/default/static/common/jquery-latest.min.js?v=20260529.200429"></script>
+	<script type="text/javascript" src="/authserver/default/static/common/common-header.js?v=20260529.200429"></script>
+    <script type="text/javascript">
+	    var contextPath = "/authserver";
+	</script>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta name="viewport" content="width=device-width, initial-scale=1,shrink-to-fit=no"/><title>应用未注册</title>
+        <link rel="stylesheet" href="/authserver/default/static/custom/css/commonPcAndH5.css?v=20260529.200429"><link rel="stylesheet" href="/authserver/default/static/custom/css/noAccessOrRegistered.css?v=20260529.200429"><script type="text/javascript">
+            //页面先加载header再加载context,所以有个时间差
+            setTimeout(function() {
+                var isMobile = /Android|cpdaily|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+                if (isMobile) {
+                    $("#pcTipsHeader").hide();
+                    $("#pcTips").hide();
+                    $("#bg").addClass("mobile-bg");
+                    $("#mobileTipsHeader").show();
+                    $("#mobileTips").show();
+                } else {
+                    $("#bg").removeClass("mobile-bg");
+                    $("#mobileTipsHeader").hide();
+                    $("#mobileTips").hide();
+                    $("#pcTips").show();
+                    $("#pcTipsHeader").show();
+                }
+            }, 500);
+        </script>
+    </head>
+
+    <body id="bg">
+        <!-- PC header --><header id="pcTipsHeader" style="display: none;">
+            <div class="common-pc-page-header-box">
+                <div class="common-pc-page-header-left-logo-title-box">
+                    <div class="common-pc-page-header-logo-box">
+                        <img alt="" style="max-width: 100%;max-height: 100%;"/></div>
+                    <div class="common-divider" style="margin: 0 12px;"></div>
+                    <span class="common-pc-page-header-title">统一身份认证</span>
+                </div>
+                <div class="common-pc-page-header-right-opt-box common-ellipsis">
+                    <a id="logoutA" href="/authserver/logout" title="安全退出" class="common-a-link-primary-btn">
+                        <img src="/authserver/default/static/custom/images/logout_icon.png" class="common-logout-icon" style="position: relative;top: 3px;" /><span>安全退出</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+        <main role="main" class="common-page-main-box" id="pcTips" style="display: none;">
+            <div class="common-page-center-box">
+                <div class="common-page-content-box">
+                    <div id="headerSourceDiv" class="common-page-white-box no-access-or-registered-box">
+                        <!-- 未注册图片 --><img src="/authserver/default/static/custom/images/app-not-registered.png" class="no-access-or-registered-left-img"><div class="no-access-or-registered-right-box">
+                            <div class="no-access-or-registered-tip">应用未注册</div>
+                            <div class="no-access-or-registered-desc">不允许使用认证服务来认证您访问的目标应用。</div>
+                        </div>
+                    </div>
+                    <!--尾：移动端访问页面--><!--尾：iframe嵌入页面类型--><!--尾：普通的web访问类型--><div class="clearfloat"></div>
+	<div class="auth_login_footer">
+	    <span>
+    <span id="copyright">版权信息：©2000-2021 福建开放大学 ［闽ICP备09037294-6号］</span>
+</span>
+	</div>
+	</body>
+</div>
+            </div>
+        </main>
+        <!-- H5 header --><header id="mobileTipsHeader" class="common-mobile-page-title-box mobile-header" style="display: none;">
+            <div style="max-width: calc(100% - 150px);font-weight: bold;" class="common-ellipsis common-font-18 common-text-color-lv1">应用未注册</div>
+            <div class="common-mobile-page-right-out">
+				<a id="logoutA" href="/authserver/logout" class="common-a-link-primary-btn common-ellipsis">安全退出</a>
+			</div>
+        </header>
+        <main role="main" class="mobile-main-box" id="mobileTips" style="display: none;">
+            <div class="mobile-page-center-box">
+                <div class="mobile-page-content-box">
+                    <div id="headerSourceDiv" class="mobile-page-white-box mobile-no-access-or-registered-box">
+                        <img src="/authserver/default/static/custom/images/app-not-registered.png" class="no-access-or-registered-left-img"><div class="common-mt-16 common-text-color-lv2 common-font-14">应用未注册</div>
+                        <div class="common-mt-8 common-text-color-lv3 common-font-12"
+                        >不允许使用认证服务来认证您访问的目标应用。</div>
+                    </div>
+                    <!--尾：移动端访问页面--><!--尾：iframe嵌入页面类型--><!--尾：普通的web访问类型--><div class="clearfloat"></div>
+	<div class="auth_login_footer">
+	    <span>
+    <span id="copyright">版权信息：©2000-2021 福建开放大学 ［闽ICP备09037294-6号］</span>
+</span>
+	</div>
+	</body>
+</div>
+            </div>
+        </main>
+    </body>
+</html>

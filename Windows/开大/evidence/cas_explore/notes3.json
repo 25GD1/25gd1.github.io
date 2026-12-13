@@ -1,0 +1,24 @@
+{
+  "i_80": {
+    "status": 301,
+    "loc": "https://i.fjou.edu.cn/",
+    "has_ticket_ref": false
+  },
+  "i_80_ticket": {
+    "status": 302,
+    "loc": "https://i.fjou.edu.cn/?ticket=ST-TESTKaida2026",
+    "ticket_reflected": false,
+    "snippet": ""
+  },
+  "i_app_apis": [
+    "/index.html",
+    "/mobile/index.html",
+    "/pc/index.html"
+  ],
+  "i_app_apis2": [
+    [
+      "/mobile/index.html",
+      "mobile"
+    ]
+  ]
+}

@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>后台管理 · localhost:3002</title>
+<style>
+  :root,
+  [data-theme="dark"]{
+    --bg-base:#0a0912;
+    --bg-app:radial-gradient(ellipse 800px 600px at 15% 10%,rgba(91,157,255,.12),transparent 55%),
+             radial-gradient(ellipse 900px 700px at 85% 90%,rgba(168,117,255,.10),transparent 55%);
+    --bg-card:#16141f;
+    --bg-card-hover:#1e1b2b;
+    --bg-inset:#0f0d17;
+    --border:rgba(255,255,255,.10);
+    --border-strong:rgba(255,255,255,.18);
+
+    --text-primary:#ffffff;
+    --text-secondary:rgba(255,255,255,.72);
+    --text-muted:rgba(255,255,255,.42);
+    --text-dim:rgba(255,255,255,.28);
+
+    --green:#2ee67a;
+    --green-glow:rgba(46,230,122,.35);
+    --red:#ff4d5e;
+    --red-glow:rgba(255,77,94,.35);
+    --blue:#5b9dff;
+    --purple:#a875ff;
+    --gold:#ffc94d;
+    --orange:#ff9800;
+    --orange-glow:rgba(255,152,0,.35);
+    --gray:#7a8194;
+
+    --shadow-card:0 4px 16px rgba(0,0,0,.3);
+    --shadow-card-hover:0 12px 32px rgba(0,0,0,.4);
+  }
+
+  [data-theme="light"]{
+    --bg-base:#f4f5f8;
+    --bg-app:radial-gradient(ellipse 800px 600px at 15% 10%,rgba(91,157,255,.08),transparent 55%),
+             radial-gradient(ellipse 900px 700px at 85% 90%,rgba(168,117,255,.06),transparent 55%);
+    --bg-card:#ffffff;
+    --bg-card-hover:#fafbfd;
+    --bg-inset:#f0f2f7;
+    --border:rgba(10,15,30,.08);
+    --border-strong:rgba(10,15,30,.16);
+
+    --text-primary:#0f1420;
+    --text-secondary:rgba(15,20,32,.72);
+    --text-muted:rgba(15,20,32,.48);
+    --text-dim:rgba(15,20,32,.32);
+
+    --green:#0ea95c;
+    --green-glow:rgba(14,169,92,.35);
+    --red:#e63b52;
+    --red-glow:rgba(230,59,82,.3);
+    --blue:#2563eb;
+    --purple:#7c3aed;
+    --gold:#c98a00;
+    --orange:#d97706;
+    --orange-glow:rgba(217,119,6,.3);
+    --gray:#8b92a3;
+
+    --shadow-card:0 2px 8px rgba(20,30,60,.06), 0 8px 24px rgba(20,30,60,.04);
+    --shadow-card-hover:0 4px 16px rgba(20,30,60,.08), 0 16px 40px rgba(20,30,60,.06);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+
+  html,body{
+    width:100%;height:100%;overflow:hidden;
+    background:var(--bg-base);
+    font-family:'PingFang SC','HarmonyOS Sans SC','Microsoft YaHei UI','Microsoft YaHei','Segoe UI',-apple-system,sans-serif;
+    color:var(--text-primary);
+    font-weight:500;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility;
+    letter-spacing:.3px;
+    transition:background .4s ease,color .4s ease;
+  }
+
+  body::before{
+    content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:var(--bg-app);
+    transition:background .4s ease;
+  }
+
+  .app{
+    position:relative;z-index:1;height:100%;
+    display:flex;flex-direction:column;
+    padding:16px 22px;gap:12px;
+    max-width:1900px;margin:0 auto;
+  }
+
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    flex-shrink:0;gap:16px;
+  }
+  .title{
+    font-size:24px;font-weight:700;letter-spacing:2px;
+    display:flex;align-items:center;gap:14px;
+    flex-shrink:0;
+  }
+  .title::before{
+    content:'';width:8px;height:28px;border-radius:4px;
+    background:linear-gradient(180deg,var(--red),var(--purple));
+    box-shadow:0 0 16px var(--red-glow);
+    transition:box-shadow .4s ease;
+  }
+
+  .header-actions{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    justify-content:flex-end;
+  }
+
+  .status-pill{
+    display:flex;align-items:center;gap:9px;
+    padding:9px 16px;border-radius:12px;
+    background:var(--bg-card);border:1.5px solid var(--border);
+    font-size:13px;font-weight:600;color:var(--text-secondary);
+    letter-spacing:.4px;white-space:nowrap;
+    box-shadow:var(--shadow-card);
+    transition:all .35s cubic-bezier(0.4,0,0.2,1);
+  }
+  .status-pill .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--gray);
+    transition:background .35s ease,box-shadow .35s ease;
+  }
+  .status-pill .dot.on{background:var(--green);box-shadow:0 0 12px var(--green-glow)}
+  .status-pill .dot.off{background:var(--red);box-shadow:0 0 12px var(--red-glow)}
+  .status-pill .dot.warn{background:var(--gold);box-shadow:0 0 12px rgba(255,201,77,.5);animation:pulse 1.4s ease infinite}
+
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
+
+  .status-pill.on{
+    border-color:rgba(46,230,122,.4);color:var(--green);
+    background:rgba(46,230,122,.06);
+  }
+  .status-pill.off{
+    border-color:rgba(255,77,94,.4);color:var(--red);
+    background:rgba(255,77,94,.06);
+  }
+
+  .toggle-switch{
+    display:flex;align-items:center;gap:10px;
+    padding:8px 16px 8px 18px;border-radius:12px;
+    background:var(--bg-card);border:1.5px solid var(--border);
+    cursor:pointer;user-select:none;
+    box-shadow:var(--shadow-card);
+    transition:all .3s cubic-bezier(0.4,0,0.2,1);
+  }
+  .toggle-switch:hover{
+    border-color:var(--border-strong);
+    box-shadow:var(--shadow-card-hover);
+  }
+  .toggle-switch .label{
+    font-size:13px;font-weight:700;letter-spacing:.4px;
+    color:var(--text-secondary);
+    transition:color .3s ease;
+  }
+  .toggle-switch.active .label{color:var(--green)}
+  .toggle-track{
+    width:44px;height:24px;border-radius:12px;
+    background:rgba(120,125,145,.35);
+    position:relative;
+    transition:background .35s cubic-bezier(0.4,0,0.2,1);
+    flex-shrink:0;
+  }
+  .toggle-switch.active .toggle-track{
+    background:var(--green);
+    box-shadow:0 0 12px var(--green-glow);
+  }
+  .toggle-thumb{
+    width:18px;height:18px;border-radius:50%;
+    background:white;
+    position:absolute;top:3px;left:3px;
+    transition:transform .35s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow:0 2px 6px rgba(0,0,0,.25);
+  }
+  .toggle-switch.active .toggle-thumb{transform:translateX(20px)}
+
+  .btn{
+    padding:9px 18px;border-radius:12px;
+    background:var(--bg-card);border:1.5px solid var(--border);
+    color:var(--text-secondary);
+    font-size:13px;font-weight:700;letter-spacing:.4px;
+    cursor:pointer;
+    font-family:inherit;
+    white-space:nowrap;
+    box-shadow:var(--shadow-card);
+    transition:all .25s cubic-bezier(0.4,0,0.2,1);
+    will-change:transform;
+  }
+  .btn:hover{
+    background:var(--bg-card-hover);
+    border-color:var(--border-strong);
+    color:var(--text-primary);
+    transform:translateY(-1px);
+    box-shadow:var(--shadow-card-hover);
+  }
+  .btn:active{transform:translateY(0) scale(.97)}
+  .btn.primary{
+    color:var(--gold);border-color:rgba(255,201,77,.5);
+    background:rgba(255,201,77,.1);
+  }
+  .btn.primary:hover{
+    background:rgba(255,201,77,.2);
+    border-color:var(--gold);
+    box-shadow:0 4px 16px rgba(255,201,77,.25);
+  }
+
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+    flex-shrink:0;
+  }
+  .stat{
+    padding:14px 22px;border-radius:16px;
+    background:var(--bg-card);border:1.5px solid var(--border);
+    display:flex;flex-direction:column;gap:6px;
+    box-shadow:var(--shadow-card);
+    transition:all .4s cubic-bezier(0.4,0,0.2,1);
+    position:relative;overflow:hidden;
+  }
+  .stat-label{
+    font-size:12.5px;font-weight:700;letter-spacing:1.6px;
+    color:var(--text-muted);text-transform:uppercase;
+    transition:color .4s ease;
+  }
+  .stat-value{
+    font-size:34px;font-weight:700;line-height:1;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-1px;
+    transition:color .4s ease;
+  }
+  .stat.expired .stat-value{color:var(--red)}
+  .stat.online .stat-value{color:var(--green)}
+  .stat.offline .stat-value{color:var(--gray)}
+  .stat::after{
+    content:'';position:absolute;right:-30px;top:-30px;
+    width:100px;height:100px;border-radius:50%;
+    opacity:.12;filter:blur(30px);
+    transition:opacity .4s ease;
+  }
+  .stat.expired::after{background:var(--red)}
+  .stat.online::after{background:var(--green)}
+  .stat.offline::after{background:var(--gray)}
+
+  .main-body{flex:1;display:flex;gap:14px;min-height:0}
+
+  .persons-wrap{
+    flex:1;overflow-y:auto;min-width:0;
+    padding-right:4px;position:relative;
+  }
+  .persons-wrap::-webkit-scrollbar{width:8px}
+  .persons-wrap::-webkit-scrollbar-track{background:transparent}
+  .persons-wrap::-webkit-scrollbar-thumb{
+    background:var(--border-strong);border-radius:4px;
+  }
+
+  .persons-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(380px,1fr));
+    gap:12px;align-content:start;
+  }
+
+  .person-card{
+    border-radius:16px;
+    background:var(--bg-card);
+    border:1.5px solid var(--border);
+    overflow:hidden;
+    display:flex;flex-direction:column;
+    box-shadow:var(--shadow-card);
+    transition:border-color .4s cubic-bezier(0.4,0,0.2,1),
+               background .4s cubic-bezier(0.4,0,0.2,1),
+               box-shadow .4s cubic-bezier(0.4,0,0.2,1);
+    will-change:transform;
+  }
+  .person-card:hover{
+    border-color:var(--border-strong);
+    box-shadow:var(--shadow-card-hover);
+  }
+
+  .person-card.expired{
+    border-color:rgba(255,77,94,.5);
+    background:linear-gradient(158deg,rgba(255,77,94,.06) 0%,var(--bg-card) 100%);
+  }
+  [data-theme="light"] .person-card.expired{
+    border-color:rgba(230,59,82,.4);
+    background:linear-gradient(158deg,rgba(230,59,82,.04) 0%,var(--bg-card) 100%);
+  }
+
+  .person-card.expiring{
+    border-color:rgba(255,152,0,.5);
+    background:linear-gradient(158deg,rgba(255,152,0,.05) 0%,var(--bg-card) 100%);
+  }
+  [data-theme="light"] .person-card.expiring{
+    border-color:rgba(217,119,6,.4);
+    background:linear-gradient(158deg,rgba(255,152,0,.04) 0%,var(--bg-card) 100%);
+  }
+
+  .person-head{
+    padding:14px 18px;
+    border-bottom:1.5px solid var(--border);
+    display:flex;align-items:flex-start;justify-content:space-between;
+    gap:12px;
+    transition:border-color .4s ease;
+  }
+
+  .person-info{flex:1;min-width:0}
+
+  .person-name{
+    font-size:19px;font-weight:700;
+    color:var(--text-primary);
+    display:flex;align-items:center;gap:10px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    letter-spacing:.4px;line-height:1.2;
+    transition:color .4s ease;
+  }
+  .person-name.unmatched{color:var(--text-secondary);font-weight:600}
+
+  .person-tag{
+    font-size:11px;padding:3px 8px;border-radius:6px;
+    background:rgba(120,125,145,.15);color:var(--text-muted);
+    font-weight:700;letter-spacing:.6px;flex-shrink:0;
+    border:1px solid var(--border);
+  }
+
+  .plan-row{
+    margin-top:7px;
+    font-size:13px;font-weight:600;
+    display:flex;align-items:center;gap:7px;
+    letter-spacing:.3px;line-height:1.4;
+    transition:color .4s ease;
+  }
+  .plan-row.valid{color:var(--green)}
+  .plan-row.expired{color:var(--red)}
+  .plan-row.none{color:var(--text-dim);font-style:italic}
+
+  .plan-row.warning{
+    color:var(--orange);
+    font-weight:700;
+  }
+
+  .plan-icon{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:16px;height:16px;border-radius:50%;
+    font-size:11px;font-weight:800;flex-shrink:0;
+  }
+  .plan-row.valid .plan-icon{background:rgba(46,230,122,.15);color:var(--green)}
+  .plan-row.expired .plan-icon{background:rgba(255,77,94,.15);color:var(--red)}
+  .plan-row.warning .plan-icon{
+    background:rgba(255,152,0,.18);color:var(--orange);
+    animation:warningPulse 1.5s ease infinite;
+  }
+  @keyframes warningPulse{
+    0%,100%{box-shadow:0 0 0 rgba(255,152,0,.4)}
+    50%{box-shadow:0 0 12px rgba(255,152,0,.5)}
+  }
+
+  .warning-detail{
+    margin-top:4px;
+    font-size:11.5px;
+    font-weight:600;
+    color:var(--orange);
+    opacity:.85;
+    letter-spacing:.2px;
+    padding-left:23px;
+  }
+
+  .person-summary{
+    display:flex;gap:8px;flex-shrink:0;
+    font-size:12px;font-weight:700;letter-spacing:.3px;
+    font-variant-numeric:tabular-nums;padding-top:4px;
+  }
+  .chip{padding:3px 8px;border-radius:6px;white-space:nowrap;transition:all .4s ease}
+  .chip.on{background:rgba(46,230,122,.12);color:var(--green)}
+  .chip.off{background:rgba(122,129,148,.15);color:var(--gray)}
+  .chip.expired{background:rgba(255,77,94,.12);color:var(--red)}
+
+  .device-list{display:flex;flex-direction:column}
+
+  .device-row{
+    display:flex;align-items:center;gap:12px;
+    padding:12px 18px;
+    border-bottom:1px solid rgba(120,125,145,.08);
+    transition:background .3s cubic-bezier(0.4,0,0.2,1),
+               opacity .35s cubic-bezier(0.4,0,0.2,1);
+    will-change:transform,opacity;
+  }
+  .device-row:last-child{border-bottom:none}
+  .device-row:hover{background:var(--bg-card-hover)}
+  .device-row.is-offline{opacity:.55}
+
+  .device-dot{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--gray);
+    flex-shrink:0;
+    transition:background .4s ease,box-shadow .4s ease;
+  }
+  .device-dot.online{background:var(--green);box-shadow:0 0 10px var(--green-glow)}
+  .device-dot.disconnected{background:var(--red);box-shadow:0 0 10px var(--red-glow)}
+
+  .device-info{flex:1;min-width:0}
+  .device-name{
+    font-size:15px;font-weight:600;color:var(--text-primary);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    letter-spacing:.2px;line-height:1.3;margin-bottom:3px;
+    transition:color .4s ease;
+  }
+  .device-name.mac-like{
+    color:var(--text-muted);
+    font-style:italic;
+    font-family:'SF Mono','Cascadia Code',Consolas,monospace;
+    font-size:13.5px;
+    font-weight:500;
+  }
+  .device-mac{
+    font-family:'SF Mono','Cascadia Code',Consolas,monospace;
+    font-size:11.5px;font-weight:600;color:var(--text-muted);
+    letter-spacing:.3px;line-height:1.3;
+    transition:color .4s ease;
+  }
+  .device-ip{color:var(--text-dim);margin-left:8px;font-weight:500}
+  .device-alias{
+    font-size:10.5px;font-weight:700;color:var(--purple,#a875ff);
+    background:rgba(168,117,255,.12);border:1px solid rgba(168,117,255,.35);
+    border-radius:5px;padding:1px 5px;margin-left:7px;cursor:help;
+    vertical-align:1px;letter-spacing:.3px;
+  }
+
+  .device-badge{
+    font-size:11px;font-weight:700;
+    padding:4px 10px;border-radius:7px;
+    letter-spacing:.4px;flex-shrink:0;border:1px solid;
+    transition:all .4s ease;
+  }
+  .device-badge.expired{
+    background:rgba(255,77,94,.12);
+    border-color:rgba(255,77,94,.3);
+    color:var(--red);
+  }
+  .device-badge.offline{
+    background:rgba(122,129,148,.15);
+    border-color:rgba(122,129,148,.25);
+    color:var(--gray);
+  }
+
+  .btn-group{
+    display:flex;gap:6px;flex-shrink:0;align-items:center;
+  }
+
+  .action-btn{
+    padding:6px 14px;border-radius:8px;
+    font-size:12.5px;font-weight:700;
+    letter-spacing:.4px;cursor:pointer;
+    border:1.5px solid;
+    transition:all .25s cubic-bezier(0.4,0,0.2,1);
+    font-family:inherit;flex-shrink:0;
+    will-change:transform;
+  }
+  .action-btn:hover{transform:translateY(-1px)}
+  .action-btn:active{transform:translateY(0) scale(.96)}
+  .action-btn.remove{
+    color:var(--green);
+    border-color:rgba(46,230,122,.4);
+    background:rgba(46,230,122,.08);
+  }
+  .action-btn.remove:hover{
+    background:rgba(46,230,122,.18);
+    border-color:var(--green);
+    box-shadow:0 4px 12px var(--green-glow);
+  }
+  .action-btn.add{
+    color:var(--red);
+    border-color:rgba(255,77,94,.4);
+    background:rgba(255,77,94,.08);
+  }
+  .action-btn.add:hover{
+    background:rgba(255,77,94,.18);
+    border-color:var(--red);
+    box-shadow:0 4px 12px var(--red-glow);
+  }
+  .action-btn.delete{
+    color:var(--text-muted);
+    border-color:var(--border);
+    background:transparent;
+    padding:6px 10px;
+    font-size:13px;
+    min-width:34px;
+    line-height:1;
+  }
+  .action-btn.delete:hover{
+    color:var(--red);
+    border-color:var(--red);
+    background:rgba(255,77,94,.1);
+    box-shadow:0 4px 12px var(--red-glow);
+  }
+  .action-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+
+  .empty{
+    padding:80px 20px;text-align:center;
+    color:var(--text-muted);font-size:15px;
+    font-weight:600;letter-spacing:.4px;
+  }
+
+  .log-panel{
+    width:400px;flex-shrink:0;
+    border-radius:14px;
+    background:var(--bg-card);
+    border:1.5px solid var(--border);
+    display:flex;flex-direction:column;overflow:hidden;
+    box-shadow:var(--shadow-card);
+    transition:all .4s ease;
+  }
+  .log-head{
+    padding:12px 18px;
+    border-bottom:1.5px solid var(--border);
+    display:flex;align-items:center;justify-content:space-between;
+    flex-shrink:0;
+    transition:border-color .4s ease;
+  }
+  .log-title{
+    font-size:13px;font-weight:700;
+    letter-spacing:1.6px;color:var(--text-secondary);
+    text-transform:uppercase;
+    transition:color .4s ease;
+  }
+  .log-clear{
+    background:transparent;border:none;
+    color:var(--text-muted);
+    font-size:12px;font-weight:700;
+    cursor:pointer;font-family:inherit;
+    padding:4px 10px;border-radius:6px;
+    transition:all .2s ease;letter-spacing:.4px;
+  }
+  .log-clear:hover{color:var(--red);background:rgba(255,77,94,.1)}
+
+  .log-body{
+    flex:1;overflow-y:auto;padding:10px 16px;
+    font-family:'SF Mono','Cascadia Code',Consolas,monospace;
+    font-size:12.5px;line-height:1.65;font-weight:500;
+  }
+  .log-body::-webkit-scrollbar{width:6px}
+  .log-body::-webkit-scrollbar-thumb{
+    background:var(--border-strong);border-radius:3px;
+  }
+
+  .log-line{
+    color:var(--text-secondary);
+    padding:3px 0;word-break:break-all;white-space:pre-wrap;
+    animation:logIn .35s cubic-bezier(0.16,1,0.3,1) backwards;
+    transition:color .4s ease;
+  }
+  @keyframes logIn{
+    from{opacity:0;transform:translateX(-8px)}
+    to{opacity:1;transform:translateX(0)}
+  }
+  .log-line .ts{color:var(--text-dim);margin-right:8px;font-weight:400}
+  .log-line.ok{color:var(--green)}
+  .log-line.err{color:var(--red)}
+  .log-line.info{color:var(--blue)}
+
+  .action-modal-overlay{
+    position:fixed;inset:0;
+    z-index:99999;
+    background:rgba(5,4,15,.55);
+    backdrop-filter:blur(20px) saturate(140%);
+    -webkit-backdrop-filter:blur(20px) saturate(140%);
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;visibility:hidden;
+    transition:opacity .35s cubic-bezier(0.4,0,0.2,1),
+               visibility .35s cubic-bezier(0.4,0,0.2,1);
+  }
+  [data-theme="light"] .action-modal-overlay{
+    background:rgba(230,235,245,.55);
+  }
+  .action-modal-overlay.show{opacity:1;visibility:visible}
+
+  .action-modal{
+    background:var(--bg-card);
+    border:1.5px solid var(--border-strong);
+    border-radius:22px;
+    padding:30px 34px 24px;
+    width:90%;
+    max-width:440px;
+    box-shadow:0 24px 80px rgba(0,0,0,.5),
+               inset 0 1px 0 rgba(255,255,255,.08);
+    text-align:center;
+    position:relative;
+    transform:scale(.9) translateY(16px);
+    transition:transform .5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .action-modal-overlay.show .action-modal{
+    transform:scale(1) translateY(0);
+  }
+
+  .action-modal-icon{
+    width:68px;height:68px;
+    margin:0 auto 18px;
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  .modal-spinner{
+    width:68px;height:68px;
+    border-radius:50%;
+    border:4px solid rgba(120,125,145,.15);
+    border-top-color:var(--red);
+    animation:modalSpin 1s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    position:absolute;inset:0;
+    transition:opacity .3s ease;
+  }
+  .modal-spinner.remove{opacity:0;animation-play-state:paused}
+  @keyframes modalSpin{to{transform:rotate(360deg)}}
+
+  .modal-result{
+    width:68px;height:68px;
+    position:absolute;inset:0;
+    opacity:0;
+    transition:opacity .3s ease;
+  }
+  .modal-result.show{opacity:1}
+  .modal-result svg{width:100%;height:100%;overflow:visible}
+  .modal-result path{
+    fill:none;
+    stroke-width:4.5;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray:60;
+    stroke-dashoffset:60;
+    transition:stroke-dashoffset .6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .modal-result.show path{stroke-dashoffset:0}
+
+  .action-modal-title{
+    font-size:18px;font-weight:700;
+    color:var(--text-primary);
+    letter-spacing:.4px;
+    margin-bottom:6px;
+    transition:color .3s ease;
+  }
+
+  .action-modal-subtitle{
+    font-size:12.5px;
+    color:var(--text-muted);
+    font-family:'SF Mono','Cascadia Code',Consolas,monospace;
+    letter-spacing:.3px;
+    margin-bottom:18px;
+    min-height:18px;
+    word-break:break-all;
+  }
+
+  .action-modal-progress{
+    height:8px;
+    background:rgba(120,125,145,.15);
+    border-radius:5px;
+    overflow:hidden;
+    margin-bottom:14px;
+    position:relative;
+  }
+  .action-modal-progress-fill{
+    height:100%;width:0%;
+    border-radius:5px;
+    background:linear-gradient(90deg,
+      #ff4d5e 0%,
+      #ff7a3d 25%,
+      #ffc94d 50%,
+      #7ee8a0 75%,
+      #2ee67a 100%);
+    background-repeat:no-repeat;
+    background-position:left center;
+    background-size:auto 100%;
+    box-shadow:0 0 16px var(--red-glow);
+    transition:width .5s cubic-bezier(0.4, 0, 0.2, 1),
+               box-shadow .4s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .action-modal-progress-fill::after{
+    content:'';
+    position:absolute;inset:0;
+    background:linear-gradient(90deg,
+      transparent 0%,
+      rgba(255,255,255,.45) 50%,
+      transparent 100%);
+    animation:progressShimmer 1.5s ease infinite;
+  }
+  @keyframes progressShimmer{
+    0%{transform:translateX(-100%)}
+    100%{transform:translateX(100%)}
+  }
+  .action-modal-progress-fill.fail{
+    background:linear-gradient(90deg,#ff4d5e,#c82333);
+    box-shadow:0 0 20px var(--red-glow);
+  }
+
+  .action-modal-status{
+    font-size:12px;
+    font-weight:600;
+    color:var(--text-secondary);
+    letter-spacing:.3px;
+    min-height:18px;
+    transition:color .3s ease;
+  }
+  .action-modal-status.success{color:var(--green)}
+  .action-modal-status.fail{color:var(--red)}
+
+  .action-modal-log{
+    margin-top:16px;
+    padding:10px 12px;
+    border-radius:10px;
+    background:rgba(0,0,0,.28);
+    border:1px solid var(--border);
+    font-family:'SF Mono','Cascadia Code',Consolas,monospace;
+    font-size:11.5px;
+    line-height:1.6;
+    max-height:110px;
+    overflow-y:auto;
+    text-align:left;
+    color:var(--text-secondary);
+    display:none;
+  }
+  [data-theme="light"] .action-modal-log{
+    background:rgba(20,30,60,.04);
+  }
+  .action-modal-log.show{display:block}
+  .action-modal-log::-webkit-scrollbar{width:5px}
+  .action-modal-log::-webkit-scrollbar-thumb{
+    background:rgba(120,125,145,.3);border-radius:2px;
+  }
+  .action-modal-log .line{
+    padding:2px 0;
+    word-break:break-all;
+    white-space:pre-wrap;
+    animation:modalLogIn .25s cubic-bezier(0.16,1,0.3,1);
+  }
+  @keyframes modalLogIn{
+    from{opacity:0;transform:translateX(-4px)}
+    to{opacity:1;transform:translateX(0)}
+  }
+  .action-modal-log .line.submit{color:var(--orange)}
+  .action-modal-log .line.response{color:var(--blue)}
+  .action-modal-log .line.success{color:var(--green)}
+  .action-modal-log .line.error{color:var(--red)}
+  .action-modal-log .line.info{color:var(--text-secondary)}
+
+  .confirm-overlay{
+    position:fixed;inset:0;
+    z-index:100000;
+    background:rgba(5,4,15,.6);
+    backdrop-filter:blur(22px) saturate(140%);
+    -webkit-backdrop-filter:blur(22px) saturate(140%);
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;visibility:hidden;
+    transition:opacity .3s ease,visibility .3s ease;
+  }
+  [data-theme="light"] .confirm-overlay{
+    background:rgba(230,235,245,.6);
+  }
+  .confirm-overlay.show{opacity:1;visibility:visible}
+
+  .confirm-modal{
+    background:var(--bg-card);
+    border:1.5px solid var(--border-strong);
+    border-radius:20px;
+    padding:28px 30px 22px;
+    width:90%;
+    max-width:440px;
+    box-shadow:0 24px 80px rgba(0,0,0,.5),
+               inset 0 1px 0 rgba(255,255,255,.08);
+    text-align:center;
+    transform:scale(.9) translateY(16px);
+    transition:transform .45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .confirm-overlay.show .confirm-modal{
+    transform:scale(1) translateY(0);
+  }
+
+  .confirm-icon{
+    width:56px;height:56px;
+    margin:0 auto 16px;
+    border-radius:16px;
+    background:rgba(255,77,94,.12);
+    border:1.5px solid rgba(255,77,94,.3);
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;
+    color:var(--red);
+    font-weight:800;
+    line-height:1;
+    transition:all .3s ease;
+  }
+  .confirm-icon.primary{
+    background:rgba(91,157,255,.12);
+    border-color:rgba(91,157,255,.35);
+    color:var(--blue);
+  }
+
+  .confirm-title{
+    font-size:17px;font-weight:700;
+    color:var(--text-primary);
+    letter-spacing:.4px;
+    margin-bottom:8px;
+  }
+
+  .confirm-desc{
+    font-size:13px;font-weight:500;
+    color:var(--text-muted);
+    letter-spacing:.3px;
+    line-height:1.6;
+    margin-bottom:6px;
+  }
+
+  .confirm-detail{
+    font-family:'SF Mono','Cascadia Code',Consolas,monospace;
+    font-size:11.5px;
+    color:var(--text-dim);
+    margin-bottom:18px;
+    word-break:break-all;
+    line-height:1.5;
+  }
+
+  .confirm-key-row{
+    text-align:left;
+    margin-bottom:18px;
+  }
+  .confirm-key-label{
+    display:block;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1.2px;
+    color:var(--text-muted);
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .confirm-key-field{
+    position:relative;
+    display:flex;
+    align-items:center;
+  }
+  .confirm-key-input{
+    flex:1;
+    height:42px;
+    padding:0 44px 0 14px;
+    border-radius:11px;
+    background:var(--bg-inset);
+    border:1.5px solid var(--border);
+    color:var(--text-primary);
+    font-family:'SF Mono','Cascadia Code',Consolas,monospace;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:1.2px;
+    outline:none;
+    transition:all .22s ease;
+    width:100%;
+  }
+  .confirm-key-input[type="password"]{
+    -webkit-text-security:disc;
+  }
+  .confirm-key-input:focus{
+    border-color:var(--red);
+    box-shadow:0 0 0 3px rgba(255,77,94,.15);
+    background:var(--bg-card-hover);
+  }
+  .confirm-key-input.primary:focus{
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(91,157,255,.15);
+  }
+  .confirm-key-input:disabled{
+    opacity:.5;cursor:not-allowed;
+  }
+  .confirm-key-field.error .confirm-key-input{
+    border-color:var(--red);
+    box-shadow:0 0 0 3px rgba(255,77,94,.15);
+  }
+  .confirm-key-toggle{
+    position:absolute;
+    right:6px;
+    top:50%;
+    transform:translateY(-50%);
+    width:32px;height:32px;
+    border-radius:8px;
+    border:none;
+    background:transparent;
+    color:var(--text-muted);
+    font-size:14px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .2s ease;
+    font-family:inherit;
+    line-height:1;
+  }
+  .confirm-key-toggle:hover{
+    background:rgba(255,255,255,.06);
+    color:var(--text-primary);
+  }
+  .confirm-key-toggle.showing{color:var(--red)}
+  .confirm-key-error{
+    margin-top:8px;
+    font-size:12px;
+    font-weight:600;
+    color:var(--red);
+    min-height:16px;
+    letter-spacing:.2px;
+    line-height:1.4;
+  }
+  .confirm-key-hint{
+    margin-top:6px;
+    font-size:11px;
+    font-weight:500;
+    color:var(--text-dim);
+    line-height:1.5;
+    letter-spacing:.2px;
+  }
+  .confirm-key-field.shake{
+    animation:confirmShake .5s cubic-bezier(.36,.07,.19,.97);
+  }
+  @keyframes confirmShake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-8px)}
+    40%{transform:translateX(6px)}
+    60%{transform:translateX(-4px)}
+    80%{transform:translateX(2px)}
+  }
+
+  .confirm-actions{
+    display:flex;gap:10px;margin-top:6px;
+  }
+  .confirm-btn{
+    flex:1;
+    padding:11px;
+    border-radius:11px;
+    font-size:13.5px;font-weight:700;
+    letter-spacing:.4px;
+    cursor:pointer;
+    border:1.5px solid var(--border);
+    background:var(--bg-inset);
+    color:var(--text-secondary);
+    font-family:inherit;
+    transition:all .22s ease;
+  }
+  .confirm-btn:hover{
+    background:var(--bg-card-hover);
+    color:var(--text-primary);
+    border-color:var(--border-strong);
+  }
+  .confirm-btn.ok{
+    background:rgba(255,77,94,.12);
+    border-color:rgba(255,77,94,.45);
+    color:var(--red);
+  }
+  .confirm-btn.ok:hover{
+    background:rgba(255,77,94,.22);
+    border-color:var(--red);
+    box-shadow:0 6px 20px var(--red-glow);
+  }
+  .confirm-btn.ok.primary{
+    background:rgba(91,157,255,.12);
+    border-color:rgba(91,157,255,.45);
+    color:var(--blue);
+  }
+  .confirm-btn.ok.primary:hover{
+    background:rgba(91,157,255,.22);
+    border-color:var(--blue);
+    box-shadow:0 6px 20px rgba(91,157,255,.28);
+  }
+  .confirm-btn:disabled{
+    opacity:.4;cursor:not-allowed;transform:none;
+    box-shadow:none;
+  }
+
+  @media(max-width:1200px){
+    .persons-grid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+    .log-panel{width:340px}
+  }
+  @media(max-width:1000px){
+    .app{padding:12px 16px;gap:12px}
+    .title{font-size:20px}
+    .stat-value{font-size:28px}
+    .persons-grid{grid-template-columns:1fr}
+    .main-body{flex-direction:column}
+    .log-panel{width:100%;height:200px}
+    .btn{padding:8px 14px;font-size:12px}
+    .status-pill{padding:8px 13px;font-size:12px}
+    .toggle-switch{padding:6px 12px}
+  }
+  @media(max-width:600px){
+    .stats{grid-template-columns:1fr}
+    .title{font-size:18px}
+    .person-name{font-size:17px}
+    .device-name{font-size:14px}
+  }
+</style>
+<style id="nm-hd-admin">
+/* ============ 1080P 高清显示优化（全站统一） ============ */
+body{
+  font-family:'Segoe UI','Microsoft YaHei UI','Microsoft YaHei',-apple-system,'PingFang SC','Hiragino Sans GB',sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility}
+
+body{font-size:14.5px}
+button,.action-btn,.chip,.pill{font-weight:600}
+th{font-weight:700}
+td,th{font-size:13.5px}
+:root,[data-theme="dark"]{--border:rgba(255,255,255,.10);--border-strong:rgba(255,255,255,.18)}
+[data-theme="light"]{--border:rgba(10,15,30,.13);--border-strong:rgba(10,15,30,.22)}
+table,th,td{border-color:var(--border)}
+.card,.panel,.modal,.device-row{border-color:var(--border)}
+input,select,textarea{border-color:var(--border-strong)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <div class="title">后台管理</div>
+    <div class="header-actions">
+      <div class="status-pill" id="bridgePill">
+        <span class="dot" id="bridgeDot"></span>
+        <span id="bridgeText">桥接未连接</span>
+      </div>
+      <div class="status-pill" id="enforcePill">
+        <span class="dot" id="enforceDot"></span>
+        <span id="enforceText">待机</span>
+      </div>
+
+      <div class="toggle-switch" id="autoRestoreToggle" title="点击切换状态（需密码验证）">
+        <span class="label">自动恢复联网</span>
+        <div class="toggle-track">
+          <div class="toggle-thumb"></div>
+        </div>
+      </div>
+
+      <button class="btn" id="reloadPlanBtn">↻ 重载套餐</button>
+      <button class="btn primary" id="enforceBtn">⚡ 立即检查</button>
+      <button class="btn" id="themeBtn">☀ 亮色</button>
+      <button class="btn" id="refreshBtn">刷新</button>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat expired">
+      <div class="stat-label">套餐过期设备</div>
+      <div class="stat-value" id="expiredDeviceCount">0</div>
+    </div>
+    <div class="stat online">
+      <div class="stat-label">在线设备</div>
+      <div class="stat-value" id="onlineCount">0</div>
+    </div>
+    <div class="stat offline">
+      <div class="stat-label">离线设备</div>
+      <div class="stat-value" id="offlineCount">0</div>
+    </div>
+  </div>
+
+  <div class="main-body">
+    <div class="persons-wrap">
+      <div class="persons-grid" id="personsGrid">
+        <div class="empty">正在加载…</div>
+      </div>
+    </div>
+
+    <div class="log-panel">
+      <div class="log-head">
+        <span class="log-title">操作日志</span>
+        <button class="log-clear" id="clearLogBtn">清空</button>
+      </div>
+      <div class="log-body" id="logBody"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="action-modal-overlay" id="actionModal">
+  <div class="action-modal">
+    <div class="action-modal-icon">
+      <div class="modal-spinner" id="modalSpinner"></div>
+      <div class="modal-result" id="modalResult">
+        <svg viewBox="0 0 72 72">
+          <path id="modalResultPath" d="M20 36 L32 48 L52 26" stroke="var(--green)"/>
+        </svg>
+      </div>
+    </div>
+    <div class="action-modal-title" id="modalTitle">准备中…</div>
+    <div class="action-modal-subtitle" id="modalSubtitle"></div>
+    <div class="action-modal-progress">
+      <div class="action-modal-progress-fill" id="modalProgressFill"></div>
+    </div>
+    <div class="action-modal-status" id="modalStatus"></div>
+    <div class="action-modal-log" id="modalLog"></div>
+  </div>
+</div>
+
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-modal">
+    <div class="confirm-icon" id="confirmIcon">!</div>
+    <div class="confirm-title" id="confirmTitle">需要验证</div>
+    <div class="confirm-desc" id="confirmDesc"></div>
+    <div class="confirm-detail" id="confirmDetail"></div>
+    <div class="confirm-key-row">
+      <label class="confirm-key-label" for="confirmKeyInput">密码</label>
+      <div class="confirm-key-field" id="confirmKeyField">
+        <input type="password" class="confirm-key-input" id="confirmKeyInput"
+               placeholder="请输入操作密码" autocomplete="new-password" spellcheck="false" />
+        <button type="button" class="confirm-key-toggle" id="confirmKeyToggle" title="显示/隐藏密码">◐</button>
+      </div>
+      <div class="confirm-key-error" id="confirmKeyError"></div>
+      <div class="confirm-key-hint">密码由管理员提供，输错 5 次将锁定 5 分钟；验证通过后 1 分钟内免重复输入</div>
+    </div>
+    <div class="confirm-actions">
+      <button class="confirm-btn" id="confirmCancel">取消</button>
+      <button class="confirm-btn ok" id="confirmOk">确认</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const personsGrid = $('personsGrid');
+  const logBody = $('logBody');
+
+  let state = {
+    enabled: false, mode: 'deny', persons: [],
+    counts: { blacklist: 0, online: 0, offline: 0 },
+    plans: {}, planVersion: 0,
+    bridgeOnline: false, dataReady: false, enforceRunning: false,
+    autoRestore: false,
+  };
+
+  function normMac(m) {
+    return String(m || '').toLowerCase().replace(/[^0-9a-f]/g, '');
+  }
+
+  const themeBtn = $('themeBtn');
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.body.classList.toggle('light', theme === 'light');
+    themeBtn.textContent = theme === 'light' ? '🌙 暗色' : '☀ 亮色';
+    try { localStorage.setItem('admin-theme', theme); } catch (e) {}
+  }
+  /* 全站统一主题同步（服务端 data/theme.json 中转） */
+  function nmSetTheme(theme, push) {
+    applyTheme(theme);
+    if (push !== false) {
+      fetch('/api/theme', { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ theme }) }).catch(() => {});
+    }
+  }
+  const savedTheme = (() => {
+    try { return localStorage.getItem('admin-theme') || 'dark'; }
+    catch (e) { return 'dark'; }
+  })();
+  applyTheme(savedTheme);
+  fetch('/api/theme').then(r => r.json()).then(d => { if (d && d.theme) nmSetTheme(d.theme, false); }).catch(() => {});
+  (function nmPoll(){
+    setTimeout(() => {
+      fetch('/api/theme').then(r => r.json()).then(d => {
+        if (d && d.theme && d.theme !== document.documentElement.getAttribute('data-theme')) nmSetTheme(d.theme, false);
+      }).catch(() => {});
+      nmPoll();
+    }, 2000);
+  })();
+  themeBtn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    nmSetTheme(cur === 'light' ? 'dark' : 'light');
+  });
+
+  const autoRestoreToggle = $('autoRestoreToggle');
+  let autoRestoreLocal = (() => {
+    try { return localStorage.getItem('auto-restore') === '1'; }
+    catch (e) { return false; }
+  })();
+
+  function applyAutoRestoreLocal(val) {
+    autoRestoreLocal = val;
+    autoRestoreToggle.classList.toggle('active', val);
+    try { localStorage.setItem('auto-restore', val ? '1' : '0'); } catch (e) {}
+  }
+  applyAutoRestoreLocal(autoRestoreLocal);
+
+  function log(text, cls) {
+    const line = document.createElement('div');
+    line.className = 'log-line ' + (cls || '');
+    const ts = new Date().toLocaleTimeString('zh-CN');
+    line.innerHTML = '<span class="ts">[' + ts + ']</span>' + esc(text);
+    logBody.appendChild(line);
+    while (logBody.children.length > 200) logBody.removeChild(logBody.firstChild);
+    logBody.scrollTop = logBody.scrollHeight;
+  }
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, m => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[m]));
+  }
+  function shortTime(str) {
+    const m = String(str || '').match(/(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/);
+    return m ? `${m[2]}-${m[3]} ${m[4]}:${m[5]}` : str;
+  }
+  function isMacLikeName(name) {
+    if (!name) return false;
+    const s = String(name).trim();
+    return /^([0-9a-f]{2}[:-]){5}[0-9a-f]{2}$/i.test(s)
+        || /^[0-9a-f]{12}$/i.test(s.replace(/[^0-9a-f]/gi, ''));
+  }
+
+  /* ============ 操作进度弹窗 ============ */
+  const modal = {
+    overlay: $('actionModal'),
+    spinner: $('modalSpinner'),
+    result: $('modalResult'),
+    resultPath: $('modalResultPath'),
+    title: $('modalTitle'),
+    subtitle: $('modalSubtitle'),
+    progressEl: null,
+    progressFill: $('modalProgressFill'),
+    status: $('modalStatus'),
+    logEl: $('modalLog'),
+    active: false,
+    currentMac: null,
+    fakeTimer: null,
+    closeTimer: null,
+    progress: 0,
+    mode: 'single',
+    trackWidth: 0,
+  };
+  modal.progressEl = modal.progressFill.parentElement;
+
+  function fixProgressBackground() {
+    const w = modal.progressEl.offsetWidth;
+    if (w > 0 && w !== modal.trackWidth) {
+      modal.trackWidth = w;
+      modal.progressFill.style.backgroundSize = w + 'px 100%';
+    }
+  }
+
+  function resetModal() {
+    if (modal.fakeTimer) { clearInterval(modal.fakeTimer); modal.fakeTimer = null; }
+    if (modal.closeTimer) { clearTimeout(modal.closeTimer); modal.closeTimer = null; }
+    modal.progress = 0;
+    modal.spinner.classList.remove('remove');
+    modal.result.classList.remove('show');
+    modal.resultPath.setAttribute('d', 'M20 36 L32 48 L52 26');
+    modal.resultPath.setAttribute('stroke', 'var(--green)');
+    modal.progressFill.classList.remove('fail');
+    modal.progressFill.style.width = '0%';
+    modal.status.classList.remove('success', 'fail');
+    modal.status.textContent = '';
+    modal.logEl.innerHTML = '';
+    modal.logEl.classList.remove('show');
+  }
+
+  function openModal(title, subtitle, mode) {
+    resetModal();
+    modal.mode = mode || 'single';
+    modal.title.textContent = title;
+    modal.subtitle.textContent = subtitle || '';
+    modal.active = true;
+    modal.overlay.classList.add('show');
+    modal.logEl.classList.add('show');
+    void modal.overlay.offsetHeight;
+    requestAnimationFrame(() => { fixProgressBackground(); });
+  }
+
+  function setProgress(pct) {
+    modal.progress = pct;
+    modal.progressFill.style.width = pct + '%';
+  }
+
+  function startFakeProgress() {
+    modal.fakeTimer = setInterval(() => {
+      if (!modal.active) return;
+      let p = modal.progress;
+      if (p < 30) p += 3;
+      else if (p < 60) p += 1.2;
+      else if (p < 90) p += 0.4;
+      if (p > 90) p = 90;
+      setProgress(p);
+    }, 100);
+  }
+
+  function stopFakeProgress() {
+    if (modal.fakeTimer) { clearInterval(modal.fakeTimer); modal.fakeTimer = null; }
+  }
+
+  function showModalResult(ok, statusText) {
+    stopFakeProgress();
+    setProgress(100);
+    modal.spinner.classList.add('remove');
+    modal.result.classList.add('show');
+
+    if (ok) {
+      modal.resultPath.setAttribute('d', 'M20 36 L32 48 L52 26');
+      modal.resultPath.setAttribute('stroke', 'var(--green)');
+      modal.title.textContent = '操作成功';
+      modal.status.classList.add('success');
+    } else {
+      modal.progressFill.classList.add('fail');
+      modal.resultPath.setAttribute('d', 'M24 24 L48 48 M48 24 L24 48');
+      modal.resultPath.setAttribute('stroke', 'var(--red)');
+      modal.title.textContent = '操作失败';
+      modal.status.classList.add('fail');
+    }
+    modal.status.textContent = statusText || '';
+  }
+
+  function closeModal(delay) {
+    if (modal.closeTimer) clearTimeout(modal.closeTimer);
+    modal.closeTimer = setTimeout(() => {
+      modal.overlay.classList.remove('show');
+      modal.active = false;
+      modal.currentMac = null;
+    }, delay || 0);
+  }
+
+  function appendModalLog(text, cls) {
+    if (!modal.active) return;
+    const line = document.createElement('div');
+    line.className = 'line ' + (cls || 'info');
+    line.textContent = text;
+    modal.logEl.appendChild(line);
+    while (modal.logEl.children.length > 30) {
+      modal.logEl.removeChild(modal.logEl.firstChild);
+    }
+    modal.logEl.scrollTop = modal.logEl.scrollHeight;
+  }
+
+  function classifyLog(text) {
+    if (/提交/.test(text)) return 'submit';
+    if (/返回/.test(text)) return 'response';
+    if (/✅|成功/.test(text)) return 'success';
+    if (/❌|失败/.test(text)) return 'error';
+    return 'info';
+  }
+
+  function handleEnforceProgress(msg) {
+    if (msg.phase === 'start') {
+      openModal('正在执行套餐检查', '共 ' + msg.total + ' 个设备需要处理', 'batch');
+      setProgress(0);
+    } else if (msg.phase === 'task') {
+      const actionLabel = msg.action === 'add' ? '断开连接' : '恢复连接';
+      modal.title.textContent = '正在' + actionLabel;
+      modal.subtitle.textContent = msg.hostname;
+      modal.status.textContent = '进度: ' + msg.current + ' / ' + msg.total;
+      const pct = (msg.current / msg.total) * 100;
+      setProgress(Math.min(pct * 0.85, 95));
+    } else if (msg.phase === 'done') {
+      showModalResult(true, '已完成 ' + msg.total + ' 个任务');
+      closeModal(1600);
+    }
+  }
+
+  /* ============ 密码验证弹窗 ============ */
+  const confirmState = {
+    overlay: $('confirmOverlay'),
+    icon: $('confirmIcon'),
+    title: $('confirmTitle'),
+    desc: $('confirmDesc'),
+    detail: $('confirmDetail'),
+    keyField: $('confirmKeyField'),
+    keyInput: $('confirmKeyInput'),
+    keyToggle: $('confirmKeyToggle'),
+    keyError: $('confirmKeyError'),
+    okBtn: $('confirmOk'),
+    cancelBtn: $('confirmCancel'),
+    purpose: null,
+    mac: null,
+    hostname: null,
+    onOk: null,
+    pending: false,
+    originalOkText: '确认',
+  };
+
+  function shakeKeyField() {
+    confirmState.keyField.classList.remove('shake');
+    void confirmState.keyField.offsetWidth;
+    confirmState.keyField.classList.add('shake');
+  }
+  function setKeyError(msg) {
+    confirmState.keyError.textContent = msg || '';
+    confirmState.keyField.classList.toggle('error', !!msg);
+  }
+
+  /* 密码记忆：验证通过后 1 分钟内的敏感操作免重复输入 */
+  const PWD_CACHE_MS = 60 * 1000;
+  function getSavedPwd() {
+    try {
+      const c = JSON.parse(sessionStorage.getItem('nm-pwd-cache') || 'null');
+      if (c && c.p && Date.now() - c.t < PWD_CACHE_MS) return c.p;
+    } catch (e) {}
+    return null;
+  }
+  function savePwd(pwd) {
+    if (!pwd) return;
+    try { sessionStorage.setItem('nm-pwd-cache', JSON.stringify({ p: pwd, t: Date.now() })); } catch (e) {}
+  }
+
+  function openPasswordConfirm(opts) {
+    confirmState.purpose = opts.purpose || 'generic';
+    confirmState.title.textContent = opts.title || '需要验证';
+    confirmState.desc.textContent = opts.desc || '';
+    confirmState.detail.textContent = opts.detail || '';
+    confirmState.mac = opts.mac || null;
+    confirmState.hostname = opts.hostname || null;
+    confirmState.onOk = opts.onOk || null;
+    confirmState.pending = false;
+
+    const isPrimary = !!opts.primary;
+    confirmState.icon.classList.toggle('primary', isPrimary);
+    confirmState.icon.textContent = isPrimary ? '⚡' : '!';
+
+    confirmState.originalOkText = opts.okText || '确认';
+    confirmState.okBtn.textContent = confirmState.originalOkText;
+    confirmState.okBtn.className = 'confirm-btn ok' + (isPrimary ? ' primary' : '');
+    confirmState.keyInput.classList.toggle('primary', isPrimary);
+
+    confirmState.keyInput.value = '';
+    confirmState.keyInput.type = 'password';
+    confirmState.keyToggle.classList.remove('showing');
+    setKeyError('');
+
+    confirmState.okBtn.disabled = false;
+    confirmState.cancelBtn.disabled = false;
+    confirmState.keyInput.disabled = false;
+
+    const savedPwd = getSavedPwd();
+    if (savedPwd && confirmState.onOk) { confirmState.onOk(savedPwd); return; } /* 1 分钟内已验证 → 免输入直接执行 */
+
+    confirmState.overlay.classList.add('show');
+    setTimeout(() => { confirmState.keyInput.focus(); }, 280);
+  }
+
+  function closeConfirm() {
+    confirmState.overlay.classList.remove('show');
+    confirmState.purpose = null;
+    confirmState.mac = null;
+    confirmState.hostname = null;
+    confirmState.onOk = null;
+    confirmState.pending = false;
+    confirmState.keyInput.value = '';
+    setKeyError('');
+  }
+
+  confirmState.keyToggle.addEventListener('click', () => {
+    const isPwd = confirmState.keyInput.type === 'password';
+    confirmState.keyInput.type = isPwd ? 'text' : 'password';
+    confirmState.keyToggle.classList.toggle('showing', isPwd);
+    confirmState.keyInput.focus();
+  });
+
+  confirmState.keyInput.addEventListener('input', () => {
+    if (confirmState.keyError.textContent) setKeyError('');
+  });
+
+  confirmState.keyInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      confirmState.okBtn.click();
+    }
+  });
+
+  confirmState.cancelBtn.addEventListener('click', () => {
+    if (confirmState.pending) return;
+    closeConfirm();
+  });
+
+  confirmState.overlay.addEventListener('click', e => {
+    if (e.target === confirmState.overlay && !confirmState.pending) closeConfirm();
+  });
+
+  confirmState.okBtn.addEventListener('click', () => {
+    if (confirmState.pending) return;
+
+    const pwd = confirmState.keyInput.value.trim();
+    if (!pwd) {
+      setKeyError('请输入密码');
+      shakeKeyField();
+      confirmState.keyInput.focus();
+      return;
+    }
+    confirmState.lastPwd = pwd;
+
+    confirmState.pending = true;
+    confirmState.okBtn.disabled = true;
+    confirmState.cancelBtn.disabled = true;
+    confirmState.keyInput.disabled = true;
+    confirmState.okBtn.textContent = '验证中…';
+    setKeyError('');
+
+    if (confirmState.onOk) confirmState.onOk(pwd);
+  });
+
+  function confirmDone(ok, errorMsg) {
+    if (!confirmState.pending) return;
+    confirmState.pending = false;
+
+    if (ok) {
+      savePwd(confirmState.lastPwd);
+      closeConfirm();
+    } else {
+      confirmState.okBtn.disabled = false;
+      confirmState.cancelBtn.disabled = false;
+      confirmState.keyInput.disabled = false;
+      confirmState.okBtn.textContent = confirmState.originalOkText;
+      setKeyError(errorMsg || '验证失败');
+      shakeKeyField();
+      confirmState.keyInput.select();
+      confirmState.keyInput.focus();
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && confirmState.overlay.classList.contains('show') && !confirmState.pending) {
+      closeConfirm();
+    }
+  });
+
+  /* ============ 自动恢复联网开关 ============ */
+  autoRestoreToggle.addEventListener('click', () => {
+    const newVal = !autoRestoreLocal;
+    openPasswordConfirm({
+      purpose: 'autoRestore',
+      title: newVal ? '开启自动恢复联网' : '关闭自动恢复联网',
+      desc: newVal
+        ? '开启后，套餐续期的设备会自动恢复联网。'
+        : '关闭后，套餐续期的设备需手动恢复联网。',
+      detail: '当前：' + (autoRestoreLocal ? '已开启' : '已关闭') +
+              '  →  ' + (newVal ? '已开启' : '已关闭'),
+      okText: '确认切换',
+      primary: true,
+      onOk: (password) => {
+        send({ type: 'set_auto_restore', value: newVal, password });
+      }
+    });
+  });
+
+  /* ============ 到期分析 ============ */
+  function analyzePlan(plan) {
+    if (!plan || !plan.expireTime) return null;
+    const now = Date.now();
+    const diff = plan.expireTime - now;
+    if (diff <= 0) return { status: 'expired', diff: 0 };
+
+    if (diff <= 24 * 3600 * 1000) {
+      const expire = new Date(plan.expireTime);
+      const nowD = new Date(now);
+      const sameDay = expire.getFullYear() === nowD.getFullYear() &&
+                      expire.getMonth() === nowD.getMonth() &&
+                      expire.getDate() === nowD.getDate();
+      const hh = String(expire.getHours()).padStart(2, '0');
+      const mm = String(expire.getMinutes()).padStart(2, '0');
+      return {
+        status: 'expiring',
+        diff,
+        when: sameDay ? '今天' : '明天',
+        time: `${hh}:${mm}`,
+      };
+    }
+    return { status: 'valid', diff };
+  }
+
+  function countExpiredDevices() {
+    let count = 0;
+    (state.persons || []).forEach(p => {
+      const plan = state.plans[p.person];
+      if (plan && plan.expireTime && Date.now() >= plan.expireTime) {
+        count += p.devices.length;
+      }
+    });
+    return count;
+  }
+
+  function updateStats() {
+    $('expiredDeviceCount').textContent = countExpiredDevices();
+    $('onlineCount').textContent = state.counts.online || 0;
+    $('offlineCount').textContent = state.counts.offline || 0;
+  }
+
+  function updateStatus() {
+    const bp = $('bridgePill');
+    if (state.bridgeOnline) {
+      $('bridgeDot').className = 'dot on';
+      $('bridgeText').textContent = '桥接已连接';
+      bp.classList.add('on'); bp.classList.remove('off');
+    } else {
+      $('bridgeDot').className = 'dot off';
+      $('bridgeText').textContent = '桥接未连接';
+      bp.classList.add('off'); bp.classList.remove('on');
+    }
+
+    if (state.enforceRunning) {
+      $('enforceDot').className = 'dot warn';
+      $('enforceText').textContent = '执行中…';
+    } else {
+      $('enforceDot').className = 'dot';
+      $('enforceText').textContent = '待机';
+    }
+
+    if (state.autoRestore !== undefined && state.autoRestore !== autoRestoreLocal) {
+      applyAutoRestoreLocal(state.autoRestore);
+    }
+  }
+
+  const FLIP_DURATION = 450;
+  const FLIP_EASING = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+  function captureRects(root, selector) {
+    const map = new Map();
+    root.querySelectorAll(selector).forEach(el => {
+      const key = el.dataset.flipKey;
+      if (!key) return;
+      const r = el.getBoundingClientRect();
+      map.set(key, { left: r.left, top: r.top });
+    });
+    return map;
+  }
+
+  function playFlip(root, selector, oldRects) {
+    root.querySelectorAll(selector).forEach(el => {
+      const key = el.dataset.flipKey;
+      if (!key) return;
+      const old = oldRects.get(key);
+      if (!old) return;
+      const now = el.getBoundingClientRect();
+      const dx = old.left - now.left;
+      const dy = old.top - now.top;
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+
+      el.style.transition = 'none';
+      el.style.transform = `translate(${dx}px, ${dy}px)`;
+      el.style.zIndex = '1';
+
+      requestAnimationFrame(() => {
+        el.style.transition = `transform ${FLIP_DURATION}ms ${FLIP_EASING}`;
+        el.style.transform = '';
+        el.addEventListener('transitionend', function onEnd(e) {
+          if (e.propertyName !== 'transform') return;
+          el.style.transition = '';
+          el.style.zIndex = '';
+          el.removeEventListener('transitionend', onEnd);
+        });
+      });
+    });
+  }
+
+  const cardMap = new Map();
+  const deviceRowMap = new Map();
+
+  function ensureCard(person) {
+    let card = cardMap.get(person);
+    if (card) return card;
+
+    card = document.createElement('div');
+    card.className = 'person-card';
+    card.dataset.flipKey = 'person:' + person;
+    card.innerHTML = `
+      <div class="person-head">
+        <div class="person-info">
+          <div class="person-name"><span class="pname-text"></span></div>
+          <div class="plan-slot"></div>
+        </div>
+        <div class="person-summary"></div>
+      </div>
+      <div class="device-list"></div>
+    `;
+    personsGrid.appendChild(card);
+    cardMap.set(person, card);
+    return card;
+  }
+
+  function ensureDeviceRow(rowKey) {
+    let row = deviceRowMap.get(rowKey);
+    if (row) return row;
+
+    row = document.createElement('div');
+    row.className = 'device-row';
+    row.dataset.flipKey = 'dev:' + rowKey;
+    row.innerHTML = `
+      <div class="device-dot"></div>
+      <div class="device-info">
+        <div class="device-name"></div>
+        <div class="device-mac"></div>
+      </div>
+      <div class="badge-slot"></div>
+      <div class="btn-slot"></div>
+    `;
+    deviceRowMap.set(rowKey, row);
+    return row;
+  }
+
+  function render() {
+    updateStats();
+    updateStatus();
+
+    if (!state.persons || state.persons.length === 0) {
+      personsGrid.innerHTML = '<div class="empty">暂无设备</div>';
+      cardMap.clear();
+      deviceRowMap.clear();
+      return;
+    }
+
+    const oldCardRects = captureRects(personsGrid, '.person-card');
+    const oldRowRects = captureRects(personsGrid, '.device-row');
+
+    const emptyEl = personsGrid.querySelector('.empty');
+    if (emptyEl) emptyEl.remove();
+
+    const seenPersons = new Set();
+    const seenMacs = new Set();
+
+    state.persons.forEach(p => {
+      const card = ensureCard(p.person);
+      seenPersons.add(p.person);
+
+      const nameEl = card.querySelector('.person-name');
+      const pnameTextEl = card.querySelector('.pname-text');
+      pnameTextEl.textContent = p.person;
+      nameEl.classList.toggle('unmatched', !p.matched);
+      let tag = card.querySelector('.person-tag');
+      if (!p.matched) {
+        if (!tag) {
+          tag = document.createElement('span');
+          tag.className = 'person-tag';
+          tag.textContent = '设备';
+          nameEl.appendChild(tag);
+        }
+      } else if (tag) {
+        tag.remove();
+      }
+
+      const plan = state.plans[p.person];
+      const planSlot = card.querySelector('.plan-slot');
+      const planInfo = analyzePlan(plan);
+
+      card.classList.toggle('expired', !!(planInfo && planInfo.status === 'expired'));
+      card.classList.toggle('expiring', !!(planInfo && planInfo.status === 'expiring'));
+
+      if (planInfo) {
+        if (planInfo.status === 'expired') {
+          planSlot.innerHTML =
+            `<div class="plan-row expired"><span class="plan-icon">✕</span>套餐已过期（${esc(shortTime(plan.expireStr))}）</div>`;
+        } else if (planInfo.status === 'expiring') {
+          planSlot.innerHTML =
+            `<div class="plan-row warning"><span class="plan-icon">!</span>${esc(planInfo.when)} ${esc(planInfo.time)} 到期</div>` +
+            `<div class="warning-detail">到期后将无法联网</div>`;
+        } else {
+          planSlot.innerHTML =
+            `<div class="plan-row valid"><span class="plan-icon">✓</span>有效至 ${esc(shortTime(plan.expireStr))}</div>`;
+        }
+      } else if (p.matched) {
+        planSlot.innerHTML = `<div class="plan-row none">未配置套餐</div>`;
+      } else {
+        planSlot.innerHTML = '';
+      }
+
+      const chips = [];
+      if (p.onlineCount > 0) chips.push(`<span class="chip on">${p.onlineCount} 在线</span>`);
+      if (p.offlineCount > 0) chips.push(`<span class="chip off">${p.offlineCount} 离线</span>`);
+      if (p.blackCount > 0) chips.push(`<span class="chip expired">${p.blackCount} 已断开</span>`);
+      card.querySelector('.person-summary').innerHTML = chips.join('');
+
+      const deviceList = card.querySelector('.device-list');
+      p.devices.forEach(d => {
+        /* ★ 行 key = 人 + 设备名 + MAC：同一 MAC 的不同历史名、或跨卡片同名 MAC，
+           都各自保留独立的行，不会再互相"挪走"导致设备消失 */
+        const rowKey = p.person + '|' + d.hostname + '|' + d.mac;
+        const row = ensureDeviceRow(rowKey);
+        seenMacs.add(rowKey);
+        row.dataset.mac = d.mac;
+
+        row.classList.toggle('is-offline', !d.online);
+
+        const dot = row.querySelector('.device-dot');
+        let dotCls = 'device-dot';
+        if (d.inBlacklist) dotCls += ' disconnected';
+        else if (d.online) dotCls += ' online';
+        dot.className = dotCls;
+
+        const nameEl2 = row.querySelector('.device-name');
+        nameEl2.textContent = d.hostname;
+        nameEl2.classList.toggle('mac-like', isMacLikeName(d.hostname));
+        /* 设备名点击复制 */
+        nameEl2.dataset.copyValue = d.hostname || '';
+        nameEl2.title = '点击复制设备名';
+
+        row.querySelector('.device-mac').innerHTML =
+          esc(d.mac) + (d.ip ? '<span class="device-ip">' + esc(d.ip) + '</span>' : '');
+        if (d.aliasMacs && d.aliasMacs.length) {
+          row.querySelector('.device-mac').title =
+            '同一设备合并的其它 MAC: ' + d.aliasMacs.join(', ');
+        } else {
+          row.querySelector('.device-mac').title = '';
+        }
+
+        const badgeSlot = row.querySelector('.badge-slot');
+        if (d.inBlacklist) {
+          badgeSlot.innerHTML = '<span class="device-badge expired">已断开</span>';
+        } else if (!d.online) {
+          badgeSlot.innerHTML = '<span class="device-badge offline">离线</span>';
+        } else {
+          badgeSlot.innerHTML = '';
+        }
+
+        const btnSlot = row.querySelector('.btn-slot');
+        const btns = [];
+        if (d.inBlacklist) {
+          btns.push(`<button class="action-btn remove" data-mac="${esc(d.mac)}" data-hostname="${esc(d.hostname)}" data-action="remove">恢复连接</button>`);
+        } else if (d.online) {
+          btns.push(`<button class="action-btn add" data-mac="${esc(d.mac)}" data-hostname="${esc(d.hostname)}" data-action="add">断开连接</button>`);
+        }
+        btns.push(`<button class="action-btn delete" data-mac="${esc(d.mac)}" data-hostname="${esc(d.hostname)}" data-action="delete" title="删除设备记录">✕</button>`);
+        btnSlot.innerHTML = `<div class="btn-group">${btns.join('')}</div>`;
+
+        deviceList.appendChild(row);
+      });
+    });
+
+    state.persons.forEach(p => {
+      const card = cardMap.get(p.person);
+      if (card) personsGrid.appendChild(card);
+    });
+
+    Array.from(cardMap.keys()).forEach(person => {
+      if (!seenPersons.has(person)) {
+        const card = cardMap.get(person);
+        card.remove();
+        cardMap.delete(person);
+      }
+    });
+
+    Array.from(deviceRowMap.keys()).forEach(mac => {
+      if (!seenMacs.has(mac)) {
+        const row = deviceRowMap.get(mac);
+        row.remove();
+        deviceRowMap.delete(mac);
+      }
+    });
+
+    playFlip(personsGrid, '.person-card', oldCardRects);
+    playFlip(personsGrid, '.device-row', oldRowRects);
+  }
+
+  /* ============ 事件绑定 ============ */
+  /* 恢复按钮每秒随 render() 重建，按钮上的 disabled 属性防不住连点 ——
+     在数据层按 mac 记时间戳做 5 秒防抖 */
+  const lastRemoveAt = new Map();
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.action-btn');
+    if (!btn) return;
+    if (!state.bridgeOnline) { log('❌ 桥接未连接', 'err'); return; }
+
+    const action = btn.dataset.action;
+    const mac = btn.dataset.mac;
+    const hostname = btn.dataset.hostname || '';
+
+    if (action === 'delete') {
+      const isMacName = isMacLikeName(hostname);
+      const displayName = hostname || mac;
+      const desc = isMacName
+        ? `这个设备名就是 MAC 地址（未命名/可能是误接入设备）。删除后会清空该设备的今日流量记录与黑名单状态。`
+        : `删除后会清空该设备的今日流量记录与黑名单状态。如果设备重新联网，会作为新设备重新出现。`;
+      openPasswordConfirm({
+        purpose: 'delete',
+        title: '删除设备记录',
+        desc,
+        detail: displayName + (displayName !== mac ? ' · ' + mac : ''),
+        okText: '确认删除',
+        mac,
+        hostname,
+        onOk: (password) => {
+          log('→ 正在验证密码并删除 ' + displayName, 'info');
+          send({ type: 'delete_device', mac, hostname, password });
+        }
+      });
+      return;
+    }
+
+    if (action === 'add') {
+      const isMacName = isMacLikeName(hostname);
+      const displayName = hostname || mac;
+      const desc = isMacName
+        ? '该设备的名称是 MAC 地址。断开后该设备将无法访问网络，需要手动恢复。'
+        : '断开后该设备将无法访问网络，需要手动恢复连接。';
+      openPasswordConfirm({
+        purpose: 'disconnect',
+        title: '断开连接',
+        desc,
+        detail: displayName + (displayName !== mac ? ' · ' + mac : ''),
+        okText: '确认断开',
+        mac,
+        hostname,
+        onOk: (password) => {
+          send({ type: 'add', mac, hostname, password });
+        }
+      });
+      return;
+    }
+
+    if (action === 'remove') {
+      const nowT = Date.now();
+      if (nowT - (lastRemoveAt.get(mac) || 0) < 5000) return; /* 5 秒内同一 MAC 只发一次 */
+      const displayName = hostname || mac;
+      openPasswordConfirm({
+        purpose: 'restore',
+        title: '恢复连接',
+        desc: '恢复后该设备将重新接入网络。',
+        detail: displayName + (displayName !== mac ? ' · ' + mac : ''),
+        okText: '确认恢复',
+        primary: true,
+        mac,
+        hostname,
+        onOk: (password) => {
+          lastRemoveAt.set(mac, Date.now());
+          btn.disabled = true;
+          log('→ 恢复连接 ' + mac, 'info');
+          send({ type: 'remove', mac, password });
+        }
+      });
+      return;
+    }
+  });
+
+  $('refreshBtn').addEventListener('click', () => { log('→ 刷新状态', 'info'); send({ type: 'refresh' }); });
+  $('reloadPlanBtn').addEventListener('click', () => { log('→ 重载套餐', 'info'); send({ type: 'reload_plans' }); });
+  $('enforceBtn').addEventListener('click', () => { log('→ 手动检查', 'info'); send({ type: 'enforce_now' }); });
+  $('clearLogBtn').addEventListener('click', () => { logBody.innerHTML = ''; });
+
+  /* ============ WebSocket ============ */
+  let ws = null, retryTimer = null;
+  function connect() {
+    const proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
+    try { ws = new WebSocket(proto + location.host); }
+    catch (e) { scheduleRetry(); return; }
+    ws.onopen = () => { log('✅ 已连接服务器', 'ok'); };
+    ws.onmessage = e => {
+      let msg;
+      try { msg = JSON.parse(e.data); } catch (err) { return; }
+
+      if (msg.type === 'state') {
+        state = msg.data;
+        render();
+      } else if (msg.type === 'action_result') {
+
+        /* ============ 删除设备 ============ */
+        if (msg.action === 'delete_device') {
+          if (msg.ok) {
+            log('✅ 删除设备成功: ' + (msg.hostname || msg.mac || ''), 'ok');
+            confirmDone(true);
+          } else {
+            log('❌ 删除设备失败: ' + (msg.error || '未知'), 'err');
+            confirmDone(false, msg.error);
+          }
+          return;
+        }
+
+        /* ============ 自动恢复联网开关 ============ */
+        if (msg.action === 'set_auto_restore') {
+          if (msg.ok) {
+            log('✅ 自动恢复联网: ' + (msg.value ? '已开启' : '已关闭'), msg.value ? 'ok' : 'info');
+            confirmDone(true);
+          } else {
+            log('❌ 切换自动恢复失败: ' + (msg.error || '未知'), 'err');
+            confirmDone(false, msg.error);
+          }
+          return;
+        }
+
+        /* ============ 恢复连接：密码验证回执 ============ */
+        if (msg.action === 'remove') {
+          if (msg.ok) {
+            confirmDone(true);
+          } else if (msg.reason === 'password') {
+            log('❌ 恢复失败: ' + (msg.error || '未知'), 'err');
+            confirmDone(false, msg.error);
+          } else {
+            log('❌ 恢复失败: ' + (msg.error || '未知'), 'err');
+            confirmDone(true); /* 桥接等问题 → 关掉密码框 */
+          }
+          return;
+        }
+
+        /* ============ 断开连接：密码验证回执 ============ */
+        if (msg.action === 'add') {
+          if (msg.ok && msg.stage === 'forwarded') {
+            /* ★ 密码通过 → 保存上下文 → 关闭密码框 → 打开进度弹窗 */
+            const hostname = confirmState.hostname || '';
+            const mac = msg.mac || confirmState.mac || '';
+            confirmDone(true);
+            log('→ 密码验证通过，正在断开 ' + (hostname || mac), 'info');
+            openModal('正在断开连接', hostname ? (hostname + ' · ' + mac) : mac, 'single');
+            modal.currentMac = mac;
+            startFakeProgress();
+          } else {
+            /* 密码错误 / 桥接未连接 / MAC 无效 */
+            log('❌ 断开失败: ' + (msg.error || '未知'), 'err');
+            if (msg.reason === 'password' || msg.reason === 'invalid') {
+              /* 密码或 MAC 问题 → 保留密码框让用户重试 */
+              confirmDone(false, msg.error);
+            } else {
+              /* 桥接问题 → 直接关掉密码框 */
+              confirmDone(true);
+            }
+          }
+          return;
+        }
+
+        /* ============ 断开/恢复：bridge 实际执行回执 ============ */
+        if (msg.action === 'add_to_blacklist' || msg.action === 'remove_from_blacklist') {
+          const isDisconnect = msg.action === 'add_to_blacklist';
+          const actionLabel = isDisconnect ? '断开连接' : '恢复连接';
+
+          if (msg.ok) log('✅ ' + actionLabel + '成功: ' + (msg.mac || ''), 'ok');
+          else log('❌ ' + actionLabel + '失败: ' + (msg.error || '未知'), 'err');
+
+          /* 如果是用户主动断开的进度弹窗，则切换到结果状态 */
+          if (modal.active && modal.mode === 'single' &&
+              normMac(modal.currentMac) === normMac(msg.mac)) {
+            showModalResult(msg.ok, msg.ok ? actionLabel + '成功' : (msg.error || '操作失败'));
+            closeModal(1600);
+          }
+          return;
+        }
+
+        /* ============ 其它未知 action（向后兼容） ============ */
+        const actionLabel = msg.action || '操作';
+        if (msg.ok) log('✅ ' + actionLabel + '成功: ' + (msg.mac || msg.hostname || ''), 'ok');
+        else log('❌ ' + actionLabel + '失败: ' + (msg.error || '未知'), 'err');
+      } else if (msg.type === 'enforce_progress') {
+        handleEnforceProgress(msg);
+      } else if (msg.type === 'log') {
+        log(msg.msg, 'info');
+        if (modal.active) appendModalLog(msg.msg, classifyLog(msg.msg));
+      }
+    };
+    ws.onclose = () => { log('⚠ 断开，2 秒后重连…', 'err'); scheduleRetry(); };
+    ws.onerror = () => { try { ws.close(); } catch (e) {} };
+  }
+  function scheduleRetry() {
+    if (retryTimer) clearTimeout(retryTimer);
+    retryTimer = setTimeout(connect, 2000);
+  }
+  function send(o) {
+    if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(o));
+    else log('❌ 未连接', 'err');
+  }
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (modal.active) fixProgressBackground();
+    }, 150);
+  });
+
+  /* ============ 设备名点击复制 ============ */
+  (function setupCopyName() {
+    const st = document.createElement('style');
+    st.textContent =
+      '.device-name{cursor:copy;transition:color .15s}' +
+      '.device-name:hover{text-decoration:underline dotted}' +
+      '.device-name.copied{color:#2ee67a!important}' +
+      '.copy-tip{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1e1b2b;color:#2ee67a;' +
+      'border:1px solid rgba(46,230,122,.4);border-radius:8px;padding:6px 14px;font-size:12px;z-index:99999;' +
+      'box-shadow:0 4px 16px rgba(0,0,0,.4);pointer-events:none;opacity:0;transition:opacity .2s}';
+    document.head.appendChild(st);
+    const tip = document.createElement('div');
+    tip.className = 'copy-tip';
+    document.body.appendChild(tip);
+    let tipTimer = null;
+    function showTip(text) {
+      tip.textContent = '✅ 已复制：' + text;
+      tip.style.opacity = '1';
+      if (tipTimer) clearTimeout(tipTimer);
+      tipTimer = setTimeout(() => { tip.style.opacity = '0'; }, 1200);
+    }
+    function fallbackCopy(text, done) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('.device-name');
+      if (!el || !el.dataset.copyValue) return;
+      const text = el.dataset.copyValue;
+      const done = () => {
+        el.classList.add('copied');
+        setTimeout(() => el.classList.remove('copied'), 800);
+        showTip(text);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else fallbackCopy(text, done);
+    });
+  })();
+
+  log('页面已加载，连接服务器…', 'info');
+  connect();
+})();
+</script>
+</body>
+</html>

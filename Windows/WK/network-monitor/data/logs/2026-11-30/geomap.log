@@ -1,0 +1,3021 @@
+[14:03:29] ── hub 启动服务 ──
+[14:03:29] node:events:505
+[14:03:29]     throw er; // Unhandled 'error' event
+[14:03:29]     ^
+[14:03:29] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:03:29]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:03:29]     at listenInCluster (node:net:2499:12)
+[14:03:29]     at node:net:2728:7
+[14:03:29]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:03:29] Emitted 'error' event on Server instance at:
+[14:03:29]     at emitErrorNT (node:net:2478:8)
+[14:03:29]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:03:29]   code: 'EADDRINUSE',
+[14:03:29]   errno: -4091,
+[14:03:29]   syscall: 'listen',
+[14:03:29]   address: '127.0.0.1',
+[14:03:29]   port: 3007
+[14:03:29] }
+[14:03:29] Node.js v26.13.1
+[14:03:29] ⚠ 进程意外退出（code=1），3 秒后重启
+[14:03:32] ── hub 启动服务 ──
+[14:03:32] node:events:505
+[14:03:32]     throw er; // Unhandled 'error' event
+[14:03:32]     ^
+[14:03:32] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:03:32]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:03:32]     at listenInCluster (node:net:2499:12)
+[14:03:32]     at node:net:2728:7
+[14:03:32]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:03:32] Emitted 'error' event on Server instance at:
+[14:03:32]     at emitErrorNT (node:net:2478:8)
+[14:03:32]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:03:32]   code: 'EADDRINUSE',
+[14:03:32]   errno: -4091,
+[14:03:32]   syscall: 'listen',
+[14:03:32]   address: '127.0.0.1',
+[14:03:32]   port: 3007
+[14:03:32] }
+[14:03:32] Node.js v26.13.1
+[14:03:32] ⚠ 进程意外退出（code=1），6 秒后重启
+[14:03:33] ── hub 启动服务 ──
+[14:03:33] node:events:505
+[14:03:33]     throw er; // Unhandled 'error' event
+[14:03:33]     ^
+[14:03:33] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:03:33]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:03:33]     at listenInCluster (node:net:2499:12)
+[14:03:33]     at node:net:2728:7
+[14:03:33]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:03:33] Emitted 'error' event on Server instance at:
+[14:03:33]     at emitErrorNT (node:net:2478:8)
+[14:03:33]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:03:33]   code: 'EADDRINUSE',
+[14:03:33]   errno: -4091,
+[14:03:33]   syscall: 'listen',
+[14:03:33]   address: '127.0.0.1',
+[14:03:33]   port: 3007
+[14:03:33] }
+[14:03:33] Node.js v26.13.1
+[14:03:33] ⚠ 进程意外退出（code=1），12 秒后重启
+[14:03:43] ── hub 启动服务 ──
+[14:03:43] node:events:505
+[14:03:43]     throw er; // Unhandled 'error' event
+[14:03:43]     ^
+[14:03:43] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:03:43]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:03:43]     at listenInCluster (node:net:2499:12)
+[14:03:43]     at node:net:2728:7
+[14:03:43]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:03:43] Emitted 'error' event on Server instance at:
+[14:03:43]     at emitErrorNT (node:net:2478:8)
+[14:03:43]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:03:43]   code: 'EADDRINUSE',
+[14:03:43]   errno: -4091,
+[14:03:43]   syscall: 'listen',
+[14:03:43]   address: '127.0.0.1',
+[14:03:43]   port: 3007
+[14:03:43] }
+[14:03:43] Node.js v26.13.1
+[14:03:43] ⚠ 进程意外退出（code=1），24 秒后重启
+[14:04:07] ── hub 启动服务 ──
+[14:04:07] node:events:505
+[14:04:07]     throw er; // Unhandled 'error' event
+[14:04:07]     ^
+[14:04:07] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:04:07]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:04:07]     at listenInCluster (node:net:2499:12)
+[14:04:07]     at node:net:2728:7
+[14:04:07]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:04:07] Emitted 'error' event on Server instance at:
+[14:04:07]     at emitErrorNT (node:net:2478:8)
+[14:04:07]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:04:07]   code: 'EADDRINUSE',
+[14:04:07]   errno: -4091,
+[14:04:07]   syscall: 'listen',
+[14:04:07]   address: '127.0.0.1',
+[14:04:07]   port: 3007
+[14:04:07] }
+[14:04:07] Node.js v26.13.1
+[14:04:07] ⚠ 进程意外退出（code=1），48 秒后重启
+[14:04:55] ── hub 启动服务 ──
+[14:04:55] node:events:505
+[14:04:55]     throw er; // Unhandled 'error' event
+[14:04:55]     ^
+[14:04:55] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:04:55]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:04:55]     at listenInCluster (node:net:2499:12)
+[14:04:55]     at node:net:2728:7
+[14:04:55]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:04:55] Emitted 'error' event on Server instance at:
+[14:04:55]     at emitErrorNT (node:net:2478:8)
+[14:04:55]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:04:55]   code: 'EADDRINUSE',
+[14:04:55]   errno: -4091,
+[14:04:55]   syscall: 'listen',
+[14:04:55]   address: '127.0.0.1',
+[14:04:55]   port: 3007
+[14:04:55] }
+[14:04:55] Node.js v26.13.1
+[14:04:55] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:05:55] ── hub 启动服务 ──
+[14:05:56] node:events:505
+[14:05:56]     throw er; // Unhandled 'error' event
+[14:05:56]     ^
+[14:05:56] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:05:56]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:05:56]     at listenInCluster (node:net:2499:12)
+[14:05:56]     at node:net:2728:7
+[14:05:56]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:05:56] Emitted 'error' event on Server instance at:
+[14:05:56]     at emitErrorNT (node:net:2478:8)
+[14:05:56]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:05:56]   code: 'EADDRINUSE',
+[14:05:56]   errno: -4091,
+[14:05:56]   syscall: 'listen',
+[14:05:56]   address: '127.0.0.1',
+[14:05:56]   port: 3007
+[14:05:56] }
+[14:05:56] Node.js v26.13.1
+[14:05:56] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:06:56] ── hub 启动服务 ──
+[14:06:56] node:events:505
+[14:06:56]     throw er; // Unhandled 'error' event
+[14:06:56]     ^
+[14:06:56] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:06:56]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:06:56]     at listenInCluster (node:net:2499:12)
+[14:06:56]     at node:net:2728:7
+[14:06:56]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:06:56] Emitted 'error' event on Server instance at:
+[14:06:56]     at emitErrorNT (node:net:2478:8)
+[14:06:56]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:06:56]   code: 'EADDRINUSE',
+[14:06:56]   errno: -4091,
+[14:06:56]   syscall: 'listen',
+[14:06:56]   address: '127.0.0.1',
+[14:06:56]   port: 3007
+[14:06:56] }
+[14:06:56] Node.js v26.13.1
+[14:06:56] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:07:56] ── hub 启动服务 ──
+[14:07:56] node:events:505
+[14:07:56]     throw er; // Unhandled 'error' event
+[14:07:56]     ^
+[14:07:56] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:07:56]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:07:56]     at listenInCluster (node:net:2499:12)
+[14:07:56]     at node:net:2728:7
+[14:07:56]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:07:56] Emitted 'error' event on Server instance at:
+[14:07:56]     at emitErrorNT (node:net:2478:8)
+[14:07:56]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:07:56]   code: 'EADDRINUSE',
+[14:07:56]   errno: -4091,
+[14:07:56]   syscall: 'listen',
+[14:07:56]   address: '127.0.0.1',
+[14:07:56]   port: 3007
+[14:07:56] }
+[14:07:56] Node.js v26.13.1
+[14:07:56] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:08:56] ── hub 启动服务 ──
+[14:08:56] node:events:505
+[14:08:56]     throw er; // Unhandled 'error' event
+[14:08:56]     ^
+[14:08:56] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:08:56]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:08:56]     at listenInCluster (node:net:2499:12)
+[14:08:56]     at node:net:2728:7
+[14:08:56]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:08:56] Emitted 'error' event on Server instance at:
+[14:08:56]     at emitErrorNT (node:net:2478:8)
+[14:08:56]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:08:56]   code: 'EADDRINUSE',
+[14:08:56]   errno: -4091,
+[14:08:56]   syscall: 'listen',
+[14:08:56]   address: '127.0.0.1',
+[14:08:56]   port: 3007
+[14:08:56] }
+[14:08:56] Node.js v26.13.1
+[14:08:56] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:09:56] ── hub 启动服务 ──
+[14:09:56] node:events:505
+[14:09:56]     throw er; // Unhandled 'error' event
+[14:09:56]     ^
+[14:09:56] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:09:56]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:09:56]     at listenInCluster (node:net:2499:12)
+[14:09:56]     at node:net:2728:7
+[14:09:56]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:09:56] Emitted 'error' event on Server instance at:
+[14:09:56]     at emitErrorNT (node:net:2478:8)
+[14:09:56]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:09:56]   code: 'EADDRINUSE',
+[14:09:56]   errno: -4091,
+[14:09:56]   syscall: 'listen',
+[14:09:56]   address: '127.0.0.1',
+[14:09:56]   port: 3007
+[14:09:56] }
+[14:09:56] Node.js v26.13.1
+[14:09:56] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:10:56] ── hub 启动服务 ──
+[14:10:56] node:events:505
+[14:10:56]     throw er; // Unhandled 'error' event
+[14:10:56]     ^
+[14:10:56] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:10:56]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:10:56]     at listenInCluster (node:net:2499:12)
+[14:10:56]     at node:net:2728:7
+[14:10:56]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:10:56] Emitted 'error' event on Server instance at:
+[14:10:56]     at emitErrorNT (node:net:2478:8)
+[14:10:56]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:10:56]   code: 'EADDRINUSE',
+[14:10:56]   errno: -4091,
+[14:10:56]   syscall: 'listen',
+[14:10:56]   address: '127.0.0.1',
+[14:10:56]   port: 3007
+[14:10:56] }
+[14:10:56] Node.js v26.13.1
+[14:10:56] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:11:56] ── hub 启动服务 ──
+[14:11:56] node:events:505
+[14:11:56]     throw er; // Unhandled 'error' event
+[14:11:56]     ^
+[14:11:56] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:11:56]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:11:56]     at listenInCluster (node:net:2499:12)
+[14:11:56]     at node:net:2728:7
+[14:11:56]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:11:56] Emitted 'error' event on Server instance at:
+[14:11:56]     at emitErrorNT (node:net:2478:8)
+[14:11:56]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:11:56]   code: 'EADDRINUSE',
+[14:11:56]   errno: -4091,
+[14:11:56]   syscall: 'listen',
+[14:11:56]   address: '127.0.0.1',
+[14:11:56]   port: 3007
+[14:11:56] }
+[14:11:56] Node.js v26.13.1
+[14:11:56] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:12:56] ── hub 启动服务 ──
+[14:12:56] node:events:505
+[14:12:56]     throw er; // Unhandled 'error' event
+[14:12:56]     ^
+[14:12:56] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:12:56]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:12:56]     at listenInCluster (node:net:2499:12)
+[14:12:56]     at node:net:2728:7
+[14:12:56]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:12:56] Emitted 'error' event on Server instance at:
+[14:12:56]     at emitErrorNT (node:net:2478:8)
+[14:12:56]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:12:56]   code: 'EADDRINUSE',
+[14:12:56]   errno: -4091,
+[14:12:56]   syscall: 'listen',
+[14:12:56]   address: '127.0.0.1',
+[14:12:56]   port: 3007
+[14:12:56] }
+[14:12:56] Node.js v26.13.1
+[14:12:56] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:13:56] ── hub 启动服务 ──
+[14:13:57] node:events:505
+[14:13:57]     throw er; // Unhandled 'error' event
+[14:13:57]     ^
+[14:13:57] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:13:57]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:13:57]     at listenInCluster (node:net:2499:12)
+[14:13:57]     at node:net:2728:7
+[14:13:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:13:57] Emitted 'error' event on Server instance at:
+[14:13:57]     at emitErrorNT (node:net:2478:8)
+[14:13:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:13:57]   code: 'EADDRINUSE',
+[14:13:57]   errno: -4091,
+[14:13:57]   syscall: 'listen',
+[14:13:57]   address: '127.0.0.1',
+[14:13:57]   port: 3007
+[14:13:57] }
+[14:13:57] Node.js v26.13.1
+[14:13:57] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:14:57] ── hub 启动服务 ──
+[14:14:57] node:events:505
+[14:14:57]     throw er; // Unhandled 'error' event
+[14:14:57]     ^
+[14:14:57] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:14:57]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:14:57]     at listenInCluster (node:net:2499:12)
+[14:14:57]     at node:net:2728:7
+[14:14:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:14:57] Emitted 'error' event on Server instance at:
+[14:14:57]     at emitErrorNT (node:net:2478:8)
+[14:14:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:14:57]   code: 'EADDRINUSE',
+[14:14:57]   errno: -4091,
+[14:14:57]   syscall: 'listen',
+[14:14:57]   address: '127.0.0.1',
+[14:14:57]   port: 3007
+[14:14:57] }
+[14:14:57] Node.js v26.13.1
+[14:14:57] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:15:57] ── hub 启动服务 ──
+[14:15:57] node:events:505
+[14:15:57]     throw er; // Unhandled 'error' event
+[14:15:57]     ^
+[14:15:57] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:15:57]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:15:57]     at listenInCluster (node:net:2499:12)
+[14:15:57]     at node:net:2728:7
+[14:15:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:15:57] Emitted 'error' event on Server instance at:
+[14:15:57]     at emitErrorNT (node:net:2478:8)
+[14:15:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:15:57]   code: 'EADDRINUSE',
+[14:15:57]   errno: -4091,
+[14:15:57]   syscall: 'listen',
+[14:15:57]   address: '127.0.0.1',
+[14:15:57]   port: 3007
+[14:15:57] }
+[14:15:57] Node.js v26.13.1
+[14:15:57] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:16:57] ── hub 启动服务 ──
+[14:16:57] node:events:505
+[14:16:57]     throw er; // Unhandled 'error' event
+[14:16:57]     ^
+[14:16:57] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:16:57]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:16:57]     at listenInCluster (node:net:2499:12)
+[14:16:57]     at node:net:2728:7
+[14:16:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:16:57] Emitted 'error' event on Server instance at:
+[14:16:57]     at emitErrorNT (node:net:2478:8)
+[14:16:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:16:57]   code: 'EADDRINUSE',
+[14:16:57]   errno: -4091,
+[14:16:57]   syscall: 'listen',
+[14:16:57]   address: '127.0.0.1',
+[14:16:57]   port: 3007
+[14:16:57] }
+[14:16:57] Node.js v26.13.1
+[14:16:57] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:17:57] ── hub 启动服务 ──
+[14:17:57] node:events:505
+[14:17:57]     throw er; // Unhandled 'error' event
+[14:17:57]     ^
+[14:17:57] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:17:57]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:17:57]     at listenInCluster (node:net:2499:12)
+[14:17:57]     at node:net:2728:7
+[14:17:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:17:57] Emitted 'error' event on Server instance at:
+[14:17:57]     at emitErrorNT (node:net:2478:8)
+[14:17:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:17:57]   code: 'EADDRINUSE',
+[14:17:57]   errno: -4091,
+[14:17:57]   syscall: 'listen',
+[14:17:57]   address: '127.0.0.1',
+[14:17:57]   port: 3007
+[14:17:57] }
+[14:17:57] Node.js v26.13.1
+[14:17:57] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:18:57] ── hub 启动服务 ──
+[14:18:57] node:events:505
+[14:18:57]     throw er; // Unhandled 'error' event
+[14:18:57]     ^
+[14:18:57] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:18:57]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:18:57]     at listenInCluster (node:net:2499:12)
+[14:18:57]     at node:net:2728:7
+[14:18:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:18:57] Emitted 'error' event on Server instance at:
+[14:18:57]     at emitErrorNT (node:net:2478:8)
+[14:18:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:18:57]   code: 'EADDRINUSE',
+[14:18:57]   errno: -4091,
+[14:18:57]   syscall: 'listen',
+[14:18:57]   address: '127.0.0.1',
+[14:18:57]   port: 3007
+[14:18:57] }
+[14:18:57] Node.js v26.13.1
+[14:18:57] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:19:57] ── hub 启动服务 ──
+[14:19:57] node:events:505
+[14:19:57]     throw er; // Unhandled 'error' event
+[14:19:57]     ^
+[14:19:57] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:19:57]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:19:57]     at listenInCluster (node:net:2499:12)
+[14:19:57]     at node:net:2728:7
+[14:19:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:19:57] Emitted 'error' event on Server instance at:
+[14:19:57]     at emitErrorNT (node:net:2478:8)
+[14:19:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:19:57]   code: 'EADDRINUSE',
+[14:19:57]   errno: -4091,
+[14:19:57]   syscall: 'listen',
+[14:19:57]   address: '127.0.0.1',
+[14:19:57]   port: 3007
+[14:19:57] }
+[14:19:57] Node.js v26.13.1
+[14:19:57] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:20:57] ── hub 启动服务 ──
+[14:20:57] node:events:505
+[14:20:57]     throw er; // Unhandled 'error' event
+[14:20:57]     ^
+[14:20:57] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:20:57]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:20:57]     at listenInCluster (node:net:2499:12)
+[14:20:57]     at node:net:2728:7
+[14:20:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:20:57] Emitted 'error' event on Server instance at:
+[14:20:57]     at emitErrorNT (node:net:2478:8)
+[14:20:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:20:57]   code: 'EADDRINUSE',
+[14:20:57]   errno: -4091,
+[14:20:57]   syscall: 'listen',
+[14:20:57]   address: '127.0.0.1',
+[14:20:57]   port: 3007
+[14:20:57] }
+[14:20:57] Node.js v26.13.1
+[14:20:57] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:21:57] ── hub 启动服务 ──
+[14:21:57] node:events:505
+[14:21:57]     throw er; // Unhandled 'error' event
+[14:21:57]     ^
+[14:21:57] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:21:57]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:21:57]     at listenInCluster (node:net:2499:12)
+[14:21:57]     at node:net:2728:7
+[14:21:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:21:57] Emitted 'error' event on Server instance at:
+[14:21:57]     at emitErrorNT (node:net:2478:8)
+[14:21:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:21:57]   code: 'EADDRINUSE',
+[14:21:57]   errno: -4091,
+[14:21:57]   syscall: 'listen',
+[14:21:57]   address: '127.0.0.1',
+[14:21:57]   port: 3007
+[14:21:57] }
+[14:21:57] Node.js v26.13.1
+[14:21:57] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:22:57] ── hub 启动服务 ──
+[14:22:57] node:events:505
+[14:22:57]     throw er; // Unhandled 'error' event
+[14:22:57]     ^
+[14:22:57] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:22:57]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:22:57]     at listenInCluster (node:net:2499:12)
+[14:22:57]     at node:net:2728:7
+[14:22:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:22:57] Emitted 'error' event on Server instance at:
+[14:22:57]     at emitErrorNT (node:net:2478:8)
+[14:22:57]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:22:57]   code: 'EADDRINUSE',
+[14:22:57]   errno: -4091,
+[14:22:57]   syscall: 'listen',
+[14:22:57]   address: '127.0.0.1',
+[14:22:57]   port: 3007
+[14:22:57] }
+[14:22:57] Node.js v26.13.1
+[14:22:57] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:23:58] ── hub 启动服务 ──
+[14:23:58] node:events:505
+[14:23:58]     throw er; // Unhandled 'error' event
+[14:23:58]     ^
+[14:23:58] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:23:58]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:23:58]     at listenInCluster (node:net:2499:12)
+[14:23:58]     at node:net:2728:7
+[14:23:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:23:58] Emitted 'error' event on Server instance at:
+[14:23:58]     at emitErrorNT (node:net:2478:8)
+[14:23:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:23:58]   code: 'EADDRINUSE',
+[14:23:58]   errno: -4091,
+[14:23:58]   syscall: 'listen',
+[14:23:58]   address: '127.0.0.1',
+[14:23:58]   port: 3007
+[14:23:58] }
+[14:23:58] Node.js v26.13.1
+[14:23:58] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:24:58] ── hub 启动服务 ──
+[14:24:58] node:events:505
+[14:24:58]     throw er; // Unhandled 'error' event
+[14:24:58]     ^
+[14:24:58] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:24:58]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:24:58]     at listenInCluster (node:net:2499:12)
+[14:24:58]     at node:net:2728:7
+[14:24:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:24:58] Emitted 'error' event on Server instance at:
+[14:24:58]     at emitErrorNT (node:net:2478:8)
+[14:24:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:24:58]   code: 'EADDRINUSE',
+[14:24:58]   errno: -4091,
+[14:24:58]   syscall: 'listen',
+[14:24:58]   address: '127.0.0.1',
+[14:24:58]   port: 3007
+[14:24:58] }
+[14:24:58] Node.js v26.13.1
+[14:24:58] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:25:58] ── hub 启动服务 ──
+[14:25:58] node:events:505
+[14:25:58]     throw er; // Unhandled 'error' event
+[14:25:58]     ^
+[14:25:58] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:25:58]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:25:58]     at listenInCluster (node:net:2499:12)
+[14:25:58]     at node:net:2728:7
+[14:25:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:25:58] Emitted 'error' event on Server instance at:
+[14:25:58]     at emitErrorNT (node:net:2478:8)
+[14:25:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:25:58]   code: 'EADDRINUSE',
+[14:25:58]   errno: -4091,
+[14:25:58]   syscall: 'listen',
+[14:25:58]   address: '127.0.0.1',
+[14:25:58]   port: 3007
+[14:25:58] }
+[14:25:58] Node.js v26.13.1
+[14:25:58] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:26:58] ── hub 启动服务 ──
+[14:26:58] node:events:505
+[14:26:58]     throw er; // Unhandled 'error' event
+[14:26:58]     ^
+[14:26:58] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:26:58]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:26:58]     at listenInCluster (node:net:2499:12)
+[14:26:58]     at node:net:2728:7
+[14:26:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:26:58] Emitted 'error' event on Server instance at:
+[14:26:58]     at emitErrorNT (node:net:2478:8)
+[14:26:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:26:58]   code: 'EADDRINUSE',
+[14:26:58]   errno: -4091,
+[14:26:58]   syscall: 'listen',
+[14:26:58]   address: '127.0.0.1',
+[14:26:58]   port: 3007
+[14:26:58] }
+[14:26:58] Node.js v26.13.1
+[14:26:58] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:27:58] ── hub 启动服务 ──
+[14:27:58] node:events:505
+[14:27:58]     throw er; // Unhandled 'error' event
+[14:27:58]     ^
+[14:27:58] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:27:58]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:27:58]     at listenInCluster (node:net:2499:12)
+[14:27:58]     at node:net:2728:7
+[14:27:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:27:58] Emitted 'error' event on Server instance at:
+[14:27:58]     at emitErrorNT (node:net:2478:8)
+[14:27:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:27:58]   code: 'EADDRINUSE',
+[14:27:58]   errno: -4091,
+[14:27:58]   syscall: 'listen',
+[14:27:58]   address: '127.0.0.1',
+[14:27:58]   port: 3007
+[14:27:58] }
+[14:27:58] Node.js v26.13.1
+[14:27:58] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:28:58] ── hub 启动服务 ──
+[14:28:58] node:events:505
+[14:28:58]     throw er; // Unhandled 'error' event
+[14:28:58]     ^
+[14:28:58] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:28:58]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:28:58]     at listenInCluster (node:net:2499:12)
+[14:28:58]     at node:net:2728:7
+[14:28:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:28:58] Emitted 'error' event on Server instance at:
+[14:28:58]     at emitErrorNT (node:net:2478:8)
+[14:28:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:28:58]   code: 'EADDRINUSE',
+[14:28:58]   errno: -4091,
+[14:28:58]   syscall: 'listen',
+[14:28:58]   address: '127.0.0.1',
+[14:28:58]   port: 3007
+[14:28:58] }
+[14:28:58] Node.js v26.13.1
+[14:28:58] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:29:58] ── hub 启动服务 ──
+[14:29:58] node:events:505
+[14:29:58]     throw er; // Unhandled 'error' event
+[14:29:58]     ^
+[14:29:58] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:29:58]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:29:58]     at listenInCluster (node:net:2499:12)
+[14:29:58]     at node:net:2728:7
+[14:29:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:29:58] Emitted 'error' event on Server instance at:
+[14:29:58]     at emitErrorNT (node:net:2478:8)
+[14:29:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:29:58]   code: 'EADDRINUSE',
+[14:29:58]   errno: -4091,
+[14:29:58]   syscall: 'listen',
+[14:29:58]   address: '127.0.0.1',
+[14:29:58]   port: 3007
+[14:29:58] }
+[14:29:58] Node.js v26.13.1
+[14:29:58] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:30:58] ── hub 启动服务 ──
+[14:30:58] node:events:505
+[14:30:58]     throw er; // Unhandled 'error' event
+[14:30:58]     ^
+[14:30:58] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:30:58]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:30:58]     at listenInCluster (node:net:2499:12)
+[14:30:58]     at node:net:2728:7
+[14:30:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:30:58] Emitted 'error' event on Server instance at:
+[14:30:58]     at emitErrorNT (node:net:2478:8)
+[14:30:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:30:58]   code: 'EADDRINUSE',
+[14:30:58]   errno: -4091,
+[14:30:58]   syscall: 'listen',
+[14:30:58]   address: '127.0.0.1',
+[14:30:58]   port: 3007
+[14:30:58] }
+[14:30:58] Node.js v26.13.1
+[14:30:58] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:31:58] ── hub 启动服务 ──
+[14:31:58] node:events:505
+[14:31:58]     throw er; // Unhandled 'error' event
+[14:31:58]     ^
+[14:31:58] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:31:58]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:31:58]     at listenInCluster (node:net:2499:12)
+[14:31:58]     at node:net:2728:7
+[14:31:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:31:58] Emitted 'error' event on Server instance at:
+[14:31:58]     at emitErrorNT (node:net:2478:8)
+[14:31:58]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:31:58]   code: 'EADDRINUSE',
+[14:31:58]   errno: -4091,
+[14:31:58]   syscall: 'listen',
+[14:31:58]   address: '127.0.0.1',
+[14:31:58]   port: 3007
+[14:31:58] }
+[14:31:58] Node.js v26.13.1
+[14:31:58] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:32:58] ── hub 启动服务 ──
+[14:32:59] node:events:505
+[14:32:59]     throw er; // Unhandled 'error' event
+[14:32:59]     ^
+[14:32:59] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:32:59]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:32:59]     at listenInCluster (node:net:2499:12)
+[14:32:59]     at node:net:2728:7
+[14:32:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:32:59] Emitted 'error' event on Server instance at:
+[14:32:59]     at emitErrorNT (node:net:2478:8)
+[14:32:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:32:59]   code: 'EADDRINUSE',
+[14:32:59]   errno: -4091,
+[14:32:59]   syscall: 'listen',
+[14:32:59]   address: '127.0.0.1',
+[14:32:59]   port: 3007
+[14:32:59] }
+[14:32:59] Node.js v26.13.1
+[14:32:59] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:33:59] ── hub 启动服务 ──
+[14:33:59] node:events:505
+[14:33:59]     throw er; // Unhandled 'error' event
+[14:33:59]     ^
+[14:33:59] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:33:59]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:33:59]     at listenInCluster (node:net:2499:12)
+[14:33:59]     at node:net:2728:7
+[14:33:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:33:59] Emitted 'error' event on Server instance at:
+[14:33:59]     at emitErrorNT (node:net:2478:8)
+[14:33:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:33:59]   code: 'EADDRINUSE',
+[14:33:59]   errno: -4091,
+[14:33:59]   syscall: 'listen',
+[14:33:59]   address: '127.0.0.1',
+[14:33:59]   port: 3007
+[14:33:59] }
+[14:33:59] Node.js v26.13.1
+[14:33:59] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:34:59] ── hub 启动服务 ──
+[14:34:59] node:events:505
+[14:34:59]     throw er; // Unhandled 'error' event
+[14:34:59]     ^
+[14:34:59] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:34:59]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:34:59]     at listenInCluster (node:net:2499:12)
+[14:34:59]     at node:net:2728:7
+[14:34:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:34:59] Emitted 'error' event on Server instance at:
+[14:34:59]     at emitErrorNT (node:net:2478:8)
+[14:34:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:34:59]   code: 'EADDRINUSE',
+[14:34:59]   errno: -4091,
+[14:34:59]   syscall: 'listen',
+[14:34:59]   address: '127.0.0.1',
+[14:34:59]   port: 3007
+[14:34:59] }
+[14:34:59] Node.js v26.13.1
+[14:34:59] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:35:59] ── hub 启动服务 ──
+[14:35:59] node:events:505
+[14:35:59]     throw er; // Unhandled 'error' event
+[14:35:59]     ^
+[14:35:59] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:35:59]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:35:59]     at listenInCluster (node:net:2499:12)
+[14:35:59]     at node:net:2728:7
+[14:35:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:35:59] Emitted 'error' event on Server instance at:
+[14:35:59]     at emitErrorNT (node:net:2478:8)
+[14:35:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:35:59]   code: 'EADDRINUSE',
+[14:35:59]   errno: -4091,
+[14:35:59]   syscall: 'listen',
+[14:35:59]   address: '127.0.0.1',
+[14:35:59]   port: 3007
+[14:35:59] }
+[14:35:59] Node.js v26.13.1
+[14:35:59] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:36:59] ── hub 启动服务 ──
+[14:36:59] node:events:505
+[14:36:59]     throw er; // Unhandled 'error' event
+[14:36:59]     ^
+[14:36:59] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:36:59]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:36:59]     at listenInCluster (node:net:2499:12)
+[14:36:59]     at node:net:2728:7
+[14:36:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:36:59] Emitted 'error' event on Server instance at:
+[14:36:59]     at emitErrorNT (node:net:2478:8)
+[14:36:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:36:59]   code: 'EADDRINUSE',
+[14:36:59]   errno: -4091,
+[14:36:59]   syscall: 'listen',
+[14:36:59]   address: '127.0.0.1',
+[14:36:59]   port: 3007
+[14:36:59] }
+[14:36:59] Node.js v26.13.1
+[14:36:59] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:37:59] ── hub 启动服务 ──
+[14:37:59] node:events:505
+[14:37:59]     throw er; // Unhandled 'error' event
+[14:37:59]     ^
+[14:37:59] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:37:59]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:37:59]     at listenInCluster (node:net:2499:12)
+[14:37:59]     at node:net:2728:7
+[14:37:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:37:59] Emitted 'error' event on Server instance at:
+[14:37:59]     at emitErrorNT (node:net:2478:8)
+[14:37:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:37:59]   code: 'EADDRINUSE',
+[14:37:59]   errno: -4091,
+[14:37:59]   syscall: 'listen',
+[14:37:59]   address: '127.0.0.1',
+[14:37:59]   port: 3007
+[14:37:59] }
+[14:37:59] Node.js v26.13.1
+[14:37:59] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:38:59] ── hub 启动服务 ──
+[14:38:59] node:events:505
+[14:38:59]     throw er; // Unhandled 'error' event
+[14:38:59]     ^
+[14:38:59] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:38:59]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:38:59]     at listenInCluster (node:net:2499:12)
+[14:38:59]     at node:net:2728:7
+[14:38:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:38:59] Emitted 'error' event on Server instance at:
+[14:38:59]     at emitErrorNT (node:net:2478:8)
+[14:38:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:38:59]   code: 'EADDRINUSE',
+[14:38:59]   errno: -4091,
+[14:38:59]   syscall: 'listen',
+[14:38:59]   address: '127.0.0.1',
+[14:38:59]   port: 3007
+[14:38:59] }
+[14:38:59] Node.js v26.13.1
+[14:38:59] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:39:59] ── hub 启动服务 ──
+[14:39:59] node:events:505
+[14:39:59]     throw er; // Unhandled 'error' event
+[14:39:59]     ^
+[14:39:59] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:39:59]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:39:59]     at listenInCluster (node:net:2499:12)
+[14:39:59]     at node:net:2728:7
+[14:39:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:39:59] Emitted 'error' event on Server instance at:
+[14:39:59]     at emitErrorNT (node:net:2478:8)
+[14:39:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:39:59]   code: 'EADDRINUSE',
+[14:39:59]   errno: -4091,
+[14:39:59]   syscall: 'listen',
+[14:39:59]   address: '127.0.0.1',
+[14:39:59]   port: 3007
+[14:39:59] }
+[14:39:59] Node.js v26.13.1
+[14:39:59] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:40:59] ── hub 启动服务 ──
+[14:40:59] node:events:505
+[14:40:59]     throw er; // Unhandled 'error' event
+[14:40:59]     ^
+[14:40:59] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:40:59]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:40:59]     at listenInCluster (node:net:2499:12)
+[14:40:59]     at node:net:2728:7
+[14:40:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:40:59] Emitted 'error' event on Server instance at:
+[14:40:59]     at emitErrorNT (node:net:2478:8)
+[14:40:59]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:40:59]   code: 'EADDRINUSE',
+[14:40:59]   errno: -4091,
+[14:40:59]   syscall: 'listen',
+[14:40:59]   address: '127.0.0.1',
+[14:40:59]   port: 3007
+[14:40:59] }
+[14:40:59] Node.js v26.13.1
+[14:40:59] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:41:59] ── hub 启动服务 ──
+[14:42:00] node:events:505
+[14:42:00]     throw er; // Unhandled 'error' event
+[14:42:00]     ^
+[14:42:00] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:42:00]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:42:00]     at listenInCluster (node:net:2499:12)
+[14:42:00]     at node:net:2728:7
+[14:42:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:42:00] Emitted 'error' event on Server instance at:
+[14:42:00]     at emitErrorNT (node:net:2478:8)
+[14:42:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:42:00]   code: 'EADDRINUSE',
+[14:42:00]   errno: -4091,
+[14:42:00]   syscall: 'listen',
+[14:42:00]   address: '127.0.0.1',
+[14:42:00]   port: 3007
+[14:42:00] }
+[14:42:00] Node.js v26.13.1
+[14:42:00] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:43:00] ── hub 启动服务 ──
+[14:43:00] node:events:505
+[14:43:00]     throw er; // Unhandled 'error' event
+[14:43:00]     ^
+[14:43:00] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:43:00]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:43:00]     at listenInCluster (node:net:2499:12)
+[14:43:00]     at node:net:2728:7
+[14:43:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:43:00] Emitted 'error' event on Server instance at:
+[14:43:00]     at emitErrorNT (node:net:2478:8)
+[14:43:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:43:00]   code: 'EADDRINUSE',
+[14:43:00]   errno: -4091,
+[14:43:00]   syscall: 'listen',
+[14:43:00]   address: '127.0.0.1',
+[14:43:00]   port: 3007
+[14:43:00] }
+[14:43:00] Node.js v26.13.1
+[14:43:00] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:44:00] ── hub 启动服务 ──
+[14:44:00] node:events:505
+[14:44:00]     throw er; // Unhandled 'error' event
+[14:44:00]     ^
+[14:44:00] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:44:00]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:44:00]     at listenInCluster (node:net:2499:12)
+[14:44:00]     at node:net:2728:7
+[14:44:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:44:00] Emitted 'error' event on Server instance at:
+[14:44:00]     at emitErrorNT (node:net:2478:8)
+[14:44:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:44:00]   code: 'EADDRINUSE',
+[14:44:00]   errno: -4091,
+[14:44:00]   syscall: 'listen',
+[14:44:00]   address: '127.0.0.1',
+[14:44:00]   port: 3007
+[14:44:00] }
+[14:44:00] Node.js v26.13.1
+[14:44:00] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:45:00] ── hub 启动服务 ──
+[14:45:00] node:events:505
+[14:45:00]     throw er; // Unhandled 'error' event
+[14:45:00]     ^
+[14:45:00] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:45:00]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:45:00]     at listenInCluster (node:net:2499:12)
+[14:45:00]     at node:net:2728:7
+[14:45:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:45:00] Emitted 'error' event on Server instance at:
+[14:45:00]     at emitErrorNT (node:net:2478:8)
+[14:45:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:45:00]   code: 'EADDRINUSE',
+[14:45:00]   errno: -4091,
+[14:45:00]   syscall: 'listen',
+[14:45:00]   address: '127.0.0.1',
+[14:45:00]   port: 3007
+[14:45:00] }
+[14:45:00] Node.js v26.13.1
+[14:45:00] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:46:00] ── hub 启动服务 ──
+[14:46:00] node:events:505
+[14:46:00]     throw er; // Unhandled 'error' event
+[14:46:00]     ^
+[14:46:00] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:46:00]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:46:00]     at listenInCluster (node:net:2499:12)
+[14:46:00]     at node:net:2728:7
+[14:46:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:46:00] Emitted 'error' event on Server instance at:
+[14:46:00]     at emitErrorNT (node:net:2478:8)
+[14:46:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:46:00]   code: 'EADDRINUSE',
+[14:46:00]   errno: -4091,
+[14:46:00]   syscall: 'listen',
+[14:46:00]   address: '127.0.0.1',
+[14:46:00]   port: 3007
+[14:46:00] }
+[14:46:00] Node.js v26.13.1
+[14:46:00] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:47:00] ── hub 启动服务 ──
+[14:47:00] node:events:505
+[14:47:00]     throw er; // Unhandled 'error' event
+[14:47:00]     ^
+[14:47:00] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:47:00]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:47:00]     at listenInCluster (node:net:2499:12)
+[14:47:00]     at node:net:2728:7
+[14:47:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:47:00] Emitted 'error' event on Server instance at:
+[14:47:00]     at emitErrorNT (node:net:2478:8)
+[14:47:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:47:00]   code: 'EADDRINUSE',
+[14:47:00]   errno: -4091,
+[14:47:00]   syscall: 'listen',
+[14:47:00]   address: '127.0.0.1',
+[14:47:00]   port: 3007
+[14:47:00] }
+[14:47:00] Node.js v26.13.1
+[14:47:00] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:48:00] ── hub 启动服务 ──
+[14:48:00] node:events:505
+[14:48:00]     throw er; // Unhandled 'error' event
+[14:48:00]     ^
+[14:48:00] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:48:00]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:48:00]     at listenInCluster (node:net:2499:12)
+[14:48:00]     at node:net:2728:7
+[14:48:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:48:00] Emitted 'error' event on Server instance at:
+[14:48:00]     at emitErrorNT (node:net:2478:8)
+[14:48:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:48:00]   code: 'EADDRINUSE',
+[14:48:00]   errno: -4091,
+[14:48:00]   syscall: 'listen',
+[14:48:00]   address: '127.0.0.1',
+[14:48:00]   port: 3007
+[14:48:00] }
+[14:48:00] Node.js v26.13.1
+[14:48:00] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:49:00] ── hub 启动服务 ──
+[14:49:00] node:events:505
+[14:49:00]     throw er; // Unhandled 'error' event
+[14:49:00]     ^
+[14:49:00] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:49:00]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:49:00]     at listenInCluster (node:net:2499:12)
+[14:49:00]     at node:net:2728:7
+[14:49:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:49:00] Emitted 'error' event on Server instance at:
+[14:49:00]     at emitErrorNT (node:net:2478:8)
+[14:49:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:49:00]   code: 'EADDRINUSE',
+[14:49:00]   errno: -4091,
+[14:49:00]   syscall: 'listen',
+[14:49:00]   address: '127.0.0.1',
+[14:49:00]   port: 3007
+[14:49:00] }
+[14:49:00] Node.js v26.13.1
+[14:49:00] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:50:00] ── hub 启动服务 ──
+[14:50:00] node:events:505
+[14:50:00]     throw er; // Unhandled 'error' event
+[14:50:00]     ^
+[14:50:00] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:50:00]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:50:00]     at listenInCluster (node:net:2499:12)
+[14:50:00]     at node:net:2728:7
+[14:50:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:50:00] Emitted 'error' event on Server instance at:
+[14:50:00]     at emitErrorNT (node:net:2478:8)
+[14:50:00]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:50:00]   code: 'EADDRINUSE',
+[14:50:00]   errno: -4091,
+[14:50:00]   syscall: 'listen',
+[14:50:00]   address: '127.0.0.1',
+[14:50:00]   port: 3007
+[14:50:00] }
+[14:50:00] Node.js v26.13.1
+[14:50:00] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:51:00] ── hub 启动服务 ──
+[14:51:01] node:events:505
+[14:51:01]     throw er; // Unhandled 'error' event
+[14:51:01]     ^
+[14:51:01] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:51:01]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:51:01]     at listenInCluster (node:net:2499:12)
+[14:51:01]     at node:net:2728:7
+[14:51:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:51:01] Emitted 'error' event on Server instance at:
+[14:51:01]     at emitErrorNT (node:net:2478:8)
+[14:51:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:51:01]   code: 'EADDRINUSE',
+[14:51:01]   errno: -4091,
+[14:51:01]   syscall: 'listen',
+[14:51:01]   address: '127.0.0.1',
+[14:51:01]   port: 3007
+[14:51:01] }
+[14:51:01] Node.js v26.13.1
+[14:51:01] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:52:01] ── hub 启动服务 ──
+[14:52:01] node:events:505
+[14:52:01]     throw er; // Unhandled 'error' event
+[14:52:01]     ^
+[14:52:01] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:52:01]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:52:01]     at listenInCluster (node:net:2499:12)
+[14:52:01]     at node:net:2728:7
+[14:52:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:52:01] Emitted 'error' event on Server instance at:
+[14:52:01]     at emitErrorNT (node:net:2478:8)
+[14:52:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:52:01]   code: 'EADDRINUSE',
+[14:52:01]   errno: -4091,
+[14:52:01]   syscall: 'listen',
+[14:52:01]   address: '127.0.0.1',
+[14:52:01]   port: 3007
+[14:52:01] }
+[14:52:01] Node.js v26.13.1
+[14:52:01] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:53:01] ── hub 启动服务 ──
+[14:53:01] node:events:505
+[14:53:01]     throw er; // Unhandled 'error' event
+[14:53:01]     ^
+[14:53:01] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:53:01]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:53:01]     at listenInCluster (node:net:2499:12)
+[14:53:01]     at node:net:2728:7
+[14:53:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:53:01] Emitted 'error' event on Server instance at:
+[14:53:01]     at emitErrorNT (node:net:2478:8)
+[14:53:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:53:01]   code: 'EADDRINUSE',
+[14:53:01]   errno: -4091,
+[14:53:01]   syscall: 'listen',
+[14:53:01]   address: '127.0.0.1',
+[14:53:01]   port: 3007
+[14:53:01] }
+[14:53:01] Node.js v26.13.1
+[14:53:01] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:54:01] ── hub 启动服务 ──
+[14:54:01] node:events:505
+[14:54:01]     throw er; // Unhandled 'error' event
+[14:54:01]     ^
+[14:54:01] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:54:01]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:54:01]     at listenInCluster (node:net:2499:12)
+[14:54:01]     at node:net:2728:7
+[14:54:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:54:01] Emitted 'error' event on Server instance at:
+[14:54:01]     at emitErrorNT (node:net:2478:8)
+[14:54:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:54:01]   code: 'EADDRINUSE',
+[14:54:01]   errno: -4091,
+[14:54:01]   syscall: 'listen',
+[14:54:01]   address: '127.0.0.1',
+[14:54:01]   port: 3007
+[14:54:01] }
+[14:54:01] Node.js v26.13.1
+[14:54:01] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:55:01] ── hub 启动服务 ──
+[14:55:01] node:events:505
+[14:55:01]     throw er; // Unhandled 'error' event
+[14:55:01]     ^
+[14:55:01] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:55:01]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:55:01]     at listenInCluster (node:net:2499:12)
+[14:55:01]     at node:net:2728:7
+[14:55:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:55:01] Emitted 'error' event on Server instance at:
+[14:55:01]     at emitErrorNT (node:net:2478:8)
+[14:55:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:55:01]   code: 'EADDRINUSE',
+[14:55:01]   errno: -4091,
+[14:55:01]   syscall: 'listen',
+[14:55:01]   address: '127.0.0.1',
+[14:55:01]   port: 3007
+[14:55:01] }
+[14:55:01] Node.js v26.13.1
+[14:55:01] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:56:01] ── hub 启动服务 ──
+[14:56:01] node:events:505
+[14:56:01]     throw er; // Unhandled 'error' event
+[14:56:01]     ^
+[14:56:01] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:56:01]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:56:01]     at listenInCluster (node:net:2499:12)
+[14:56:01]     at node:net:2728:7
+[14:56:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:56:01] Emitted 'error' event on Server instance at:
+[14:56:01]     at emitErrorNT (node:net:2478:8)
+[14:56:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:56:01]   code: 'EADDRINUSE',
+[14:56:01]   errno: -4091,
+[14:56:01]   syscall: 'listen',
+[14:56:01]   address: '127.0.0.1',
+[14:56:01]   port: 3007
+[14:56:01] }
+[14:56:01] Node.js v26.13.1
+[14:56:01] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:57:01] ── hub 启动服务 ──
+[14:57:01] node:events:505
+[14:57:01]     throw er; // Unhandled 'error' event
+[14:57:01]     ^
+[14:57:01] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:57:01]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:57:01]     at listenInCluster (node:net:2499:12)
+[14:57:01]     at node:net:2728:7
+[14:57:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:57:01] Emitted 'error' event on Server instance at:
+[14:57:01]     at emitErrorNT (node:net:2478:8)
+[14:57:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:57:01]   code: 'EADDRINUSE',
+[14:57:01]   errno: -4091,
+[14:57:01]   syscall: 'listen',
+[14:57:01]   address: '127.0.0.1',
+[14:57:01]   port: 3007
+[14:57:01] }
+[14:57:01] Node.js v26.13.1
+[14:57:01] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:58:01] ── hub 启动服务 ──
+[14:58:01] node:events:505
+[14:58:01]     throw er; // Unhandled 'error' event
+[14:58:01]     ^
+[14:58:01] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:58:01]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:58:01]     at listenInCluster (node:net:2499:12)
+[14:58:01]     at node:net:2728:7
+[14:58:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:58:01] Emitted 'error' event on Server instance at:
+[14:58:01]     at emitErrorNT (node:net:2478:8)
+[14:58:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:58:01]   code: 'EADDRINUSE',
+[14:58:01]   errno: -4091,
+[14:58:01]   syscall: 'listen',
+[14:58:01]   address: '127.0.0.1',
+[14:58:01]   port: 3007
+[14:58:01] }
+[14:58:01] Node.js v26.13.1
+[14:58:01] ⚠ 进程意外退出（code=1），60 秒后重启
+[14:59:01] ── hub 启动服务 ──
+[14:59:01] node:events:505
+[14:59:01]     throw er; // Unhandled 'error' event
+[14:59:01]     ^
+[14:59:01] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[14:59:01]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[14:59:01]     at listenInCluster (node:net:2499:12)
+[14:59:01]     at node:net:2728:7
+[14:59:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[14:59:01] Emitted 'error' event on Server instance at:
+[14:59:01]     at emitErrorNT (node:net:2478:8)
+[14:59:01]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[14:59:01]   code: 'EADDRINUSE',
+[14:59:01]   errno: -4091,
+[14:59:01]   syscall: 'listen',
+[14:59:01]   address: '127.0.0.1',
+[14:59:01]   port: 3007
+[14:59:01] }
+[14:59:01] Node.js v26.13.1
+[14:59:01] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:00:01] ── hub 启动服务 ──
+[15:00:02] node:events:505
+[15:00:02]     throw er; // Unhandled 'error' event
+[15:00:02]     ^
+[15:00:02] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:00:02]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:00:02]     at listenInCluster (node:net:2499:12)
+[15:00:02]     at node:net:2728:7
+[15:00:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:00:02] Emitted 'error' event on Server instance at:
+[15:00:02]     at emitErrorNT (node:net:2478:8)
+[15:00:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:00:02]   code: 'EADDRINUSE',
+[15:00:02]   errno: -4091,
+[15:00:02]   syscall: 'listen',
+[15:00:02]   address: '127.0.0.1',
+[15:00:02]   port: 3007
+[15:00:02] }
+[15:00:02] Node.js v26.13.1
+[15:00:02] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:01:02] ── hub 启动服务 ──
+[15:01:02] node:events:505
+[15:01:02]     throw er; // Unhandled 'error' event
+[15:01:02]     ^
+[15:01:02] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:01:02]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:01:02]     at listenInCluster (node:net:2499:12)
+[15:01:02]     at node:net:2728:7
+[15:01:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:01:02] Emitted 'error' event on Server instance at:
+[15:01:02]     at emitErrorNT (node:net:2478:8)
+[15:01:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:01:02]   code: 'EADDRINUSE',
+[15:01:02]   errno: -4091,
+[15:01:02]   syscall: 'listen',
+[15:01:02]   address: '127.0.0.1',
+[15:01:02]   port: 3007
+[15:01:02] }
+[15:01:02] Node.js v26.13.1
+[15:01:02] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:02:02] ── hub 启动服务 ──
+[15:02:02] node:events:505
+[15:02:02]     throw er; // Unhandled 'error' event
+[15:02:02]     ^
+[15:02:02] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:02:02]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:02:02]     at listenInCluster (node:net:2499:12)
+[15:02:02]     at node:net:2728:7
+[15:02:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:02:02] Emitted 'error' event on Server instance at:
+[15:02:02]     at emitErrorNT (node:net:2478:8)
+[15:02:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:02:02]   code: 'EADDRINUSE',
+[15:02:02]   errno: -4091,
+[15:02:02]   syscall: 'listen',
+[15:02:02]   address: '127.0.0.1',
+[15:02:02]   port: 3007
+[15:02:02] }
+[15:02:02] Node.js v26.13.1
+[15:02:02] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:03:02] ── hub 启动服务 ──
+[15:03:02] node:events:505
+[15:03:02]     throw er; // Unhandled 'error' event
+[15:03:02]     ^
+[15:03:02] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:03:02]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:03:02]     at listenInCluster (node:net:2499:12)
+[15:03:02]     at node:net:2728:7
+[15:03:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:03:02] Emitted 'error' event on Server instance at:
+[15:03:02]     at emitErrorNT (node:net:2478:8)
+[15:03:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:03:02]   code: 'EADDRINUSE',
+[15:03:02]   errno: -4091,
+[15:03:02]   syscall: 'listen',
+[15:03:02]   address: '127.0.0.1',
+[15:03:02]   port: 3007
+[15:03:02] }
+[15:03:02] Node.js v26.13.1
+[15:03:02] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:04:02] ── hub 启动服务 ──
+[15:04:02] node:events:505
+[15:04:02]     throw er; // Unhandled 'error' event
+[15:04:02]     ^
+[15:04:02] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:04:02]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:04:02]     at listenInCluster (node:net:2499:12)
+[15:04:02]     at node:net:2728:7
+[15:04:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:04:02] Emitted 'error' event on Server instance at:
+[15:04:02]     at emitErrorNT (node:net:2478:8)
+[15:04:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:04:02]   code: 'EADDRINUSE',
+[15:04:02]   errno: -4091,
+[15:04:02]   syscall: 'listen',
+[15:04:02]   address: '127.0.0.1',
+[15:04:02]   port: 3007
+[15:04:02] }
+[15:04:02] Node.js v26.13.1
+[15:04:02] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:05:02] ── hub 启动服务 ──
+[15:05:02] node:events:505
+[15:05:02]     throw er; // Unhandled 'error' event
+[15:05:02]     ^
+[15:05:02] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:05:02]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:05:02]     at listenInCluster (node:net:2499:12)
+[15:05:02]     at node:net:2728:7
+[15:05:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:05:02] Emitted 'error' event on Server instance at:
+[15:05:02]     at emitErrorNT (node:net:2478:8)
+[15:05:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:05:02]   code: 'EADDRINUSE',
+[15:05:02]   errno: -4091,
+[15:05:02]   syscall: 'listen',
+[15:05:02]   address: '127.0.0.1',
+[15:05:02]   port: 3007
+[15:05:02] }
+[15:05:02] Node.js v26.13.1
+[15:05:02] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:06:02] ── hub 启动服务 ──
+[15:06:02] node:events:505
+[15:06:02]     throw er; // Unhandled 'error' event
+[15:06:02]     ^
+[15:06:02] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:06:02]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:06:02]     at listenInCluster (node:net:2499:12)
+[15:06:02]     at node:net:2728:7
+[15:06:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:06:02] Emitted 'error' event on Server instance at:
+[15:06:02]     at emitErrorNT (node:net:2478:8)
+[15:06:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:06:02]   code: 'EADDRINUSE',
+[15:06:02]   errno: -4091,
+[15:06:02]   syscall: 'listen',
+[15:06:02]   address: '127.0.0.1',
+[15:06:02]   port: 3007
+[15:06:02] }
+[15:06:02] Node.js v26.13.1
+[15:06:02] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:07:02] ── hub 启动服务 ──
+[15:07:02] node:events:505
+[15:07:02]     throw er; // Unhandled 'error' event
+[15:07:02]     ^
+[15:07:02] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:07:02]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:07:02]     at listenInCluster (node:net:2499:12)
+[15:07:02]     at node:net:2728:7
+[15:07:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:07:02] Emitted 'error' event on Server instance at:
+[15:07:02]     at emitErrorNT (node:net:2478:8)
+[15:07:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:07:02]   code: 'EADDRINUSE',
+[15:07:02]   errno: -4091,
+[15:07:02]   syscall: 'listen',
+[15:07:02]   address: '127.0.0.1',
+[15:07:02]   port: 3007
+[15:07:02] }
+[15:07:02] Node.js v26.13.1
+[15:07:02] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:08:02] ── hub 启动服务 ──
+[15:08:02] node:events:505
+[15:08:02]     throw er; // Unhandled 'error' event
+[15:08:02]     ^
+[15:08:02] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:08:02]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:08:02]     at listenInCluster (node:net:2499:12)
+[15:08:02]     at node:net:2728:7
+[15:08:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:08:02] Emitted 'error' event on Server instance at:
+[15:08:02]     at emitErrorNT (node:net:2478:8)
+[15:08:02]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:08:02]   code: 'EADDRINUSE',
+[15:08:02]   errno: -4091,
+[15:08:02]   syscall: 'listen',
+[15:08:02]   address: '127.0.0.1',
+[15:08:02]   port: 3007
+[15:08:02] }
+[15:08:02] Node.js v26.13.1
+[15:08:02] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:09:02] ── hub 启动服务 ──
+[15:09:03] node:events:505
+[15:09:03]     throw er; // Unhandled 'error' event
+[15:09:03]     ^
+[15:09:03] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:09:03]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:09:03]     at listenInCluster (node:net:2499:12)
+[15:09:03]     at node:net:2728:7
+[15:09:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:09:03] Emitted 'error' event on Server instance at:
+[15:09:03]     at emitErrorNT (node:net:2478:8)
+[15:09:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:09:03]   code: 'EADDRINUSE',
+[15:09:03]   errno: -4091,
+[15:09:03]   syscall: 'listen',
+[15:09:03]   address: '127.0.0.1',
+[15:09:03]   port: 3007
+[15:09:03] }
+[15:09:03] Node.js v26.13.1
+[15:09:03] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:10:03] ── hub 启动服务 ──
+[15:10:03] node:events:505
+[15:10:03]     throw er; // Unhandled 'error' event
+[15:10:03]     ^
+[15:10:03] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:10:03]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:10:03]     at listenInCluster (node:net:2499:12)
+[15:10:03]     at node:net:2728:7
+[15:10:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:10:03] Emitted 'error' event on Server instance at:
+[15:10:03]     at emitErrorNT (node:net:2478:8)
+[15:10:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:10:03]   code: 'EADDRINUSE',
+[15:10:03]   errno: -4091,
+[15:10:03]   syscall: 'listen',
+[15:10:03]   address: '127.0.0.1',
+[15:10:03]   port: 3007
+[15:10:03] }
+[15:10:03] Node.js v26.13.1
+[15:10:03] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:11:03] ── hub 启动服务 ──
+[15:11:03] node:events:505
+[15:11:03]     throw er; // Unhandled 'error' event
+[15:11:03]     ^
+[15:11:03] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:11:03]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:11:03]     at listenInCluster (node:net:2499:12)
+[15:11:03]     at node:net:2728:7
+[15:11:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:11:03] Emitted 'error' event on Server instance at:
+[15:11:03]     at emitErrorNT (node:net:2478:8)
+[15:11:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:11:03]   code: 'EADDRINUSE',
+[15:11:03]   errno: -4091,
+[15:11:03]   syscall: 'listen',
+[15:11:03]   address: '127.0.0.1',
+[15:11:03]   port: 3007
+[15:11:03] }
+[15:11:03] Node.js v26.13.1
+[15:11:03] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:12:03] ── hub 启动服务 ──
+[15:12:03] node:events:505
+[15:12:03]     throw er; // Unhandled 'error' event
+[15:12:03]     ^
+[15:12:03] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:12:03]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:12:03]     at listenInCluster (node:net:2499:12)
+[15:12:03]     at node:net:2728:7
+[15:12:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:12:03] Emitted 'error' event on Server instance at:
+[15:12:03]     at emitErrorNT (node:net:2478:8)
+[15:12:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:12:03]   code: 'EADDRINUSE',
+[15:12:03]   errno: -4091,
+[15:12:03]   syscall: 'listen',
+[15:12:03]   address: '127.0.0.1',
+[15:12:03]   port: 3007
+[15:12:03] }
+[15:12:03] Node.js v26.13.1
+[15:12:03] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:13:03] ── hub 启动服务 ──
+[15:13:03] node:events:505
+[15:13:03]     throw er; // Unhandled 'error' event
+[15:13:03]     ^
+[15:13:03] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:13:03]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:13:03]     at listenInCluster (node:net:2499:12)
+[15:13:03]     at node:net:2728:7
+[15:13:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:13:03] Emitted 'error' event on Server instance at:
+[15:13:03]     at emitErrorNT (node:net:2478:8)
+[15:13:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:13:03]   code: 'EADDRINUSE',
+[15:13:03]   errno: -4091,
+[15:13:03]   syscall: 'listen',
+[15:13:03]   address: '127.0.0.1',
+[15:13:03]   port: 3007
+[15:13:03] }
+[15:13:03] Node.js v26.13.1
+[15:13:03] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:14:03] ── hub 启动服务 ──
+[15:14:03] node:events:505
+[15:14:03]     throw er; // Unhandled 'error' event
+[15:14:03]     ^
+[15:14:03] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:14:03]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:14:03]     at listenInCluster (node:net:2499:12)
+[15:14:03]     at node:net:2728:7
+[15:14:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:14:03] Emitted 'error' event on Server instance at:
+[15:14:03]     at emitErrorNT (node:net:2478:8)
+[15:14:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:14:03]   code: 'EADDRINUSE',
+[15:14:03]   errno: -4091,
+[15:14:03]   syscall: 'listen',
+[15:14:03]   address: '127.0.0.1',
+[15:14:03]   port: 3007
+[15:14:03] }
+[15:14:03] Node.js v26.13.1
+[15:14:03] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:15:03] ── hub 启动服务 ──
+[15:15:03] node:events:505
+[15:15:03]     throw er; // Unhandled 'error' event
+[15:15:03]     ^
+[15:15:03] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:15:03]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:15:03]     at listenInCluster (node:net:2499:12)
+[15:15:03]     at node:net:2728:7
+[15:15:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:15:03] Emitted 'error' event on Server instance at:
+[15:15:03]     at emitErrorNT (node:net:2478:8)
+[15:15:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:15:03]   code: 'EADDRINUSE',
+[15:15:03]   errno: -4091,
+[15:15:03]   syscall: 'listen',
+[15:15:03]   address: '127.0.0.1',
+[15:15:03]   port: 3007
+[15:15:03] }
+[15:15:03] Node.js v26.13.1
+[15:15:03] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:16:03] ── hub 启动服务 ──
+[15:16:03] node:events:505
+[15:16:03]     throw er; // Unhandled 'error' event
+[15:16:03]     ^
+[15:16:03] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:16:03]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:16:03]     at listenInCluster (node:net:2499:12)
+[15:16:03]     at node:net:2728:7
+[15:16:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:16:03] Emitted 'error' event on Server instance at:
+[15:16:03]     at emitErrorNT (node:net:2478:8)
+[15:16:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:16:03]   code: 'EADDRINUSE',
+[15:16:03]   errno: -4091,
+[15:16:03]   syscall: 'listen',
+[15:16:03]   address: '127.0.0.1',
+[15:16:03]   port: 3007
+[15:16:03] }
+[15:16:03] Node.js v26.13.1
+[15:16:03] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:17:03] ── hub 启动服务 ──
+[15:17:03] node:events:505
+[15:17:03]     throw er; // Unhandled 'error' event
+[15:17:03]     ^
+[15:17:03] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:17:03]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:17:03]     at listenInCluster (node:net:2499:12)
+[15:17:03]     at node:net:2728:7
+[15:17:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:17:03] Emitted 'error' event on Server instance at:
+[15:17:03]     at emitErrorNT (node:net:2478:8)
+[15:17:03]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:17:03]   code: 'EADDRINUSE',
+[15:17:03]   errno: -4091,
+[15:17:03]   syscall: 'listen',
+[15:17:03]   address: '127.0.0.1',
+[15:17:03]   port: 3007
+[15:17:03] }
+[15:17:03] Node.js v26.13.1
+[15:17:04] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:18:04] ── hub 启动服务 ──
+[15:18:04] node:events:505
+[15:18:04]     throw er; // Unhandled 'error' event
+[15:18:04]     ^
+[15:18:04] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:18:04]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:18:04]     at listenInCluster (node:net:2499:12)
+[15:18:04]     at node:net:2728:7
+[15:18:04]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:18:04] Emitted 'error' event on Server instance at:
+[15:18:04]     at emitErrorNT (node:net:2478:8)
+[15:18:04]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:18:04]   code: 'EADDRINUSE',
+[15:18:04]   errno: -4091,
+[15:18:04]   syscall: 'listen',
+[15:18:04]   address: '127.0.0.1',
+[15:18:04]   port: 3007
+[15:18:04] }
+[15:18:04] Node.js v26.13.1
+[15:18:04] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:19:04] ── hub 启动服务 ──
+[15:19:04] node:events:505
+[15:19:04]     throw er; // Unhandled 'error' event
+[15:19:04]     ^
+[15:19:04] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:19:04]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:19:04]     at listenInCluster (node:net:2499:12)
+[15:19:04]     at node:net:2728:7
+[15:19:04]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:19:04] Emitted 'error' event on Server instance at:
+[15:19:04]     at emitErrorNT (node:net:2478:8)
+[15:19:04]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:19:04]   code: 'EADDRINUSE',
+[15:19:04]   errno: -4091,
+[15:19:04]   syscall: 'listen',
+[15:19:04]   address: '127.0.0.1',
+[15:19:04]   port: 3007
+[15:19:04] }
+[15:19:04] Node.js v26.13.1
+[15:19:04] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:20:04] ── hub 启动服务 ──
+[15:20:04] node:events:505
+[15:20:04]     throw er; // Unhandled 'error' event
+[15:20:04]     ^
+[15:20:04] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:20:04]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:20:04]     at listenInCluster (node:net:2499:12)
+[15:20:04]     at node:net:2728:7
+[15:20:04]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:20:04] Emitted 'error' event on Server instance at:
+[15:20:04]     at emitErrorNT (node:net:2478:8)
+[15:20:04]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:20:04]   code: 'EADDRINUSE',
+[15:20:04]   errno: -4091,
+[15:20:04]   syscall: 'listen',
+[15:20:04]   address: '127.0.0.1',
+[15:20:04]   port: 3007
+[15:20:04] }
+[15:20:04] Node.js v26.13.1
+[15:20:04] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:21:04] ── hub 启动服务 ──
+[15:21:04] node:events:505
+[15:21:04]     throw er; // Unhandled 'error' event
+[15:21:04]     ^
+[15:21:04] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:21:04]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:21:04]     at listenInCluster (node:net:2499:12)
+[15:21:04]     at node:net:2728:7
+[15:21:04]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:21:04] Emitted 'error' event on Server instance at:
+[15:21:04]     at emitErrorNT (node:net:2478:8)
+[15:21:04]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:21:04]   code: 'EADDRINUSE',
+[15:21:04]   errno: -4091,
+[15:21:04]   syscall: 'listen',
+[15:21:04]   address: '127.0.0.1',
+[15:21:04]   port: 3007
+[15:21:04] }
+[15:21:04] Node.js v26.13.1
+[15:21:04] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:22:04] ── hub 启动服务 ──
+[15:22:04] node:events:505
+[15:22:04]     throw er; // Unhandled 'error' event
+[15:22:04]     ^
+[15:22:04] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:22:04]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:22:04]     at listenInCluster (node:net:2499:12)
+[15:22:04]     at node:net:2728:7
+[15:22:04]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:22:04] Emitted 'error' event on Server instance at:
+[15:22:04]     at emitErrorNT (node:net:2478:8)
+[15:22:04]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:22:04]   code: 'EADDRINUSE',
+[15:22:04]   errno: -4091,
+[15:22:04]   syscall: 'listen',
+[15:22:04]   address: '127.0.0.1',
+[15:22:04]   port: 3007
+[15:22:04] }
+[15:22:04] Node.js v26.13.1
+[15:22:04] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:23:04] ── hub 启动服务 ──
+[15:23:04] node:events:505
+[15:23:04]     throw er; // Unhandled 'error' event
+[15:23:04]     ^
+[15:23:04] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:23:04]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:23:04]     at listenInCluster (node:net:2499:12)
+[15:23:04]     at node:net:2728:7
+[15:23:04]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:23:04] Emitted 'error' event on Server instance at:
+[15:23:04]     at emitErrorNT (node:net:2478:8)
+[15:23:04]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:23:04]   code: 'EADDRINUSE',
+[15:23:04]   errno: -4091,
+[15:23:04]   syscall: 'listen',
+[15:23:04]   address: '127.0.0.1',
+[15:23:04]   port: 3007
+[15:23:04] }
+[15:23:04] Node.js v26.13.1
+[15:23:04] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:24:04] ── hub 启动服务 ──
+[15:24:04] node:events:505
+[15:24:04]     throw er; // Unhandled 'error' event
+[15:24:04]     ^
+[15:24:04] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:24:04]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:24:04]     at listenInCluster (node:net:2499:12)
+[15:24:04]     at node:net:2728:7
+[15:24:04]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:24:04] Emitted 'error' event on Server instance at:
+[15:24:04]     at emitErrorNT (node:net:2478:8)
+[15:24:04]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:24:04]   code: 'EADDRINUSE',
+[15:24:04]   errno: -4091,
+[15:24:04]   syscall: 'listen',
+[15:24:04]   address: '127.0.0.1',
+[15:24:04]   port: 3007
+[15:24:04] }
+[15:24:04] Node.js v26.13.1
+[15:24:04] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:25:04] ── hub 启动服务 ──
+[15:25:04] node:events:505
+[15:25:04]     throw er; // Unhandled 'error' event
+[15:25:04]     ^
+[15:25:04] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:25:04]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:25:04]     at listenInCluster (node:net:2499:12)
+[15:25:04]     at node:net:2728:7
+[15:25:04]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:25:04] Emitted 'error' event on Server instance at:
+[15:25:04]     at emitErrorNT (node:net:2478:8)
+[15:25:04]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:25:04]   code: 'EADDRINUSE',
+[15:25:04]   errno: -4091,
+[15:25:04]   syscall: 'listen',
+[15:25:04]   address: '127.0.0.1',
+[15:25:04]   port: 3007
+[15:25:04] }
+[15:25:04] Node.js v26.13.1
+[15:25:04] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:26:04] ── hub 启动服务 ──
+[15:26:05] node:events:505
+[15:26:05]     throw er; // Unhandled 'error' event
+[15:26:05]     ^
+[15:26:05] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:26:05]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:26:05]     at listenInCluster (node:net:2499:12)
+[15:26:05]     at node:net:2728:7
+[15:26:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:26:05] Emitted 'error' event on Server instance at:
+[15:26:05]     at emitErrorNT (node:net:2478:8)
+[15:26:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:26:05]   code: 'EADDRINUSE',
+[15:26:05]   errno: -4091,
+[15:26:05]   syscall: 'listen',
+[15:26:05]   address: '127.0.0.1',
+[15:26:05]   port: 3007
+[15:26:05] }
+[15:26:05] Node.js v26.13.1
+[15:26:05] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:27:05] ── hub 启动服务 ──
+[15:27:05] node:events:505
+[15:27:05]     throw er; // Unhandled 'error' event
+[15:27:05]     ^
+[15:27:05] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:27:05]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:27:05]     at listenInCluster (node:net:2499:12)
+[15:27:05]     at node:net:2728:7
+[15:27:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:27:05] Emitted 'error' event on Server instance at:
+[15:27:05]     at emitErrorNT (node:net:2478:8)
+[15:27:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:27:05]   code: 'EADDRINUSE',
+[15:27:05]   errno: -4091,
+[15:27:05]   syscall: 'listen',
+[15:27:05]   address: '127.0.0.1',
+[15:27:05]   port: 3007
+[15:27:05] }
+[15:27:05] Node.js v26.13.1
+[15:27:05] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:28:05] ── hub 启动服务 ──
+[15:28:05] node:events:505
+[15:28:05]     throw er; // Unhandled 'error' event
+[15:28:05]     ^
+[15:28:05] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:28:05]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:28:05]     at listenInCluster (node:net:2499:12)
+[15:28:05]     at node:net:2728:7
+[15:28:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:28:05] Emitted 'error' event on Server instance at:
+[15:28:05]     at emitErrorNT (node:net:2478:8)
+[15:28:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:28:05]   code: 'EADDRINUSE',
+[15:28:05]   errno: -4091,
+[15:28:05]   syscall: 'listen',
+[15:28:05]   address: '127.0.0.1',
+[15:28:05]   port: 3007
+[15:28:05] }
+[15:28:05] Node.js v26.13.1
+[15:28:05] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:29:05] ── hub 启动服务 ──
+[15:29:05] node:events:505
+[15:29:05]     throw er; // Unhandled 'error' event
+[15:29:05]     ^
+[15:29:05] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:29:05]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:29:05]     at listenInCluster (node:net:2499:12)
+[15:29:05]     at node:net:2728:7
+[15:29:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:29:05] Emitted 'error' event on Server instance at:
+[15:29:05]     at emitErrorNT (node:net:2478:8)
+[15:29:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:29:05]   code: 'EADDRINUSE',
+[15:29:05]   errno: -4091,
+[15:29:05]   syscall: 'listen',
+[15:29:05]   address: '127.0.0.1',
+[15:29:05]   port: 3007
+[15:29:05] }
+[15:29:05] Node.js v26.13.1
+[15:29:05] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:30:05] ── hub 启动服务 ──
+[15:30:05] node:events:505
+[15:30:05]     throw er; // Unhandled 'error' event
+[15:30:05]     ^
+[15:30:05] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:30:05]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:30:05]     at listenInCluster (node:net:2499:12)
+[15:30:05]     at node:net:2728:7
+[15:30:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:30:05] Emitted 'error' event on Server instance at:
+[15:30:05]     at emitErrorNT (node:net:2478:8)
+[15:30:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:30:05]   code: 'EADDRINUSE',
+[15:30:05]   errno: -4091,
+[15:30:05]   syscall: 'listen',
+[15:30:05]   address: '127.0.0.1',
+[15:30:05]   port: 3007
+[15:30:05] }
+[15:30:05] Node.js v26.13.1
+[15:30:05] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:31:05] ── hub 启动服务 ──
+[15:31:05] node:events:505
+[15:31:05]     throw er; // Unhandled 'error' event
+[15:31:05]     ^
+[15:31:05] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:31:05]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:31:05]     at listenInCluster (node:net:2499:12)
+[15:31:05]     at node:net:2728:7
+[15:31:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:31:05] Emitted 'error' event on Server instance at:
+[15:31:05]     at emitErrorNT (node:net:2478:8)
+[15:31:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:31:05]   code: 'EADDRINUSE',
+[15:31:05]   errno: -4091,
+[15:31:05]   syscall: 'listen',
+[15:31:05]   address: '127.0.0.1',
+[15:31:05]   port: 3007
+[15:31:05] }
+[15:31:05] Node.js v26.13.1
+[15:31:05] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:32:05] ── hub 启动服务 ──
+[15:32:05] node:events:505
+[15:32:05]     throw er; // Unhandled 'error' event
+[15:32:05]     ^
+[15:32:05] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:32:05]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:32:05]     at listenInCluster (node:net:2499:12)
+[15:32:05]     at node:net:2728:7
+[15:32:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:32:05] Emitted 'error' event on Server instance at:
+[15:32:05]     at emitErrorNT (node:net:2478:8)
+[15:32:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:32:05]   code: 'EADDRINUSE',
+[15:32:05]   errno: -4091,
+[15:32:05]   syscall: 'listen',
+[15:32:05]   address: '127.0.0.1',
+[15:32:05]   port: 3007
+[15:32:05] }
+[15:32:05] Node.js v26.13.1
+[15:32:05] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:33:05] ── hub 启动服务 ──
+[15:33:05] node:events:505
+[15:33:05]     throw er; // Unhandled 'error' event
+[15:33:05]     ^
+[15:33:05] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:33:05]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:33:05]     at listenInCluster (node:net:2499:12)
+[15:33:05]     at node:net:2728:7
+[15:33:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:33:05] Emitted 'error' event on Server instance at:
+[15:33:05]     at emitErrorNT (node:net:2478:8)
+[15:33:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:33:05]   code: 'EADDRINUSE',
+[15:33:05]   errno: -4091,
+[15:33:05]   syscall: 'listen',
+[15:33:05]   address: '127.0.0.1',
+[15:33:05]   port: 3007
+[15:33:05] }
+[15:33:05] Node.js v26.13.1
+[15:33:05] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:34:05] ── hub 启动服务 ──
+[15:34:05] node:events:505
+[15:34:05]     throw er; // Unhandled 'error' event
+[15:34:05]     ^
+[15:34:05] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:34:05]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:34:05]     at listenInCluster (node:net:2499:12)
+[15:34:05]     at node:net:2728:7
+[15:34:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:34:05] Emitted 'error' event on Server instance at:
+[15:34:05]     at emitErrorNT (node:net:2478:8)
+[15:34:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:34:05]   code: 'EADDRINUSE',
+[15:34:05]   errno: -4091,
+[15:34:05]   syscall: 'listen',
+[15:34:05]   address: '127.0.0.1',
+[15:34:05]   port: 3007
+[15:34:05] }
+[15:34:05] Node.js v26.13.1
+[15:34:05] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:35:05] ── hub 启动服务 ──
+[15:35:05] node:events:505
+[15:35:05]     throw er; // Unhandled 'error' event
+[15:35:05]     ^
+[15:35:05] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:35:05]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:35:05]     at listenInCluster (node:net:2499:12)
+[15:35:05]     at node:net:2728:7
+[15:35:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:35:05] Emitted 'error' event on Server instance at:
+[15:35:05]     at emitErrorNT (node:net:2478:8)
+[15:35:05]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:35:05]   code: 'EADDRINUSE',
+[15:35:05]   errno: -4091,
+[15:35:05]   syscall: 'listen',
+[15:35:05]   address: '127.0.0.1',
+[15:35:05]   port: 3007
+[15:35:05] }
+[15:35:05] Node.js v26.13.1
+[15:35:05] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:36:05] ── hub 启动服务 ──
+[15:36:06] node:events:505
+[15:36:06]     throw er; // Unhandled 'error' event
+[15:36:06]     ^
+[15:36:06] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:36:06]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:36:06]     at listenInCluster (node:net:2499:12)
+[15:36:06]     at node:net:2728:7
+[15:36:06]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:36:06] Emitted 'error' event on Server instance at:
+[15:36:06]     at emitErrorNT (node:net:2478:8)
+[15:36:06]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:36:06]   code: 'EADDRINUSE',
+[15:36:06]   errno: -4091,
+[15:36:06]   syscall: 'listen',
+[15:36:06]   address: '127.0.0.1',
+[15:36:06]   port: 3007
+[15:36:06] }
+[15:36:06] Node.js v26.13.1
+[15:36:06] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:37:06] ── hub 启动服务 ──
+[15:37:06] node:events:505
+[15:37:06]     throw er; // Unhandled 'error' event
+[15:37:06]     ^
+[15:37:06] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:37:06]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:37:06]     at listenInCluster (node:net:2499:12)
+[15:37:06]     at node:net:2728:7
+[15:37:06]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:37:06] Emitted 'error' event on Server instance at:
+[15:37:06]     at emitErrorNT (node:net:2478:8)
+[15:37:06]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:37:06]   code: 'EADDRINUSE',
+[15:37:06]   errno: -4091,
+[15:37:06]   syscall: 'listen',
+[15:37:06]   address: '127.0.0.1',
+[15:37:06]   port: 3007
+[15:37:06] }
+[15:37:06] Node.js v26.13.1
+[15:37:06] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:38:06] ── hub 启动服务 ──
+[15:38:06] node:events:505
+[15:38:06]     throw er; // Unhandled 'error' event
+[15:38:06]     ^
+[15:38:06] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:38:06]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:38:06]     at listenInCluster (node:net:2499:12)
+[15:38:06]     at node:net:2728:7
+[15:38:06]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:38:06] Emitted 'error' event on Server instance at:
+[15:38:06]     at emitErrorNT (node:net:2478:8)
+[15:38:06]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:38:06]   code: 'EADDRINUSE',
+[15:38:06]   errno: -4091,
+[15:38:06]   syscall: 'listen',
+[15:38:06]   address: '127.0.0.1',
+[15:38:06]   port: 3007
+[15:38:06] }
+[15:38:06] Node.js v26.13.1
+[15:38:06] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:39:06] ── hub 启动服务 ──
+[15:39:06] node:events:505
+[15:39:06]     throw er; // Unhandled 'error' event
+[15:39:06]     ^
+[15:39:06] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:39:06]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:39:06]     at listenInCluster (node:net:2499:12)
+[15:39:06]     at node:net:2728:7
+[15:39:06]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:39:06] Emitted 'error' event on Server instance at:
+[15:39:06]     at emitErrorNT (node:net:2478:8)
+[15:39:06]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:39:06]   code: 'EADDRINUSE',
+[15:39:06]   errno: -4091,
+[15:39:06]   syscall: 'listen',
+[15:39:06]   address: '127.0.0.1',
+[15:39:06]   port: 3007
+[15:39:06] }
+[15:39:06] Node.js v26.13.1
+[15:39:06] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:40:06] ── hub 启动服务 ──
+[15:40:07] node:events:505
+[15:40:07]     throw er; // Unhandled 'error' event
+[15:40:07]     ^
+[15:40:07] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:40:07]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:40:07]     at listenInCluster (node:net:2499:12)
+[15:40:07]     at node:net:2728:7
+[15:40:07]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:40:07] Emitted 'error' event on Server instance at:
+[15:40:07]     at emitErrorNT (node:net:2478:8)
+[15:40:07]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:40:07]   code: 'EADDRINUSE',
+[15:40:07]   errno: -4091,
+[15:40:07]   syscall: 'listen',
+[15:40:07]   address: '127.0.0.1',
+[15:40:07]   port: 3007
+[15:40:07] }
+[15:40:07] Node.js v26.13.1
+[15:40:07] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:41:07] ── hub 启动服务 ──
+[15:41:07] node:events:505
+[15:41:07]     throw er; // Unhandled 'error' event
+[15:41:07]     ^
+[15:41:07] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:41:07]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:41:07]     at listenInCluster (node:net:2499:12)
+[15:41:07]     at node:net:2728:7
+[15:41:07]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:41:07] Emitted 'error' event on Server instance at:
+[15:41:07]     at emitErrorNT (node:net:2478:8)
+[15:41:07]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:41:07]   code: 'EADDRINUSE',
+[15:41:07]   errno: -4091,
+[15:41:07]   syscall: 'listen',
+[15:41:07]   address: '127.0.0.1',
+[15:41:07]   port: 3007
+[15:41:07] }
+[15:41:07] Node.js v26.13.1
+[15:41:07] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:42:07] ── hub 启动服务 ──
+[15:42:07] node:events:505
+[15:42:07]     throw er; // Unhandled 'error' event
+[15:42:07]     ^
+[15:42:07] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:42:07]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:42:07]     at listenInCluster (node:net:2499:12)
+[15:42:07]     at node:net:2728:7
+[15:42:07]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:42:07] Emitted 'error' event on Server instance at:
+[15:42:07]     at emitErrorNT (node:net:2478:8)
+[15:42:07]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:42:07]   code: 'EADDRINUSE',
+[15:42:07]   errno: -4091,
+[15:42:07]   syscall: 'listen',
+[15:42:07]   address: '127.0.0.1',
+[15:42:07]   port: 3007
+[15:42:07] }
+[15:42:07] Node.js v26.13.1
+[15:42:07] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:43:07] ── hub 启动服务 ──
+[15:43:07] node:events:505
+[15:43:07]     throw er; // Unhandled 'error' event
+[15:43:07]     ^
+[15:43:07] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:43:07]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:43:07]     at listenInCluster (node:net:2499:12)
+[15:43:07]     at node:net:2728:7
+[15:43:07]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:43:07] Emitted 'error' event on Server instance at:
+[15:43:07]     at emitErrorNT (node:net:2478:8)
+[15:43:07]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:43:07]   code: 'EADDRINUSE',
+[15:43:07]   errno: -4091,
+[15:43:07]   syscall: 'listen',
+[15:43:07]   address: '127.0.0.1',
+[15:43:07]   port: 3007
+[15:43:07] }
+[15:43:07] Node.js v26.13.1
+[15:43:07] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:44:07] ── hub 启动服务 ──
+[15:44:08] node:events:505
+[15:44:08]     throw er; // Unhandled 'error' event
+[15:44:08]     ^
+[15:44:08] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:44:08]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:44:08]     at listenInCluster (node:net:2499:12)
+[15:44:08]     at node:net:2728:7
+[15:44:08]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:44:08] Emitted 'error' event on Server instance at:
+[15:44:08]     at emitErrorNT (node:net:2478:8)
+[15:44:08]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:44:08]   code: 'EADDRINUSE',
+[15:44:08]   errno: -4091,
+[15:44:08]   syscall: 'listen',
+[15:44:08]   address: '127.0.0.1',
+[15:44:08]   port: 3007
+[15:44:08] }
+[15:44:08] Node.js v26.13.1
+[15:44:08] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:45:08] ── hub 启动服务 ──
+[15:45:08] node:events:505
+[15:45:08]     throw er; // Unhandled 'error' event
+[15:45:08]     ^
+[15:45:08] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:45:08]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:45:08]     at listenInCluster (node:net:2499:12)
+[15:45:08]     at node:net:2728:7
+[15:45:08]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:45:08] Emitted 'error' event on Server instance at:
+[15:45:08]     at emitErrorNT (node:net:2478:8)
+[15:45:08]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:45:08]   code: 'EADDRINUSE',
+[15:45:08]   errno: -4091,
+[15:45:08]   syscall: 'listen',
+[15:45:08]   address: '127.0.0.1',
+[15:45:08]   port: 3007
+[15:45:08] }
+[15:45:08] Node.js v26.13.1
+[15:45:08] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:46:08] ── hub 启动服务 ──
+[15:46:08] node:events:505
+[15:46:08]     throw er; // Unhandled 'error' event
+[15:46:08]     ^
+[15:46:08] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:46:08]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:46:08]     at listenInCluster (node:net:2499:12)
+[15:46:08]     at node:net:2728:7
+[15:46:08]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:46:08] Emitted 'error' event on Server instance at:
+[15:46:08]     at emitErrorNT (node:net:2478:8)
+[15:46:08]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:46:08]   code: 'EADDRINUSE',
+[15:46:08]   errno: -4091,
+[15:46:08]   syscall: 'listen',
+[15:46:08]   address: '127.0.0.1',
+[15:46:08]   port: 3007
+[15:46:08] }
+[15:46:08] Node.js v26.13.1
+[15:46:08] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:47:08] ── hub 启动服务 ──
+[15:47:08] node:events:505
+[15:47:08]     throw er; // Unhandled 'error' event
+[15:47:08]     ^
+[15:47:08] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:47:08]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:47:08]     at listenInCluster (node:net:2499:12)
+[15:47:08]     at node:net:2728:7
+[15:47:08]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:47:08] Emitted 'error' event on Server instance at:
+[15:47:08]     at emitErrorNT (node:net:2478:8)
+[15:47:08]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:47:08]   code: 'EADDRINUSE',
+[15:47:08]   errno: -4091,
+[15:47:08]   syscall: 'listen',
+[15:47:08]   address: '127.0.0.1',
+[15:47:08]   port: 3007
+[15:47:08] }
+[15:47:08] Node.js v26.13.1
+[15:47:08] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:48:08] ── hub 启动服务 ──
+[15:48:08] node:events:505
+[15:48:08]     throw er; // Unhandled 'error' event
+[15:48:08]     ^
+[15:48:08] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:48:08]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:48:08]     at listenInCluster (node:net:2499:12)
+[15:48:08]     at node:net:2728:7
+[15:48:08]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:48:08] Emitted 'error' event on Server instance at:
+[15:48:08]     at emitErrorNT (node:net:2478:8)
+[15:48:08]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:48:08]   code: 'EADDRINUSE',
+[15:48:08]   errno: -4091,
+[15:48:08]   syscall: 'listen',
+[15:48:08]   address: '127.0.0.1',
+[15:48:08]   port: 3007
+[15:48:08] }
+[15:48:08] Node.js v26.13.1
+[15:48:08] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:49:08] ── hub 启动服务 ──
+[15:49:09] node:events:505
+[15:49:09]     throw er; // Unhandled 'error' event
+[15:49:09]     ^
+[15:49:09] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:49:09]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:49:09]     at listenInCluster (node:net:2499:12)
+[15:49:09]     at node:net:2728:7
+[15:49:09]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:49:09] Emitted 'error' event on Server instance at:
+[15:49:09]     at emitErrorNT (node:net:2478:8)
+[15:49:09]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:49:09]   code: 'EADDRINUSE',
+[15:49:09]   errno: -4091,
+[15:49:09]   syscall: 'listen',
+[15:49:09]   address: '127.0.0.1',
+[15:49:09]   port: 3007
+[15:49:09] }
+[15:49:09] Node.js v26.13.1
+[15:49:09] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:50:09] ── hub 启动服务 ──
+[15:50:09] node:events:505
+[15:50:09]     throw er; // Unhandled 'error' event
+[15:50:09]     ^
+[15:50:09] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:50:09]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:50:09]     at listenInCluster (node:net:2499:12)
+[15:50:09]     at node:net:2728:7
+[15:50:09]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:50:09] Emitted 'error' event on Server instance at:
+[15:50:09]     at emitErrorNT (node:net:2478:8)
+[15:50:09]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:50:09]   code: 'EADDRINUSE',
+[15:50:09]   errno: -4091,
+[15:50:09]   syscall: 'listen',
+[15:50:09]   address: '127.0.0.1',
+[15:50:09]   port: 3007
+[15:50:09] }
+[15:50:09] Node.js v26.13.1
+[15:50:09] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:51:09] ── hub 启动服务 ──
+[15:51:09] node:events:505
+[15:51:09]     throw er; // Unhandled 'error' event
+[15:51:09]     ^
+[15:51:09] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:51:09]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:51:09]     at listenInCluster (node:net:2499:12)
+[15:51:09]     at node:net:2728:7
+[15:51:09]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:51:09] Emitted 'error' event on Server instance at:
+[15:51:09]     at emitErrorNT (node:net:2478:8)
+[15:51:09]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:51:09]   code: 'EADDRINUSE',
+[15:51:09]   errno: -4091,
+[15:51:09]   syscall: 'listen',
+[15:51:09]   address: '127.0.0.1',
+[15:51:09]   port: 3007
+[15:51:09] }
+[15:51:09] Node.js v26.13.1
+[15:51:09] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:52:09] ── hub 启动服务 ──
+[15:52:09] node:events:505
+[15:52:09]     throw er; // Unhandled 'error' event
+[15:52:09]     ^
+[15:52:09] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:52:09]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:52:09]     at listenInCluster (node:net:2499:12)
+[15:52:09]     at node:net:2728:7
+[15:52:09]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:52:09] Emitted 'error' event on Server instance at:
+[15:52:09]     at emitErrorNT (node:net:2478:8)
+[15:52:09]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:52:09]   code: 'EADDRINUSE',
+[15:52:09]   errno: -4091,
+[15:52:09]   syscall: 'listen',
+[15:52:09]   address: '127.0.0.1',
+[15:52:09]   port: 3007
+[15:52:09] }
+[15:52:09] Node.js v26.13.1
+[15:52:09] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:53:09] ── hub 启动服务 ──
+[15:53:10] node:events:505
+[15:53:10]     throw er; // Unhandled 'error' event
+[15:53:10]     ^
+[15:53:10] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:53:10]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:53:10]     at listenInCluster (node:net:2499:12)
+[15:53:10]     at node:net:2728:7
+[15:53:10]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:53:10] Emitted 'error' event on Server instance at:
+[15:53:10]     at emitErrorNT (node:net:2478:8)
+[15:53:10]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:53:10]   code: 'EADDRINUSE',
+[15:53:10]   errno: -4091,
+[15:53:10]   syscall: 'listen',
+[15:53:10]   address: '127.0.0.1',
+[15:53:10]   port: 3007
+[15:53:10] }
+[15:53:10] Node.js v26.13.1
+[15:53:10] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:54:10] ── hub 启动服务 ──
+[15:54:10] node:events:505
+[15:54:10]     throw er; // Unhandled 'error' event
+[15:54:10]     ^
+[15:54:10] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:54:10]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:54:10]     at listenInCluster (node:net:2499:12)
+[15:54:10]     at node:net:2728:7
+[15:54:10]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:54:10] Emitted 'error' event on Server instance at:
+[15:54:10]     at emitErrorNT (node:net:2478:8)
+[15:54:10]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:54:10]   code: 'EADDRINUSE',
+[15:54:10]   errno: -4091,
+[15:54:10]   syscall: 'listen',
+[15:54:10]   address: '127.0.0.1',
+[15:54:10]   port: 3007
+[15:54:10] }
+[15:54:10] Node.js v26.13.1
+[15:54:10] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:55:10] ── hub 启动服务 ──
+[15:55:10] node:events:505
+[15:55:10]     throw er; // Unhandled 'error' event
+[15:55:10]     ^
+[15:55:10] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:55:10]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:55:10]     at listenInCluster (node:net:2499:12)
+[15:55:10]     at node:net:2728:7
+[15:55:10]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:55:10] Emitted 'error' event on Server instance at:
+[15:55:10]     at emitErrorNT (node:net:2478:8)
+[15:55:10]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:55:10]   code: 'EADDRINUSE',
+[15:55:10]   errno: -4091,
+[15:55:10]   syscall: 'listen',
+[15:55:10]   address: '127.0.0.1',
+[15:55:10]   port: 3007
+[15:55:10] }
+[15:55:10] Node.js v26.13.1
+[15:55:10] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:56:10] ── hub 启动服务 ──
+[15:56:10] node:events:505
+[15:56:10]     throw er; // Unhandled 'error' event
+[15:56:10]     ^
+[15:56:10] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:56:10]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:56:10]     at listenInCluster (node:net:2499:12)
+[15:56:10]     at node:net:2728:7
+[15:56:10]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:56:10] Emitted 'error' event on Server instance at:
+[15:56:10]     at emitErrorNT (node:net:2478:8)
+[15:56:10]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:56:10]   code: 'EADDRINUSE',
+[15:56:10]   errno: -4091,
+[15:56:10]   syscall: 'listen',
+[15:56:10]   address: '127.0.0.1',
+[15:56:10]   port: 3007
+[15:56:10] }
+[15:56:10] Node.js v26.13.1
+[15:56:10] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:57:10] ── hub 启动服务 ──
+[15:57:10] node:events:505
+[15:57:10]     throw er; // Unhandled 'error' event
+[15:57:10]     ^
+[15:57:10] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:57:10]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:57:10]     at listenInCluster (node:net:2499:12)
+[15:57:10]     at node:net:2728:7
+[15:57:10]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:57:10] Emitted 'error' event on Server instance at:
+[15:57:10]     at emitErrorNT (node:net:2478:8)
+[15:57:10]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:57:10]   code: 'EADDRINUSE',
+[15:57:10]   errno: -4091,
+[15:57:10]   syscall: 'listen',
+[15:57:10]   address: '127.0.0.1',
+[15:57:10]   port: 3007
+[15:57:10] }
+[15:57:10] Node.js v26.13.1
+[15:57:10] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:58:10] ── hub 启动服务 ──
+[15:58:10] node:events:505
+[15:58:10]     throw er; // Unhandled 'error' event
+[15:58:10]     ^
+[15:58:10] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:58:10]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:58:10]     at listenInCluster (node:net:2499:12)
+[15:58:10]     at node:net:2728:7
+[15:58:10]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:58:10] Emitted 'error' event on Server instance at:
+[15:58:10]     at emitErrorNT (node:net:2478:8)
+[15:58:10]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:58:10]   code: 'EADDRINUSE',
+[15:58:10]   errno: -4091,
+[15:58:10]   syscall: 'listen',
+[15:58:10]   address: '127.0.0.1',
+[15:58:10]   port: 3007
+[15:58:10] }
+[15:58:10] Node.js v26.13.1
+[15:58:10] ⚠ 进程意外退出（code=1），60 秒后重启
+[15:59:11] ── hub 启动服务 ──
+[15:59:11] node:events:505
+[15:59:11]     throw er; // Unhandled 'error' event
+[15:59:11]     ^
+[15:59:11] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[15:59:11]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[15:59:11]     at listenInCluster (node:net:2499:12)
+[15:59:11]     at node:net:2728:7
+[15:59:11]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:59:11] Emitted 'error' event on Server instance at:
+[15:59:11]     at emitErrorNT (node:net:2478:8)
+[15:59:11]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[15:59:11]   code: 'EADDRINUSE',
+[15:59:11]   errno: -4091,
+[15:59:11]   syscall: 'listen',
+[15:59:11]   address: '127.0.0.1',
+[15:59:11]   port: 3007
+[15:59:11] }
+[15:59:11] Node.js v26.13.1
+[15:59:11] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:00:11] ── hub 启动服务 ──
+[16:00:11] node:events:505
+[16:00:11]     throw er; // Unhandled 'error' event
+[16:00:11]     ^
+[16:00:11] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:00:11]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:00:11]     at listenInCluster (node:net:2499:12)
+[16:00:11]     at node:net:2728:7
+[16:00:11]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:00:11] Emitted 'error' event on Server instance at:
+[16:00:11]     at emitErrorNT (node:net:2478:8)
+[16:00:11]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:00:11]   code: 'EADDRINUSE',
+[16:00:11]   errno: -4091,
+[16:00:11]   syscall: 'listen',
+[16:00:11]   address: '127.0.0.1',
+[16:00:11]   port: 3007
+[16:00:11] }
+[16:00:11] Node.js v26.13.1
+[16:00:11] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:01:11] ── hub 启动服务 ──
+[16:01:11] node:events:505
+[16:01:11]     throw er; // Unhandled 'error' event
+[16:01:11]     ^
+[16:01:11] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:01:11]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:01:11]     at listenInCluster (node:net:2499:12)
+[16:01:11]     at node:net:2728:7
+[16:01:11]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:01:11] Emitted 'error' event on Server instance at:
+[16:01:11]     at emitErrorNT (node:net:2478:8)
+[16:01:11]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:01:11]   code: 'EADDRINUSE',
+[16:01:11]   errno: -4091,
+[16:01:11]   syscall: 'listen',
+[16:01:11]   address: '127.0.0.1',
+[16:01:11]   port: 3007
+[16:01:11] }
+[16:01:11] Node.js v26.13.1
+[16:01:11] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:02:11] ── hub 启动服务 ──
+[16:02:11] node:events:505
+[16:02:11]     throw er; // Unhandled 'error' event
+[16:02:11]     ^
+[16:02:11] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:02:11]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:02:11]     at listenInCluster (node:net:2499:12)
+[16:02:11]     at node:net:2728:7
+[16:02:11]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:02:11] Emitted 'error' event on Server instance at:
+[16:02:11]     at emitErrorNT (node:net:2478:8)
+[16:02:11]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:02:11]   code: 'EADDRINUSE',
+[16:02:11]   errno: -4091,
+[16:02:11]   syscall: 'listen',
+[16:02:11]   address: '127.0.0.1',
+[16:02:11]   port: 3007
+[16:02:11] }
+[16:02:11] Node.js v26.13.1
+[16:02:11] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:03:11] ── hub 启动服务 ──
+[16:03:11] node:events:505
+[16:03:11]     throw er; // Unhandled 'error' event
+[16:03:11]     ^
+[16:03:11] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:03:11]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:03:11]     at listenInCluster (node:net:2499:12)
+[16:03:11]     at node:net:2728:7
+[16:03:11]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:03:11] Emitted 'error' event on Server instance at:
+[16:03:11]     at emitErrorNT (node:net:2478:8)
+[16:03:11]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:03:11]   code: 'EADDRINUSE',
+[16:03:11]   errno: -4091,
+[16:03:11]   syscall: 'listen',
+[16:03:11]   address: '127.0.0.1',
+[16:03:11]   port: 3007
+[16:03:11] }
+[16:03:11] Node.js v26.13.1
+[16:03:11] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:04:11] ── hub 启动服务 ──
+[16:04:11] node:events:505
+[16:04:11]     throw er; // Unhandled 'error' event
+[16:04:11]     ^
+[16:04:11] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:04:11]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:04:11]     at listenInCluster (node:net:2499:12)
+[16:04:11]     at node:net:2728:7
+[16:04:11]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:04:11] Emitted 'error' event on Server instance at:
+[16:04:11]     at emitErrorNT (node:net:2478:8)
+[16:04:11]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:04:11]   code: 'EADDRINUSE',
+[16:04:11]   errno: -4091,
+[16:04:11]   syscall: 'listen',
+[16:04:11]   address: '127.0.0.1',
+[16:04:11]   port: 3007
+[16:04:11] }
+[16:04:11] Node.js v26.13.1
+[16:04:11] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:05:11] ── hub 启动服务 ──
+[16:05:11] node:events:505
+[16:05:11]     throw er; // Unhandled 'error' event
+[16:05:11]     ^
+[16:05:11] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:05:11]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:05:11]     at listenInCluster (node:net:2499:12)
+[16:05:11]     at node:net:2728:7
+[16:05:11]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:05:11] Emitted 'error' event on Server instance at:
+[16:05:11]     at emitErrorNT (node:net:2478:8)
+[16:05:11]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:05:11]   code: 'EADDRINUSE',
+[16:05:11]   errno: -4091,
+[16:05:11]   syscall: 'listen',
+[16:05:11]   address: '127.0.0.1',
+[16:05:11]   port: 3007
+[16:05:11] }
+[16:05:11] Node.js v26.13.1
+[16:05:11] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:06:11] ── hub 启动服务 ──
+[16:06:11] node:events:505
+[16:06:11]     throw er; // Unhandled 'error' event
+[16:06:11]     ^
+[16:06:11] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:06:11]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:06:11]     at listenInCluster (node:net:2499:12)
+[16:06:11]     at node:net:2728:7
+[16:06:11]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:06:11] Emitted 'error' event on Server instance at:
+[16:06:11]     at emitErrorNT (node:net:2478:8)
+[16:06:11]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:06:11]   code: 'EADDRINUSE',
+[16:06:11]   errno: -4091,
+[16:06:11]   syscall: 'listen',
+[16:06:11]   address: '127.0.0.1',
+[16:06:11]   port: 3007
+[16:06:11] }
+[16:06:11] Node.js v26.13.1
+[16:06:11] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:07:11] ── hub 启动服务 ──
+[16:07:12] node:events:505
+[16:07:12]     throw er; // Unhandled 'error' event
+[16:07:12]     ^
+[16:07:12] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:07:12]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:07:12]     at listenInCluster (node:net:2499:12)
+[16:07:12]     at node:net:2728:7
+[16:07:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:07:12] Emitted 'error' event on Server instance at:
+[16:07:12]     at emitErrorNT (node:net:2478:8)
+[16:07:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:07:12]   code: 'EADDRINUSE',
+[16:07:12]   errno: -4091,
+[16:07:12]   syscall: 'listen',
+[16:07:12]   address: '127.0.0.1',
+[16:07:12]   port: 3007
+[16:07:12] }
+[16:07:12] Node.js v26.13.1
+[16:07:12] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:08:12] ── hub 启动服务 ──
+[16:08:12] node:events:505
+[16:08:12]     throw er; // Unhandled 'error' event
+[16:08:12]     ^
+[16:08:12] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:08:12]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:08:12]     at listenInCluster (node:net:2499:12)
+[16:08:12]     at node:net:2728:7
+[16:08:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:08:12] Emitted 'error' event on Server instance at:
+[16:08:12]     at emitErrorNT (node:net:2478:8)
+[16:08:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:08:12]   code: 'EADDRINUSE',
+[16:08:12]   errno: -4091,
+[16:08:12]   syscall: 'listen',
+[16:08:12]   address: '127.0.0.1',
+[16:08:12]   port: 3007
+[16:08:12] }
+[16:08:12] Node.js v26.13.1
+[16:08:12] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:09:12] ── hub 启动服务 ──
+[16:09:12] node:events:505
+[16:09:12]     throw er; // Unhandled 'error' event
+[16:09:12]     ^
+[16:09:12] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:09:12]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:09:12]     at listenInCluster (node:net:2499:12)
+[16:09:12]     at node:net:2728:7
+[16:09:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:09:12] Emitted 'error' event on Server instance at:
+[16:09:12]     at emitErrorNT (node:net:2478:8)
+[16:09:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:09:12]   code: 'EADDRINUSE',
+[16:09:12]   errno: -4091,
+[16:09:12]   syscall: 'listen',
+[16:09:12]   address: '127.0.0.1',
+[16:09:12]   port: 3007
+[16:09:12] }
+[16:09:12] Node.js v26.13.1
+[16:09:12] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:10:12] ── hub 启动服务 ──
+[16:10:12] node:events:505
+[16:10:12]     throw er; // Unhandled 'error' event
+[16:10:12]     ^
+[16:10:12] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:10:12]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:10:12]     at listenInCluster (node:net:2499:12)
+[16:10:12]     at node:net:2728:7
+[16:10:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:10:12] Emitted 'error' event on Server instance at:
+[16:10:12]     at emitErrorNT (node:net:2478:8)
+[16:10:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:10:12]   code: 'EADDRINUSE',
+[16:10:12]   errno: -4091,
+[16:10:12]   syscall: 'listen',
+[16:10:12]   address: '127.0.0.1',
+[16:10:12]   port: 3007
+[16:10:12] }
+[16:10:12] Node.js v26.13.1
+[16:10:12] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:11:12] ── hub 启动服务 ──
+[16:11:12] node:events:505
+[16:11:12]     throw er; // Unhandled 'error' event
+[16:11:12]     ^
+[16:11:12] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:11:12]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:11:12]     at listenInCluster (node:net:2499:12)
+[16:11:12]     at node:net:2728:7
+[16:11:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:11:12] Emitted 'error' event on Server instance at:
+[16:11:12]     at emitErrorNT (node:net:2478:8)
+[16:11:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:11:12]   code: 'EADDRINUSE',
+[16:11:12]   errno: -4091,
+[16:11:12]   syscall: 'listen',
+[16:11:12]   address: '127.0.0.1',
+[16:11:12]   port: 3007
+[16:11:12] }
+[16:11:12] Node.js v26.13.1
+[16:11:12] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:12:12] ── hub 启动服务 ──
+[16:12:12] node:events:505
+[16:12:12]     throw er; // Unhandled 'error' event
+[16:12:12]     ^
+[16:12:12] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:12:12]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:12:12]     at listenInCluster (node:net:2499:12)
+[16:12:12]     at node:net:2728:7
+[16:12:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:12:12] Emitted 'error' event on Server instance at:
+[16:12:12]     at emitErrorNT (node:net:2478:8)
+[16:12:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:12:12]   code: 'EADDRINUSE',
+[16:12:12]   errno: -4091,
+[16:12:12]   syscall: 'listen',
+[16:12:12]   address: '127.0.0.1',
+[16:12:12]   port: 3007
+[16:12:12] }
+[16:12:12] Node.js v26.13.1
+[16:12:12] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:13:12] ── hub 启动服务 ──
+[16:13:12] node:events:505
+[16:13:12]     throw er; // Unhandled 'error' event
+[16:13:12]     ^
+[16:13:12] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:13:12]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:13:12]     at listenInCluster (node:net:2499:12)
+[16:13:12]     at node:net:2728:7
+[16:13:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:13:12] Emitted 'error' event on Server instance at:
+[16:13:12]     at emitErrorNT (node:net:2478:8)
+[16:13:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:13:12]   code: 'EADDRINUSE',
+[16:13:12]   errno: -4091,
+[16:13:12]   syscall: 'listen',
+[16:13:12]   address: '127.0.0.1',
+[16:13:12]   port: 3007
+[16:13:12] }
+[16:13:12] Node.js v26.13.1
+[16:13:12] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:14:12] ── hub 启动服务 ──
+[16:14:12] node:events:505
+[16:14:12]     throw er; // Unhandled 'error' event
+[16:14:12]     ^
+[16:14:12] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:14:12]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:14:12]     at listenInCluster (node:net:2499:12)
+[16:14:12]     at node:net:2728:7
+[16:14:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:14:12] Emitted 'error' event on Server instance at:
+[16:14:12]     at emitErrorNT (node:net:2478:8)
+[16:14:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:14:12]   code: 'EADDRINUSE',
+[16:14:12]   errno: -4091,
+[16:14:12]   syscall: 'listen',
+[16:14:12]   address: '127.0.0.1',
+[16:14:12]   port: 3007
+[16:14:12] }
+[16:14:12] Node.js v26.13.1
+[16:14:12] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:15:12] ── hub 启动服务 ──
+[16:15:12] node:events:505
+[16:15:12]     throw er; // Unhandled 'error' event
+[16:15:12]     ^
+[16:15:12] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:15:12]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:15:12]     at listenInCluster (node:net:2499:12)
+[16:15:12]     at node:net:2728:7
+[16:15:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:15:12] Emitted 'error' event on Server instance at:
+[16:15:12]     at emitErrorNT (node:net:2478:8)
+[16:15:12]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:15:12]   code: 'EADDRINUSE',
+[16:15:12]   errno: -4091,
+[16:15:12]   syscall: 'listen',
+[16:15:12]   address: '127.0.0.1',
+[16:15:12]   port: 3007
+[16:15:12] }
+[16:15:12] Node.js v26.13.1
+[16:15:12] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:16:12] ── hub 启动服务 ──
+[16:16:13] node:events:505
+[16:16:13]     throw er; // Unhandled 'error' event
+[16:16:13]     ^
+[16:16:13] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:16:13]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:16:13]     at listenInCluster (node:net:2499:12)
+[16:16:13]     at node:net:2728:7
+[16:16:13]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:16:13] Emitted 'error' event on Server instance at:
+[16:16:13]     at emitErrorNT (node:net:2478:8)
+[16:16:13]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:16:13]   code: 'EADDRINUSE',
+[16:16:13]   errno: -4091,
+[16:16:13]   syscall: 'listen',
+[16:16:13]   address: '127.0.0.1',
+[16:16:13]   port: 3007
+[16:16:13] }
+[16:16:13] Node.js v26.13.1
+[16:16:13] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:17:13] ── hub 启动服务 ──
+[16:17:13] node:events:505
+[16:17:13]     throw er; // Unhandled 'error' event
+[16:17:13]     ^
+[16:17:13] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:17:13]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:17:13]     at listenInCluster (node:net:2499:12)
+[16:17:13]     at node:net:2728:7
+[16:17:13]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:17:13] Emitted 'error' event on Server instance at:
+[16:17:13]     at emitErrorNT (node:net:2478:8)
+[16:17:13]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:17:13]   code: 'EADDRINUSE',
+[16:17:13]   errno: -4091,
+[16:17:13]   syscall: 'listen',
+[16:17:13]   address: '127.0.0.1',
+[16:17:13]   port: 3007
+[16:17:13] }
+[16:17:13] Node.js v26.13.1
+[16:17:13] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:18:13] ── hub 启动服务 ──
+[16:18:13] node:events:505
+[16:18:13]     throw er; // Unhandled 'error' event
+[16:18:13]     ^
+[16:18:13] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:18:13]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:18:13]     at listenInCluster (node:net:2499:12)
+[16:18:13]     at node:net:2728:7
+[16:18:13]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:18:13] Emitted 'error' event on Server instance at:
+[16:18:13]     at emitErrorNT (node:net:2478:8)
+[16:18:13]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:18:13]   code: 'EADDRINUSE',
+[16:18:13]   errno: -4091,
+[16:18:13]   syscall: 'listen',
+[16:18:13]   address: '127.0.0.1',
+[16:18:13]   port: 3007
+[16:18:13] }
+[16:18:13] Node.js v26.13.1
+[16:18:13] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:19:13] ── hub 启动服务 ──
+[16:19:13] node:events:505
+[16:19:13]     throw er; // Unhandled 'error' event
+[16:19:13]     ^
+[16:19:13] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:19:13]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:19:13]     at listenInCluster (node:net:2499:12)
+[16:19:13]     at node:net:2728:7
+[16:19:13]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:19:13] Emitted 'error' event on Server instance at:
+[16:19:13]     at emitErrorNT (node:net:2478:8)
+[16:19:13]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:19:13]   code: 'EADDRINUSE',
+[16:19:13]   errno: -4091,
+[16:19:13]   syscall: 'listen',
+[16:19:13]   address: '127.0.0.1',
+[16:19:13]   port: 3007
+[16:19:13] }
+[16:19:13] Node.js v26.13.1
+[16:19:13] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:20:13] ── hub 启动服务 ──
+[16:20:13] node:events:505
+[16:20:13]     throw er; // Unhandled 'error' event
+[16:20:13]     ^
+[16:20:13] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:20:13]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:20:13]     at listenInCluster (node:net:2499:12)
+[16:20:13]     at node:net:2728:7
+[16:20:13]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:20:13] Emitted 'error' event on Server instance at:
+[16:20:13]     at emitErrorNT (node:net:2478:8)
+[16:20:13]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:20:13]   code: 'EADDRINUSE',
+[16:20:13]   errno: -4091,
+[16:20:13]   syscall: 'listen',
+[16:20:13]   address: '127.0.0.1',
+[16:20:13]   port: 3007
+[16:20:13] }
+[16:20:13] Node.js v26.13.1
+[16:20:13] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:21:13] ── hub 启动服务 ──
+[16:21:13] node:events:505
+[16:21:13]     throw er; // Unhandled 'error' event
+[16:21:13]     ^
+[16:21:13] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:21:13]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:21:13]     at listenInCluster (node:net:2499:12)
+[16:21:13]     at node:net:2728:7
+[16:21:13]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:21:13] Emitted 'error' event on Server instance at:
+[16:21:13]     at emitErrorNT (node:net:2478:8)
+[16:21:13]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:21:13]   code: 'EADDRINUSE',
+[16:21:13]   errno: -4091,
+[16:21:13]   syscall: 'listen',
+[16:21:13]   address: '127.0.0.1',
+[16:21:13]   port: 3007
+[16:21:13] }
+[16:21:13] Node.js v26.13.1
+[16:21:13] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:22:13] ── hub 启动服务 ──
+[16:22:13] node:events:505
+[16:22:13]     throw er; // Unhandled 'error' event
+[16:22:13]     ^
+[16:22:13] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:22:13]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:22:13]     at listenInCluster (node:net:2499:12)
+[16:22:13]     at node:net:2728:7
+[16:22:13]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:22:13] Emitted 'error' event on Server instance at:
+[16:22:13]     at emitErrorNT (node:net:2478:8)
+[16:22:13]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:22:13]   code: 'EADDRINUSE',
+[16:22:13]   errno: -4091,
+[16:22:13]   syscall: 'listen',
+[16:22:13]   address: '127.0.0.1',
+[16:22:13]   port: 3007
+[16:22:13] }
+[16:22:13] Node.js v26.13.1
+[16:22:13] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:23:13] ── hub 启动服务 ──
+[16:23:13] node:events:505
+[16:23:13]     throw er; // Unhandled 'error' event
+[16:23:13]     ^
+[16:23:13] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:23:13]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:23:13]     at listenInCluster (node:net:2499:12)
+[16:23:13]     at node:net:2728:7
+[16:23:13]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:23:13] Emitted 'error' event on Server instance at:
+[16:23:13]     at emitErrorNT (node:net:2478:8)
+[16:23:13]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:23:13]   code: 'EADDRINUSE',
+[16:23:13]   errno: -4091,
+[16:23:13]   syscall: 'listen',
+[16:23:13]   address: '127.0.0.1',
+[16:23:13]   port: 3007
+[16:23:13] }
+[16:23:13] Node.js v26.13.1
+[16:23:13] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:24:13] ── hub 启动服务 ──
+[16:24:14] node:events:505
+[16:24:14]     throw er; // Unhandled 'error' event
+[16:24:14]     ^
+[16:24:14] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:24:14]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:24:14]     at listenInCluster (node:net:2499:12)
+[16:24:14]     at node:net:2728:7
+[16:24:14]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:24:14] Emitted 'error' event on Server instance at:
+[16:24:14]     at emitErrorNT (node:net:2478:8)
+[16:24:14]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:24:14]   code: 'EADDRINUSE',
+[16:24:14]   errno: -4091,
+[16:24:14]   syscall: 'listen',
+[16:24:14]   address: '127.0.0.1',
+[16:24:14]   port: 3007
+[16:24:14] }
+[16:24:14] Node.js v26.13.1
+[16:24:14] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:25:14] ── hub 启动服务 ──
+[16:25:14] node:events:505
+[16:25:14]     throw er; // Unhandled 'error' event
+[16:25:14]     ^
+[16:25:14] Error: listen EADDRINUSE: address already in use 127.0.0.1:3007
+[16:25:14]     at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+[16:25:14]     at listenInCluster (node:net:2499:12)
+[16:25:14]     at node:net:2728:7
+[16:25:14]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[16:25:14] Emitted 'error' event on Server instance at:
+[16:25:14]     at emitErrorNT (node:net:2478:8)
+[16:25:14]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[16:25:14]   code: 'EADDRINUSE',
+[16:25:14]   errno: -4091,
+[16:25:14]   syscall: 'listen',
+[16:25:14]   address: '127.0.0.1',
+[16:25:14]   port: 3007
+[16:25:14] }
+[16:25:14] Node.js v26.13.1
+[16:25:14] ⚠ 进程意外退出（code=1），60 秒后重启
+[16:25:51] ── hub 启动服务 ──
+[16:25:53] ⚠ 端口被孤儿进程 PID 3384 占用，hub 已清理
+[16:25:53] [16:25:53] ✅ 连接地图服务: http://127.0.0.1:3007
+[16:25:53] [16:25:53]    本机位置: 福建省 福州市
+[16:25:53] [16:25:53]    采集: netstat 每 3s · 归属地批量解析每 12s
+[16:25:53] [16:25:53] [WAN] 已接入 dashboard 实时流量
+[17:15:44] ── hub 停止服务 ──
+[17:15:51] ── hub 启动服务 ──
+[17:15:51] [17:15:51] ✅ 连接地图服务: http://127.0.0.1:3007
+[17:15:51] [17:15:51]    本机位置: 福建省 福州市
+[17:15:51] [17:15:51]    采集: netstat 每 3s · 归属地批量解析每 12s
+[17:15:51] [17:15:51] [WAN] 已接入 dashboard 实时流量
+[17:31:10] ── hub 停止服务 ──
+[17:31:27] ── hub 启动服务 ──
+[17:31:27] [17:31:27] ✅ 连接地图服务: http://127.0.0.1:3007
+[17:31:27] [17:31:27]    本机位置: 福建省 福州市
+[17:31:27] [17:31:27]    采集: netstat 每 3s · 归属地批量解析每 12s
+[17:31:27] [17:31:27] [WAN] 已接入 dashboard 实时流量
+[17:41:49] ── hub 停止服务 ──
+[17:42:05] ── hub 启动服务 ──
+[17:42:06] [17:42:06] ✅ 连接地图服务: http://127.0.0.1:3007
+[17:42:06] [17:42:06]    本机位置: 福建省 福州市
+[17:42:06] [17:42:06]    采集: netstat 每 3s · 归属地批量解析每 12s
+[17:42:06] [17:42:06] [WAN] 已接入 dashboard 实时流量
+[18:58:24] ── hub 停止服务 ──
+[18:58:35] ── hub 启动服务 ──
+[18:58:35] [18:58:35] ✅ 连接地图服务: http://127.0.0.1:3007
+[18:58:35] [18:58:35]    本机位置: 福建省 福州市
+[18:58:35] [18:58:35]    采集: netstat 每 3s · 归属地批量解析每 12s
+[18:58:35] [18:58:35] [WAN] 已接入 dashboard 实时流量
+[19:08:51] ── hub 启动服务 ──
+[19:08:55] ⚠ 进程意外退出（code=1），3 秒后重启
+[19:08:55] ⚠ 端口被孤儿进程 PID 26760 占用，hub 已清理
+[19:08:55] [19:08:55] ✅ 连接地图服务: http://127.0.0.1:3007
+[19:08:55] [19:08:55]    本机位置: 福建省 福州市
+[19:08:55] [19:08:55]    采集: netstat 每 3s · 归属地批量解析每 12s
+[19:08:55] [19:08:55] [WAN] 已接入 dashboard 实时流量
+[19:08:58] ── hub 启动服务 ──
+[19:09:02] ⚠ 端口被孤儿进程 PID 25676 占用，hub 已清理
+[19:09:02] [19:09:02] ✅ 连接地图服务: http://127.0.0.1:3007
+[19:09:02] [19:09:02]    本机位置: 福建省 福州市
+[19:09:02] [19:09:02]    采集: netstat 每 3s · 归属地批量解析每 12s
+[19:09:02] [19:09:02] [WAN] 已接入 dashboard 实时流量
+[19:09:22] ── hub 启动服务 ──
+[19:09:26] ⚠ 进程意外退出（code=1），6 秒后重启
+[19:09:26] ⚠ 端口被孤儿进程 PID 6188 占用，hub 已清理
+[19:09:26] [19:09:26] ✅ 连接地图服务: http://127.0.0.1:3007
+[19:09:26] [19:09:26]    本机位置: 福建省 福州市
+[19:09:26] [19:09:26]    采集: netstat 每 3s · 归属地批量解析每 12s
+[19:09:29] [19:09:29] [WAN] 已接入 dashboard 实时流量
+[19:09:32] ── hub 启动服务 ──
+[19:09:36] ⚠ 进程意外退出（code=1），3 秒后重启
+[19:09:36] ⚠ 端口被孤儿进程 PID 26424 占用，hub 已清理
+[19:09:36] [19:09:36] ✅ 连接地图服务: http://127.0.0.1:3007
+[19:09:36] [19:09:36]    本机位置: 福建省 福州市
+[19:09:36] [19:09:36]    采集: netstat 每 3s · 归属地批量解析每 12s
+[19:09:39] ── hub 启动服务 ──
+[19:09:39] [19:09:39] [WAN] 已接入 dashboard 实时流量
+[19:09:43] ⚠ 端口被孤儿进程 PID 26732 占用，hub 已清理
+[19:09:43] [19:09:43] ✅ 连接地图服务: http://127.0.0.1:3007
+[19:09:43] [19:09:43]    本机位置: 福建省 福州市
+[19:09:43] [19:09:43]    采集: netstat 每 3s · 归属地批量解析每 12s
+[19:09:43] ⚠ 进程意外退出（code=1），12 秒后重启
+[19:09:46] [19:09:46] [WAN] 已接入 dashboard 实时流量
+[19:09:55] ── hub 启动服务 ──
+[19:09:58] ⚠ 端口被孤儿进程 PID 8596 占用，hub 已清理
+[19:09:59] [19:09:59] ✅ 连接地图服务: http://127.0.0.1:3007
+[19:09:59] [19:09:59]    本机位置: 福建省 福州市
+[19:09:59] [19:09:59]    采集: netstat 每 3s · 归属地批量解析每 12s
+[19:09:58] ⚠ 进程意外退出（code=1），6 秒后重启
+[19:10:02] [19:10:02] [WAN] 已接入 dashboard 实时流量
+[19:10:04] ── hub 启动服务 ──
+[19:10:08] ⚠ 进程意外退出（code=1），24 秒后重启
+[19:10:08] ⚠ 端口被孤儿进程 PID 21396 占用，hub 已清理
+[19:10:09] [19:10:09] ✅ 连接地图服务: http://127.0.0.1:3007
+[19:10:09] [19:10:09]    本机位置: 福建省 福州市
+[19:10:09] [19:10:09]    采集: netstat 每 3s · 归属地批量解析每 12s
+[19:10:11] ── hub 停止服务 ──
+[19:10:32] ── hub 启动服务 ──
+[19:10:33] [19:10:33] ✅ 连接地图服务: http://127.0.0.1:3007
+[19:10:33] [19:10:33]    本机位置: 福建省 福州市
+[19:10:33] [19:10:33]    采集: netstat 每 3s · 归属地批量解析每 12s
+[19:10:36] [19:10:36] [WAN] 已接入 dashboard 实时流量
+[19:17:50] ── hub 停止服务 ──
+[19:17:56] ── hub 启动服务 ──
+[19:17:56] [19:17:56] ✅ 连接地图服务: http://127.0.0.1:3007
+[19:17:56] [19:17:56]    本机位置: 福建省 福州市
+[19:17:56] [19:17:56]    采集: netstat 每 3s · 归属地批量解析每 12s
+[19:17:56] [19:17:56] [WAN] 已接入 dashboard 实时流量
+[19:20:25] [19:20:25] [WAN] 已接入 dashboard 实时流量
+[19:23:07] [19:23:07] [WAN] 已接入 dashboard 实时流量
+[21:16:31] [21:16:31] [WAN] 已接入 dashboard 实时流量
+[21:25:24] [21:25:24] [WAN] 已接入 dashboard 实时流量
+[21:41:06] ── hub 停止服务 ──
+[21:41:15] ── hub 启动服务 ──
+[21:41:15] [21:41:15] ✅ 连接地图服务: http://127.0.0.1:3007
+[21:41:15] [21:41:15]    本机位置: 福建省 福州市
+[21:41:15] [21:41:15]    采集: netstat 每 3s · 归属地批量解析每 12s
+[21:41:15] [21:41:15] [WAN] 已接入 dashboard 实时流量
+[21:46:14] [21:46:14] [WAN] 已接入 dashboard 实时流量
+[21:46:46] [21:46:46] [WAN] 已接入 dashboard 实时流量

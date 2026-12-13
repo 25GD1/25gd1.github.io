@@ -1,0 +1,22 @@
+{
+  "script": "find_account",
+  "version": "1.0",
+  "stamp": "20261209_134438",
+  "query": {
+    "name": "黄幼珍",
+    "phone": "13960788713"
+  },
+  "stats": {
+    "requests": 0,
+    "errors": 0
+  },
+  "result": {
+    "ids": [],
+    "emails": [
+      "webmaster@fjou.edu.cn"
+    ],
+    "phones": [],
+    "pairs": [],
+    "files": 5
+  }
+}

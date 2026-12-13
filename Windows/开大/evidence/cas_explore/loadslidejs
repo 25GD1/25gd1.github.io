@@ -1,0 +1,31 @@
+document.write("<script type=\"text/javascript\" src=\"https://captcha.chaoxing.com/load.min.js?t=" + new Date().getTime() + "\"></script>");
+var captchaIns = null;
+window.onload = function (m) {
+    initCXCaptcha({
+        captchaId: 'gEzr3RQauRL9tpUR8s72r0Smb8lyLDZq',
+        element: '#captcha',
+        mode: 'popup',
+        onVerify: function (err, data) {
+            /**
+             * 第一个参数是err（Error的实例），验证失败才有err对象
+             * 第二个参数是data对象，验证成功后的相关信息，data数据结构为key-value，如下：
+             * {
+             * validate: 'xxxxx' // 二次验证信息
+             * }
+             **/
+            if (err)
+                return; // 当验证失败时，内部会自动refresh方法，无需手动再调用一次
+            $("#verifyCode").val(data.validate);
+            onVerifyFun && onVerifyFun();
+            captchaIns && captchaIns.refresh();
+        }
+    }, function onload(instance) {
+        captchaIns = instance;
+    }, function onerror(err) {
+        console.log(err);
+    });
+}
+
+function captchaInsre() {
+    captchaIns && captchaIns.refresh();
+}

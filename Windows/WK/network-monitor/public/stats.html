@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>月度流量统计</title>
+<style>
+  :root {
+    --bg-base: #06040f;
+    --bg-glow-1: rgba(70,90,220,.20);
+    --bg-glow-2: rgba(130,60,220,.18);
+    --panel-bg: linear-gradient(158deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.025) 100%);
+    --panel-border: rgba(255,255,255,.09);
+    --text-primary: #eef2fc;
+    --text-secondary: #8894b0;
+    --text-muted: #6b7591;
+    --text-dim: #5a637c;
+    --card-bg: linear-gradient(158deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.025) 48%, rgba(255,255,255,.045) 100%);
+    --card-hover: linear-gradient(158deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.04) 48%, rgba(255,255,255,.07) 100%);
+    --up: #22c55e;
+    --down: #3b82f6;
+    --up-soft: rgba(34,197,94,.6);
+    --down-soft: rgba(59,130,246,.6);
+    --gold: #e8c97a;
+    --gold-deep: #b8860b;
+    --silver: #c9d1e0;
+    --silver-deep: #8a97ad;
+    --bronze: #d4854a;
+    --bronze-deep: #a85a26;
+    --saved: #f0b34a;
+    --saved-strong: #ffcf6b;
+    --bar-track: rgba(255,255,255,.06);
+    --tag-bg: rgba(120,125,145,.22);
+    --shadow-card: 0 6px 24px rgba(0,0,0,.28);
+    --shadow-hover: 0 12px 36px rgba(0,0,0,.42);
+  }
+  body.light {
+    --bg-base: #eef1f7;
+    --bg-glow-1: rgba(99,102,241,.14);
+    --bg-glow-2: rgba(168,85,247,.10);
+    --panel-bg: linear-gradient(158deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.85) 100%);
+    --panel-border: rgba(20,30,60,.08);
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+    --text-dim: #9ca3af;
+    --card-bg: linear-gradient(158deg, #ffffff 0%, #f9fafb 48%, #f3f4f8 100%);
+    --card-hover: linear-gradient(158deg, #ffffff 0%, #f4f6fb 48%, #eaedf5 100%);
+    --up: #16a34a;
+    --down: #2563eb;
+    --up-soft: rgba(22,163,74,.6);
+    --down-soft: rgba(37,99,235,.6);
+    --gold: #a8760a;
+    --gold-deep: #7a5400;
+    --silver: #6b7280;
+    --silver-deep: #4b5563;
+    --bronze: #92400e;
+    --bronze-deep: #6b2f08;
+    --saved: #b85400;
+    --saved-strong: #8f4200;
+    --bar-track: rgba(20,30,60,.08);
+    --tag-bg: rgba(120,125,145,.18);
+    --shadow-card: 0 4px 16px rgba(20,30,60,.06);
+    --shadow-hover: 0 10px 28px rgba(20,30,60,.12);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--bg-base);
+    font-family:'Inter',-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+    color:var(--text-primary);font-weight:500;-webkit-font-smoothing:antialiased;
+    transition:background .3s ease,color .3s ease}
+
+  .bg{position:fixed;inset:0;z-index:0;background:
+    radial-gradient(ellipse 900px 700px at 15% 10%,var(--bg-glow-1),transparent 60%),
+    radial-gradient(ellipse 900px 800px at 85% 90%,var(--bg-glow-2),transparent 60%),
+    var(--bg-base);transition:background .3s ease}
+
+  .app{
+    position:relative;z-index:1;height:100%;
+    display:flex;flex-direction:column;
+    padding:24px 40px 28px;gap:16px;
+    max-width:1400px;margin:0 auto;
+  }
+
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    flex-shrink:0;gap:16px;flex-wrap:wrap;
+  }
+  .page-title{
+    font-size:20px;font-weight:800;letter-spacing:2px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .page-title::before{
+    content:'';width:6px;height:22px;border-radius:3px;
+    background:linear-gradient(180deg,var(--up),var(--down));
+    box-shadow:0 0 12px var(--down-soft);
+  }
+  .month-nav{
+    display:flex;align-items:center;gap:10px;
+  }
+  .nav-btn{
+    width:38px;height:38px;border-radius:10px;
+    background:var(--panel-bg);
+    border:1px solid var(--panel-border);
+    color:var(--text-secondary);
+    cursor:pointer;font-size:15px;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .2s;
+  }
+  .nav-btn:hover:not(:disabled){background:var(--card-hover);color:var(--text-primary);transform:translateY(-1px)}
+  body.light .nav-btn:hover:not(:disabled){background:rgba(20,30,60,.05)}
+  .nav-btn:disabled{opacity:.3;cursor:not-allowed}
+  .month-display{
+    font-size:16px;font-weight:800;
+    letter-spacing:1px;min-width:130px;text-align:center;
+    font-variant-numeric:tabular-nums;
+  }
+  .theme-btn{
+    padding:8px 16px;border-radius:100px;
+    background:var(--panel-bg);
+    border:1px solid var(--panel-border);
+    color:var(--text-secondary);
+    cursor:pointer;font-size:12px;font-weight:700;
+    letter-spacing:1px;
+    transition:all .2s;
+    font-family:inherit;
+  }
+  .theme-btn:hover{background:var(--card-hover);color:var(--text-primary);transform:translateY(-1px)}
+  body.light .theme-btn:hover{background:rgba(20,30,60,.05)}
+
+  .page-notice{
+    display:flex;align-items:center;gap:8px;
+    padding:10px 16px;border-radius:12px;
+    background:rgba(255,255,255,.03);
+    border:1px solid var(--panel-border);
+    font-size:12px;color:var(--text-muted);
+    letter-spacing:.3px;flex-shrink:0;line-height:1.5;
+    flex-wrap:wrap;
+  }
+  body.light .page-notice{background:rgba(20,30,60,.03)}
+  .page-notice .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--up);flex-shrink:0;
+    box-shadow:0 0 6px var(--up);
+  }
+  .page-notice strong{color:var(--text-secondary);font-weight:800}
+  .live-dot{
+    display:inline-block;width:8px;height:8px;border-radius:50%;
+    background:var(--up);box-shadow:0 0 8px var(--up);
+    animation:pulse 1.6s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+  .summary{
+    display:grid;
+    grid-template-columns:1.6fr 1fr 1fr 1.25fr;
+    gap:14px;flex-shrink:0;
+  }
+  .sum-card{
+    border-radius:18px;padding:18px 22px;
+    background:var(--card-bg);
+    border:1px solid var(--panel-border);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    position:relative;overflow:hidden;
+    transition:background .3s,border-color .3s,transform .2s,box-shadow .2s;
+    box-shadow:var(--shadow-card);
+  }
+  .sum-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+  .sum-label{
+    font-size:11px;font-weight:800;letter-spacing:1.5px;
+    color:var(--text-muted);text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .sum-value{
+    font-size:30px;font-weight:800;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-1px;line-height:1;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  .sum-card.total .sum-value{color:var(--text-primary);font-size:36px}
+  .sum-card.up .sum-value{color:var(--up)}
+  .sum-card.down .sum-value{color:var(--down)}
+  .sum-card.saved .sum-value{
+    background:linear-gradient(135deg,var(--saved-strong),var(--saved));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-size:32px;
+  }
+  .sum-sub{
+    font-size:11px;color:var(--text-muted);
+    margin-top:6px;letter-spacing:.5px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .sum-card.total::after{
+    content:'';position:absolute;right:-40px;top:-40px;
+    width:140px;height:140px;border-radius:50%;
+    background:linear-gradient(135deg,var(--up-soft),var(--down-soft));
+    filter:blur(50px);opacity:.35;pointer-events:none;
+  }
+  .sum-card.saved::after{
+    content:'';position:absolute;right:-50px;top:-50px;
+    width:150px;height:150px;border-radius:50%;
+    background:radial-gradient(circle, rgba(240,179,74,.35), transparent 70%);
+    filter:blur(30px);opacity:.6;pointer-events:none;
+  }
+
+  .rank-section{
+    flex:1;min-height:0;
+    display:flex;flex-direction:column;
+    border-radius:20px;
+    background:var(--panel-bg);
+    border:1px solid var(--panel-border);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    overflow:hidden;
+    box-shadow:var(--shadow-card);
+  }
+  .rank-header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;
+    border-bottom:1px solid var(--panel-border);
+    flex-shrink:0;
+  }
+  .rank-title{
+    font-size:14px;font-weight:800;letter-spacing:2px;
+    color:var(--text-secondary);text-transform:uppercase;
+  }
+  .rank-count{
+    font-size:12px;font-weight:700;color:var(--text-muted);
+    letter-spacing:.5px;
+  }
+  .rank-list{
+    flex:1;overflow-y:auto;
+    padding:16px 20px;
+  }
+  .rank-list::-webkit-scrollbar{width:8px}
+  .rank-list::-webkit-scrollbar-thumb{background:rgba(120,125,145,.3);border-radius:4px}
+  .rank-list::-webkit-scrollbar-thumb:hover{background:rgba(120,125,145,.5)}
+
+  .empty{
+    padding:60px 20px;text-align:center;
+    color:var(--text-muted);font-size:13px;
+  }
+
+  /* ---------- 骨架屏 ---------- */
+  .skeleton{display:flex;flex-direction:column;gap:10px}
+  .sk-item{
+    padding:16px 20px;border-radius:16px;
+    background:var(--card-bg);
+    border:1px solid var(--panel-border);
+  }
+  .sk-line{
+    height:14px;border-radius:7px;margin-bottom:10px;
+    background:linear-gradient(90deg, rgba(255,255,255,.04) 25%, rgba(255,255,255,.10) 50%, rgba(255,255,255,.04) 75%);
+    background-size:200% 100%;
+    animation:shimmerBg 1.4s infinite;
+  }
+  body.light .sk-line{
+    background:linear-gradient(90deg, rgba(20,30,60,.05) 25%, rgba(20,30,60,.10) 50%, rgba(20,30,60,.05) 75%);
+    background-size:200% 100%;
+  }
+  .sk-line.w40{width:40%}
+  .sk-line.w100{width:100%}
+  .sk-line.w20{width:20%}
+  @keyframes shimmerBg{from{background-position:200% 0}to{background-position:-200% 0}}
+
+  /* ---------- 排名卡 ---------- */
+  .rank-item{
+    padding:16px 20px;
+    border-radius:16px;
+    background:var(--card-bg);
+    border:1px solid var(--panel-border);
+    margin-bottom:10px;
+    position:relative;overflow:hidden;
+    transition:background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    animation:slideIn .5s ease-out backwards;
+    box-shadow:var(--shadow-card);
+  }
+  .rank-item:hover{
+    background:var(--card-hover);
+    transform:translateY(-1px);
+    box-shadow:var(--shadow-hover);
+  }
+  @keyframes slideIn{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .rank-item:last-child{margin-bottom:0}
+
+  .rank-item.rank-1{
+    border-color:color-mix(in srgb, var(--gold) 45%, var(--panel-border));
+  }
+  .rank-item.rank-1::before{
+    content:'';position:absolute;left:0;top:16px;bottom:16px;
+    width:5px;border-radius:0 3px 3px 0;
+    background:var(--gold);
+    box-shadow:0 0 16px var(--gold);
+  }
+  .rank-item.rank-2::before{
+    content:'';position:absolute;left:0;top:16px;bottom:16px;
+    width:4px;border-radius:0 2px 2px 0;
+    background:var(--silver);
+  }
+  .rank-item.rank-3::before{
+    content:'';position:absolute;left:0;top:16px;bottom:16px;
+    width:4px;border-radius:0 2px 2px 0;
+    background:var(--bronze);
+  }
+
+  .rank-top{
+    display:flex;align-items:center;gap:12px;
+    margin-bottom:12px;
+    flex-wrap:wrap;
+  }
+
+  /* 排名徽章 */
+  .rank-num{
+    width:34px;height:34px;border-radius:10px;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.05);
+    font-family:'SF Mono','JetBrains Mono',monospace;
+    font-size:13px;font-weight:900;
+    color:var(--text-muted);
+    flex-shrink:0;
+    font-variant-numeric:tabular-nums;
+    transition:all .2s;
+  }
+  body.light .rank-num{background:rgba(20,30,60,.05)}
+  .rank-1 .rank-num{
+    background:linear-gradient(135deg, var(--gold), var(--gold-deep));
+    color:#1a1206;font-size:14px;
+    box-shadow:0 4px 14px rgba(232,201,122,.4);
+  }
+  .rank-2 .rank-num{
+    background:linear-gradient(135deg, var(--silver), var(--silver-deep));
+    color:#1a1f2b;
+  }
+  .rank-3 .rank-num{
+    background:linear-gradient(135deg, var(--bronze), var(--bronze-deep));
+    color:#1a1206;
+  }
+
+  /* 头像徽章 */
+  .avatar{
+    width:38px;height:38px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:800;
+    color:#fff;flex-shrink:0;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
+    letter-spacing:0;
+  }
+
+  .rank-name{
+    flex:1;min-width:0;
+    font-size:18px;font-weight:800;
+    letter-spacing:-.3px;
+    color:var(--text-primary);
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .rank-name .name-text{
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    max-width:100%;
+  }
+  .rank-item.rank-1 .rank-name .name-text{color:var(--gold)}
+
+  .unmatched-tag{
+    font-size:10px;padding:2px 7px;border-radius:5px;
+    background:var(--tag-bg);color:var(--text-muted);
+    font-weight:700;letter-spacing:.5px;flex-shrink:0;
+  }
+
+  .saved-tag{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:12px;padding:4px 10px;border-radius:8px;
+    font-weight:800;letter-spacing:.2px;flex-shrink:0;
+    font-family:'SF Mono','JetBrains Mono',monospace;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+    background:linear-gradient(135deg, rgba(240,179,74,.22), rgba(240,179,74,.08));
+    border:1px solid rgba(240,179,74,.45);
+    color:var(--saved);
+    box-shadow:0 0 12px rgba(240,179,74,.15);
+    animation:savedGlow 2.4s ease-in-out infinite;
+  }
+  @keyframes savedGlow{
+    0%,100%{box-shadow:0 0 12px rgba(240,179,74,.15)}
+    50%{box-shadow:0 0 18px rgba(240,179,74,.32)}
+  }
+  .saved-tag::before{
+    content:'';width:5px;height:5px;border-radius:50%;
+    background:var(--saved);box-shadow:0 0 6px var(--saved);
+  }
+  body.light .saved-tag{
+    background:linear-gradient(135deg, rgba(184,84,0,.12), rgba(184,84,0,.05));
+    border-color:rgba(184,84,0,.35);
+    box-shadow:none;animation:none;
+  }
+
+  .rank-total{
+    font-family:'SF Mono','JetBrains Mono',monospace;
+    font-size:22px;font-weight:800;
+    letter-spacing:-.5px;
+    font-variant-numeric:tabular-nums;
+    color:var(--text-primary);
+    flex-shrink:0;
+    margin-left:auto;
+  }
+  .rank-item.rank-1 .rank-total{color:var(--gold)}
+
+  .rank-bar-wrap{
+    height:14px;border-radius:7px;
+    background:var(--bar-track);
+    overflow:hidden;position:relative;
+    margin-bottom:10px;
+  }
+  .rank-bar{
+    height:100%;border-radius:7px;width:0;
+    background:linear-gradient(90deg,var(--up) 0%, var(--down) 100%);
+    transition:width 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+    position:relative;
+  }
+  .rank-item.rank-1 .rank-bar{
+    background:linear-gradient(90deg, var(--gold) 0%, #f5a623 100%);
+    box-shadow:0 0 20px rgba(232,201,122,.4);
+  }
+  .rank-bar::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(90deg,
+      transparent 0%,
+      rgba(255,255,255,.35) 50%,
+      transparent 100%);
+    animation:shimmer 2.5s infinite;
+  }
+  @keyframes shimmer{
+    from{transform:translateX(-100%)}
+    to{transform:translateX(100%)}
+  }
+
+  .rank-detail{
+    display:flex;align-items:center;gap:16px;
+    flex-wrap:wrap;
+    font-family:'SF Mono','JetBrains Mono',monospace;
+    font-size:13px;font-weight:700;
+    font-variant-numeric:tabular-nums;
+    color:var(--text-secondary);
+  }
+  .rank-detail .up{color:var(--up)}
+  .rank-detail .down{color:var(--down)}
+  .rank-detail .pct{
+    margin-left:auto;
+    color:var(--text-muted);
+    font-size:12px;
+  }
+
+  .expand-btn{
+    background:transparent;
+    border:1px solid var(--panel-border);
+    color:var(--text-muted);
+    padding:4px 12px;border-radius:8px;
+    font-size:11.5px;font-weight:700;
+    cursor:pointer;font-family:inherit;
+    transition:all .2s;letter-spacing:.3px;
+  }
+  .expand-btn:hover{
+    color:var(--text-primary);
+    border-color:var(--text-secondary);
+    background:rgba(255,255,255,.04);
+  }
+  body.light .expand-btn:hover{background:rgba(20,30,60,.04)}
+
+  .device-list{
+    margin-top:12px;padding-top:12px;
+    border-top:1px dashed var(--panel-border);
+    display:flex;flex-direction:column;gap:6px;
+    overflow:hidden;
+    transition:max-height .35s ease, opacity .25s ease, margin .25s ease, padding .25s ease;
+    max-height:800px;opacity:1;
+  }
+  .device-list.collapsed{
+    max-height:0;opacity:0;
+    margin-top:0;padding-top:0;border-top:none;
+  }
+
+  .device-item{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    align-items:center;gap:20px;
+    padding:9px 14px;border-radius:10px;
+    background:rgba(255,255,255,.03);
+    border:1px solid var(--panel-border);
+    font-size:13px;
+  }
+  body.light .device-item{background:rgba(20,30,60,.03)}
+  .device-item-name{
+    color:var(--text-secondary);font-weight:700;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .device-item-total{
+    color:var(--text-primary);font-weight:800;
+    font-family:'SF Mono','JetBrains Mono',monospace;
+    font-variant-numeric:tabular-nums;font-size:13px;
+  }
+  .device-item-sub{
+    font-size:11px;color:var(--text-muted);
+    font-family:'SF Mono','JetBrains Mono',monospace;
+    font-variant-numeric:tabular-nums;font-weight:700;
+  }
+  .device-item-sub .u{color:var(--up)}
+  .device-item-sub .d{color:var(--down)}
+
+  @media(max-width:1200px){
+    .summary{grid-template-columns:1.4fr 1fr 1fr}
+    .summary .sum-card.saved{grid-column:1 / -1}
+  }
+  @media(max-width:1100px){
+    .summary{grid-template-columns:1fr 1fr}
+    .app{padding:18px 20px 24px}
+    .rank-name{font-size:16px}
+    .rank-total{font-size:19px}
+    .sum-value{font-size:26px}
+    .sum-card.total .sum-value{font-size:30px}
+    .sum-card.saved .sum-value{font-size:28px}
+    .device-item{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+    .device-item-sub{grid-column:1 / -1;text-align:right}
+  }
+  @media(max-width:700px){
+    .summary{grid-template-columns:1fr}
+    .page-title{font-size:16px}
+    .month-display{font-size:14px;min-width:100px}
+    .avatar{width:32px;height:32px;border-radius:10px;font-size:13px}
+    .rank-num{width:28px;height:28px;border-radius:8px;font-size:12px}
+    .rank-total{font-size:17px}
+    .rank-name{font-size:15px}
+  }
+</style>
+<style id="nm-stat-polish">
+/* ============ 科技感增强层（stats 3001） ============ */
+/* 大屏解锁宽度 + 舒展布局 */
+@media(min-width:1500px){
+  .app{max-width:1680px;padding:30px 56px 34px;gap:20px}
+  .summary{grid-template-columns:repeat(4,1fr)}
+  .sum-value{font-size:38px!important;letter-spacing:-.5px}
+  .sum-card.total .sum-value{font-size:44px!important}
+  .rank-section{padding:26px 30px}
+  .rank-list{gap:14px}
+}
+/* 汇总卡：渐变描边辉光 + 悬停浮起 */
+.sum-card{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s,border-color .3s}
+.sum-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent)}
+.sum-card:hover{transform:translateY(-4px)}
+.sum-card .sum-value{font-variant-numeric:tabular-nums;font-weight:800}
+/* 排名条目：hover 反馈更明显 */
+.rank-item{transition:transform .3s cubic-bezier(.16,1,.3,1),background .25s,box-shadow .3s}
+.rank-item:hover{transform:translateX(4px)}
+.bar-track,.rank-bar-wrap{border-radius:4px;overflow:hidden}
+.bar-fill,.rank-bar{border-radius:4px;position:relative;overflow:hidden}
+.bar-fill::after,.rank-bar::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+  transform:translateX(-120%);animation:barShine 3.2s ease-in-out infinite}
+@keyframes barShine{0%{transform:translateX(-120%)}55%,100%{transform:translateX(220%)}}
+/* 排名徽章微光 */
+.rank-num{letter-spacing:0}
+@media(prefers-reduced-motion:reduce){.bar-fill::after{animation:none}}
+/* 主题过渡更丝滑 */
+.panel,.rank-section,.sum-card,.device-item,.page-notice{transition:background .3s ease,color .3s ease,border-color .3s ease}
+</style>
+<style id="nm-hd-stats">
+/* ============ 1080P 高清显示优化（全站统一） ============ */
+body{
+  font-family:'Segoe UI','Microsoft YaHei UI','Microsoft YaHei',-apple-system,'PingFang SC','Hiragino Sans GB',sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility}
+
+body{font-size:15px}
+.page-title{font-size:21px;font-weight:800;letter-spacing:1.5px}
+.month-display{font-size:17px}
+.sum-value{letter-spacing:-.2px}
+.page-notice{font-size:13px}
+.rank-name,.device-item-name{font-weight:600}
+:root{--panel-border:rgba(255,255,255,.13);--card-border:rgba(255,255,255,.13);--bar-track:rgba(255,255,255,.12)}
+body.light{--panel-border:rgba(20,30,60,.14);--card-border:rgba(20,30,60,.14);--bar-track:rgba(20,30,60,.13);--separator:rgba(20,30,60,.09)}
+.rank-item,.device-item{border-color:var(--panel-border)}
+.nav-btn,.theme-btn{border:1px solid var(--panel-border)}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="app">
+
+  <header>
+    <div class="page-title">月度流量统计</div>
+    <div class="month-nav">
+      <button class="nav-btn" id="prevBtn" title="上一月">◀</button>
+      <div class="month-display" id="monthDisplay">-- 年 -- 月</div>
+      <button class="nav-btn" id="nextBtn" title="下一月">▶</button>
+      <button class="theme-btn" id="themeBtn">☀️ 白天</button>
+    </div>
+  </header>
+
+  <div class="page-notice">
+    <span class="dot"></span>
+    <span>
+      <strong>数据统计自 <span id="startDateText">--</span></strong>
+      · 按流量计费 10 元/GB 折算 · 节省金额 = 流量费 − 套餐费 · 仅展示有节省的记录
+    </span>
+    <span id="liveIndicator" style="margin-left:auto;display:none;align-items:center;gap:6px;font-size:11px;">
+      <span class="live-dot"></span>数据已更新
+    </span>
+  </div>
+
+  <div class="summary">
+    <div class="sum-card total">
+      <div class="sum-label">本月总流量</div>
+      <div class="sum-value" id="totalAll">-- GB</div>
+      <div class="sum-sub" id="dayCountLabel">-- 天有数据</div>
+    </div>
+    <div class="sum-card up">
+      <div class="sum-label">上传</div>
+      <div class="sum-value" id="totalUp">-- GB</div>
+      <div class="sum-sub" id="upShare">--</div>
+    </div>
+    <div class="sum-card down">
+      <div class="sum-label">下载</div>
+      <div class="sum-value" id="totalDown">-- GB</div>
+      <div class="sum-sub" id="downShare">--</div>
+    </div>
+    <div class="sum-card saved">
+      <div class="sum-label">本月总节省</div>
+      <div class="sum-value" id="totalSaved">-- 元</div>
+      <div class="sum-sub" id="savedCount">--</div>
+    </div>
+  </div>
+
+  <div class="rank-section">
+    <div class="rank-header">
+      <span class="rank-title">流量排行</span>
+      <span class="rank-count" id="rankCount">共 0 人</span>
+    </div>
+    <div class="rank-list" id="rankList">
+      <div class="skeleton">
+        <div class="sk-item"><div class="sk-line w40"></div><div class="sk-line w100"></div><div class="sk-line w20"></div></div>
+        <div class="sk-item"><div class="sk-line w40"></div><div class="sk-line w100"></div><div class="sk-line w20"></div></div>
+        <div class="sk-item"><div class="sk-line w40"></div><div class="sk-line w100"></div><div class="sk-line w20"></div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+   *  工具函数
+   * ============================================================ */
+
+  /**
+   * 把任意值安全转成数字。
+   * 处理：null / undefined / '' / '1,234.5 元' / '12GB' / 'NaN'
+   */
+  function toNum(v) {
+    if (v === null || v === undefined || v === '') return 0;
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    if (typeof v === 'boolean') return v ? 1 : 0;
+    // 去掉千分位、单位、空格，只保留数字/小数点/负号
+    var s = String(v).replace(/,/g, '').replace(/[^\d.\-]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+
+  /** 是否是"有套餐"的真值（兼容 true / 1 / '1' / 'true'） */
+  function isPlan(v) {
+    if (v === true) return true;
+    if (v === 1) return true;
+    if (typeof v === 'string') {
+      var t = v.trim().toLowerCase();
+      return t === '1' || t === 'true' || t === 'yes';
+    }
+    return false;
+  }
+
+  /** 名称规范化：用于把"me的电脑"、"周文博手机"归一化为人名 key */
+  function normalizeName(s) {
+    if (!s) return '';
+    var t = String(s).trim();
+    // 去掉结尾设备后缀（可带"的"）
+    t = t.replace(/(的)?(电脑|笔记本|台式机|主机|手机|平板|iPad|ipad|Mac|mac|PC|pc|Surface|surface)$/i, '');
+    // 去掉尾部"的"
+    t = t.replace(/的$/, '');
+    // 去掉所有空白
+    t = t.replace(/\s+/g, '');
+    return t.toLowerCase();
+  }
+
+  /** 从原始名中去掉设备后缀，得到干净显示名 */
+  function cleanDisplayName(s) {
+    if (!s) return '';
+    var t = String(s).trim();
+    t = t.replace(/(的)?(电脑|笔记本|台式机|主机|手机|平板|iPad|ipad|Mac|mac|PC|pc|Surface|surface)$/i, '');
+    t = t.replace(/的$/, '').trim();
+    return t || String(s).trim();
+  }
+
+  function formatGB(v) {
+    v = toNum(v);
+    if (v < 0.01) return '< 0.01 GB';
+    if (v >= 1024) return (v / 1024).toFixed(2) + ' TB';
+    return v.toFixed(2) + ' GB';
+  }
+
+  function formatMoney(v) {
+    v = toNum(v);
+    var abs = Math.abs(v);
+    var sign = v < 0 ? '-' : '';
+    if (abs >= 10000) return sign + (abs / 10000).toFixed(2) + ' 万元';
+    return sign + abs.toFixed(2) + ' 元';
+  }
+
+  function formatDate(ym) {
+    var parts = ym.split('-');
+    return parts[0] + ' 年 ' + parseInt(parts[1]) + ' 月';
+  }
+
+  function escapeHtml(s) {
+    if (!s) return '';
+    return String(s).replace(/[&<>"']/g, function(m){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+    });
+  }
+
+  function initialOf(name) {
+    if (!name) return '?';
+    var c = String(name).trim().charAt(0);
+    return /[a-z]/.test(c) ? c.toUpperCase() : c;
+  }
+
+  function avatarGradient(name) {
+    var h = 0;
+    for (var i = 0; i < name.length; i++) {
+      h = (h * 31 + name.charCodeAt(i)) >>> 0;
+    }
+    var hue = h % 360;
+    return 'linear-gradient(135deg, hsl(' + hue + ',62%,56%), hsl(' + ((hue + 45) % 360) + ',66%,44%))';
+  }
+
+  /* ============================================================
+   *  ★ 核心修复：合并同名（含设备后缀）的人员记录 + 重算 saved
+   * ============================================================ */
+  function mergePersons(rawPersons) {
+    var map = new Map();
+
+    (rawPersons || []).forEach(function(p) {
+      if (!p || !p.person) return;
+
+      var key = normalizeName(p.person) || String(p.person).toLowerCase();
+      var cleanName = cleanDisplayName(p.person);
+
+      var hasPrice = (p.planPrice !== undefined && p.planPrice !== null && p.planPrice !== '');
+      var entry = map.get(key);
+      if (!entry) {
+        entry = {
+          key: key,
+          person: cleanName || p.person,
+          up: 0, down: 0, total: 0,
+          devices: [],
+          deviceNames: new Set(),
+          hasPlan: false,
+          isMatched: false,
+          planPrice: null,
+          savedRaw: 0,
+          hasSavedRaw: false
+        };
+        map.set(key, entry);
+      }
+
+      // 显示名取更短的（更接近纯人名）
+      if (cleanName && cleanName.length < entry.person.length) {
+        entry.person = cleanName;
+      }
+
+      // 累加流量
+      entry.up    += toNum(p.up);
+      entry.down  += toNum(p.down);
+      entry.total += toNum(p.total);
+
+      // 合并设备
+      if (Array.isArray(p.devices)) {
+        p.devices.forEach(function(d) {
+          if (!d || !d.name) return;
+          var dk = d.name + '|' + toNum(d.total);
+          if (entry.deviceNames.has(dk)) return;
+          entry.deviceNames.add(dk);
+          entry.devices.push({
+            name: d.name,
+            up: toNum(d.up),
+            down: toNum(d.down),
+            total: toNum(d.total)
+          });
+        });
+      } else if (entry.devices.length === 0 && p.person) {
+        // 没有设备明细时，把自己当作一台设备展示
+        entry.devices.push({
+          name: p.person,
+          up: toNum(p.up),
+          down: toNum(p.down),
+          total: toNum(p.total)
+        });
+      }
+
+      // 套餐判定：hasPlan OR 存在 planPrice（0 也算有效！）
+      if (isPlan(p.hasPlan) || hasPrice) {
+        entry.hasPlan = true;
+      }
+      if (hasPrice) {
+        var pp = toNum(p.planPrice);
+        // 多条合并时取最小的套餐价（避免重复计费）
+        if (entry.planPrice === null || pp < entry.planPrice) {
+          entry.planPrice = pp;
+        }
+      }
+
+      // 匹配状态：任一子项匹配成功即视为匹配
+      if (p.isMatched === true || isPlan(p.isMatched)) {
+        entry.isMatched = true;
+      }
+
+      // saved 累加（仅作为兜底，优先用公式重算）
+      if (p.saved !== undefined && p.saved !== null && p.saved !== '') {
+        entry.savedRaw += toNum(p.saved);
+        entry.hasSavedRaw = true;
+      }
+    });
+
+    // 输出并重算 saved
+    var result = [];
+    map.forEach(function(v) {
+      var saved;
+      if (v.hasPlan && v.planPrice !== null) {
+        // 首选：用合并后的总流量重算（最准确）
+        saved = v.total * 10 - v.planPrice;
+      } else if (v.hasSavedRaw) {
+        // 次选：后端给出的 saved 之和
+        saved = v.savedRaw;
+      } else {
+        saved = 0;
+      }
+      v.saved = saved;
+
+      // 设备按流量降序
+      v.devices.sort(function(a,b){ return b.total - a.total; });
+
+      result.push(v);
+    });
+
+    // 按总流量降序
+    result.sort(function(a,b){ return b.total - a.total; });
+    return result;
+  }
+
+  /* ============================================================
+   *  状态 & DOM
+   * ============================================================ */
+  var themeBtn     = document.getElementById('themeBtn');
+  var monthDisplay = document.getElementById('monthDisplay');
+  var prevBtn      = document.getElementById('prevBtn');
+  var nextBtn      = document.getElementById('nextBtn');
+  var rankListEl   = document.getElementById('rankList');
+  var startDateText= document.getElementById('startDateText');
+  var liveIndicator= document.getElementById('liveIndicator');
+
+  var availableMonths = [];
+  var currentIndex = 0;
+  var lastDataHash = '';
+
+  /* ---------- 主题 ---------- */
+  function applyTheme(isLight) {
+    document.body.classList.toggle('light', isLight);
+    document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+    themeBtn.textContent = isLight ? '🌙 夜间' : '☀️ 白天';
+    try { localStorage.setItem('stats-theme', isLight ? 'light' : 'dark'); } catch (e) {}
+  }
+  /* 全站统一主题同步（服务端 data/theme.json 中转） */
+  function nmSetTheme(isLight, push) {
+    applyTheme(isLight);
+    if (push !== false) {
+      fetch('/api/theme', { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ theme: isLight ? 'light' : 'dark' }) }).catch(function(){});
+    }
+  }
+  var savedTheme = 'dark';
+  try { savedTheme = localStorage.getItem('stats-theme') || 'dark'; } catch (e) {}
+  applyTheme(savedTheme === 'light');
+  fetch('/api/theme').then(function(r){ return r.json(); }).then(function(d){
+    if (d && d.theme) nmSetTheme(d.theme === 'light', false);
+  }).catch(function(){});
+  (function nmPoll(){
+    setTimeout(function(){
+      fetch('/api/theme').then(function(r){ return r.json(); }).then(function(d){
+        if (d && d.theme) {
+          var light = d.theme === 'light';
+          if (light !== document.body.classList.contains('light')) nmSetTheme(light, false);
+        }
+      }).catch(function(){});
+      nmPoll();
+    }, 2000);
+  })();
+  themeBtn.addEventListener('click', function(){
+    nmSetTheme(!document.body.classList.contains('light'));
+  });
+
+  /* ============================================================
+   *  数据加载
+   * ============================================================ */
+  function loadMonths() {
+    return fetch('/api/months')
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (d.startDate) startDateText.textContent = d.startDate;
+        availableMonths = d.months || [];
+        if (availableMonths.length === 0) {
+          var now = new Date();
+          var ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+          availableMonths = [ym];
+        }
+        currentIndex = availableMonths.length - 1;
+        updateNavButtons();
+        return loadStats(availableMonths[currentIndex]);
+      })
+      .catch(function(e){
+        rankListEl.innerHTML = '<div class="empty">加载月份失败：' + escapeHtml(e.message) + '</div>';
+      });
+  }
+
+  function loadStats(ym, silent) {
+    if (!silent) {
+      monthDisplay.textContent = formatDate(ym);
+      rankListEl.innerHTML =
+        '<div class="skeleton">' +
+          '<div class="sk-item"><div class="sk-line w40"></div><div class="sk-line w100"></div><div class="sk-line w20"></div></div>' +
+          '<div class="sk-item"><div class="sk-line w40"></div><div class="sk-line w100"></div><div class="sk-line w20"></div></div>' +
+          '<div class="sk-item"><div class="sk-line w40"></div><div class="sk-line w100"></div><div class="sk-line w20"></div></div>' +
+        '</div>';
+    }
+
+    var parts = ym.split('-');
+    var year = parseInt(parts[0]);
+    var month = parseInt(parts[1]);
+
+    return fetch('/api/stats?year=' + year + '&month=' + month)
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if (data.startDate) startDateText.textContent = data.startDate;
+        renderStats(data, silent);
+      })
+      .catch(function(e){
+        if (!silent) {
+          rankListEl.innerHTML = '<div class="empty">加载失败：' + escapeHtml(e.message) + '</div>';
+        }
+      });
+  }
+
+  /* ============================================================
+   *  渲染
+   * ============================================================ */
+  function renderStats(data, silent) {
+    var persons = mergePersons(data.persons || []);
+
+    // 汇总
+    var totalAll  = toNum(data.totalAll);
+    var totalUp   = toNum(data.totalUp);
+    var totalDown = toNum(data.totalDown);
+    var dayCount  = toNum(data.dayCount);
+
+    // 合并后重新统计
+    var mergedUp = 0, mergedDown = 0, mergedTotal = 0;
+    var deviceSet = new Set();
+    var totalSaved = 0;
+    var savedCount = 0;
+
+    persons.forEach(function(p){
+      mergedUp += p.up;
+      mergedDown += p.down;
+      mergedTotal += p.total;
+      p.devices.forEach(function(d){ deviceSet.add(d.name); });
+      if (p.hasPlan && p.saved > 0.005) {
+        totalSaved += p.saved;
+        savedCount++;
+      }
+    });
+
+    // 优先用后端汇总值，缺失时用合并结果
+    if (!totalAll) totalAll = mergedTotal;
+    if (!totalUp) totalUp = mergedUp;
+    if (!totalDown) totalDown = mergedDown;
+
+    // hash 去重（包含 hasPlan 和 saved，避免字段变化时漏刷新）
+    var hash = JSON.stringify({
+      a: totalAll, u: totalUp, d: totalDown, dc: dayCount,
+      p: persons.map(function(x){ return [x.person, x.total, x.saved, x.hasPlan]; })
+    });
+    if (silent && hash === lastDataHash) return;
+    lastDataHash = hash;
+
+    // 填充汇总卡
+    document.getElementById('totalAll').textContent  = formatGB(totalAll);
+    document.getElementById('totalUp').textContent   = formatGB(totalUp);
+    document.getElementById('totalDown').textContent = formatGB(totalDown);
+    document.getElementById('totalSaved').textContent= formatMoney(totalSaved);
+    document.getElementById('dayCountLabel').textContent =
+      dayCount + ' 天有数据 · ' + persons.length + ' 人 · ' + deviceSet.size + ' 台设备';
+
+    var upPct   = totalAll > 0 ? (totalUp   / totalAll * 100) : 0;
+    var downPct = totalAll > 0 ? (totalDown / totalAll * 100) : 0;
+    document.getElementById('upShare').textContent   = '占总流量 ' + upPct.toFixed(1) + '%';
+    document.getElementById('downShare').textContent = '占总流量 ' + downPct.toFixed(1) + '%';
+    document.getElementById('savedCount').textContent =
+      savedCount > 0 ? savedCount + ' 人享受套餐优惠' : '暂无节省记录';
+
+    document.getElementById('rankCount').textContent = '共 ' + persons.length + ' 人';
+
+    if (persons.length === 0) {
+      rankListEl.innerHTML = '<div class="empty">本月暂无流量数据</div>';
+      return;
+    }
+
+    var maxTotal = persons[0].total || 1;
+    var grandTotal = totalAll || 1;
+
+    var html = '';
+    persons.forEach(function(p, idx){
+      var rank = idx + 1;
+      var rankCls = rank <= 3 ? (' rank-' + rank) : '';
+      var barPct = maxTotal > 0 ? (p.total / maxTotal * 100) : 0;
+      var sharePct = grandTotal > 0 ? (p.total / grandTotal * 100) : 0;
+      var delay = (idx * 40) + 'ms';
+      var hasMultiple = p.devices.length > 1;
+      var isUnmatched = !p.isMatched && !p.hasPlan;
+
+      // ★ 只在"省了"才显示（逻辑不变，但数值已经可靠了）
+      var savedTag = '';
+      if (p.hasPlan && p.saved > 0.005) {
+        savedTag = '<span class="saved-tag">本月省 ' + formatMoney(p.saved) + '</span>';
+      }
+
+      var avatarBg = avatarGradient(p.person);
+      var initial = initialOf(p.person);
+
+      html +=
+        '<div class="rank-item' + rankCls + '" style="animation-delay:' + delay + '">' +
+          '<div class="rank-top">' +
+            '<span class="rank-num">#' + rank + '</span>' +
+            '<span class="avatar" style="background:' + avatarBg + '">' + escapeHtml(initial) + '</span>' +
+            '<span class="rank-name">' +
+              '<span class="name-text" title="' + escapeHtml(p.person) + '">' + escapeHtml(p.person) + '</span>' +
+              (isUnmatched ? '<span class="unmatched-tag">设备</span>' : '') +
+              savedTag +
+            '</span>' +
+            '<span class="rank-total">' + formatGB(p.total) + '</span>' +
+          '</div>' +
+          '<div class="rank-bar-wrap">' +
+            '<div class="rank-bar" data-pct="' + barPct.toFixed(2) + '"></div>' +
+          '</div>' +
+          '<div class="rank-detail">' +
+            '<span class="up">↑ ' + formatGB(p.up) + '</span>' +
+            '<span class="down">↓ ' + formatGB(p.down) + '</span>' +
+            '<span class="pct">占总量 ' + sharePct.toFixed(1) + '%</span>' +
+            (hasMultiple
+              ? '<button class="expand-btn" data-target="devlist-' + idx + '">' + p.devices.length + ' 台设备 ▾</button>'
+              : '') +
+          '</div>' +
+          (hasMultiple
+            ? '<div class="device-list collapsed" id="devlist-' + idx + '">' +
+                p.devices.map(function(d){
+                  return '<div class="device-item">' +
+                    '<span class="device-item-name" title="' + escapeHtml(d.name) + '">' + escapeHtml(d.name) + '</span>' +
+                    '<span class="device-item-total">' + formatGB(d.total) + '</span>' +
+                    '<span class="device-item-sub"><span class="u">↑' + formatGB(d.up) + '</span> · <span class="d">↓' + formatGB(d.down) + '</span></span>' +
+                  '</div>';
+                }).join('') +
+              '</div>'
+            : '') +
+        '</div>';
+    });
+
+    rankListEl.innerHTML = html;
+
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        rankListEl.querySelectorAll('.rank-bar').forEach(function(el){
+          el.style.width = el.dataset.pct + '%';
+        });
+      });
+    });
+  }
+
+  /* ---------- 展开/收起 ---------- */
+  rankListEl.addEventListener('click', function(e){
+    var btn = e.target.closest('.expand-btn');
+    if (!btn) return;
+    var targetId = btn.dataset.target;
+    var list = document.getElementById(targetId);
+    if (!list) return;
+    var isCollapsed = list.classList.toggle('collapsed');
+    var count = list.querySelectorAll('.device-item').length;
+    btn.textContent = count + ' 台设备 ' + (isCollapsed ? '▾' : '▴');
+  });
+
+  /* ---------- 月份导航 ---------- */
+  function updateNavButtons() {
+    prevBtn.disabled = currentIndex <= 0;
+    nextBtn.disabled = currentIndex >= availableMonths.length - 1;
+  }
+  prevBtn.addEventListener('click', function(){
+    if (currentIndex > 0) {
+      currentIndex--;
+      updateNavButtons();
+      loadStats(availableMonths[currentIndex]);
+    }
+  });
+  nextBtn.addEventListener('click', function(){
+    if (currentIndex < availableMonths.length - 1) {
+      currentIndex++;
+      updateNavButtons();
+      loadStats(availableMonths[currentIndex]);
+    }
+  });
+
+  /* ---------- SSE 实时刷新 ---------- */
+  var liveTimer = null;
+  function connectEvents() {
+    if (typeof EventSource === 'undefined') {
+      setInterval(function(){
+        if (availableMonths[currentIndex]) loadStats(availableMonths[currentIndex], true);
+      }, 30000);
+      return;
+    }
+    var es = new EventSource('/api/events');
+    es.onmessage = function(e) {
+      if (e.data === 'reload') {
+        if (availableMonths[currentIndex]) loadStats(availableMonths[currentIndex], true);
+        liveIndicator.style.display = 'flex';
+        if (liveTimer) clearTimeout(liveTimer);
+        liveTimer = setTimeout(function(){ liveIndicator.style.display = 'none'; }, 2500);
+
+        fetch('/api/months').then(function(r){ return r.json(); }).then(function(d){
+          var newMonths = d.months || [];
+          if (JSON.stringify(newMonths) !== JSON.stringify(availableMonths)) {
+            availableMonths = newMonths;
+            if (availableMonths.length > 0) {
+              currentIndex = Math.min(currentIndex, availableMonths.length - 1);
+              updateNavButtons();
+            }
+          }
+        }).catch(function(){});
+      }
+    };
+    es.onerror = function() {
+      try { es.close(); } catch(e) {}
+      setTimeout(connectEvents, 3000);
+    };
+  }
+
+  loadMonths().then(connectEvents);
+
+})();
+</script>
+</body>
+</html>

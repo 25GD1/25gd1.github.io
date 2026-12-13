@@ -1,0 +1,119 @@
+
+
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<!--/公共jsp -->
+		<script type="text/javascript">
+			window.APP_VERSION = 2;
+		</script>
+		<meta charset="UTF-8">
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"/>
+<!-- 用来禁止浏览器缓存，使得每次请求test.html都从服务器下载最新版本 -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<meta name="format-detection" content="telephone=yes">
+
+
+
+
+
+
+
+
+<script>moduleNodesByDefkey={};</script><script>moduleNodes={};</script>
+
+<script>contextPath='/qljfwapp';basePath='/qljfwapp/sys/lwFjrtvuStudentPreRegistration';modulePath='/sys/lwFjrtvuStudentPreRegistration';APPNAME='lwFjrtvuStudentPreRegistration';APPID='6569126131972005';SCHOOLID='51270';USERID='null';ROLENAME='';GROUPID='';resServer='//res.fjou.edu.cn';FOOTER_TEXT='Copyright@福建开放大学信息化中心［闽ICP备09037294-6号］';USER_INFO={};APP_TITLE='';parentBasePath='/qljfwapp/sys/lwpub';flowManageType='';WIS_CONFIG={ROOT_PATH:contextPath + '/sys/' + APPNAME,PATH:contextPath};;reportPrintType='fr';backAutoClose=true;canDeleteEndFlow=0;ignoreMultiRoles=false;selectrolePushstate=false;returnType='close';FLOW_STATUS={"FLOW_STATUS_REJECTED":"2","FLOW_STATUS_UNKNOWN":"0","FLOW_STATUS_REVIEW":"1","FLOW_STATUS_TERMINATED":"5","FLOW_STATUS_WITHDRAWN":"6","FLOW_STATUS_DRAFT":"4","FLOW_STATUS_COMPLETED":"3"}</script>
+
+
+<script>
+	var SERVER_PATH 	= "//res.fjou.edu.cn";
+	var pageMeta 		= {"datas":{},"models":[],"routes":{},"params":{"userId":null,"roleId":null}} ;
+	var contextPath 	= "/qljfwapp";
+	var rootPath 		= "/qljfwapp";
+	rootPath 			= rootPath.replace("http:", window.location.protocol).replace(":80/", "/");
+	var hostPath 		= "http://i.fjou.edu.cn:80/qljfwapp";
+	hostPath 			= hostPath.replace("http:", window.location.protocol).replace(":80/", "/");
+	// 访问方式
+	var accessMode = "";
+	window.WIS_CONFIG = {
+		    ROOT_PATH			: rootPath,
+		    PATH				: contextPath,
+		    APPID				: "6569126131972005",
+		    APPNAME				: "lwFjrtvuStudentPreRegistration",
+		    RES_SERVER			: "//res.fjou.edu.cn",
+		    HOST_PATH			: hostPath,
+		    IS_ANONYMOUS_ACCESS : accessMode  == 'anonymous'
+	}
+	window.WIS_CONFIG.STATIC_TIMESTAMP = "v";
+	var userId = pageMeta.params.userId;
+    var roleId = pageMeta.params.roleId;
+
+	window.APP_CONFIG = {
+		APP_VERSION : "1796286681142"
+	};
+	window.baiduMapAk =  "xBb8PHT5koWnXQ9zi79i79uq";
+</script>
+
+<link rel="stylesheet" href="//res.fjou.edu.cn/bh_components/mobile/1.0.0/bh-lib.min.css">
+<link rel="stylesheet" href="//res.fjou.edu.cn/fe_components/iconfont/iconfont.css">
+<link rel="stylesheet" href="//res.fjou.edu.cn/fe_components/iconfont_2.0/iconfont.css">
+<link rel="stylesheet" href="//res.fjou.edu.cn/fe_components/iconfont_mobile/iconfont.css">
+<link rel="stylesheet" href="/qljfwapp/sys/lwpub/public/mob/css/mob.css?t=1796286681142">
+<link rel="stylesheet" href="/qljfwapp/sys/lwpub/public/mob/css/jqx.base.css?t=1796286681142">
+<link rel="stylesheet" href="/qljfwapp/sys/lwpub/public/mob/css/jqx.material.css?t=1796286681142" media="screen">
+<link rel="stylesheet" href="/qljfwapp/sys/lwFjrtvuStudentPreRegistration/public/css/base.css?t=1796286681142">
+<link rel="stylesheet" href="/qljfwapp/sys/lwFjrtvuStudentPreRegistration/public/css/style.css?t=1796286681142">
+<link rel="stylesheet" href="//res.fjou.edu.cn/fe_components/skins/mint2.0/skin.css">
+<link rel="stylesheet" href="//res.fjou.edu.cn/fe_components/mobile/MINT/style.min.css">
+<link rel="stylesheet" href="//res.fjou.edu.cn/bower_components/cropper/cropper.min.css">
+<link rel="stylesheet" href="//res.fjou.edu.cn/fe_components/mobile/tg-ui/iconfont/iconfont.css">
+<link rel="stylesheet" href="//res.fjou.edu.cn/fe_components/mobile/tg-ui/style.css">
+<link rel="stylesheet" href="/qljfwapp/sys/emapflow/public/css/style.css?t=1796286681142">
+
+<script src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script>
+<script src="//res.fjou.edu.cn/bower_components/requirejs/require.js"></script>
+<script src="//res.fjou.edu.cn/bower_components/qrcode.js/qrcode.js"></script>
+<script src="//res.fjou.edu.cn/fe_components/mobile/bh_utils_mobile.js"></script>
+<script src="/qljfwapp/sys/emapflow/public/js/mixins/common.js"></script>
+<script src="/qljfwapp/sys/emapflow/public/js/emapflow.js"></script>
+<script src="/qljfwapp/sys/lwpub/public/mob/js/mobutil.js?t=1796286681142"></script>
+<script src="/qljfwapp/sys/lwpub/public/js/jquery-3.4.1.min.js"></script>
+<script src="/qljfwapp/sys/lwpub/public/mob/newframe/spriteFrame.js?t=1796286681142"></script>
+<script src="/qljfwapp/sys/lwpub/public/js/plugin/jquery.qrcode.min.js?t=1796286681142"></script>
+<script type="text/javascript" src="https://developer.baidu.com/map/jsdemo/demo/convertor.js"></script>
+
+		<!-- <link type="text/css" rel="stylesheet" href="/qljfwapp/sys/emapflow/public/css/style.css">
+		<script src="/qljfwapp/sys/emapflow/public/js/mixins/common.js"></script>
+		<script src="/qljfwapp/sys/emapflow/public/js/emapflow.js"></script>
+		<script type="text/javascript" src="https://res.wx.qq.com/open/js/jweixin-1.6.0.js"></script> -->
+    
+	</head>
+	<body>
+		
+<div id="app">
+	<!-- 路由出口 -->
+	<!-- 路由匹配到的组件将渲染在这里 -->
+	<keep-alive>
+		<router-view v-if="$route.meta.keepAlive"></router-view>
+	</keep-alive>
+	<router-view v-if="!$route.meta.keepAlive"></router-view>
+</div>
+<div id="loadingPage" style="
+    height: 100%;
+    background: #FFF;
+    text-align: center;
+    padding-top: 50%;
+    color: #BBB;
+    font-size: 14px;
+">
+    <img src="../../lwpub/public/images/mobLoading.gif" style="
+    width: 100px;
+"><p>加载中，请稍后...</p>
+</div>
+	</body>
+</html>
