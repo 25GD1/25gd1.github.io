@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
@@ -261,7 +261,7 @@
 <div id="toast"></div>
 <div id="fallback">关系数据未能加载：请确认 关系数据.js 与本文件在同一目录。</div>
 
-<script src="关系数据.js?v=13.6"></script>
+<script src="关系数据.js?v=1.2"></script>
 <script>
 (function(){
   var DATA = window.GRAPH_DATA;
@@ -1665,6 +1665,7 @@
         (copyVal?'<button class="cpy" data-cpy="'+esc(copyVal)+'">复制</button>':'')+'</td></tr>');
     }
     if(t.idcard) push('身份证', t.idcard+(t.idcardNote?'（'+t.idcardNote+'）':''), t.idcard);
+    if(t.basis) push('归属凭证', t.basis);
     push('手机',t.phone,t.phone); push('微信',t.wechat);
     push('地址',t.addr); push('信用代码',t.code,t.code); push('注册资本',t.capital);
     push('成立',t.founded); push('备注',t.note);
@@ -1756,7 +1757,7 @@
   });
 
   document.getElementById('stat').textContent=DATA.nodes.length+' 节点 · '+DATA.edges.length+' 关系';
-  document.getElementById('lstats').textContent=DATA.nodes.length+' 节点 · '+DATA.edges.length+' 关系 · '+identityEdges.length+' 组同号异名 · 数据 v13';
+  document.getElementById('lstats').textContent=DATA.nodes.length+' 节点 · '+DATA.edges.length+' 关系 · '+identityEdges.length+' 组同号异名 · 数据 v1.2 归属审计';
   resize();
   homeView(false);
   setFold(true);   // v13.2：信息卡默认折叠，不挡视野

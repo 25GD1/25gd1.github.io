@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
@@ -199,7 +199,7 @@
     <button id="foldBtn" title="折叠 / 展开">−</button>
     <h1 id="brandTitle"><span class="dot"></span>政和周氏家族业务网络</h1>
     <div class="bbody">
-    <div class="sub"><b id="stat">—</b> · 以周式俊为关系锚点 · 保安/物业家族企业链</div>
+    <div class="sub"><b id="stat">—</b> · 以周式俊为核心节点 · 保安/物业家族企业链</div>
     <div id="filters">
       <button data-f="all" class="on">全部</button>
       <button data-f="person">人物</button>
@@ -261,7 +261,7 @@
 <div id="toast"></div>
 <div id="fallback">关系数据未能加载：请确认 关系数据.js 与本文件在同一目录。</div>
 
-<script src="关系数据.js?v=1.0"></script>
+<script src="关系数据.js?v=2.0"></script>
 <script>
 (function(){
   var DATA = window.GRAPH_DATA;
@@ -1758,7 +1758,7 @@
   });
 
   document.getElementById('stat').textContent=DATA.nodes.length+' 节点 · '+DATA.edges.length+' 关系';
-  document.getElementById('lstats').textContent=DATA.nodes.length+' 节点 · '+DATA.edges.length+' 关系 · '+identityEdges.length+' 组同号/共号 · 数据 v1(政和线v6档案)';
+  document.getElementById('lstats').textContent=DATA.nodes.length+' 节点 · '+DATA.edges.length+' 关系 · '+identityEdges.length+' 组同号/共号 · 数据 v2.1 归属审计(政和线v6.1·归因修订)';
   resize();
   homeView(false);
   setFold(true);   // v13.2：信息卡默认折叠，不挡视野

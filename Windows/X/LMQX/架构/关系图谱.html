@@ -261,7 +261,7 @@
 <div id="toast"></div>
 <div id="fallback">关系数据未能加载：请确认 关系数据.js 与本文件在同一目录。</div>
 
-<script src="关系数据.js?v=13.6"></script>
+<script src="关系数据.js?v=15.1"></script>
 <script>
 (function(){
   var DATA = window.GRAPH_DATA;
@@ -1576,7 +1576,9 @@
     var html='<b>'+esc(n.label)+'</b><br/><span class="m">'+(TYPE_NAME[n.type]||n.type)+' · '+(CL_NAME[n.cluster]||'')+' · '+(deg[n.id]||0)+' 条关系</span>';
     if(t.role) html+='<br/>'+esc(t.role);          // v13.2：完整显示，不再截断
     if(t.idcard) html+='<br/><span class="m">身份证 '+esc(t.idcard)+(t.idcardNote?'（'+esc(t.idcardNote)+'）':'')+'</span>';
-    if(t.phone) html+='<br/><span class="m">'+esc(t.phone)+'</span>';
+    else if(t.idcardSeen) html+='<br/><span class="m">记录中出现的号 '+esc(t.idcardSeen)+(t.idcardNote?'（'+esc(t.idcardNote)+'）':'')+'</span>';
+    if(t.basis) html+='<br/><span class="m">归属 '+esc(t.basis)+'</span>';
+    if(t.phone) html+='<br/><span class="m">'+esc(t.phone)+(t.phoneNote?'（'+esc(t.phoneNote)+'）':'')+'</span>';
     tipEl.innerHTML=html;
     tipEl.style.display='block';
     var lx=e.clientX+16, ly=e.clientY+16;
@@ -1665,7 +1667,9 @@
         (copyVal?'<button class="cpy" data-cpy="'+esc(copyVal)+'">复制</button>':'')+'</td></tr>');
     }
     if(t.idcard) push('身份证', t.idcard+(t.idcardNote?'（'+t.idcardNote+'）':''), t.idcard);
-    push('手机',t.phone,t.phone); push('微信',t.wechat);
+    else if(t.idcardSeen) push('记录中出现的号', t.idcardSeen+(t.idcardNote?'（'+t.idcardNote+'）':''), t.idcardSeen);
+    push('归属判据',t.basis);
+    push('手机',t.phone+(t.phoneNote?'（'+t.phoneNote+'）':''),t.phone); push('微信',t.wechat);
     push('地址',t.addr); push('信用代码',t.code,t.code); push('注册资本',t.capital);
     push('成立',t.founded); push('备注',t.note);
 
@@ -1714,7 +1718,7 @@
   function matches(n){
     if(!searchTerm) return false;
     var t=n.meta||{};
-    var hay=[n.label,n.id,t.idcard,t.phone,t.wechat,t.addr,t.role,t.note,t.code,t.capital].filter(Boolean).join(' ').toLowerCase();
+    var hay=[n.label,n.id,t.idcard,t.idcardSeen,t.idcardNote,t.phone,t.phoneNote,t.wechat,t.addr,t.role,t.note,t.code,t.capital,t.basis].filter(Boolean).join(' ').toLowerCase();
     return hay.indexOf(searchTerm)>=0;
   }
   var searchEl=document.getElementById('search');
@@ -1756,7 +1760,7 @@
   });
 
   document.getElementById('stat').textContent=DATA.nodes.length+' 节点 · '+DATA.edges.length+' 关系';
-  document.getElementById('lstats').textContent=DATA.nodes.length+' 节点 · '+DATA.edges.length+' 关系 · '+identityEdges.length+' 组同号异名 · 数据 v13';
+  document.getElementById('lstats').textContent=DATA.nodes.length+' 节点 · '+DATA.edges.length+' 关系 · '+identityEdges.length+' 组证号错配/共用 · 数据 v15';
   resize();
   homeView(false);
   setFold(true);   // v13.2：信息卡默认折叠，不挡视野
@@ -1770,4 +1774,3 @@
 </script>
 </body>
 </html>
-

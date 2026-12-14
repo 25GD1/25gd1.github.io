@@ -1,0 +1,83 @@
+4轮\350111198109146929.txt 共 58 条
+
+--- 记录顺序（含姓名/身份证/地址/代码）---
+#  1  赖作木	350111198109146929	93350111MA8UU69B61	福建省福州市晋安区日溪乡日溪村赖厝里3号	投资自然人	0.1
+#  2  周美燕	350111198109146929	93350111MA8UU7503W	福建省福州市晋安区日溪乡梓山村下村31号	投资自然人	0.1
+#  3  福建省福州市晋安区日溪乡日溪村民委员会	None	91350111MAC4LWDP11	None	其他组织（机构）	1
+#  4  黄邦贤	35011119701015043X	91350111MAC4LWDP11	福建省福州市晋安区	经理	None
+#  5  兰忠钦	350111196610060433	93350111MA8UU69B61	福建省福州市晋安区日溪乡日溪村坂中46号	投资自然人	0.1
+#  6  蓝廷荣	350111196410150530	93350111MA8UU69B61	福建省福州市晋安区日溪乡日溪村篮厝里4号	投资自然人	0.1
+#  7  雷其莲	350111195201170418	93350111MA8UU69B61	福建省福州市晋安区日溪乡日溪村篮厝里13号	投资自然人	0.1
+#  8  蓝水珠	35011119941023691X	93350111MA8UU69B61	福建省福州市晋安区日溪乡日溪村坂中8号	投资自然人	0.1
+#  9  何飞凤	350111197606290396	93350111MA8UU69B61	福建省福州市晋安区日溪乡日溪村何厝里9号	投资自然人	0.1
+# 10  高正棋	350111198507046931	93350111MA8UU69B61	福建省福州市晋安区日溪乡日溪村高厝里3号	投资自然人	0.1
+# 11  刘昌海	350111196412240396	93350111MA8UU69B61	福建省福州市晋安区日溪乡日溪村洋厝里5号	投资自然人	0.1
+# 12  何木俤	350111196209240438	93350111MA8UU69B61	福建省福州市晋安区日溪乡日溪村何厝里2号	投资自然人	0.1
+# 13  黄邦贤	35011119701015043X	93350111MA8UU69B61	None	财务负责人	None
+# 14  历丁	None	None	None	None	None
+# 15  None	None	None	None	None	None
+# 16  None	None	None	None	None	None
+# 17  None	None	None	None	None	None
+# 18  None	None	None	None	None	None
+# 19  None	None	None	None	None	None
+# 20  None	None	None	None	None	None
+# 21  None	None	None	None	None	None
+# 22  None	None	None	None	None	None
+# 23  加木	211323193602280826	None	None	None	None
+# 24  肖历丁	350111198507046931	93350111MA8UU7503W	None	财务负责人	None
+# 25  肖运科	350111195201170418	93350111MA8UU7503W	福建省福州市晋安区日溪乡梓山村下村11号	投资自然人	0.1
+# 26  肖尚政	350111196209240438	93350111MA8UU7503W	福建省福州市晋安区日溪乡梓山村下村42号	投资自然人	0.1
+# 27  崔守平	35011119941023691X	93350111MA8UU7503W	福建省福州市晋安区日溪乡梓山村西楼	投资自然人	0.1
+# 28  肖政坚	350111198906046912	93350111MA8UU7503W	福建省福州市晋安区日溪乡梓山村下村38号	投资自然人	0.1
+# 29  肖运金	350111196410150530	93350111MA8UU7503W	福建省福州市晋安区日溪乡梓山村下村13号	投资自然人	0.1
+# 30  曹仰才	350111196610060433	93350111MA8UU7503W	福建省福州市晋安区日溪乡梓山村店板1号	投资自然人	0.1
+# 31  黄缄俤	350111196412240396	93350111MA8UU7503W	福建省福州市晋安区日溪乡梓山村上村24号	投资自然人	0.1
+# 32  方兴淦	350111197606290396	93350111MA8UU7503W	福建省福州市晋安区日溪乡梓山村上村20号	投资自然人	0.1
+# 33  None	None	None	None	None	None
+# 34  None	None	None	None	None	None
+# 35  None	None	None	None	None	None
+# 36  None	None	None	None	None	None
+# 37  None	None	None	None	None	None
+# 38  None	None	None	None	None	None
+# 39  None	None	None	None	None	None
+# 40  None	None	None	None	None	None
+# 41  None	None	None	None	None	None
+# 42  None	None	None	None	None	None
+# 43  None	None	None	None	None	None
+# 44  None	None	None	None	None	None
+# 45  None	None	None	None	None	None
+# 46  None	None	None	None	None	None
+# 47  None	None	None	None	None	None
+# 48  None	None	None	None	None	None
+# 49  None	None	None	None	None	None
+# 50  None	None	None	None	None	None
+# 51  None	None	None	None	None	None
+# 52  None	None	None	None	None	None
+# 53  None	None	None	None	None	None
+# 54  None	None	None	None	None	None
+# 55  None	None	None	None	None	None
+# 56  None	None	None	None	None	None
+# 57  None	None	None	None	None	None
+# 58  None	None	None	None	None	None
+
+--- 各姓名出现的全部身份证 ---
+  赖作木: {'350111195808040417': 9, '350111198109146929': 6}
+  兰忠钦: {'350111196610060433': 4}
+  蓝廷荣: {'350111196311100490': 14, '350111196410150530': 4}
+  雷其莲: {'350111195201170418': 4, '350111197103166924': 1}
+  蓝水珠: {'35011119941023691X': 4, '350111196602086924': 5}
+  何飞凤: {'350111197606290396': 4}
+  高正棋: {'350111196207190457': 5, '350111198507046931': 4}
+  刘昌海: {'350111196409050452': 6, '350111196412240396': 4}
+  何木俤: {'350111196209240438': 4}
+  黄邦贤: {'35011119701015043X': 16}
+  周美燕: {'350111198109146929': 3}
+  肖尚政: {'350111196209240438': 5}
+  肖运科: {'350111195201170418': 3}
+  崔守平: {'35011119941023691X': 3}
+  肖政坚: {'350111198906046912': 3}
+  肖运金: {'350111196410150530': 3}
+  曹仰才: {'350111196610060433': 3}
+  黄缄俤: {'350111196412240396': 4}
+  方兴淦: {'350111197606290396': 3}
+  肖历丁: {'350111198507046931': 3}
