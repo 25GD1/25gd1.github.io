@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>怜祈人工智能实验室 · KH 模型矩阵</title>
+<meta name="description" content="怜祈人工智能实验室（GLCN-风雪工作室）模型矩阵：KH-3.0-Pro、KH-3.0-Flash 与 KH-Image 系列生图模型。极简之上，智能自有分量。">
+<meta name="theme-color" content="#050507">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050507'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EKH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://sfile.chatglm.cn/workspace/file/c1/c19a95be5b.css">
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <span class="loader-kh">KH</span>
+    <span class="loader-name">怜祈人工智能实验室</span>
+    <span class="loader-track"><i></i></span>
+  </div>
+</div>
+
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor-ring"></span></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" data-cursor>
+    <span class="brand-mark" aria-hidden="true">KH</span>
+    <span class="brand-name">怜祈<span class="brand-slash">/</span>LAB</span>
+  </a>
+  <nav class="nav-links" aria-label="主导航">
+    <a href="#text-models">文生</a>
+    <a href="#image-models">生图</a>
+    <a href="#specs">规格</a>
+    <a href="#chat">对话</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="btn btn-solid nav-cta" href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener" data-cursor>
+      网页版对话<span class="btn-arrow">↗</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="menu" data-cursor>
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-inner">
+    <nav class="menu-links" aria-label="移动端导航">
+      <a href="#text-models"><span>01</span>文生模型</a>
+      <a href="#image-models"><span>02</span>生图模型</a>
+      <a href="#specs"><span>03</span>规格对照</a>
+      <a href="#chat"><span>04</span>对话入口</a>
+    </nav>
+    <div class="menu-foot">
+      <a class="btn btn-solid btn-lg" href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener">进入网页版对话<span class="btn-arrow">↗</span></a>
+      <p>怜祈人工智能实验室 · GLCN-风雪工作室</p>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ── HERO ───────────────────────────────────────────── -->
+  <section class="hero" id="top">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="wrap hero-inner">
+      <p class="eyebrow"><span class="eyebrow-dot"></span>怜祈人工智能实验室 · GLCN-风雪工作室 · 2026</p>
+
+      <h1 class="display">
+        <span class="line"><span class="line-inner">极简之上</span></span>
+        <span class="line"><span class="line-inner">智能自有<span class="grad">分量</span></span></span>
+      </h1>
+
+      <div class="hero-row">
+        <p class="hero-lede">两个文生模型，四个生图模型。<br>100B-A5B MoE 的思考力，与 16MP 原生直出的细节，<br>被压进一套更克制的秩序里。</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid btn-lg magnetic" href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener" data-cursor>进入网页版对话<span class="btn-arrow">↗</span></a>
+          <a class="btn btn-ghost btn-lg magnetic" href="#text-models" data-cursor>浏览模型<span class="btn-arrow">↓</span></a>
+        </div>
+      </div>
+
+      <dl class="stats" aria-label="模型概览">
+        <div class="stat"><dt>模型</dt><dd><span data-count="6">6</span><small>个</small></dd></div>
+        <div class="stat"><dt>总参数</dt><dd><span data-count="100">100</span><small>B</small></dd></div>
+        <div class="stat"><dt>激活参数</dt><dd><span data-count="5">5</span><small>B</small></dd></div>
+        <div class="stat"><dt>原生直出</dt><dd><span data-count="16">16</span><small>MP</small></dd></div>
+      </dl>
+
+      <div class="hero-foot">
+        <a class="scroll-hint" href="#text-models" aria-label="向下滚动"><span>Scroll</span><i></i></a>
+        <p class="hero-note">MODEL MATRIX / 2026</p>
+      </div>
+    </div>
+
+    <div class="hero-side" aria-hidden="true">
+      <span>06 MODELS</span>
+      <span>LAB / 2026</span>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ───────────────────────────────────────── -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>KH-3.0-Pro</span><b>✳</b><span>100B-A5B MoE</span><b>✳</b><span>混合思考</span><b>✳</b><span>KH-3.0-Flash</span><b>✳</b><span>16MP 原生直出</span><b>✳</b><span>33B 稠密单流 DiT</span><b>✳</b><span>RGBA 透明图</span><b>✳</b><span>6 步 · CFG=1</span><b>✳</b>
+      <span>KH-3.0-Pro</span><b>✳</b><span>100B-A5B MoE</span><b>✳</b><span>混合思考</span><b>✳</b><span>KH-3.0-Flash</span><b>✳</b><span>16MP 原生直出</span><b>✳</b><span>33B 稠密单流 DiT</span><b>✳</b><span>RGBA 透明图</span><b>✳</b><span>6 步 · CFG=1</span><b>✳</b>
+    </div>
+  </div>
+
+  <!-- ── 01 文生模型 ───────────────────────────────────── -->
+  <section class="section" id="text-models">
+    <span class="sec-bg" aria-hidden="true">01</span>
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div class="sec-index">01</div>
+        <h2 class="sec-title">文生模型</h2>
+        <p class="sec-desc">一个负责想得更深，一个负责答得更快。Pro 与 Flash 共用同一套审美：少说废话，直给结果。</p>
+      </header>
+
+      <div class="text-grid">
+        <article class="model model--pro tilt reveal" style="--c:#6C8CFF" data-cursor>
+          <span class="model-glow" aria-hidden="true"></span>
+          <div class="model-top">
+            <div class="tags">
+              <span class="tag tag--solid" style="--c:#6C8CFF">旗舰</span>
+              <span class="tag">混合思考</span>
+              <span class="tag">MoE</span>
+            </div>
+            <span class="model-no">KH-01</span>
+          </div>
+
+          <h3 class="model-name">KH-3.0-Pro</h3>
+          <p class="model-tagline">先想清楚，再开口。</p>
+          <p class="model-desc">100B-A5B 混合专家架构，每次只唤醒 5B 参数。混合思考模式让它在需要时展开推理，不需要时保持轻快——重的是脑容量，轻的是响应。</p>
+
+          <div class="moe">
+            <div class="moe-head">
+              <span>ROUTING MAP</span>
+              <span>100B TOTAL / 5B ACTIVE</span>
+            </div>
+            <div class="moe-bar" id="moeBar" aria-hidden="true"></div>
+            <div class="moe-legend">
+              <span><i class="lg-total"></i>总参数 100B</span>
+              <span><i class="lg-active"></i>激活 5B</span>
+            </div>
+          </div>
+
+          <ul class="spec-list">
+            <li><span>架构</span><strong>100B-A5B MoE</strong></li>
+            <li><span>思考</span><strong>混合思考</strong></li>
+            <li><span>定位</span><strong>复杂推理 · 长文本</strong></li>
+          </ul>
+
+          <a class="model-link" href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener">在网页版中体验<span>↗</span></a>
+        </article>
+
+        <article class="model model--flash tilt reveal" style="--c:#C9F24D" data-cursor>
+          <span class="model-glow" aria-hidden="true"></span>
+          <div class="model-top">
+            <div class="tags">
+              <span class="tag tag--solid" style="--c:#C9F24D">轻量</span>
+              <span class="tag">高速</span>
+            </div>
+            <span class="model-no">KH-02</span>
+          </div>
+
+          <h3 class="model-name">KH-3.0-Flash</h3>
+          <p class="model-tagline">快，但不敷衍。</p>
+          <p class="model-desc">与 Pro 同源的轻量档位，为更快的日常对话与生图入口而生。更短的等待、更稳的输出，把日常任务交给它，把难题留给 Pro。</p>
+
+          <div class="flash-meter" aria-hidden="true">
+            <span class="flash-meter-label">RESPONSE</span>
+            <div class="flash-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+
+          <ul class="spec-list">
+            <li><span>架构</span><strong>轻量文生模型</strong></li>
+            <li><span>思考</span><strong>轻量响应</strong></li>
+            <li><span>定位</span><strong>日常对话 · 生图入口</strong></li>
+          </ul>
+
+          <a class="model-link" href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener">在网页版中体验<span>↗</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 02 生图模型 ───────────────────────────────────── -->
+  <section class="section" id="image-models">
+    <span class="sec-bg" aria-hidden="true">02</span>
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div class="sec-index">02</div>
+        <h2 class="sec-title">生图模型</h2>
+        <p class="sec-desc">从 16MP 原生直出到 RGBA 透明图，四条路线覆盖清晰度、速度与成本。共同点：一步都不浪费。</p>
+      </header>
+
+      <div class="bento">
+        <!-- 2.4 Turbo -->
+        <article class="img-card span7 tilt reveal" style="--c:#FFC24B" data-cursor>
+          <figure class="art">
+            <svg viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="l3" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#FFC24B" stop-opacity="0"/>
+                  <stop offset=".45" stop-color="#FFE3AE" stop-opacity=".85"/>
+                  <stop offset="1" stop-color="#FFC24B" stop-opacity="0"/>
+                </linearGradient>
+                <radialGradient id="g3" cx="82%" cy="78%" r="70%">
+                  <stop offset="0" stop-color="#FFC24B" stop-opacity=".5"/>
+                  <stop offset="1" stop-color="#FFC24B" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                  <stop offset=".7" stop-color="#FFF3D6" stop-opacity=".9"/>
+                  <stop offset="1" stop-color="#FFC24B" stop-opacity=".2"/>
+                </linearGradient>
+              </defs>
+              <rect width="520" height="460" fill="#07070a"/>
+              <rect width="520" height="460" fill="url(#g3)"/>
+              <g stroke="url(#l3)" stroke-width="1">
+                <path d="M-40 84H420" opacity=".55"/>
+                <path d="M-40 136H360" opacity=".3"/>
+                <path d="M-40 188H456" opacity=".7"/>
+                <path d="M-40 240H292" opacity=".25"/>
+                <path d="M-40 292H404" opacity=".4"/>
+                <path d="M-40 344H246" opacity=".2"/>
+              </g>
+              <g class="art-slow" style="transform-origin:340px 196px">
+                <rect x="290" y="194" width="150" height="3" fill="url(#streak)"/>
+                <rect x="368" y="214" width="22" height="22" fill="#FFF3D6" opacity=".85" transform="rotate(45 379 225)"/>
+                <circle cx="368" cy="196" r="3" fill="#fff"/>
+              </g>
+              <g fill="none" stroke="#FFC24B" stroke-opacity=".28">
+                <path d="M40 400 C160 300 300 420 470 330"/>
+                <path d="M70 440 C200 360 320 460 500 390"/>
+              </g>
+              <text x="470" y="410" text-anchor="end" fill="#FFE3AE" fill-opacity=".5" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="5">BALANCED</text>
+            </svg>
+            <span class="art-glow" aria-hidden="true"></span>
+            <figcaption class="art-label">旗舰 · 均衡</figcaption>
+          </figure>
+          <div class="img-body">
+            <div class="model-top">
+              <div class="tags"><span class="tag tag--solid" style="--c:#FFC24B">旗舰</span><span class="tag">Turbo</span></div>
+              <span class="model-no">IMG-01</span>
+            </div>
+            <h3 class="model-name">KH-Image2.4-Turbo</h3>
+            <p class="model-tagline">最新旗舰模型，质量和速度的均衡之选。</p>
+            <p class="model-desc">最新旗舰生图模型，把质量与速度放在同一杆秤上：S3-DiT 单流架构保住出图速度，画质也达到旗舰水准。既要效果、又要效率时，选它。</p>
+            <ul class="chips">
+              <li>S3-DiT</li><li>单流架构</li><li>质量 / 速度均衡</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 2.3 Turbo -->
+        <article class="img-card span5 tilt reveal" style="--c:#A78BFA" data-cursor>
+          <figure class="art">
+            <svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="g1" cx="66%" cy="34%" r="72%">
+                  <stop offset="0" stop-color="#A78BFA" stop-opacity=".55"/>
+                  <stop offset=".45" stop-color="#6C8CFF" stop-opacity=".18"/>
+                  <stop offset="1" stop-color="#050507" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="l1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#E9E4FF" stop-opacity=".75"/>
+                  <stop offset=".55" stop-color="#A78BFA" stop-opacity=".35"/>
+                  <stop offset="1" stop-color="#6C8CFF" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+                  <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+                <pattern id="fine" width="10" height="10" patternUnits="userSpaceOnUse">
+                  <path d="M10 0H0V10" fill="none" stroke="#C9BFFF" stroke-opacity=".09" stroke-width=".6"/>
+                </pattern>
+                <radialGradient id="core" cx="35%" cy="30%" r="70%">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+                  <stop offset=".4" stop-color="#C4B5FD" stop-opacity=".6"/>
+                  <stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="800" height="460" fill="#07070b"/>
+              <rect width="800" height="460" fill="url(#fine)"/>
+              <rect width="800" height="460" fill="url(#g1)"/>
+              <g class="art-slow" style="transform-origin:560px 150px">
+                <g fill="none" stroke="url(#l1)">
+                  <ellipse cx="560" cy="150" rx="150" ry="96" transform="rotate(-22 560 150)" stroke-opacity=".55"/>
+                  <ellipse cx="560" cy="150" rx="212" ry="138" transform="rotate(-22 560 150)" stroke-opacity=".32"/>
+                  <ellipse cx="560" cy="150" rx="278" ry="184" transform="rotate(-22 560 150)" stroke-opacity=".16"/>
+                  <ellipse cx="560" cy="150" rx="342" ry="228" transform="rotate(-22 560 150)" stroke-opacity=".08"/>
+                </g>
+                <circle cx="560" cy="150" r="86" fill="url(#core)" opacity=".8"/>
+              </g>
+              <g opacity=".5">
+                <rect x="120" y="-40" width="90" height="560" fill="url(#beam)" transform="rotate(28 165 240)"/>
+                <rect x="640" y="-40" width="54" height="560" fill="url(#beam)" transform="rotate(-18 667 240)"/>
+              </g>
+              <path d="M0 388 C150 344 262 410 402 362 S650 318 800 352" fill="none" stroke="#C4B5FD" stroke-opacity=".35" stroke-width="1"/>
+              <g fill="#E9E4FF">
+                <circle cx="648" cy="70" r="1.6" opacity=".9"/>
+                <circle cx="700" cy="196" r="1.2" opacity=".7"/>
+                <circle cx="500" cy="226" r="1.2" opacity=".55"/>
+                <circle cx="728" cy="300" r="1" opacity=".5"/>
+              </g>
+              <text x="770" y="430" text-anchor="end" fill="#E9E4FF" fill-opacity=".30" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="5">16MP / 4K</text>
+            </svg>
+            <span class="art-glow" aria-hidden="true"></span>
+            <figcaption class="art-label">16MP · 约 4K</figcaption>
+          </figure>
+          <div class="img-body">
+            <div class="model-top">
+              <div class="tags"><span class="tag tag--solid" style="--c:#A78BFA">清晰度</span><span class="tag">Turbo</span></div>
+              <span class="model-no">IMG-02</span>
+            </div>
+            <h3 class="model-name">KH-Image2.3-Turbo</h3>
+            <p class="model-tagline">原生 16MP 直出，细节不用放大找。</p>
+            <p class="model-desc">33B 稠密单流 DiT，仅 6 步、CFG=1 采样。约 4K 的原始分辨率，让材质、文字与边缘在放大后依然站得住。</p>
+            <ul class="chips">
+              <li>原生 16MP</li><li>33B 稠密单流 DiT</li><li>6 步采样</li><li>CFG=1</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 2.2 -->
+        <article class="img-card span5 tilt reveal" style="--c:#5EEAD4" data-cursor>
+          <figure class="art">
+            <svg viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <pattern id="checker" width="26" height="26" patternUnits="userSpaceOnUse">
+                  <rect width="26" height="26" fill="#0a0a10"/>
+                  <rect width="13" height="13" fill="#12121b"/>
+                  <rect x="13" y="13" width="13" height="13" fill="#12121b"/>
+                </pattern>
+                <radialGradient id="g2" cx="50%" cy="44%" r="52%">
+                  <stop offset="0" stop-color="#E8FFF9" stop-opacity=".95"/>
+                  <stop offset=".45" stop-color="#5EEAD4" stop-opacity=".45"/>
+                  <stop offset="1" stop-color="#5EEAD4" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+                  <stop offset="1" stop-color="#5EEAD4" stop-opacity=".1"/>
+                </linearGradient>
+              </defs>
+              <rect width="520" height="460" fill="url(#checker)"/>
+              <rect width="520" height="460" fill="#050507" opacity=".25"/>
+              <ellipse cx="260" cy="212" rx="190" ry="200" fill="url(#g2)"/>
+              <g class="art-slow" style="transform-origin:260px 212px">
+                <ellipse cx="260" cy="212" rx="118" ry="140" fill="url(#core)" opacity=".55"/>
+                <path d="M260 82c58 0 94 48 94 112 0 68-42 138-94 138s-94-70-94-138c0-64 36-112 94-112z" fill="none" stroke="url(#rim)" stroke-width="1.2"/>
+                <ellipse cx="228" cy="168" rx="34" ry="52" fill="#fff" opacity=".16" transform="rotate(-24 228 168)"/>
+                <ellipse cx="260" cy="212" rx="150" ry="172" fill="none" stroke="#5EEAD4" stroke-opacity=".22"/>
+              </g>
+              <g fill="#D9FFF6">
+                <circle cx="410" cy="96" r="1.4" opacity=".8"/>
+                <circle cx="96" cy="330" r="1.2" opacity=".6"/>
+                <circle cx="430" cy="352" r="1" opacity=".5"/>
+              </g>
+              <text x="260" y="408" text-anchor="middle" fill="#E8FFF9" fill-opacity=".45" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="5">RGBA / ALPHA</text>
+            </svg>
+            <span class="art-glow" aria-hidden="true"></span>
+            <figcaption class="art-label">RGBA · 透明</figcaption>
+          </figure>
+          <div class="img-body">
+            <div class="model-top">
+              <div class="tags"><span class="tag tag--solid" style="--c:#5EEAD4">通用</span><span class="tag">2K</span></div>
+              <span class="model-no">IMG-03</span>
+            </div>
+            <h3 class="model-name">KH-Image2.2</h3>
+            <p class="model-tagline">2K 原生，连透明都是原生的。</p>
+            <p class="model-desc">原生 RGBA 透明图输出，8 步 Turbo 蒸馏配合 prefix KV cache 复用。中文文字渲染稳，做标题、做素材都不含糊。</p>
+            <ul class="chips">
+              <li>2K 原生</li><li>RGBA 透明</li><li>8 步 Turbo</li><li>prefix KV 复用</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 1.5 Flash -->
+        <article class="img-card span7 tilt reveal" style="--c:#FF8FAB" data-cursor>
+          <figure class="art">
+            <svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="g4" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#FF8FAB" stop-opacity=".34"/>
+                  <stop offset="1" stop-color="#FF8FAB" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="l4" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFD6E2" stop-opacity=".9"/>
+                  <stop offset="1" stop-color="#FF8FAB" stop-opacity=".12"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="460" fill="#07070a"/>
+              <rect width="800" height="460" fill="url(#g4)"/>
+              <g fill="none" stroke="url(#l4)" stroke-width="1">
+                <circle cx="400" cy="230" r="96"/>
+                <circle cx="400" cy="230" r="132" stroke-opacity=".5"/>
+                <circle cx="400" cy="230" r="172" stroke-opacity=".28"/>
+                <circle cx="400" cy="230" r="216" stroke-opacity=".12"/>
+              </g>
+              <g class="art-slow" style="transform-origin:400px 230px">
+                <circle cx="400" cy="230" r="152" fill="none" stroke="#FFC2D4" stroke-opacity=".35" stroke-dasharray="3 9"/>
+                <circle cx="552" cy="230" r="4" fill="#FFC2D4"/>
+                <circle cx="292" cy="120" r="2.4" fill="#FFD6E2" opacity=".8"/>
+              </g>
+              <g stroke="#FF8FAB" stroke-opacity=".3">
+                <path d="M400 34v32M400 394v32M204 230h32M564 230h32"/>
+              </g>
+              <text x="400" y="240" text-anchor="middle" fill="#FFF" fill-opacity=".9" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="7">FREE</text>
+              <text x="770" y="432" text-anchor="end" fill="#FFD6E2" fill-opacity=".35" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="5">FREE TIER</text>
+            </svg>
+            <span class="art-glow" aria-hidden="true"></span>
+            <figcaption class="art-label">当前免费</figcaption>
+          </figure>
+          <div class="img-body">
+            <div class="model-top">
+              <div class="tags"><span class="tag tag--solid" style="--c:#FF8FAB">免费</span><span class="tag">Flash</span></div>
+              <span class="model-no">IMG-04</span>
+            </div>
+            <h3 class="model-name">KH-Image1.5-Flash</h3>
+            <p class="model-tagline">当前免费，先试再说。</p>
+            <p class="model-desc">入门首选。无需成本就能跑通想法，适合探索风格与批量打样；需要更精细的成品时，再往上走一档。</p>
+            <ul class="chips">
+              <li>当前免费</li><li>快速可用</li><li>适合打样</li>
+            </ul>
+          </div>
+        </article>
+      <!-- ── 03 规格 ──────────────────────────────────────── -->
+  <section class="section" id="specs">
+    <span class="sec-bg" aria-hidden="true">03</span>
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div class="sec-index">03</div>
+        <h2 class="sec-title">一页看全</h2>
+        <p class="sec-desc">六个模型，六条明确的适用边界。选型不该靠猜。</p>
+      </header>
+
+      <div class="table-wrap reveal" role="region" aria-label="模型规格对照表" tabindex="0">
+        <table class="table">
+          <thead>
+            <tr><th>模型</th><th>类型</th><th>关键参数</th><th>适合什么</th></tr>
+          </thead>
+          <tbody>
+            <tr style="--c:#6C8CFF">
+              <td data-label="模型"><span class="cell-model"><i class="dot-model"></i>KH-3.0-Pro</span></td>
+              <td data-label="类型">文生 · 旗舰</td>
+              <td data-label="关键参数">100B-A5B MoE · 混合思考</td>
+              <td data-label="适合什么">复杂推理、长文本、需要「想清楚」的任务</td>
+            </tr>
+            <tr style="--c:#C9F24D">
+              <td data-label="模型"><span class="cell-model"><i class="dot-model"></i>KH-3.0-Flash</span></td>
+              <td data-label="类型">文生 · 轻量</td>
+              <td data-label="关键参数">轻量档位 · 高速响应</td>
+              <td data-label="适合什么">日常对话、生图入口、高频任务</td>
+            </tr>
+            <tr style="--c:#FFC24B">
+              <td data-label="模型"><span class="cell-model"><i class="dot-model"></i>KH-Image2.4-Turbo</span></td>
+              <td data-label="类型">生图 · 旗舰</td>
+              <td data-label="关键参数">S3-DiT 单流架构 · 质量 / 速度均衡</td>
+              <td data-label="适合什么">既要画质又要速度的日常主力出图</td>
+            </tr>
+            <tr style="--c:#A78BFA">
+              <td data-label="模型"><span class="cell-model"><i class="dot-model"></i>KH-Image2.3-Turbo</span></td>
+              <td data-label="类型">生图 · 高清</td>
+              <td data-label="关键参数">16MP 原生 · 33B 稠密单流 DiT · 6 步 · CFG=1</td>
+              <td data-label="适合什么">约 4K 成品图、对细节要求高的场景</td>
+            </tr>
+            <tr style="--c:#5EEAD4">
+              <td data-label="模型"><span class="cell-model"><i class="dot-model"></i>KH-Image2.2</span></td>
+              <td data-label="类型">生图 · 通用</td>
+              <td data-label="关键参数">2K 原生 · RGBA 透明 · 8 步 Turbo · prefix KV 复用</td>
+              <td data-label="适合什么">透明素材、带中文文字的图、稳定出图</td>
+            </tr>
+            <tr style="--c:#FF8FAB">
+              <td data-label="模型"><span class="cell-model"><i class="dot-model"></i>KH-Image1.5-Flash</span></td>
+              <td data-label="类型">生图 · 免费</td>
+              <td data-label="关键参数">当前免费</td>
+              <td data-label="适合什么">零成本试玩与风格打样</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="table-note">注：以上为产品定位说明，具体表现以实际使用为准。网页版入口：<a href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener">fxai-chat.vercel.app ↗</a></p>
+    </div>
+  </section>
+
+  <!-- ── 04 对话 ──────────────────────────────────────── -->
+  <section class="section section--chat" id="chat">
+    <span class="sec-bg" aria-hidden="true">04</span>
+    <div class="chat-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <div class="sec-index">04</div>
+        <h2 class="sec-title">开口即用</h2>
+        <p class="sec-desc">网页版对话已经上线。下面是一段内置演示，选好模型，直接开聊；完整体验请前往正式入口。</p>
+      </header>
+
+      <div class="chat-shell reveal" data-cursor style="--c:#6C8CFF">
+        <div class="chat-watermark" aria-hidden="true">KH</div>
+        <div class="chat-bar">
+          <div class="chat-id">
+            <span class="chat-dot" aria-hidden="true"></span>
+            <span class="chat-name">可豪AI（KH3.0）</span>
+            <span class="chat-badge">页面演示</span>
+          </div>
+          <div class="model-switch" role="tablist" aria-label="选择演示模型">
+            <button class="switch is-active" role="tab" aria-selected="true" data-model="pro" data-cursor>KH-3.0-Pro</button>
+            <button class="switch" role="tab" aria-selected="false" data-model="flash" data-cursor>KH-3.0-Flash</button>
+          </div>
+          <a class="chat-open" href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener" data-cursor aria-label="在新窗口打开完整网页版">
+            新窗口打开<span>↗</span>
+          </a>
+        </div>
+
+        <div class="chat-body" id="chatBody" role="log" aria-live="polite" aria-label="对话记录">
+          <div class="msg msg--ai">
+            <div class="avatar">KH</div>
+            <div class="bubble">
+              <p>你好，我是 KH-3.0。这一页是模型的内置演示——想看哪一种能力？推理、写作，还是直接去生图？</p>
+            </div>
+          </div>
+          <div class="msg msg--ai">
+            <div class="avatar">KH</div>
+            <div class="bubble bubble--quiet">
+              <p>提示：演示只做本地模拟，不会上传内容。要真实对话，点右上角「新窗口打开」。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-suggest" id="chatSuggest">
+          <button class="chip-btn" data-cursor data-prompt="用三句话讲清楚：MoE 的「总参数 100B、激活 5B」到底省在哪里？">解释 100B-A5B MoE</button>
+          <button class="chip-btn" data-cursor data-prompt="帮我把「16MP 原生直出、6 步采样」改写成一句产品文案。">写一句产品文案</button>
+          <button class="chip-btn" data-cursor data-prompt="我该选 KH-Image2.3-Turbo 还是 KH-Image2.2？给个判断标准。">帮我选生图模型</button>
+        </div>
+
+        <form class="composer" id="chatForm">
+          <label class="sr-only" for="chatInput">输入消息</label>
+          <textarea id="chatInput" rows="1" placeholder="给 KH-3.0 发送消息…" autocomplete="off"></textarea>
+          <button class="send" type="submit" aria-label="发送消息" data-cursor>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+
+        <p class="chat-foot">内容由 AI 生成，仅供参考 · 完整体验：<a href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener">fxai-chat.vercel.app ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-mark">KH</span>
+          <div>
+            <p class="footer-name">怜祈人工智能实验室</p>
+            <p class="footer-sub">GLCN-风雪工作室</p>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="#text-models">文生模型</a>
+          <a href="#image-models">生图模型</a>
+          <a href="#specs">规格</a>
+          <a href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener">网页版对话 ↗</a>
+        </nav>
+      </div>
+      <div class="footer-mid">
+        <p class="footer-big">极简之上，<br>智能自有<span class="grad-warm">分量</span>。</p>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 怜祈人工智能实验室 · GLCN-风雪工作室</p>
+        <p class="footer-note">本页模型均由怜祈人工智能实验室产出</p>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script src="https://sfile.chatglm.cn/workspace/file/4e/4eddc50010.js"></script>
+</body>
+</html>
+<!-- 注：部分内容可能由AI生成 -->
