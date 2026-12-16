@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050507'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EKH%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://sfile.chatglm.cn/workspace/file/c1/c19a95be5b.css">
+<link rel="stylesheet" href="https://sfile.chatglm.cn/workspace/file/6d/6d183ad89f.css">
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -79,7 +79,7 @@
       </h1>
 
       <div class="hero-row">
-        <p class="hero-lede">两个文生模型，四个生图模型。<br>100B-A5B MoE 的思考力，与 16MP 原生直出的细节，<br>被压进一套更克制的秩序里。</p>
+        <p class="hero-lede">五个文生模型，四个生图模型。<br>1.6T 旗舰的思考力，与 16MP 原生直出的细节，<br>被压进一套更克制的秩序里。</p>
         <div class="hero-actions">
           <a class="btn btn-solid btn-lg magnetic" href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener" data-cursor>进入网页版对话<span class="btn-arrow">↗</span></a>
           <a class="btn btn-ghost btn-lg magnetic" href="#text-models" data-cursor>浏览模型<span class="btn-arrow">↓</span></a>
@@ -87,9 +87,9 @@
       </div>
 
       <dl class="stats" aria-label="模型概览">
-        <div class="stat"><dt>模型</dt><dd><span data-count="6">6</span><small>个</small></dd></div>
-        <div class="stat"><dt>总参数</dt><dd><span data-count="100">100</span><small>B</small></dd></div>
-        <div class="stat"><dt>激活参数</dt><dd><span data-count="5">5</span><small>B</small></dd></div>
+        <div class="stat"><dt>模型</dt><dd><span data-count="9">9</span><small>个</small></dd></div>
+        <div class="stat"><dt>旗舰总参</dt><dd><span>1.6</span><small>T</small></dd></div>
+        <div class="stat"><dt>上下文 / 输出</dt><dd><span>1</span><small>M</small></dd></div>
         <div class="stat"><dt>原生直出</dt><dd><span data-count="16">16</span><small>MP</small></dd></div>
       </dl>
 
@@ -100,17 +100,14 @@
     </div>
 
     <div class="hero-side" aria-hidden="true">
-      <span>06 MODELS</span>
+      <span>09 MODELS</span>
       <span>LAB / 2026</span>
     </div>
   </section>
 
   <!-- ── MARQUEE ───────────────────────────────────────── -->
   <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>KH-3.0-Pro</span><b>✳</b><span>100B-A5B MoE</span><b>✳</b><span>混合思考</span><b>✳</b><span>KH-3.0-Flash</span><b>✳</b><span>16MP 原生直出</span><b>✳</b><span>33B 稠密单流 DiT</span><b>✳</b><span>RGBA 透明图</span><b>✳</b><span>6 步 · CFG=1</span><b>✳</b>
-      <span>KH-3.0-Pro</span><b>✳</b><span>100B-A5B MoE</span><b>✳</b><span>混合思考</span><b>✳</b><span>KH-3.0-Flash</span><b>✳</b><span>16MP 原生直出</span><b>✳</b><span>33B 稠密单流 DiT</span><b>✳</b><span>RGBA 透明图</span><b>✳</b><span>6 步 · CFG=1</span><b>✳</b>
-    </div>
+    <div class="marquee-track"><span>KH-3.1-Pro</span><b>✳</b><span>1.6T-49B MoE</span><b>✳</b><span>1M / 393K</span><b>✳</b><span>KH-3.1-Flash</span><b>✳</b><span>763B MoE</span><b>✳</b><span>最速 KH</span><b>✳</b><span>KH-Coding-3.0</span><b>✳</b><span>50B-5B MoE</span><b>✳</b><span>16MP 原生直出</span><b>✳</b><span>6 步 · CFG=1</span><b>✳</b><span>KH-3.1-Pro</span><b>✳</b><span>1.6T-49B MoE</span><b>✳</b><span>1M / 393K</span><b>✳</b><span>KH-3.1-Flash</span><b>✳</b><span>763B MoE</span><b>✳</b><span>最速 KH</span><b>✳</b><span>KH-Coding-3.0</span><b>✳</b><span>50B-5B MoE</span><b>✳</b><span>16MP 原生直出</span><b>✳</b><span>6 步 · CFG=1</span><b>✳</b></div>
   </div>
 
   <!-- ── 01 文生模型 ───────────────────────────────────── -->
@@ -120,11 +117,61 @@
       <header class="sec-head reveal">
         <div class="sec-index">01</div>
         <h2 class="sec-title">文生模型</h2>
-        <p class="sec-desc">一个负责想得更深，一个负责答得更快。Pro 与 Flash 共用同一套审美：少说废话，直给结果。</p>
+        <p class="sec-desc">五条文本路线：3.1 双旗舰打头，3.0 双子星压阵，再加一位编程性价比之王——各自守好一条边界。</p>
       </header>
 
       <div class="text-grid">
-        <article class="model model--pro tilt reveal" style="--c:#6C8CFF" data-cursor>
+        <article class="model model--31pro tilt reveal" style="--c:#38BDF8" data-cursor>
+          <span class="model-glow" aria-hidden="true"></span>
+          <div class="model-top">
+            <div class="tags">
+              <span class="tag tag--solid" style="--c:#38BDF8">旗舰</span>
+              <span class="tag">仅文本</span>
+              <span class="tag">MoE</span>
+            </div>
+            <span class="model-no">KH-01</span>
+          </div>
+          <h3 class="model-name">KH-3.1-Pro</h3>
+          <p class="model-tagline">大参数，高精度。</p>
+          <p class="model-desc">1.6T 总参数、49B 激活的 MoE，专注文本一条路线。上下文与最大输出 1M / 393K——整座代码仓库、一整本书，装进来再回答。</p>
+          <div class="moe">
+            <div class="moe-head"><span>ROUTING MAP</span><span>1.6T TOTAL / 49B ACTIVE</span></div>
+            <div class="moe-bar" data-active="3" aria-hidden="true"></div>
+            <div class="moe-legend"><span><i class="lg-total"></i>总参数 1.6T</span><span><i class="lg-active"></i>激活 49B</span></div>
+          </div>
+          <ul class="spec-list">
+            <li><span>架构</span><strong>1.6T-49B MoE</strong></li>
+            <li><span>上下文 / 输出</span><strong>1M / 393K</strong></li>
+            <li><span>定位</span><strong>仅文本 · 高精度回复</strong></li>
+          </ul>
+          <a class="model-link" href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener">在网页版中体验<span>↗</span></a>
+        </article>
+
+        <article class="model model--31flash tilt reveal" style="--c:#A3E635" data-cursor>
+          <span class="model-glow" aria-hidden="true"></span>
+          <div class="model-top">
+            <div class="tags">
+              <span class="tag tag--solid" style="--c:#A3E635">最速 KH</span>
+              <span class="tag">多模态上下文</span>
+            </div>
+            <span class="model-no">KH-02</span>
+          </div>
+          <h3 class="model-name">KH-3.1-Flash</h3>
+          <p class="model-tagline">最快的 KH，也最能装。</p>
+          <p class="model-desc">~763B MoE，文本 + 图像上下文，最大输出 1M / 393K。速度不减，容量翻倍——「最速 KH」名不虚传。</p>
+          <div class="flash-meter">
+            <span class="flash-meter-label">RESPONSE</span>
+            <div class="flash-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <ul class="spec-list">
+            <li><span>架构</span><strong>~763B MoE</strong></li>
+            <li><span>上下文</span><strong>文本 + 图像</strong></li>
+            <li><span>输出</span><strong>1M / 393K</strong></li>
+          </ul>
+          <a class="model-link" href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener">在网页版中体验<span>↗</span></a>
+        </article>
+
+        <article class="model model--30pro model--sm tilt reveal" style="--c:#6C8CFF" data-cursor>
           <span class="model-glow" aria-hidden="true"></span>
           <div class="model-top">
             <div class="tags">
@@ -132,7 +179,7 @@
               <span class="tag">混合思考</span>
               <span class="tag">MoE</span>
             </div>
-            <span class="model-no">KH-01</span>
+            <span class="model-no">KH-03</span>
           </div>
 
           <h3 class="model-name">KH-3.0-Pro</h3>
@@ -144,7 +191,7 @@
               <span>ROUTING MAP</span>
               <span>100B TOTAL / 5B ACTIVE</span>
             </div>
-            <div class="moe-bar" id="moeBar" aria-hidden="true"></div>
+            <div class="moe-bar" data-active="5" aria-hidden="true"></div>
             <div class="moe-legend">
               <span><i class="lg-total"></i>总参数 100B</span>
               <span><i class="lg-active"></i>激活 5B</span>
@@ -160,14 +207,14 @@
           <a class="model-link" href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener">在网页版中体验<span>↗</span></a>
         </article>
 
-        <article class="model model--flash tilt reveal" style="--c:#C9F24D" data-cursor>
+        <article class="model model--30flash model--sm tilt reveal" style="--c:#C9F24D" data-cursor>
           <span class="model-glow" aria-hidden="true"></span>
           <div class="model-top">
             <div class="tags">
               <span class="tag tag--solid" style="--c:#C9F24D">轻量</span>
               <span class="tag">高速</span>
             </div>
-            <span class="model-no">KH-02</span>
+            <span class="model-no">KH-04</span>
           </div>
 
           <h3 class="model-name">KH-3.0-Flash</h3>
@@ -187,6 +234,26 @@
 
           <a class="model-link" href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener">在网页版中体验<span>↗</span></a>
         </article>
+
+        <article class="model model--coding model--sm tilt reveal" style="--c:#E4E9F2" data-cursor>
+          <span class="model-glow" aria-hidden="true"></span>
+          <div class="model-top">
+            <div class="tags">
+              <span class="tag tag--solid" style="--c:#E4E9F2">编程</span>
+              <span class="tag">多模态上下文</span>
+            </div>
+            <span class="model-no">KH-05</span>
+          </div>
+          <h3 class="model-name">KH-Coding-3.0</h3>
+          <p class="model-tagline">编程性价比之王。</p>
+          <p class="model-desc">50B / 5B MoE，文本 + 图像 + 视频上下文。写代码、改代码、看截图和录屏排查问题，把预算花在刀刃上。</p>
+          <ul class="spec-list">
+            <li><span>架构</span><strong>50B-5B MoE</strong></li>
+            <li><span>上下文</span><strong>文本 + 图像 + 视频</strong></li>
+            <li><span>定位</span><strong>编程 · 性价比</strong></li>
+          </ul>
+          <a class="model-link" href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener">在网页版中体验<span>↗</span></a>
+        </article>
       </div>
     </div>
   </section>
@@ -202,7 +269,6 @@
       </header>
 
       <div class="bento">
-        <!-- 2.4 Turbo -->
         <article class="img-card span7 tilt reveal" style="--c:#FFC24B" data-cursor>
           <figure class="art">
             <svg viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -260,7 +326,6 @@
           </div>
         </article>
 
-        <!-- 2.3 Turbo -->
         <article class="img-card span5 tilt reveal" style="--c:#A78BFA" data-cursor>
           <figure class="art">
             <svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -330,7 +395,6 @@
           </div>
         </article>
 
-        <!-- 2.2 -->
         <article class="img-card span5 tilt reveal" style="--c:#5EEAD4" data-cursor>
           <figure class="art">
             <svg viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -383,7 +447,6 @@
           </div>
         </article>
 
-        <!-- 1.5 Flash -->
         <article class="img-card span7 tilt reveal" style="--c:#FF8FAB" data-cursor>
           <figure class="art">
             <svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -432,7 +495,11 @@
             </ul>
           </div>
         </article>
-      <!-- ── 03 规格 ──────────────────────────────────────── -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 03 规格 ──────────────────────────────────────── -->
   <section class="section" id="specs">
     <span class="sec-bg" aria-hidden="true">03</span>
     <div class="wrap">
@@ -448,6 +515,18 @@
             <tr><th>模型</th><th>类型</th><th>关键参数</th><th>适合什么</th></tr>
           </thead>
           <tbody>
+            <tr style="--c:#38BDF8">
+              <td data-label="模型"><span class="cell-model"><i class="dot-model"></i>KH-3.1-Pro</span></td>
+              <td data-label="类型">文生 · 旗舰</td>
+              <td data-label="关键参数">1.6T / 49B MoE · 仅文本 · 1M / 393K</td>
+              <td data-label="适合什么">复杂推理、长文本、高精度回复</td>
+            </tr>
+            <tr style="--c:#A3E635">
+              <td data-label="模型"><span class="cell-model"><i class="dot-model"></i>KH-3.1-Flash</span></td>
+              <td data-label="类型">文生 · 最速</td>
+              <td data-label="关键参数">~763B MoE · 文本 + 图像上下文 · 1M / 393K</td>
+              <td data-label="适合什么">大上下文 + 追求速度的多模态任务</td>
+            </tr>
             <tr style="--c:#6C8CFF">
               <td data-label="模型"><span class="cell-model"><i class="dot-model"></i>KH-3.0-Pro</span></td>
               <td data-label="类型">文生 · 旗舰</td>
@@ -459,6 +538,12 @@
               <td data-label="类型">文生 · 轻量</td>
               <td data-label="关键参数">轻量档位 · 高速响应</td>
               <td data-label="适合什么">日常对话、生图入口、高频任务</td>
+            </tr>
+            <tr style="--c:#E4E9F2">
+              <td data-label="模型"><span class="cell-model"><i class="dot-model"></i>KH-Coding-3.0</span></td>
+              <td data-label="类型">文生 · 编程</td>
+              <td data-label="关键参数">50B / 5B MoE · 文本 + 图像 + 视频</td>
+              <td data-label="适合什么">编程、改代码、读仓库与截图排障</td>
             </tr>
             <tr style="--c:#FFC24B">
               <td data-label="模型"><span class="cell-model"><i class="dot-model"></i>KH-Image2.4-Turbo</span></td>
@@ -500,54 +585,72 @@
       <header class="sec-head reveal">
         <div class="sec-index">04</div>
         <h2 class="sec-title">开口即用</h2>
-        <p class="sec-desc">网页版对话已经上线。下面是一段内置演示，选好模型，直接开聊；完整体验请前往正式入口。</p>
+        <p class="sec-desc">网页版对话已经上线。点击任一预设任务：问题会自动复制到剪贴板并打开网页版，粘贴（Ctrl+V）即可发送。</p>
       </header>
 
-      <div class="chat-shell reveal" data-cursor style="--c:#6C8CFF">
+      <div class="chat-shell reveal" data-cursor style="--c:#38BDF8">
         <div class="chat-watermark" aria-hidden="true">KH</div>
         <div class="chat-bar">
           <div class="chat-id">
             <span class="chat-dot" aria-hidden="true"></span>
-            <span class="chat-name">可豪AI（KH3.0）</span>
-            <span class="chat-badge">页面演示</span>
-          </div>
-          <div class="model-switch" role="tablist" aria-label="选择演示模型">
-            <button class="switch is-active" role="tab" aria-selected="true" data-model="pro" data-cursor>KH-3.0-Pro</button>
-            <button class="switch" role="tab" aria-selected="false" data-model="flash" data-cursor>KH-3.0-Flash</button>
+            <span class="chat-name">可豪AI（KH3.1）</span>
+            <span class="chat-badge">网页版直达</span>
           </div>
           <a class="chat-open" href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener" data-cursor aria-label="在新窗口打开完整网页版">
             新窗口打开<span>↗</span>
           </a>
         </div>
 
-        <div class="chat-body" id="chatBody" role="log" aria-live="polite" aria-label="对话记录">
-          <div class="msg msg--ai">
-            <div class="avatar">KH</div>
-            <div class="bubble">
-              <p>你好，我是 KH-3.0。这一页是模型的内置演示——想看哪一种能力？推理、写作，还是直接去生图？</p>
-            </div>
-          </div>
-          <div class="msg msg--ai">
-            <div class="avatar">KH</div>
-            <div class="bubble bubble--quiet">
-              <p>提示：演示只做本地模拟，不会上传内容。要真实对话，点右上角「新窗口打开」。</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="chat-suggest" id="chatSuggest">
-          <button class="chip-btn" data-cursor data-prompt="用三句话讲清楚：MoE 的「总参数 100B、激活 5B」到底省在哪里？">解释 100B-A5B MoE</button>
-          <button class="chip-btn" data-cursor data-prompt="帮我把「16MP 原生直出、6 步采样」改写成一句产品文案。">写一句产品文案</button>
-          <button class="chip-btn" data-cursor data-prompt="我该选 KH-Image2.3-Turbo 还是 KH-Image2.2？给个判断标准。">帮我选生图模型</button>
-        </div>
-
-        <form class="composer" id="chatForm">
-          <label class="sr-only" for="chatInput">输入消息</label>
-          <textarea id="chatInput" rows="1" placeholder="给 KH-3.0 发送消息…" autocomplete="off"></textarea>
-          <button class="send" type="submit" aria-label="发送消息" data-cursor>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </form>
+        <div class="chat-presets">
+          <a class="preset" href="https://fxai-chat.vercel.app/?q=%E7%94%A8%E5%A4%A7%E7%99%BD%E8%AF%9D%E8%A7%A3%E9%87%8A%E4%B8%80%E4%B8%8B%EF%BC%9AKH-3.1-Pro%20%E7%9A%84%E6%80%BB%E5%8F%82%E6%95%B0%201.6T%E3%80%81%E6%BF%80%E6%B4%BB%E5%8F%82%E6%95%B0%2049B%EF%BC%8C%E8%BF%99%E6%A0%B7%E7%9A%84%20MoE%20%E7%BB%93%E6%9E%84%E5%BC%BA%E5%9C%A8%E5%93%AA%E9%87%8C%EF%BC%9F%E5%92%8C%E6%99%AE%E9%80%9A%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%AF%94%E7%9C%81%E5%9C%A8%E5%93%AA%EF%BC%9F&model=kh-3-1-flash&mid=KH-3.1-Flash" target="_blank" rel="noopener"
+             data-prompt="用大白话解释一下：KH-3.1-Pro 的总参数 1.6T、激活参数 49B，这样的 MoE 结构强在哪里？和普通大模型比省在哪？" data-model="KH-3.1-Flash" data-cursor>
+            <span class="preset-no">01</span>
+            <span class="preset-title">解释 1.6T-49B MoE</span>
+            <span class="preset-desc">用大白话讲清旗舰的参数账</span>
+            <span class="preset-model">建议模型 · KH-3.1-Flash</span>
+            <span class="preset-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="preset" href="https://fxai-chat.vercel.app/?q=%E6%88%91%E6%83%B3%E5%9C%A8%20KH-Image%202.4-Turbo%20%2F%202.3-Turbo%20%2F%202.2%20%2F%201.5-Flash%20%E9%87%8C%E9%80%89%E4%B8%80%E4%B8%AA%E7%94%9F%E5%9B%BE%E6%A8%A1%E5%9E%8B%EF%BC%8C%E8%AF%B7%E6%8C%89%E3%80%8C%E7%94%BB%E8%B4%A8%E4%BC%98%E5%85%88%20%2F%20%E9%80%9F%E5%BA%A6%E4%BC%98%E5%85%88%20%2F%20%E9%9C%80%E8%A6%81%E9%80%8F%E6%98%8E%E5%9B%BE%20%2F%20%E9%9B%B6%E6%88%90%E6%9C%AC%E8%AF%95%E6%B0%B4%E3%80%8D%E5%9B%9B%E7%A7%8D%E6%83%85%E5%86%B5%E5%88%86%E5%88%AB%E7%BB%99%E6%88%91%E6%8E%A8%E8%8D%90%E3%80%82&model=kh-3-1-flash&mid=KH-3.1-Flash" target="_blank" rel="noopener"
+             data-prompt="我想在 KH-Image 2.4-Turbo / 2.3-Turbo / 2.2 / 1.5-Flash 里选一个生图模型，请按「画质优先 / 速度优先 / 需要透明图 / 零成本试水」四种情况分别给我推荐。" data-model="KH-3.1-Flash" data-cursor>
+            <span class="preset-no">02</span>
+            <span class="preset-title">帮我选生图模型</span>
+            <span class="preset-desc">2.4 / 2.3 / 2.2 / 1.5 怎么挑</span>
+            <span class="preset-model">建议模型 · KH-3.1-Flash</span>
+            <span class="preset-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="preset" href="https://fxai-chat.vercel.app/?q=%E5%B8%AE%E6%88%91%E6%8A%8A%E3%80%8C16MP%20%E5%8E%9F%E7%94%9F%E7%9B%B4%E5%87%BA%E3%80%816%20%E6%AD%A5%E9%87%87%E6%A0%B7%E3%80%8D%E6%94%B9%E5%86%99%E6%88%90%E4%B8%80%E5%8F%A5%E6%9C%97%E6%9C%97%E4%B8%8A%E5%8F%A3%E7%9A%84%E4%BA%A7%E5%93%81%E6%96%87%E6%A1%88%EF%BC%8C%E7%BB%99%E6%88%91%203%20%E4%B8%AA%E4%B8%8D%E5%90%8C%E9%A3%8E%E6%A0%BC%E7%9A%84%E5%A4%87%E9%80%89%E3%80%82&model=kh-3-1-flash&mid=KH-3.1-Flash" target="_blank" rel="noopener"
+             data-prompt="帮我把「16MP 原生直出、6 步采样」改写成一句朗朗上口的产品文案，给我 3 个不同风格的备选。" data-model="KH-3.1-Flash" data-cursor>
+            <span class="preset-no">03</span>
+            <span class="preset-title">写一句产品文案</span>
+            <span class="preset-desc">「16MP 直出 · 6 步采样」</span>
+            <span class="preset-model">建议模型 · KH-3.1-Flash</span>
+            <span class="preset-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="preset" href="https://fxai-chat.vercel.app/?q=%E5%B8%AE%E6%88%91%E6%8A%8A%E6%9C%AC%E5%91%A8%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%95%B4%E7%90%86%E6%88%90%E4%B8%80%E5%B0%81%E7%AE%80%E6%B4%81%E7%9A%84%E5%91%A8%E6%8A%A5%EF%BC%8C%E5%88%86%E3%80%8C%E6%9C%AC%E5%91%A8%E8%BF%9B%E5%B1%95%20%2F%20%E4%B8%8B%E5%91%A8%E8%AE%A1%E5%88%92%20%2F%20%E9%A3%8E%E9%99%A9%E6%8F%90%E7%A4%BA%E3%80%8D%E4%B8%89%E6%AE%B5%EF%BC%8C%E8%AF%AD%E6%B0%94%E4%B8%93%E4%B8%9A%E4%B8%8D%E5%95%B0%E5%97%A6%E3%80%82&model=kh-3-1-flash&mid=KH-3.1-Flash" target="_blank" rel="noopener"
+             data-prompt="帮我把本周的工作整理成一封简洁的周报，分「本周进展 / 下周计划 / 风险提示」三段，语气专业不啰嗦。" data-model="KH-3.1-Flash" data-cursor>
+            <span class="preset-no">04</span>
+            <span class="preset-title">写一封周报</span>
+            <span class="preset-desc">三句话整理本周进展</span>
+            <span class="preset-model">建议模型 · KH-3.1-Flash</span>
+            <span class="preset-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="preset" href="https://fxai-chat.vercel.app/?q=%E5%B8%AE%E6%88%91%E5%88%B6%E5%AE%9A%E4%B8%80%E4%BB%BD%E4%B8%89%E4%B8%AA%E6%9C%88%E7%9A%84%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91%E5%AD%A6%E4%B9%A0%E8%AE%A1%E5%88%92%EF%BC%8C%E6%8C%89%E5%91%A8%E6%8B%86%E8%A7%A3%E6%88%90%E5%8F%AF%E6%89%A7%E8%A1%8C%E4%BB%BB%E5%8A%A1%EF%BC%8C%E6%AF%8F%E5%91%A8%E7%BB%99%E5%87%BA%E6%A3%80%E9%AA%8C%E6%A0%87%E5%87%86%E3%80%82&model=kh-3-0-flash&mid=KH-3.0-Flash" target="_blank" rel="noopener"
+             data-prompt="帮我制定一份三个月的前端开发学习计划，按周拆解成可执行任务，每周给出检验标准。" data-model="KH-3.0-Flash" data-cursor>
+            <span class="preset-no">05</span>
+            <span class="preset-title">制定学习计划</span>
+            <span class="preset-desc">三个月拆成可执行步骤</span>
+            <span class="preset-model">建议模型 · KH-3.0-Flash</span>
+            <span class="preset-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="preset" href="https://fxai-chat.vercel.app/?q=%E6%88%91%E4%B8%8B%E9%9D%A2%E4%BC%9A%E8%B4%B4%E4%B8%80%E6%AE%B5%E6%8A%A5%E9%94%99%E5%A0%86%E6%A0%88%E5%92%8C%E7%9B%B8%E5%85%B3%E4%BB%A3%E7%A0%81%EF%BC%8C%E5%B8%AE%E6%88%91%E5%AE%9A%E4%BD%8D%E6%A0%B9%E6%9C%AC%E5%8E%9F%E5%9B%A0%EF%BC%8C%E5%B9%B6%E7%BB%99%E5%87%BA%E6%9C%80%E5%B0%8F%E6%94%B9%E5%8A%A8%E7%9A%84%E4%BF%AE%E5%A4%8D%E5%BB%BA%E8%AE%AE%EF%BC%9A&model=kh-coding-3-0&mid=KH-Coding-3.0" target="_blank" rel="noopener"
+             data-prompt="我下面会贴一段报错堆栈和相关代码，帮我定位根本原因，并给出最小改动的修复建议：" data-model="KH-Coding-3.0" data-cursor>
+            <span class="preset-no">06</span>
+            <span class="preset-title">排查报错代码</span>
+            <span class="preset-desc">贴上堆栈，直接开问</span>
+            <span class="preset-model">建议模型 · KH-Coding-3.0</span>
+            <span class="preset-arrow" aria-hidden="true">↗</span>
+          </a>
+                </div>
 
         <p class="chat-foot">内容由 AI 生成，仅供参考 · 完整体验：<a href="https://fxai-chat.vercel.app/" target="_blank" rel="noopener">fxai-chat.vercel.app ↗</a></p>
       </div>
@@ -583,7 +686,9 @@
   </footer>
 </main>
 
-<script src="https://sfile.chatglm.cn/workspace/file/4e/4eddc50010.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://sfile.chatglm.cn/workspace/file/79/79ba42675b.js"></script>
 </body>
 </html>
 <!-- 注：部分内容可能由AI生成 -->
